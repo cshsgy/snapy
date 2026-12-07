@@ -44,7 +44,7 @@ int main() {
     return sweep_upwind_lines({line, torch::zeros_like(line)}, factors)[0].flatten();
   };
   auto sum = [](auto x) { return x; };
-  auto positive = [](const auto& u) { return u.isfinite().all().template item<bool>(); };
+  auto positive = [](auto& u, bool) { return u.isfinite().all().template item<bool>(); };
   auto result = ark3_step(base, time, dt, rhs, apply, precondition, sum, positive,
                           rate, ArkOptions{8e-15, 16, 32});
   TORCH_CHECK(!result.retry_cause, "unexpected retry");

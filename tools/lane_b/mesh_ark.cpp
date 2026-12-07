@@ -252,6 +252,36 @@ bool MeshArk::admissible(MeshVariables const& vars) const {
   return global(torch::tensor(int(bad)), true).item<int>() == 0;
 }
 
+MeshArk::FloorReport MeshArk::floor_state(MeshVariables& vars, double hard_clip_relative) const {
+  FloorReport report;
+  for (size_t b = 0; b < vars.size(); ++b) {
+    auto block = mesh_->blocks[b];
+    auto& u = vars[b].at("hydro_u");
+    auto before = interior(u, *block->pcoord).clone();
+    // the same call as the native stage (MeshBlockImpl::advance_local); the
+    // limiter marks are left armed so the attempt's marks reach floor_stage
+    block->phydro->peos->apply_conserved_limiter_(u, /*whole_column=*/true);
+    auto change = (interior(u, *block->pcoord) - before).abs().flatten(1);
+    auto changed = change.ne(0.);
+    auto scale = before.abs().flatten(1).amax(1).clamp_min(1e-300).unsqueeze(1);
+    auto relative = change / scale;
+    auto rows = changed.sum(1).cpu();
+    auto max_rows = relative.amax(1).cpu();
+    if (report.cells_rows.empty()) {
+      report.cells_rows.assign(rows.numel(), 0);
+      report.max_relative_rows.assign(rows.numel(), 0.);
+    }
+    for (int64_t r = 0; r < rows.numel(); ++r) {
+      report.cells_rows[r] += rows[r].item<int64_t>();
+      report.max_relative_rows[r] = std::max(report.max_relative_rows[r], max_rows[r].item<double>());
+    }
+    report.cells += changed.any(0).sum().item<int64_t>();
+    report.hard_cells += relative.gt(hard_clip_relative).any(0).sum().item<int64_t>();
+    report.max_relative = std::max(report.max_relative, relative.max().item<double>());
+  }
+  return report;
+}
+
 ArkStep MeshArk::attempt(MeshVariables& vars, double t, double dt,
                          Timing& timing, const ArkOptions& options) {
   const size_t n = vars.size();
@@ -331,7 +361,38 @@ ArkStep MeshArk::attempt(MeshVariables& vars, double t, double dt,
     return pack(result);
   };
   auto sum = [&](Tensor x) { return global(std::move(x)); };
-  auto positive = [&](const Tensor& y) { return admissible(decode(y, true)); };
+  // Each stage state and the output pass through the native floor before the
+  // admissibility test (fix (a), 2026-12-07): a GMRES stage at rtol 1e-8
+  // leaves species negative at round-off where the base is exactly zero, and
+  // the exact >= 0 test rejected every attempt. The floored interior is
+  // written back into y so the stage RHS and the output use it.
+  ArkStep floors;  // accumulates the floor reports of this attempt
+  Admissible positive = [&](Tensor& y, bool floor) {
+    auto state = decode(y, true);
+    if (floor) {
+      auto report = floor_state(state, options.hard_clip_relative);
+      if (floors.floor_clipped_cells_rows.empty()) {
+        floors.floor_clipped_cells_rows.assign(report.cells_rows.size(), 0);
+        floors.floor_max_relative_rows.assign(report.cells_rows.size(), 0.);
+      }
+      for (size_t r = 0; r < report.cells_rows.size(); ++r) {
+        floors.floor_clipped_cells_rows[r] += report.cells_rows[r];
+        floors.floor_max_relative_rows[r] =
+            std::max(floors.floor_max_relative_rows[r], report.max_relative_rows[r]);
+      }
+      floors.floor_clipped_cells += report.cells;
+      floors.floor_hard_cells += report.hard_cells;
+      floors.floor_max_relative = std::max(floors.floor_max_relative, report.max_relative);
+      if (report.cells > 0) {
+        ++floors.floored_states;
+        Tensors cells(n);
+        for (size_t b = 0; b < n; ++b)
+          cells[b] = interior(state[b].at("hydro_u"), *mesh_->blocks[b]->pcoord) / scale;
+        y.copy_(pack(cells));
+      }
+    }
+    return admissible(state);
+  };
   FullRhs rhs = [&](const Tensor& y, double /* stage time, deck sources autonomous */, int s) {
     return timing.measure("rhs", device, [&] {
       auto stage = decode(y, true);
@@ -368,6 +429,12 @@ ArkStep MeshArk::attempt(MeshVariables& vars, double t, double dt,
   auto image = frozen(probe);
   double rate = std::sqrt((sum(image.dot(image)) / sum(probe.dot(probe))).item<double>());
   auto result = ark3_step(base, t, dt, rhs, frozen, compact, sum, positive, rate, options);
+  result.floor_clipped_cells_rows = floors.floor_clipped_cells_rows;
+  result.floor_max_relative_rows = floors.floor_max_relative_rows;
+  result.floor_clipped_cells = floors.floor_clipped_cells;
+  result.floor_hard_cells = floors.floor_hard_cells;
+  result.floor_max_relative = floors.floor_max_relative;
+  result.floored_states = floors.floored_states;
   if (result.retry_cause) return result;
   auto candidate = decode(result.state, true);
   sync_conserved(mesh_, candidate);

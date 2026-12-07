@@ -146,7 +146,8 @@ ArkStep ark3_step(const torch::Tensor& base, double time, double dt,
               operator_rate >= 0, "invalid ARK solve controls");
   ArkStep step{base};
   std::array<torch::Tensor, 4> f, g, l;
-  if (!admissible(base)) {
+  torch::Tensor base_state = base;  // tested as is, never floored
+  if (!admissible(base_state, false)) {
     step.retry_cause = "stage_positivity";
     return step;
   }
@@ -168,7 +169,7 @@ ArkStep ark3_step(const torch::Tensor& base, double time, double dt,
       return step;
     }
     auto stage = base + solve.q;
-    if (!admissible(stage)) {
+    if (!admissible(stage, true)) {
       step.retry_cause = "stage_positivity";
       return step;
     }
@@ -179,7 +180,7 @@ ArkStep ark3_step(const torch::Tensor& base, double time, double dt,
   // Both tableaux have the same output weights, so the partitions recombine.
   auto out = base.clone();
   for (int i = 0; i < 4; ++i) out.add_(l[i], dt * weights[i]);
-  if (!admissible(out)) {
+  if (!admissible(out, true)) {
     step.retry_cause = "output_positivity";
     return step;
   }

@@ -480,6 +480,12 @@ int main(int argc, char** argv) {
   double step_seconds_total = 0.;
   double timed_simulated = 0.;
   int accepted = 0, timed_steps = 0, timed_attempts = 0, redo = 0, floors = 0;
+  // implicit arm: what the native stage floor changed (see MeshArk::floor_state)
+  int64_t floor_clipped_cells = 0, floor_hard_cells = 0;
+  double floor_max_relative = 0.;
+  int floored_states = 0;
+  std::vector<int64_t> floor_clipped_cells_rows;
+  std::vector<double> floor_max_relative_rows;
   int horizontal_wind_binding_steps = 0, native_remaining_binding_steps = 0;
   int timed_step_proposals = 0, timed_steps_with_retry = 0, timed_retry_signals = 0;
   double min_native_remaining_dt = std::numeric_limits<double>::infinity();
@@ -535,6 +541,23 @@ int main(int argc, char** argv) {
         if (timing.active) ++timed_attempts;
         result = ark.attempt(vars, t, dt, timing, solve);
         floors += max_global(floor_stage(mesh));
+        floor_clipped_cells += result.floor_clipped_cells;
+        floor_hard_cells += result.floor_hard_cells;
+        floor_max_relative = std::max(floor_max_relative, result.floor_max_relative);
+        floored_states += result.floored_states;
+        if (floor_clipped_cells_rows.size() < result.floor_clipped_cells_rows.size()) {
+          floor_clipped_cells_rows.resize(result.floor_clipped_cells_rows.size(), 0);
+          floor_max_relative_rows.resize(result.floor_max_relative_rows.size(), 0.);
+        }
+        for (size_t r = 0; r < result.floor_clipped_cells_rows.size(); ++r) {
+          floor_clipped_cells_rows[r] += result.floor_clipped_cells_rows[r];
+          floor_max_relative_rows[r] =
+              std::max(floor_max_relative_rows[r], result.floor_max_relative_rows[r]);
+        }
+        // one rule for both arms: a clip above hard_clip_relative times the
+        // row maximum counts against this CFL, as a floor mark does for the
+        // control; round-off clips are reported only
+        if (max_global(result.floor_hard_cells > 0)) { stable = false; break; }
         if (!result.retry_cause) break;
         ++causes[result.retry_cause];
         if (timing.active) {
@@ -593,6 +616,16 @@ int main(int argc, char** argv) {
       << ",\"run_seconds\":" << Timing::elapsed(phase_start)
       << ",\"step_seconds\":" << (timed_steps ? step_seconds_total/timed_steps : 0.)
       << ",\"redo\":" << redo << ",\"interior_floor_clips\":" << floors
+      << ",\"floor_clipped_cells\":" << floor_clipped_cells
+      << ",\"floor_hard_cells\":" << floor_hard_cells
+      << ",\"floor_hard_clip_relative\":" << solve.hard_clip_relative
+      << ",\"floor_max_relative\":" << floor_max_relative
+      << ",\"floored_states\":" << floored_states
+      << ",\"floor_clipped_cells_rows\":";
+  json_array(out, std::vector<double>(floor_clipped_cells_rows.begin(), floor_clipped_cells_rows.end()));
+  out << ",\"floor_max_relative_rows\":";
+  json_array(out, floor_max_relative_rows);
+  out
       << ",\"horizontal_wind_binding_steps\":" << horizontal_wind_binding_steps
       << ",\"native_remaining_binding_steps\":" << native_remaining_binding_steps
       << ",\"min_native_remaining_dt_seconds\":";
@@ -634,6 +667,20 @@ int main(int argc, char** argv) {
   out << "}}\n";
   if (proc_rank == 0)
     std::cout << "Jupiter eager " << method << " accepted=" << accepted << " redo=" << redo
-              << " floor_marked_attempts=" << floors << " stable=" << stable
-              << " final_time=" << t << '\n';
+              << " floor_marked_attempts=" << floors << " floor_clipped_cells="
+              << floor_clipped_cells << " floor_hard_cells=" << floor_hard_cells
+              << " floor_max_relative=" << floor_max_relative << " floored_states="
+              << floored_states << " stable=" << stable << " final_time=" << t << '\n';
+    if (implicit) {
+      auto name = [](size_t r) {
+        return r == IDN ? std::string("density") : r == IPR ? std::string("energy")
+             : r >= ICY ? "species" + std::to_string(r - ICY) : "momentum" + std::to_string(r - IVX);
+      };
+      std::cout << "Jupiter eager ark3 floor clips per row (cells, max relative):";
+      for (size_t r = 0; r < floor_clipped_cells_rows.size(); ++r)
+        if (floor_clipped_cells_rows[r])
+          std::cout << ' ' << name(r) << '=' << floor_clipped_cells_rows[r] << ','
+                    << floor_max_relative_rows[r];
+      std::cout << '\n';
+    }
 }
