@@ -2,7 +2,8 @@
 half steps) with each half step's fast part integrated EXACTLY from the previous
 state (slow forcing frozen), and the S table of r2 section 7.2 recomputed."""
 import numpy as np, importlib.util
-spec = importlib.util.spec_from_file_location('sr', 'stab_restart.py'); sr = importlib.util.module_from_spec(spec); spec.loader.exec_module(sr)
+import os
+spec = importlib.util.spec_from_file_location('sr', os.path.join(os.path.dirname(os.path.abspath(__file__)), 'stab_restart.py')); sr = importlib.util.module_from_spec(spec); spec.loader.exec_module(sr)
 
 def chain_exact_step(theta, M, Cdt, slow_on=True):
     L, Lf, Ls = sr.operators(theta, M)

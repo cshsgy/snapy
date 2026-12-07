@@ -2,7 +2,8 @@
 and the accumulated difference to the control over a fixed window (N steps at C,
 2N steps at C/2) for the 48 dx mode and over all wavenumbers."""
 import numpy as np, importlib.util
-spec = importlib.util.spec_from_file_location('sr', 'stab_restart.py'); sr = importlib.util.module_from_spec(spec); spec.loader.exec_module(sr)
+import os
+spec = importlib.util.spec_from_file_location('sr', os.path.join(os.path.dirname(os.path.abspath(__file__)), 'stab_restart.py')); sr = importlib.util.module_from_spec(spec); spec.loader.exec_module(sr)
 for M in (0., 0.29):
     print(f"M={M:.2f}: fe1 max rho over wavenumbers at C =", end='')
     for C in (0.02, 0.05, 0.1, 0.15, 0.2, 0.3, 0.5, 1.0, 1.4):

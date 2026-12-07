@@ -209,8 +209,9 @@ fast: centred acoustic plus the HLLC jump dissipation on each characteristic;
 L_slow = L − L_fast exactly), now in the restart form of 3.2 with three fast
 integrators: exact (matrix exponential; the infinitesimal method), n
 forward-backward substeps per unit dt, and the n = 1 forward step of (i-b).
-Script `docs/notes/stab_restart.py`, output `docs/notes/stab_restart.out` and
-`stab_restart_part2.out`; the centred-flux variant is
+Script `docs/notes/stab_restart.py`, output `docs/notes/stab_restart.out` (both
+parts: the limits and tables, then the n = 1 order check, the KSD β check and the
+margin table); the centred-flux variant is
 `docs/notes/stab_restart_centred.py` with `.out`. 121 wavenumbers, spectral
 radius ≤ 1 + 1e-9, bracketing and bisection to 0.02 in C.
 

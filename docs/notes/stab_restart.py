@@ -168,6 +168,33 @@ def margin_table(T_stage=0.2202, T_once=0.0016, T_sub=0.0048, margin=1.4 / 1.73,
 
 
 if __name__ == "__main__":
+    print("control rk3s4 (Butcher form, same as stab_multirate): max stable c dt/dx")
+    ctrl = {}
+    for M in (0., 0.14, 0.29):
+        ctrl[M] = max_stable_C(M, 'control')
+        print(f"  M={M:.2f}: C_c={ctrl[M]:.2f}  (C_(c+U)={ctrl[M]*(1+M):.2f})", flush=True)
+    print("restart form, exact fast integration (infinitesimal): max stable C")
+    for M in (0., 0.14, 0.29):
+        C = max_stable_C(M, 'exact')
+        print(f"  M={M:.2f}: C_max={C:.2f}  advective M*C={C*M:.2f}", flush=True)
+    print("restart form, FB substeps (n per unit dt; n_i = ceil(n c_i) per stage): max stable C, per-substep Courant C/n")
+    for M in (0., 0.14, 0.29):
+        print(f" M={M:.2f}")
+        for n in (1, 2, 3, 4, 6, 8, 12, 16):
+            C = max_stable_C(M, 'fb', n)
+            print(f"   n={n:2d}: C_max={C:6.2f}  per-substep={C/n:5.2f}  advective={C*M:5.2f}", flush=True)
+    print("criterion (iii): 48 dx right-moving acoustic mode, amplitude after one period")
+    for M in (0., 0.29):
+        Cc = 1.4 / (1 + M)  # control at production CFL 1.4 on (c+U)
+        a, st = mode_amplitude_one_period(M, Cc, 'control')
+        print(f" M={M:.2f} control C={Cc:.3f}: amplitude={a:.4f} over {st} steps", flush=True)
+        for C in (3., 4., 6., 8.4, 12., 16.8):
+            ae, ste = mode_amplitude_one_period(M, C, 'exact')
+            line = f"   C={C:5.2f}: exact-fast {ae:.4f} ({ste} steps)"
+            for n in (4, 8, 16):
+                af, _ = mode_amplitude_one_period(M, C, 'fb', n)
+                line += f"  fb n={n}: {af:.4f}"
+            print(line, flush=True)
     print("restart form, n = 1 forward step (criterion i-b): stability and the O(dt^2) splitting term")
     for M in (0., 0.14, 0.29):
         C = max_stable_C(M, 'fe1')

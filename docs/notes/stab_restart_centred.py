@@ -3,7 +3,8 @@
 the upwind5 dissipation; the forward-backward substeps are damped only by the
 KSD eq. 19 forward centring beta. Reports stability vs n and the 48 dx amplitude."""
 import numpy as np, importlib.util
-spec = importlib.util.spec_from_file_location('sr', 'stab_restart.py'); sr = importlib.util.module_from_spec(spec); spec.loader.exec_module(sr)
+import os
+spec = importlib.util.spec_from_file_location('sr', os.path.join(os.path.dirname(os.path.abspath(__file__)), 'stab_restart.py')); sr = importlib.util.module_from_spec(spec); spec.loader.exec_module(sr)
 
 _orig_operators = sr.operators
 def operators_centred(theta, M):

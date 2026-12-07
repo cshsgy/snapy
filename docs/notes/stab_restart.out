@@ -49,4 +49,19 @@ criterion (iii): 48 dx right-moving acoustic mode, amplitude after one period
    C= 8.40: exact-fast 0.9685 (4 steps)  fb n=4: 0.9799  fb n=8: 0.9710  fb n=16: 0.9690
    C=12.00: exact-fast 0.9352 (3 steps)  fb n=4: 0.9584  fb n=8: 0.9402  fb n=16: 0.9361
    C=16.80: exact-fast 0.9012 (2 steps)  fb n=4: 0.9371  fb n=8: 0.9084  fb n=16: 0.9025
-STAB_EXIT=0
+restart form, n = 1 forward step (criterion i-b): stability and the O(dt^2) splitting term
+  M=0.00: C_max(fe1)=0.00; |G_fe1 - G_control| at 48dx for C0, C0/2, C0/4 = 1.672e-02, 4.185e-03, 1.046e-03 (ratios 4.00, 4.00)
+  M=0.14: C_max(fe1)=0.00; |G_fe1 - G_control| at 48dx for C0, C0/2, C0/4 = 1.287e-02, 3.220e-03, 8.052e-04 (ratios 4.00, 4.00)
+  M=0.29: C_max(fe1)=0.00; |G_fe1 - G_control| at 48dx for C0, C0/2, C0/4 = 1.006e-02, 2.516e-03, 6.290e-04 (ratios 4.00, 4.00)
+restart form, FB with KSD eq. 19 beta=0.1: max stable C (M=0, 0.29)
+  M=0.00 n=4: C_max=3.23
+  M=0.00 n=8: C_max=6.45
+  M=0.29 n=4: C_max=3.23
+  M=0.29 n=8: C_max=6.45
+margin-matched operating points (C_run <= margin * c_sub * n):
+  T_stage=0.2202 T_once=0.0016 T_sub=0.0048 margin=0.809 c_sub=0.83
+  ice giant          M=0.29 rho= 4.4 C0=1.085 C_run= 4.78 n= 8 substeps/step= 24 S=3.87  48dx amplitude: control 0.9992 exact 0.9887 fb 0.9897 ratio fb/control 0.9905
+  channel slow wind  M=0.31 rho= 4.2 C0=1.069 C_run= 4.49 n= 7 substeps/step= 21 S=3.74  48dx amplitude: control 0.9992 exact 0.9905 fb 0.9919 ratio fb/control 0.9927
+  channel fast wind  M=0.14 rho= 8.3 C0=1.228 C_run=10.19 n=16 substeps/step= 48 S=6.54  48dx amplitude: control 0.9992 exact 0.9532 fb 0.9537 ratio fb/control 0.9545
+  jupiter_gcm rho 6  M=0.00 rho= 6.0 C0=1.400 C_run= 8.40 n=13 substeps/step= 39 S=4.92  48dx amplitude: control 0.9992 exact 0.9599 fb 0.9601 ratio fb/control 0.9609
+  jupiter_gcm rho 12 M=0.00 rho=12.0 C0=1.400 C_run=16.80 n=26 substeps/step= 78 S=8.38  48dx amplitude: control 0.9992 exact 0.8669 fb 0.8663 ratio fb/control 0.8670
