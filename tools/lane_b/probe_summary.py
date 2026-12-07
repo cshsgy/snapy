@@ -18,6 +18,21 @@ if rows[0].get("probe") == "bare_exchange":  # --bare-exchange: the halo exchang
         cap = r["bare_exchange_captured_seconds"]
         cap = f"{cap*1e3:9.3f}ms" if cap >= 0 else "       n/a"
         print(f"{r['rank']:4d}  {r['bare_exchange_eager_seconds']*1e3:9.3f}ms  {cap}  {r['capture_status']}")
+    if rows[0].get("split_status", "off") != "off":
+        ms = lambda v: f"{v*1e3:8.3f}ms" if v >= 0 else "      n/a"
+        print("rank  eager pack  transfer    unpack       sum  | capt pack  host xfer  capt unpack   sum  status")
+        for r in rows:
+            e = (r["split_pack_seconds"], r["split_transfer_seconds"], r["split_unpack_seconds"])
+            c = (r["captured_pack_seconds"], r["host_transfer_seconds"], r["captured_unpack_seconds"])
+            esum = sum(e) if min(e) >= 0 else -1
+            csum = sum(c) if min(c) >= 0 else -1
+            print(f"{r['rank']:4d}  {ms(e[0])} {ms(e[1])} {ms(e[2])} {ms(esum)}  | {ms(c[0])} {ms(c[1])} {ms(c[2])} {ms(csum)}  {r['split_status']} / {r['split_capture_status']}")
+        xfer = [r["host_transfer_seconds"] for r in rows if r["host_transfer_seconds"] >= 0]
+        exfer = [r["split_transfer_seconds"] for r in rows if r["split_transfer_seconds"] >= 0]
+        if exfer:
+            print(f"slowest rank eager transfer {max(exfer)*1e3:.3f} ms")
+        if xfer:
+            print(f"slowest rank host transfer (captured split) {max(xfer)*1e3:.3f} ms; Xi's rule: above 0.5 ms the reopen condition cannot be met without a new transport")
     worst_e = max(r["bare_exchange_eager_seconds"] for r in rows)
     caps = [r["bare_exchange_captured_seconds"] for r in rows if r["bare_exchange_captured_seconds"] >= 0]
     worst_c = f"{max(caps)*1e3:.3f} ms over {len(caps)} ranks" if caps else "n/a"

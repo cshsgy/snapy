@@ -459,7 +459,8 @@ int main(int argc, char** argv) {
   if (args.get("--bare-exchange") == "true") {  // round 2 follow-up: the halo exchange alone
     Timing probe_timing;
     bare_exchange_probe(mesh, vars, args.number("--probe-samples", "30"),
-                        args.get("--exchange-capture") == "true", device, case_dir,
+                        args.get("--exchange-capture") == "true",
+                        args.get("--exchange-split") == "true", device, case_dir,
                         lay->process_rank(), probe_timing);
     return 0;
   }

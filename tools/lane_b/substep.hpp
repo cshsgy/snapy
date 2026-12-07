@@ -21,7 +21,12 @@ namespace snap::lane_b {
 // a side stream of the calling thread. A capture that throws, or whose replay
 // does not reproduce the eager exchange, is reported as failed with the
 // reason; it is never counted as a time.
-void bare_exchange_probe(Mesh mesh, MeshVariables& vars, int samples, bool capture,
+// With split, the exchange is also run as pack (begin_exchange), transfer
+// (launch_exchange and the host wait) and unpack (finalize_exchange), each
+// timed between device syncs, eager and with pack and unpack replayed from
+// CUDA graphs around the host transfer; both are checked bitwise against the
+// eager exchange from the same seed.
+void bare_exchange_probe(Mesh mesh, MeshVariables& vars, int samples, bool capture, bool split,
                          const torch::Device& device, const std::filesystem::path& output,
                          int rank, Timing& timing);
 }

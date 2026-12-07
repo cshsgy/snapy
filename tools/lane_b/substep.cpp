@@ -1,6 +1,7 @@
 #include "substep.hpp"
 
 #include <fstream>
+#include <functional>
 #include <iomanip>
 #include <iostream>
 
@@ -216,7 +217,7 @@ void substep_probe(Mesh mesh, MeshVariables& vars, int substeps, int samples,
 }
 
 
-void bare_exchange_probe(Mesh mesh, MeshVariables& vars, int samples, bool capture,
+void bare_exchange_probe(Mesh mesh, MeshVariables& vars, int samples, bool capture, bool split,
                          const torch::Device& device, const std::filesystem::path& output,
                          int rank, Timing& timing) {
   const size_t n = vars.size();
@@ -337,6 +338,161 @@ void bare_exchange_probe(Mesh mesh, MeshVariables& vars, int samples, bool captu
     capture_status = "failed: built without CUDA";
 #endif
   }
+  // the split (Xi, 1796681861): pack (begin_exchange), transfer
+  // (launch_exchange and the host wait on its work handles) and unpack
+  // (finalize_exchange) timed one after another, each bracketed by a device
+  // sync so the pack has finished before the transfer stopwatch starts and
+  // the unpack timer starts after the host wait has returned; then the same
+  // with pack and unpack replayed from CUDA graphs and the transfer on the
+  // host. One exchange per sample. Results are checked against the eager
+  // exchange from the same seed.
+  std::string split_status = split ? "not attempted" : "off";
+  std::string split_capture_status = split ? "not attempted" : "off";
+  double split_pack = -1., split_transfer = -1., split_unpack = -1., split_max_diff = -1.;
+  double cap_pack = -1., cap_transfer = -1., cap_unpack = -1., cap_max_diff = -1.;
+  if (split) {
+    const auto opts = SyncOptions().type(kConserved).interpolate(true).phyid(kSubstepHaloTag);
+    std::vector<Variables> bvars(n);
+    for (size_t b = 0; b < n; ++b) bvars[b]["hydro_u"] = d[b];
+    std::vector<std::vector<CommWorkPtr>> works(n);
+    for (size_t b = 0; b < n; ++b) {
+      auto lo = mesh->blocks[b]->get_layout();
+      // one block per panel: MeshBlockImpl::exchange is then one
+      // begin/launch/finalize round (no intra/cross-panel split, no corner pass)
+      TORCH_CHECK(!(lo->options->is_cubed_sphere() && (lo->options->px() > 1 || lo->options->py() > 1)),
+                  "the split probe needs one block per panel (the two-round exchange is not split)");
+    }
+    // one block per process (the six-GPU layout): the phases run on the calling
+    // thread, so pack and unpack can be captured there. Several blocks per
+    // process meet in a same-process rendezvous inside launch_exchange, so
+    // they must run concurrently, on the mesh's worker pool; that path times
+    // the eager split only
+    auto for_blocks = [&](std::function<void(size_t)> f) {
+      if (n == 1) f(0);
+      else mesh->run_block_jobs(std::move(f));
+    };
+    auto pack = [&] { for_blocks([&](size_t b) { mesh->blocks[b]->begin_exchange(bvars[b], opts); }); };
+    auto transfer = [&] {  // posts (and, for same-process peers, device copies), then the host wait
+      for_blocks([&](size_t b) {
+        mesh->blocks[b]->launch_exchange(opts, works[b]);
+        for (auto& w : works[b])
+          if (w) w->wait();
+      });
+    };
+    auto unpack = [&] {
+      for_blocks([&](size_t b) { mesh->blocks[b]->finalize_exchange(bvars[b], opts, works[b]); });
+    };
+    auto max_diff = [&] {
+      double diff = 0.;
+      for (size_t b = 0; b < n; ++b) diff = std::max(diff, (d[b] - reference[b]).abs().max().item<double>());
+      return diff;
+    };
+    try {
+      seed();
+      for (int i = 0; i < 3; ++i) { pack(); transfer(); unpack(); }
+      device_wait(device);
+      split_max_diff = max_diff();
+      TORCH_CHECK(split_max_diff == 0., "the split exchange differs from the eager exchange by ", split_max_diff);
+      for (int i = 0; i < samples; ++i) {
+        timing.measure("split_pack", device, pack);
+        timing.measure("split_transfer", device, transfer);
+        timing.measure("split_unpack", device, unpack);
+      }
+      auto mean = [&](const char* k) { const auto& s = timing.samples.at(k); return s.seconds / s.count; };
+      split_pack = mean("split_pack"); split_transfer = mean("split_transfer"); split_unpack = mean("split_unpack");
+      split_status = "ok";
+    } catch (const std::exception& e) {
+      split_status = std::string("failed: ") + e.what();
+    }
+#ifdef USE_CUDA
+    if (split_status == "ok" && n != 1) {
+      split_capture_status = "failed: the captured split needs one block per process";
+    } else if (split_status == "ok" && device.is_cuda()) {
+      try {
+        seed();
+        device_wait(device);
+        c10::cuda::CUDAGuard device_guard(device);
+        auto side = c10::cuda::getStreamFromPool(false, device.index());
+        at::cuda::CUDAEvent ready;
+        ready.record(c10::cuda::getCurrentCUDAStream(device.index()));
+        ready.block(side);
+        auto capture_one = [&](auto body) {
+          auto graph = std::make_unique<at::cuda::CUDAGraph>();
+          c10::cuda::CUDAStreamGuard stream_guard(side);
+          graph->capture_begin();
+          try {
+            body();
+          } catch (...) {
+            try { graph->capture_end(); } catch (...) {}
+            throw;
+          }
+          graph->capture_end();
+          return graph;
+        };
+        // the pack graph: capture after a warm pack on the side stream (the
+        // buffers it chose are restored before every host transfer, as the
+        // native segment capture does)
+        {
+          c10::cuda::CUDAStreamGuard stream_guard(side);
+          pack();
+        }
+        device_wait(device);
+        auto pack_graph = capture_one(pack);
+        std::vector<std::vector<std::vector<torch::Tensor>>> sends(n), recvs(n);
+        for (size_t b = 0; b < n; ++b) {
+          sends[b] = mesh->blocks[b]->send_bufs;
+          recvs[b] = mesh->blocks[b]->recv_bufs;
+        }
+        auto restore = [&] {
+          for (size_t b = 0; b < n; ++b) {
+            mesh->blocks[b]->send_bufs = sends[b];
+            mesh->blocks[b]->recv_bufs = recvs[b];
+          }
+        };
+        device_wait(device);
+        restore();
+        transfer();
+        device_wait(device);
+        // the unpack graph: the work handles have been waited, so
+        // finalize_exchange is device work only
+        auto unpack_graph = capture_one(unpack);
+        device_wait(device);
+        auto captured_round = [&] {
+          pack_graph->replay();
+          device_wait(device);
+          restore();
+          transfer();
+          device_wait(device);
+          unpack_graph->replay();
+          device_wait(device);
+        };
+        seed();
+        device_wait(device);
+        captured_round();
+        cap_max_diff = max_diff();
+        TORCH_CHECK(cap_max_diff == 0., "the captured split exchange differs from the eager exchange by ", cap_max_diff);
+        for (int i = 0; i < 3; ++i) captured_round();
+        for (int i = 0; i < samples; ++i) {
+          timing.measure("captured_pack", device, [&] { pack_graph->replay(); });
+          restore();
+          timing.measure("host_transfer", device, transfer);
+          timing.measure("captured_unpack", device, [&] { unpack_graph->replay(); });
+        }
+        auto mean = [&](const char* k) { const auto& s = timing.samples.at(k); return s.seconds / s.count; };
+        cap_pack = mean("captured_pack"); cap_transfer = mean("host_transfer"); cap_unpack = mean("captured_unpack");
+        split_capture_status = "ok";
+      } catch (const c10::Error& e) {
+        split_capture_status = std::string("failed: ") + e.what_without_backtrace();
+      } catch (const std::exception& e) {
+        split_capture_status = std::string("failed: ") + e.what();
+      }
+    } else if (split_status == "ok") {
+      split_capture_status = "failed: device is not cuda";
+    }
+#else
+    if (split_status == "ok") split_capture_status = "failed: built without CUDA";
+#endif
+  }
   const auto& e = timing.samples.at("bare_exchange_eager");
   const double eager = e.seconds / e.count;
   auto quote = [](std::string s) {
@@ -357,13 +513,28 @@ void bare_exchange_probe(Mesh mesh, MeshVariables& vars, int samples, bool captu
     << ",\"bare_exchange_captured_seconds\":" << captured
     << ",\"capture_status\":\"" << quote(capture_status) << "\""
     << ",\"replay_max_diff\":" << replay_max_diff
-    << ",\"exchange_effect_max\":" << exchange_effect << "}\n";
+    << ",\"exchange_effect_max\":" << exchange_effect
+    << ",\"split_status\":\"" << quote(split_status) << "\""
+    << ",\"split_pack_seconds\":" << split_pack << ",\"split_transfer_seconds\":" << split_transfer
+    << ",\"split_unpack_seconds\":" << split_unpack << ",\"split_max_diff\":" << split_max_diff
+    << ",\"split_capture_status\":\"" << quote(split_capture_status) << "\""
+    << ",\"captured_pack_seconds\":" << cap_pack << ",\"host_transfer_seconds\":" << cap_transfer
+    << ",\"captured_unpack_seconds\":" << cap_unpack << ",\"captured_split_max_diff\":" << cap_max_diff
+    << "}\n";
   f.close();
   std::cout << std::setprecision(6) << "bare exchange rank=" << rank << " blocks=" << n
             << " nghost=" << nghost << " samples=" << samples << " eager=" << eager
             << " s captured=" << (captured < 0 ? std::string("n/a") : std::to_string(captured) + " s")
             << " capture: " << capture_status << " (replay max|diff| " << replay_max_diff
             << ", exchange changes the seed by max " << exchange_effect << ")" << std::endl;
+  if (split)
+    std::cout << "bare exchange rank=" << rank << " split: " << split_status << " pack=" << split_pack
+              << " transfer=" << split_transfer << " unpack=" << split_unpack << " s (sum "
+              << split_pack + split_transfer + split_unpack << " s, eager total " << eager
+              << " s, max|diff| vs eager " << split_max_diff << ") | captured: " << split_capture_status
+              << " pack=" << cap_pack << " host transfer=" << cap_transfer << " unpack=" << cap_unpack
+              << " s (sum " << cap_pack + cap_transfer + cap_unpack << " s, max|diff| vs eager "
+              << cap_max_diff << ")" << std::endl;
 }
 
 }  // namespace snap::lane_b
