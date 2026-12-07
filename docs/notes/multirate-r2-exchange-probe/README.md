@@ -33,9 +33,24 @@ Command line (six nodes, one GPU each, the round 1 harness layout):
 
 ## Result (six GPUs, one panel per GPU, nghost 3, 30 exchanges per rank)
 
-Run and reported by Xi in the round 2 thread (2026-12-07, 22:35 UTC);
-the per-rank table and the six `rank-N.json` files are to be added here
-as-is when they are supplied from the run's output directory.
+Run and reported by Xi in the round 2 thread (2026-12-07, 22:35 UTC).
+Per-rank table as posted (times in ms, 30 exchanges per rank, nghost 3,
+one block per rank):
+
+```
+rank | eager | split pack | split transfer | split unpack | split sum (vs eager) | capt pack | host transfer | capt unpack | capt round | max|diff| split/capt
+0    | 1.494 | 0.173 | 0.637 | 0.694 | 1.503 (+0.66%) | 0.027 | 0.388 | 0.174 | 0.588 | 0/0
+1    | 1.490 | 0.291 | 0.428 | 0.785 | 1.504 (+0.94%) | 0.049 | 0.362 | 0.178 | 0.588 | 0/0
+2    | 1.493 | 0.280 | 0.391 | 0.834 | 1.505 (+0.82%) | 0.050 | 0.362 | 0.176 | 0.588 | 0/0
+3    | 1.494 | 0.318 | 0.411 | 0.773 | 1.502 (+0.57%) | 0.061 | 0.348 | 0.180 | 0.589 | 0/0
+4    | 1.493 | 0.302 | 0.351 | 0.851 | 1.504 (+0.74%) | 0.048 | 0.362 | 0.178 | 0.588 | 0/0
+5    | 1.493 | 0.315 | 0.442 | 0.746 | 1.503 (+0.70%) | 0.060 | 0.350 | 0.178 | 0.588 | 0/0
+```
+
+The raw `rank-N.json` files are kept in the run record, not on this branch.
+The eager split transfer on rank 0 (0.637 ms) is long because rank 0 packs
+fastest and waits for its neighbours; each transfer stopwatch includes that
+wait. The whole-exchange capture was off for this run.
 
 | quantity, per rank                              | reported range       |
 |-------------------------------------------------|----------------------|
