@@ -476,6 +476,8 @@ int main(int argc, char** argv) {
   timing.split_exchange = profile;
   ArkOptions solve;
   solve.rtol = args.number("--true-rtol", "1e-8");
+  // "inf" turns the hard-clip rule off (floor only, clips reported)
+  solve.hard_clip_relative = args.number("--hard-clip-relative", "1e-8");
   const auto phase_start = Timing::Clock::now();
   double step_seconds_total = 0.;
   double timed_simulated = 0.;
@@ -579,14 +581,24 @@ int main(int argc, char** argv) {
     ++accepted;
     mesh->set_cycle(++cycle);
     t += dt;
+    device_wait(device);
+    const double step_wall = Timing::elapsed(start);
     if (timing.active) {
       horizontal_wind_binding_steps += horizontal_wind_binding;
       native_remaining_binding_steps += native_remaining_binding;
-      device_wait(device);
-      step_seconds_total += Timing::elapsed(start);
+      step_seconds_total += step_wall;
       timed_simulated += dt;
       ++timed_steps;
       if (implicit || !profile) achieved.push_back(dt * sound);
+    }
+    if (proc_rank == 0) {  // one line per accepted step, warm-up included
+      std::cout << "step " << accepted << " wall=" << step_wall << " dt=" << dt
+                << " C=" << (sound > 0. ? dt * sound : std::nan("")) << " timed=" << timing.active;
+      if (implicit)
+        std::cout << " k=" << result.iterations[1] << ',' << result.iterations[2] << ','
+                  << result.iterations[3] << " floor_clipped=" << result.floor_clipped_cells
+                  << " hard=" << result.floor_hard_cells << " max_rel=" << result.floor_max_relative;
+      std::cout << std::endl;
     }
   }
   if (profile && timing.active) {
