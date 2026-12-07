@@ -28,11 +28,32 @@ def ark(z_explicit, z_implicit):
     return 1 + (z_explicit + z_implicit) * (stage @ B)
 
 
+def characteristic_symbol(stencil, theta):
+    wave = np.exp(1j * np.outer(np.arange(-3, 4), theta))
+    # The native face response uses c=2. Divide by c to compare at unit Courant number.
+    return -(stencil @ wave) * (1 - np.exp(-1j * theta)) / 2.
+
+
+def assert_upwind5_symbol(stencil):
+    """Check both characteristics at 4001 wavenumbers over [-π, π]."""
+    theta = np.linspace(-np.pi, np.pi, 4001)
+    # Independent upwind-5 divergence on offsets -3 through +2, in units of c/dx.
+    right = (2 * np.exp(-3j * theta) - 15 * np.exp(-2j * theta)
+             + 60 * np.exp(-1j * theta) - 20 - 30 * np.exp(1j * theta)
+             + 3 * np.exp(2j * theta)) / 60
+    expected = np.stack((right, right.conj()))  # left-going stencil is mirrored
+    actual = characteristic_symbol(stencil, theta)
+    right_error, left_error = np.max(np.abs(actual - expected), axis=1)
+    print("upwind-5 full-k (4001 points on [-pi, pi]): "
+          f"right max abs error={right_error:.3e}, left max abs error={left_error:.3e}")
+    np.testing.assert_allclose(actual, expected, rtol=0, atol=1e-13)
+
+
 def run(stencil):
     theta = np.linspace(0, np.pi, 8193)
-    wave = np.exp(1j * np.outer(np.arange(-3, 4), theta))
-    full = -(stencil @ wave) * (1 - np.exp(-1j * theta)) / 2.
-    compact = np.array([-(1 - np.exp(-1j * theta)), np.exp(1j * theta) - 1])
+    full = characteristic_symbol(stencil, theta)
+    # Donor (first-order upwind, upwind-1), with the left-going stencil mirrored.
+    donor_upwind1 = np.array([-(1 - np.exp(-1j * theta)), np.exp(1j * theta) - 1])
     # This is the isolated, pure acoustic reference. The physical WENO
     # Nyquist symbol is dissipative and is checked by the coupled scan below.
     # Its nonzero characteristic response calibrates a test symbol z=iC.
@@ -46,12 +67,12 @@ def run(stencil):
     np.testing.assert_allclose(grid, benchmark, rtol=0, atol=5e-14)
     for c in [1.4, 2., 3., 4., 6.]:
         high = np.max(abs(ark(0, c * full)))
-        negative = np.max(abs(ark(c * (full - compact), c * compact)))
-        print(f"C={c:g}: frozen max|R|={high:.9f} compact max|R|={negative:.9f}")
+        donor_peak = np.max(abs(ark(c * (full - donor_upwind1), c * donor_upwind1)))
+        print(f"C={c:g}: frozen max|R|={high:.9f} donor (upwind-1) max|R|={donor_peak:.9f}")
         if c <= 4:
             assert high <= 1 + 1e-6
         if c == 4:
-            assert negative > 1 + 1e-6
+            assert donor_peak > 1 + 1e-6
 
     for c in np.linspace(0., 4., 81):
         assert np.max(abs(ark(0, c * full))) <= 1 + 1e-6

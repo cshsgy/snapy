@@ -34,6 +34,14 @@ def test_frozen_acoustic_symbol(native):
     run(stencil)
 
 
+def test_frozen_acoustic_full_k_upwind5(native):
+    from symbol import assert_upwind5_symbol
+
+    stencil = np.empty((2, 7))
+    native.lane_b_stencil(stencil)
+    assert_upwind5_symbol(stencil)
+
+
 def test_windy_moist_fan_and_floor(native):
     floor = np.empty(6)
     native.lane_b_floor.argtypes = [np.ctypeslib.ndpointer(dtype=np.float64, flags="C_CONTIGUOUS")]
