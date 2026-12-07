@@ -189,7 +189,26 @@ double native_remaining_dt(Mesh mesh, const MeshVariables& vars) {
   return mesh->blocks.front()->global_time_step(local);
 }
 
-double row_error(torch::Tensor actual, torch::Tensor expected) {
+// Per-row comparison of one action against its CPU reference. Each row's
+// absolute error is divided by a reference scale. With shared_momentum the
+// three momentum rows (IVX..IVZ) share one scale, the max |CPU| over those
+// rows: the horizontal action's radial row carries only the lateral metric
+// term and is about 1e-6 of its horizontal momentum rows, so round-off at the
+// momentum scale divided by the radial row's own maximum reads 1e-11 (step 0
+// on six GH200 nodes, 2026-12-07). Every other row keeps its own scale. The
+// report keeps every row's absolute error and own-scale relative error.
+struct RowReport {
+  std::vector<double> absolute, own_scale, gate;
+  double momentum_scale = 0.;
+  double gate_max = 0.;
+};
+
+std::vector<double> to_vector(const torch::Tensor& t) {
+  auto c = t.contiguous();
+  return std::vector<double>(c.data_ptr<double>(), c.data_ptr<double>() + c.numel());
+}
+
+RowReport compare_rows(torch::Tensor actual, torch::Tensor expected, bool shared_momentum) {
   actual = actual.cpu().flatten(1);
   expected = expected.cpu().flatten(1);
   TORCH_CHECK(actual.isfinite().all().item<bool>() && expected.isfinite().all().item<bool>(),
@@ -198,7 +217,53 @@ double row_error(torch::Tensor actual, torch::Tensor expected) {
   auto error = (actual - expected).abs().amax(1);
   TORCH_CHECK(torch::logical_or(scale.ne(0), error.eq(0)).all().item<bool>(),
               "nonzero action in a zero CPU reference row");
-  return (error / torch::where(scale.eq(0), 1., scale)).amax().item<double>();
+  auto own_scale = torch::where(scale.eq(0), 1., scale);
+  auto gate_scale = own_scale.clone();
+  RowReport report;
+  if (shared_momentum) {
+    TORCH_CHECK(scale.numel() > IVZ, "momentum rows missing from the action");
+    report.momentum_scale = scale.slice(0, IVX, IVZ + 1).amax().item<double>();
+    gate_scale.slice(0, IVX, IVZ + 1).fill_(report.momentum_scale > 0. ? report.momentum_scale : 1.);
+  }
+  auto gate = error / gate_scale;
+  report.absolute = to_vector(error);
+  report.own_scale = to_vector(error / own_scale);
+  report.gate = to_vector(gate);
+  report.gate_max = gate.amax().item<double>();
+  return report;
+}
+
+void merge_rows(RowReport& into, const RowReport& report) {
+  if (into.absolute.empty()) {
+    into = report;
+    return;
+  }
+  TORCH_CHECK(into.absolute.size() == report.absolute.size(), "row count differs between blocks");
+  for (size_t r = 0; r < report.absolute.size(); ++r) {
+    into.absolute[r] = std::max(into.absolute[r], report.absolute[r]);
+    into.own_scale[r] = std::max(into.own_scale[r], report.own_scale[r]);
+    into.gate[r] = std::max(into.gate[r], report.gate[r]);
+  }
+  into.momentum_scale = std::max(into.momentum_scale, report.momentum_scale);
+  into.gate_max = std::max(into.gate_max, report.gate_max);
+}
+
+void json_rows(std::ostream& out, const RowReport& report) {
+  out << '[';
+  for (size_t r = 0; r < report.absolute.size(); ++r) {
+    out << (r ? "," : "") << "{\"row\":" << r << ",\"absolute_max\":" << report.absolute[r]
+        << ",\"own_scale_relative\":" << report.own_scale[r]
+        << ",\"gate_relative\":" << report.gate[r] << '}';
+  }
+  out << ']';
+}
+
+void print_rows(const std::string& label, int rank, const RowReport& report) {
+  for (size_t r = 0; r < report.absolute.size(); ++r) {
+    std::cout << "step 0 " << label << " rank=" << rank << " row=" << r
+              << " absolute=" << report.absolute[r] << " own_scale=" << report.own_scale[r]
+              << " gate=" << report.gate[r] << std::endl;
+  }
 }
 
 void validate_action(Mesh test, Mesh cpu, const YAML::Node& config,
@@ -227,23 +292,35 @@ void validate_action(Mesh test, Mesh cpu, const YAML::Node& config,
   FrozenSphere reference(cpu, wc), candidate(test, wg);
   auto horizontal_cpu = reference.apply(dc);
   auto horizontal_test = candidate.apply(dg);
-  double h = 0., v = 0., linear = 0., mass_wall = 0.;
+  double linear = 0., mass_wall = 0.;
+  RowReport horizontal, vertical;
   for (size_t b = 0; b < wc.size(); ++b) {
     auto& coord = *cpu->blocks[b]->pcoord;
-    h = std::max(h, row_error(inside(horizontal_test[b], coord), inside(horizontal_cpu[b], coord)));
+    auto rows = compare_rows(inside(horizontal_test[b], coord), inside(horizontal_cpu[b], coord),
+                             /*shared_momentum=*/true);
+    std::cout << "step 0 horizontal rank=" << rank << " block=" << b << " gate_max=" << rows.gate_max
+              << " momentum_scale=" << rows.momentum_scale << std::endl;
+    merge_rows(horizontal, rows);
     FrozenColumn col_cpu(cpu->blocks[b], wc[b]), col_test(test->blocks[b], wg[b]);
     auto a = col_cpu.apply(dc[b]);
     auto d = col_cpu.apply(dc2[b]);
-    v = std::max(v, row_error(col_test.apply(dg[b]), a));
-    linear = std::max(linear, row_error(col_test.apply(dg[b] + dg2[b]), a + d));
+    rows = compare_rows(col_test.apply(dg[b]), a, /*shared_momentum=*/false);
+    std::cout << "step 0 vertical rank=" << rank << " block=" << b << " gate_max=" << rows.gate_max
+              << std::endl;
+    merge_rows(vertical, rows);
+    linear = std::max(linear, compare_rows(col_test.apply(dg[b] + dg2[b]), a + d,
+                                           /*shared_momentum=*/false).gate_max);
     auto mass = a[IDN] + a.slice(0, ICY).sum(0);
     auto weighted = mass * inside(coord.cell_volume(), coord);
     auto balance = weighted.sum(-1).abs() / weighted.abs().sum(-1).clamp_min(1e-30);
     mass_wall = std::max(mass_wall, balance.max().item<double>());
   }
+  const double h = horizontal.gate_max, v = vertical.gate_max;
   constexpr double action_tolerance = 1e-13;
   const bool passed = h <= action_tolerance && v <= action_tolerance &&
                       linear <= 5e-10 && mass_wall <= 1e-13;
+  print_rows("horizontal", rank, horizontal);
+  print_rows("vertical", rank, vertical);
   fs::create_directories(output);
   std::ofstream f(output / ("rank-" + std::to_string(rank) + ".json"));
   f << std::boolalpha << std::setprecision(17)
@@ -252,7 +329,14 @@ void validate_action(Mesh test, Mesh cpu, const YAML::Node& config,
     << "\",\"action_relative_tolerance\":" << action_tolerance
     << ",\"horizontal_relative_max\":" << h << ",\"vertical_relative_max\":" << v
     << ",\"vertical_linearity_relative_max\":" << linear
-    << ",\"wall_mass_relative_max\":" << mass_wall << ",\"passed\":" << passed << "}\n";
+    << ",\"wall_mass_relative_max\":" << mass_wall
+    << ",\"horizontal_momentum_scale\":" << horizontal.momentum_scale
+    << ",\"horizontal_rows\":";
+  json_rows(f, horizontal);
+  f << ",\"vertical_rows\":";
+  json_rows(f, vertical);
+  f << ",\"passed\":" << passed << "}\n";
+  f.close();  // a failing rank still leaves its report on disk
   std::cout << "step 0 action validation rank=" << rank << " horizontal=" << h
             << " threshold=" << action_tolerance << " vertical=" << v
             << " linearity=" << linear << " wall_mass=" << mass_wall << std::endl;
