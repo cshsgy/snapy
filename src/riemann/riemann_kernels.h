@@ -53,29 +53,19 @@ DISPATCH_MACRO constexpr T riemann_tiny() {
 }
 
 template <typename T>
-void DISPATCH_MACRO hllc_impl(T* flx, T* wl, T* wr, T el, T er, T gammal,
-                              T gammar, T cl, T cr, int dim, int ny,
-                              int stride_w, int stride_f,
-                              T* face_pressure = nullptr,
-                              T reference_pressure = T(0)) {
-  // With a shared face background, pressure rows and momentum pressure flux
-  // are perturbations. Wave speeds and energy transport still use totals.
-  // Typed constants keep float instantiations on FP32 arithmetic throughout.
+struct HllcSpeeds {
+  T left, right, clipped_left, clipped_right, rel_left, rel_right;
+};
+
+// Keep the FP32 relative-speed arithmetic in the primal Riemann path. FP64
+// also stores the unclipped signal speeds for the branch-restricted derivative.
+template <typename T>
+DISPATCH_MACRO inline HllcSpeeds<T> hllc_speeds(
+    T const* wl, T const* wr, T gammal, T gammar, T cl, T cr, int ivx,
+    int stride_w, T reference_pressure) {
   bool shifted = reference_pressure != T(0);
   auto pl = shifted ? reference_pressure + WL(IPR) : WL(IPR);
   auto pr = shifted ? reference_pressure + WR(IPR) : WR(IPR);
-
-  auto [ivx, ivy, ivz] = face_axes(dim);
-
-  //--- Step 1.  Compute kappa
-
-  //--- Step 2.  Compute middle state estimates with PVRS (Toro 10.5.2)
-
-  el += T(0.5) * WL(IDN) *
-        (SNAP_SQR(WL(IVX)) + SNAP_SQR(WL(IVY)) + SNAP_SQR(WL(IVZ)));
-  er += T(0.5) * WR(IDN) *
-        (SNAP_SQR(WR(IVX)) + SNAP_SQR(WR(IVY)) + SNAP_SQR(WR(IVZ)));
-
   auto rhoa = T(0.5) * (WL(IDN) + WR(IDN));  // average density
   auto ca = T(0.5) * (cl + cr);              // average sound speed
   auto pmid = T(0.5) * (WL(IPR) + WR(IPR) + (WL(ivx) - WR(ivx)) * rhoa * ca);
@@ -103,44 +93,42 @@ void DISPATCH_MACRO hllc_impl(T* flx, T* wl, T* wr, T el, T er, T gammal,
 
   auto bp = ar > T(0.0) ? ar : riemann_tiny<T>();
   auto bm = al < T(0.0) ? al : -riemann_tiny<T>();
-
-  //--- Step 5. Compute the contact wave speed and pressure
-
-  T vxl, vxr;
   if constexpr (std::is_same_v<T, float>) {
-    // Do not recover a small acoustic speed by subtracting large velocities.
-    vxl = cl * ql;
-    vxr = -cr * qr;
+    return {al, ar, bm, bp, cl * ql, -cr * qr};
   } else {
-    // Preserve the established FP64 regression arithmetic.
-    vxl = WL(ivx) - al;
-    vxr = WR(ivx) - ar;
+    return {al, ar, bm, bp, WL(ivx) - al, WR(ivx) - ar};
   }
+}
 
+template <typename T>
+struct HllcContact {
+  T speed, pressure;
+};
+
+// Unclipped waves enter the contact calculation. The pressure clamp and the
+// contact tie are decided by the caller, so a linearisation can reuse both.
+template <typename T>
+DISPATCH_MACRO inline HllcContact<T> hllc_contact(
+    T const* wl, T const* wr, T vxl, T vxr, int ivx, int stride_w) {
   auto tl = WL(IPR) + vxl * WL(IDN) * WL(ivx);
   auto tr = WR(IPR) + vxr * WR(IDN) * WR(ivx);
-
   auto ml = WL(IDN) * vxl;
   auto mr = -(WR(IDN) * vxr);
+  return {(tl - tr) / (ml + mr), (ml * tr + mr * tl) / (ml + mr)};
+}
 
-  // Determine the contact wave speed...
-  auto am = (tl - tr) / (ml + mr);
-  // ...and the pressure at the contact surface
-  auto cp = (ml * tr + mr * tl) / (ml + mr);
-  cp = shifted ? (cp > -reference_pressure ? cp : -reference_pressure)
-               : (cp > T(0.0) ? cp : T(0.0));
-  if (face_pressure != nullptr) *face_pressure = cp;
-
-  //--- Step 6. Compute L/R fluxes along the line bm, bp
-
-  if constexpr (std::is_same_v<T, float>) {
-    // bm/bp are clipped at zero: only their acoustic branches simplify.
-    vxl = al < T(0) ? cl * ql : WL(ivx) + riemann_tiny<T>();
-    vxr = ar > T(0) ? -cr * qr : WR(ivx) - riemann_tiny<T>();
-  } else {
-    vxl = WL(ivx) - bm;
-    vxr = WR(ivx) - bp;
-  }
+template <typename T>
+DISPATCH_MACRO inline void hllc_flux_in_fan(
+    T* flx, T const* wl, T const* wr, T el, T er, T bm, T bp, T vxl, T vxr,
+    T am, T cp, bool left_contact, FaceAxes axes, int ny, int stride_w,
+    int stride_f, T reference_pressure, bool shifted) {
+  auto [ivx, ivy, ivz] = axes;
+  auto pl = shifted ? reference_pressure + WL(IPR) : WL(IPR);
+  auto pr = shifted ? reference_pressure + WR(IPR) : WR(IPR);
+  el += T(0.5) * WL(IDN) *
+        (SNAP_SQR(WL(IVX)) + SNAP_SQR(WL(IVY)) + SNAP_SQR(WL(IVZ)));
+  er += T(0.5) * WR(IDN) *
+        (SNAP_SQR(WR(IVX)) + SNAP_SQR(WR(IVY)) + SNAP_SQR(WR(IVZ)));
 
   T rdl = dry_fraction(&WL(ICY), ny, stride_w);
   T rdr = dry_fraction(&WR(ICY), ny, stride_w);
@@ -165,7 +153,7 @@ void DISPATCH_MACRO hllc_impl(T* flx, T* wl, T* wr, T el, T er, T gammal,
   //--- Step 8. Compute flux weights or scales
 
   T sl, sr, sm;
-  if (am >= T(0.0)) {
+  if (left_contact) {
     sl = am / (am - bm);
     sr = T(0.0);
     sm = -bm / (am - bm);
@@ -191,6 +179,34 @@ void DISPATCH_MACRO hllc_impl(T* flx, T* wl, T* wr, T el, T er, T gammal,
     auto frn = WR(IDN) * WR(ICY + n) * vxr;
     FLX(ICY + n) = sl * fln + sr * frn;
   }
+}
+
+template <typename T>
+void DISPATCH_MACRO hllc_impl(T* flx, T* wl, T* wr, T el, T er, T gammal,
+                             T gammar, T cl, T cr, int dim, int ny,
+                             int stride_w, int stride_f,
+                             T* face_pressure = nullptr,
+                             T reference_pressure = T(0)) {
+  auto axes = face_axes(dim);
+  auto speeds = hllc_speeds(wl, wr, gammal, gammar, cl, cr, axes.x, stride_w,
+                           reference_pressure);
+  auto [am, cp] = hllc_contact(wl, wr, speeds.rel_left, speeds.rel_right,
+                               axes.x, stride_w);
+  bool shifted = reference_pressure != T(0);
+  cp = shifted ? (cp > -reference_pressure ? cp : -reference_pressure)
+               : (cp > T(0.0) ? cp : T(0.0));
+  if (face_pressure != nullptr) *face_pressure = cp;
+  T vxl, vxr;
+  if constexpr (std::is_same_v<T, float>) {
+    vxl = speeds.left < T(0) ? speeds.rel_left : WL(axes.x) + riemann_tiny<T>();
+    vxr = speeds.right > T(0) ? speeds.rel_right : WR(axes.x) - riemann_tiny<T>();
+  } else {
+    vxl = WL(axes.x) - speeds.clipped_left;
+    vxr = WR(axes.x) - speeds.clipped_right;
+  }
+  hllc_flux_in_fan(flx, wl, wr, el, er, speeds.clipped_left,
+                   speeds.clipped_right, vxl, vxr, am, cp, am >= T(0), axes,
+                   ny, stride_w, stride_f, reference_pressure, shifted);
 }
 
 template <typename T>

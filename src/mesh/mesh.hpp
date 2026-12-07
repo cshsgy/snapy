@@ -96,10 +96,12 @@ class MeshImpl : public torch::nn::Cloneable<MeshImpl> {
   //! its counters: captures, replays, eager block-stages, graphs
   std::map<std::string, int64_t> execution_report() const;
 
+  //! Run the same operation on the participating blocks. The worker pool
+  //! coordinates local exchanges and propagates exceptions to the caller.
+  void run_block_jobs(std::function<void(size_t)> func);
+
  private:
   class BlockWorkerPool;
-
-  void run_block_jobs(std::function<void(size_t)> func);
 
   std::shared_ptr<BlockWorkerPool> workers_;
   std::shared_ptr<StageExecutor> executor_;

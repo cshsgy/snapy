@@ -68,7 +68,7 @@ void face_floors_cpu(at::Tensor& faces, at::Tensor& masks, bool floor_thermo,
             auto clamp = [&](int var, scalar_t limit) {
               auto* row = v + var * spatial;
               for (int i = 0; i < count; ++i) {
-                mask[i] = row[i] < limit;
+                mask[i] = below_face_floor(row[i], limit);
                 row[i] = std::max(row[i], limit);
               }
             };

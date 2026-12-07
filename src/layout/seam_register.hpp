@@ -33,6 +33,11 @@ class MeshBlockImpl;
 void reconcile_panel_seams(FluxRegister& reg, MeshBlockImpl const* pmb,
                            int tag);
 
+//! Same owner replacement and metric rotation, on private derivative tensors
+//! for x2 and x3. Does not write any flux register or monitor.
+void reconcile_panel_response(std::array<torch::Tensor, 2> const& response,
+                              MeshBlockImpl const* pmb, int tag);
+
 //! the rotation operands of a block's panel-seam sides (metric at the face
 //! points and face cosine), a function of the grid alone: reconcile_panel_seams
 //! builds a side's once and reuses it every stage. Each is stamped with the

@@ -66,12 +66,12 @@ void face_floors_cuda(at::Tensor& faces, at::Tensor& masks, bool floor_thermo,
       int mask = i;
       if (floor_thermo) {
         auto& d = v[IDN * spatial];
-        flags[mask] = d < dmin;
+        flags[mask] = below_face_floor(d, dmin);
         if (d <= dmin) d = dmin;
         mask += nface;
         if (nvar > IPR) {
           auto& p = v[IPR * spatial];
-          flags[mask] = p < pmin;
+          flags[mask] = below_face_floor(p, pmin);
           if (p <= pmin) p = pmin;
           mask += nface;
         }

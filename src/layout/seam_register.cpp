@@ -34,8 +34,10 @@ struct PanelSide {
 
 }  // namespace
 
-void reconcile_panel_seams(FluxRegister& reg, MeshBlockImpl const* pmb,
-                           int tag) {
+static void reconcile_panel_rows(FluxRegister* reg,
+                                 std::array<torch::Tensor, 2> const& response,
+                                 MeshBlockImpl const* pmb, int tag) {
+  auto total = [&](int dim) { return reg ? reg->total(dim) : response[dim - 2]; };
   auto layout = pmb->get_layout();
   if (!layout ||
       dynamic_cast<CubedSphereLayoutImpl const*>(layout.get()) == nullptr)
@@ -51,7 +53,7 @@ void reconcile_panel_seams(FluxRegister& reg, MeshBlockImpl const* pmb,
   std::vector<PanelSide> sides;
   for (int s = 0; s < 4; ++s) {
     int dim = s < 2 ? 2 : 3;
-    if (!reg.total(dim).defined()) continue;
+    if (!total(dim).defined()) continue;
     Exchange::SeamSide side{dim, s};
     if (!ex.resolve_seam(side, false) || layout->panel_of(side.peer) == panel)
       continue;
@@ -95,12 +97,13 @@ void reconcile_panel_seams(FluxRegister& reg, MeshBlockImpl const* pmb,
   };
   //! the rows S moves for dim: the total's, then each kept part's (R-4)
   auto rows_of = [&](int dim) {
-    std::vector<torch::Tensor> v = {reg.total(dim)};
-    for (auto const& part : reg.kept_parts(dim))
-      v.push_back(reg.kept(dim, part));
+    std::vector<torch::Tensor> v = {total(dim)};
+    if (reg)
+      for (auto const& part : reg->kept_parts(dim))
+        v.push_back(reg->kept(dim, part));
     return v;
   };
-  int nvar = reg.total(sides.front().ex.dim).size(0);
+  int nvar = total(sides.front().ex.dim).size(0);
   PanelRotation rot;
   //! every row group's momentum rows as one [3, G, n, ni] view of a
   //! contiguous [G * nvar, n, ni] payload: one rotation call per side
@@ -157,10 +160,11 @@ void reconcile_panel_seams(FluxRegister& reg, MeshBlockImpl const* pmb,
       s.send = pmb->board_buffer({tag, s.side, 0}, payload);
       s.send.copy_(payload);
     } else if (!layout->is_local_block(s.peer)) {
+      const auto groups = reg ? 1 + static_cast<int64_t>(reg->kept_parts(s.dim).size()) : 1;
       auto shape = std::vector<int64_t>{
-          nvar * (1 + static_cast<int64_t>(reg.kept_parts(s.dim).size())),
+          nvar * groups,
           along(s.side), ni};
-      auto like = torch::empty(shape, reg.total(s.dim).options());
+      auto like = torch::empty(shape, total(s.dim).options());
       s.recv = pmb->board_buffer({tag, s.side, 1}, like);
     }
     seams->push_back(s);
@@ -205,6 +209,10 @@ void reconcile_panel_seams(FluxRegister& reg, MeshBlockImpl const* pmb,
       g = g.clone();  // a board hands over the owner's tensor
     auto const& op = operands(s.side);
     rot.cart_to_face_rows_(momentum_rows(g), panel, grouped(op));
+    if (!reg) {
+      slab(total(s.dim), s.side).copy_(g);
+      continue;
+    }
     auto ix = strip_index(s.side);
     auto& side = cache.sides[s.side];
     auto wide = PrecisionPolicy::wide(g.device());
@@ -231,8 +239,18 @@ void reconcile_panel_seams(FluxRegister& reg, MeshBlockImpl const* pmb,
       side.area_grid = std::move(area_grid);
       side.region = region;
     }
-    reg.replace_panel_strip(s.dim, ix, g, side.weights);
+    reg->replace_panel_strip(s.dim, ix, g, side.weights);
   }
+}
+
+void reconcile_panel_seams(FluxRegister& reg, MeshBlockImpl const* pmb,
+                           int tag) {
+  reconcile_panel_rows(&reg, {}, pmb, tag);
+}
+
+void reconcile_panel_response(std::array<torch::Tensor, 2> const& response,
+                              MeshBlockImpl const* pmb, int tag) {
+  reconcile_panel_rows(nullptr, response, pmb, tag);
 }
 
 void supply_prescribed(FluxRegister& reg, MeshBlockImpl const* pmb,

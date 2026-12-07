@@ -15,6 +15,12 @@
 
 namespace snap {
 
+// Equality takes the unclipped branch for the face-floor active-set mask.
+template <typename T>
+DISPATCH_MACRO inline bool below_face_floor(T value, T limit) {
+  return value < limit;
+}
+
 //! Reconstruction schemes. The fifth-order WENO schemes share their coefficient
 //! tables.
 enum class Scheme : int { dc, plm, ppm, cp3, weno3, cp5, weno5, wenoz };
@@ -126,43 +132,49 @@ DISPATCH_MACRO inline T weno3_weighted(T const* phi, T vscale, T const* c) {
 //! three linear weights d. c is one face's row of a per-face x1 table or the
 //! uniform table, whose d is .3, .6, .1 (V3 C9: both read d, so the weights
 //! are in the table's dtype)
+template <typename T>
+struct Weno5Weights {
+  T a0, a1, a2;
+};
+
 template <typename T, bool Z = false>
-DISPATCH_MACRO inline T weno5_weighted(T const* phi, T vscale, T const* c) {
-  T const* c1 = c;
-  T const* c2 = c1 + 5;
-  T const* c3 = c2 + 5;
-  T const* c4 = c3 + 5;
+DISPATCH_MACRO inline Weno5Weights<T> weno5_weights(T const* phi, T const* c) {
+  T const* c4 = c + 15;
   T const* c5 = c4 + 5;
   T const* c6 = c5 + 5;
   T const* c7 = c6 + 5;
   T const* c8 = c7 + 5;
   T const* c9 = c8 + 5;
-  T p0 = _vvdot<5>(phi, c1);
-  T p1 = _vvdot<5>(phi, c2);
-  T p2 = _vvdot<5>(phi, c3);
-
+  Weno5Weights<T> w;
   T s0 = _vvdot<5>(phi, c4), f0 = _vvdot<5>(phi, c5);
   T s1 = _vvdot<5>(phi, c6), f1 = _vvdot<5>(phi, c7);
   T s2 = _vvdot<5>(phi, c8), f2 = _vvdot<5>(phi, c9);
   T const* d = c9 + 5;
-  T alpha0, alpha1, alpha2;
   if constexpr (Z) {
     T z0, z1, z2;
     wenoz_smoothness(s0, f0, s1, f1, s2, f2, z0, z1, z2);
-    alpha0 = d[0] * z0;
-    alpha1 = d[1] * z1;
-    alpha2 = d[2] * z2;
+    w.a0 = d[0] * z0;
+    w.a1 = d[1] * z1;
+    w.a2 = d[2] * z2;
   } else {
     T beta0 = T(13. / 12.) * SNAP_SQR(s0) + T(.25) * SNAP_SQR(f0);
     T beta1 = T(13. / 12.) * SNAP_SQR(s1) + T(.25) * SNAP_SQR(f1);
     T beta2 = T(13. / 12.) * SNAP_SQR(s2) + T(.25) * SNAP_SQR(f2);
-    alpha0 = d[0] / SNAP_SQR(beta0 + weno_eps<T>());
-    alpha1 = d[1] / SNAP_SQR(beta1 + weno_eps<T>());
-    alpha2 = d[2] / SNAP_SQR(beta2 + weno_eps<T>());
+    w.a0 = d[0] / SNAP_SQR(beta0 + weno_eps<T>());
+    w.a1 = d[1] / SNAP_SQR(beta1 + weno_eps<T>());
+    w.a2 = d[2] / SNAP_SQR(beta2 + weno_eps<T>());
   }
 
-  return vscale * (alpha0 * p0 + alpha1 * p1 + alpha2 * p2) /
-         (alpha0 + alpha1 + alpha2);
+  return w;
+}
+
+template <typename T, bool Z = false>
+DISPATCH_MACRO inline T weno5_weighted(T const* phi, T vscale, T const* c) {
+  T p0 = _vvdot<5>(phi, c);
+  T p1 = _vvdot<5>(phi, c + 5);
+  T p2 = _vvdot<5>(phi, c + 10);
+  auto [a0, a1, a2] = weno5_weights<T, Z>(phi, c);
+  return vscale * (a0 * p0 + a1 * p1 + a2 * p2) / (a0 + a1 + a2);
 }
 
 // The owning thread replicates its boundary face directly from the register.
