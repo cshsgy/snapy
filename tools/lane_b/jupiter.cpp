@@ -1,4 +1,5 @@
 #include "mesh_ark.hpp"
+#include "substep.hpp"
 #include "column.hpp"
 
 #include <snap/eos/ideal_moist.hpp>
@@ -453,6 +454,13 @@ int main(int argc, char** argv) {
   mesh->set_cycle(cycle);
   if (args.get("--vertical-probe") == "true") {
     vertical_probe(mesh, vars, args, case_dir, lay->process_rank(), t);
+    return 0;
+  }
+  if (args.get("--substep-probe") == "true") {  // round 2 step 2: s on the live state
+    Timing probe_timing;
+    substep_probe(mesh, vars, args.number("--substeps", "4"), args.number("--probe-samples", "30"),
+                  args.number("--probe-dt", "100"), device, case_dir, lay->process_rank(),
+                  probe_timing);
     return 0;
   }
   if (config["reactions"])
