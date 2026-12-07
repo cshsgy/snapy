@@ -1,0 +1,56 @@
+control rk3s4 + upwind5 + Godunov flux: max stable acoustic Courant (c+|U|) dt/dx
+  M=0.00: C_c=1.73  (C_(c+U)=1.73)
+  M=0.14: C_c=1.52  (C_(c+U)=1.73)
+  M=0.29: C_c=1.34  (C_(c+U)=1.73)
+multirate: FB substeps per half-step; max stable big-step acoustic Courant C = c dt/dx
+ M=0.00
+   n= 1 beta=0.0: C_max=  1.73  per-substep acoustic Courant= 0.87  advective Courant= 0.00
+   n= 1 beta=0.1: C_max=  1.73  per-substep acoustic Courant= 0.87  advective Courant= 0.00
+   n= 2 beta=0.0: C_max=  3.31  per-substep acoustic Courant= 0.83  advective Courant= 0.00
+   n= 2 beta=0.1: C_max=  3.41  per-substep acoustic Courant= 0.85  advective Courant= 0.00
+   n= 3 beta=0.0: C_max=  5.38  per-substep acoustic Courant= 0.90  advective Courant= 0.00
+   n= 3 beta=0.1: C_max=  5.67  per-substep acoustic Courant= 0.95  advective Courant= 0.00
+   n= 4 beta=0.0: C_max=  6.62  per-substep acoustic Courant= 0.83  advective Courant= 0.00
+   n= 4 beta=0.1: C_max=  6.83  per-substep acoustic Courant= 0.85  advective Courant= 0.00
+   n= 6 beta=0.0: C_max=  9.94  per-substep acoustic Courant= 0.83  advective Courant= 0.00
+   n= 6 beta=0.1: C_max= 10.25  per-substep acoustic Courant= 0.85  advective Courant= 0.00
+   n= 8 beta=0.0: C_max= 13.25  per-substep acoustic Courant= 0.83  advective Courant= 0.00
+   n= 8 beta=0.1: C_max= 13.67  per-substep acoustic Courant= 0.85  advective Courant= 0.00
+   n=12 beta=0.0: C_max= 19.88  per-substep acoustic Courant= 0.83  advective Courant= 0.00
+   n=12 beta=0.1: C_max= 20.52  per-substep acoustic Courant= 0.85  advective Courant= 0.00
+   n=16 beta=0.0: C_max= 26.50  per-substep acoustic Courant= 0.83  advective Courant= 0.00
+   n=16 beta=0.1: C_max= 27.36  per-substep acoustic Courant= 0.85  advective Courant= 0.00
+ M=0.14
+   n= 1 beta=0.0: C_max=  1.52  per-substep acoustic Courant= 0.76  advective Courant= 0.21
+   n= 1 beta=0.1: C_max=  1.52  per-substep acoustic Courant= 0.76  advective Courant= 0.21
+   n= 2 beta=0.0: C_max=  3.31  per-substep acoustic Courant= 0.83  advective Courant= 0.46
+   n= 2 beta=0.1: C_max=  3.41  per-substep acoustic Courant= 0.85  advective Courant= 0.48
+   n= 3 beta=0.0: C_max=  5.06  per-substep acoustic Courant= 0.84  advective Courant= 0.71
+   n= 3 beta=0.1: C_max=  5.28  per-substep acoustic Courant= 0.88  advective Courant= 0.74
+   n= 4 beta=0.0: C_max=  6.62  per-substep acoustic Courant= 0.83  advective Courant= 0.93
+   n= 4 beta=0.1: C_max=  6.83  per-substep acoustic Courant= 0.85  advective Courant= 0.96
+   n= 6 beta=0.0: C_max=  9.94  per-substep acoustic Courant= 0.83  advective Courant= 1.39
+   n= 6 beta=0.1: C_max= 10.25  per-substep acoustic Courant= 0.85  advective Courant= 1.44
+   n= 8 beta=0.0: C_max= 10.42  per-substep acoustic Courant= 0.65  advective Courant= 1.46
+   n= 8 beta=0.1: C_max= 11.95  per-substep acoustic Courant= 0.75  advective Courant= 1.67
+   n=12 beta=0.0: C_max= 10.58  per-substep acoustic Courant= 0.44  advective Courant= 1.48
+   n=12 beta=0.1: C_max= 11.50  per-substep acoustic Courant= 0.48  advective Courant= 1.61
+   n=16 beta=0.0: C_max= 10.64  per-substep acoustic Courant= 0.33  advective Courant= 1.49
+   n=16 beta=0.1: C_max= 11.36  per-substep acoustic Courant= 0.35  advective Courant= 1.59
+ M=0.29
+   n= 1 beta=0.0: C_max=  1.34  per-substep acoustic Courant= 0.67  advective Courant= 0.39
+   n= 1 beta=0.1: C_max=  1.34  per-substep acoustic Courant= 0.67  advective Courant= 0.39
+   n= 2 beta=0.0: C_max=  2.95  per-substep acoustic Courant= 0.74  advective Courant= 0.86
+   n= 2 beta=0.1: C_max=  3.41  per-substep acoustic Courant= 0.85  advective Courant= 0.99
+   n= 3 beta=0.0: C_max=  3.56  per-substep acoustic Courant= 0.59  advective Courant= 1.03
+   n= 3 beta=0.1: C_max=  4.03  per-substep acoustic Courant= 0.67  advective Courant= 1.17
+   n= 4 beta=0.0: C_max=  3.86  per-substep acoustic Courant= 0.48  advective Courant= 1.12
+   n= 4 beta=0.1: C_max=  4.23  per-substep acoustic Courant= 0.53  advective Courant= 1.23
+   n= 6 beta=0.0: C_max=  4.12  per-substep acoustic Courant= 0.34  advective Courant= 1.20
+   n= 6 beta=0.1: C_max=  4.39  per-substep acoustic Courant= 0.37  advective Courant= 1.27
+   n= 8 beta=0.0: C_max=  4.25  per-substep acoustic Courant= 0.27  advective Courant= 1.23
+   n= 8 beta=0.1: C_max=  4.45  per-substep acoustic Courant= 0.28  advective Courant= 1.29
+   n=12 beta=0.0: C_max=  4.36  per-substep acoustic Courant= 0.18  advective Courant= 1.26
+   n=12 beta=0.1: C_max=  4.50  per-substep acoustic Courant= 0.19  advective Courant= 1.30
+   n=16 beta=0.0: C_max=  4.42  per-substep acoustic Courant= 0.14  advective Courant= 1.28
+   n=16 beta=0.1: C_max=  4.52  per-substep acoustic Courant= 0.14  advective Courant= 1.31
