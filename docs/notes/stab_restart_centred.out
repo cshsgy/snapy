@@ -1,0 +1,15 @@
+centred fast flux (no jump dissipation), restart form, FB substeps
+ beta=0.0 M=0.00:  n=4: C_max= 4.27 (per-substep 1.07)  n=8: C_max= 4.80 (per-substep 0.60)  n=16: C_max= 4.81 (per-substep 0.30)
+ beta=0.0 M=0.29:  n=4: C_max= 2.12 (per-substep 0.53)  n=8: C_max= 2.17 (per-substep 0.27)  n=16: C_max= 2.19 (per-substep 0.14)
+ beta=0.1 M=0.00:  n=4: C_max= 4.36 (per-substep 1.09)  n=8: C_max= 4.81 (per-substep 0.60)  n=16: C_max= 4.81 (per-substep 0.30)
+ beta=0.1 M=0.29:  n=4: C_max= 2.17 (per-substep 0.54)  n=8: C_max= 2.22 (per-substep 0.28)  n=16: C_max= 2.22 (per-substep 0.14)
+ beta=0.2 M=0.00:  n=4: C_max= 4.47 (per-substep 1.12)  n=8: C_max= 4.81 (per-substep 0.60)  n=16: C_max= 4.81 (per-substep 0.30)
+ beta=0.2 M=0.29:  n=4: C_max= 2.23 (per-substep 0.56)  n=8: C_max= 2.25 (per-substep 0.28)  n=16: C_max= 2.23 (per-substep 0.14)
+centred fast flux, exact fast integration: max stable C
+  M=0.00: C_max=4.81
+  M=0.29: C_max=2.20
+48 dx amplitude after one period, centred fast flux, beta=0.1
+  M=0.29 C=4.78 n=8: control 0.9992 fb 0.9774 ratio 0.9781
+  M=0.00 C=8.40 n=13: control 0.9992 fb 0.9747 ratio 0.9755
+  M=0.14 C=10.19 n=16: control 0.9992 fb 0.9758 ratio 0.9766
+STAB_EXIT=0

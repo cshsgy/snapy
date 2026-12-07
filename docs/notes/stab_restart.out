@@ -1,0 +1,52 @@
+control rk3s4 (Butcher form, same as stab_multirate): max stable c dt/dx
+  M=0.00: C_c=1.73  (C_(c+U)=1.73)
+  M=0.14: C_c=1.52  (C_(c+U)=1.73)
+  M=0.29: C_c=1.34  (C_(c+U)=1.73)
+restart form, exact fast integration (infinitesimal): max stable C
+  M=0.00: C_max=64.00  advective M*C=0.00
+  M=0.14: C_max=64.00  advective M*C=8.96
+  M=0.29: C_max=64.00  advective M*C=18.56
+restart form, FB substeps (n per unit dt; n_i = ceil(n c_i) per stage): max stable C, per-substep Courant C/n
+ M=0.00
+   n= 1: C_max=  0.08  per-substep= 0.08  advective= 0.00
+   n= 2: C_max=  1.66  per-substep= 0.83  advective= 0.00
+   n= 3: C_max=  2.50  per-substep= 0.83  advective= 0.00
+   n= 4: C_max=  3.31  per-substep= 0.83  advective= 0.00
+   n= 6: C_max=  4.97  per-substep= 0.83  advective= 0.00
+   n= 8: C_max=  6.62  per-substep= 0.83  advective= 0.00
+   n=12: C_max=  9.94  per-substep= 0.83  advective= 0.00
+   n=16: C_max= 13.25  per-substep= 0.83  advective= 0.00
+ M=0.14
+   n= 1: C_max=  0.06  per-substep= 0.06  advective= 0.01
+   n= 2: C_max=  1.66  per-substep= 0.83  advective= 0.23
+   n= 3: C_max=  2.47  per-substep= 0.82  advective= 0.35
+   n= 4: C_max=  3.31  per-substep= 0.83  advective= 0.46
+   n= 6: C_max=  4.97  per-substep= 0.83  advective= 0.70
+   n= 8: C_max=  6.62  per-substep= 0.83  advective= 0.93
+   n=12: C_max=  9.94  per-substep= 0.83  advective= 1.39
+   n=16: C_max= 13.25  per-substep= 0.83  advective= 1.86
+ M=0.29
+   n= 1: C_max=  0.06  per-substep= 0.06  advective= 0.02
+   n= 2: C_max=  1.66  per-substep= 0.83  advective= 0.48
+   n= 3: C_max=  2.45  per-substep= 0.82  advective= 0.71
+   n= 4: C_max=  3.31  per-substep= 0.83  advective= 0.96
+   n= 6: C_max=  4.97  per-substep= 0.83  advective= 1.44
+   n= 8: C_max=  6.62  per-substep= 0.83  advective= 1.92
+   n=12: C_max=  9.94  per-substep= 0.83  advective= 2.88
+   n=16: C_max= 13.25  per-substep= 0.83  advective= 3.84
+criterion (iii): 48 dx right-moving acoustic mode, amplitude after one period
+ M=0.00 control C=1.400: amplitude=0.9992 over 34 steps
+   C= 3.00: exact-fast 0.9948 (16 steps)  fb n=4: 0.9954  fb n=8: 0.9949  fb n=16: 0.9948
+   C= 4.00: exact-fast 0.9908 (12 steps)  fb n=4: 0.9919  fb n=8: 0.9911  fb n=16: 0.9909
+   C= 6.00: exact-fast 0.9798 (8 steps)  fb n=4: 0.9819  fb n=8: 0.9802  fb n=16: 0.9799
+   C= 8.40: exact-fast 0.9599 (6 steps)  fb n=4: 0.9648  fb n=8: 0.9608  fb n=16: 0.9600
+   C=12.00: exact-fast 0.9271 (4 steps)  fb n=4: 0.9322  fb n=8: 0.9276  fb n=16: 0.9269
+   C=16.80: exact-fast 0.8669 (3 steps)  fb n=4: 0.8797  fb n=8: 0.8675  fb n=16: 0.8663
+ M=0.29 control C=1.085: amplitude=0.9992 over 34 steps
+   C= 3.00: exact-fast 0.9960 (12 steps)  fb n=4: 0.9977  fb n=8: 0.9964  fb n=16: 0.9961
+   C= 4.00: exact-fast 0.9926 (9 steps)  fb n=4: 0.9956  fb n=8: 0.9934  fb n=16: 0.9928
+   C= 6.00: exact-fast 0.9829 (6 steps)  fb n=4: 0.9894  fb n=8: 0.9844  fb n=16: 0.9832
+   C= 8.40: exact-fast 0.9685 (4 steps)  fb n=4: 0.9799  fb n=8: 0.9710  fb n=16: 0.9690
+   C=12.00: exact-fast 0.9352 (3 steps)  fb n=4: 0.9584  fb n=8: 0.9402  fb n=16: 0.9361
+   C=16.80: exact-fast 0.9012 (2 steps)  fb n=4: 0.9371  fb n=8: 0.9084  fb n=16: 0.9025
+STAB_EXIT=0
