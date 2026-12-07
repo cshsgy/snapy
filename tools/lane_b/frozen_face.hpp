@@ -157,6 +157,9 @@ class FaceFactors {
   }
 
   size_t bytes() const { return response_.capacity() * sizeof(double); }
+  double* coefficients() { return response_.data(); }
+  int64_t coefficient_count() const { return response_.size(); }
+  void release() { std::vector<double>().swap(response_); }
 
  private:
   double* data(size_t face, int side, int row) {

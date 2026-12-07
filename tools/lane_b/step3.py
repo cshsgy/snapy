@@ -11,14 +11,24 @@ import os
 from pathlib import Path
 import shlex
 import subprocess
-import sys
+import statistics
+
+from checkpoints import manifest, native_command
+
+
+MEMORY_PLANNING_GIB = {
+    "mesh_cpu_RSS_estimate": 1.96,
+    "assembly_residual_cpu_RSS_estimate": 1.21,
+    "GMRES_basis_estimate_range": [.75, 1.0],
+    "cached_coefficients_cpu_measured": .668206,
+}
 
 
 def arguments():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--machine", default="OWNER_TO_FILL")
     p.add_argument("--allocation", default="OWNER_TO_FILL")
-    p.add_argument("--driver", type=Path, default=Path("OWNER_TO_FILL"))
+    p.add_argument("--driver", type=Path, default=Path("build/bin/lane_b_jupiter"))
     p.add_argument("--deck", type=Path, default=Path("examples/jupiter_gcm.yaml"))
     p.add_argument("--standard", type=Path, default=Path("OWNER_TO_FILL"))
     p.add_argument("--developed", type=Path, default=Path("OWNER_TO_FILL"))
@@ -26,24 +36,22 @@ def arguments():
     p.add_argument("--seconds", type=float, default=86400.)
     p.add_argument("--profile-steps", type=int, default=20)
     p.add_argument("--max-cfl", type=float, default=3.)
+    p.add_argument("--port", type=int, default=29517)
     p.add_argument("--execute", action="store_true")
     return p.parse_args()
 
 
 def command(a, method, value, checkpoint, name, profile=False):
     mode_arg = "--cfl" if method == "rk3s4" else "--acoustic-c"
-    launch = [
-        sys.executable, "-m", "torch.distributed.run", "--standalone",
-        "--nproc-per-node=6", str(a.driver), "--deck", str(a.deck),
-        "--checkpoint", str(checkpoint), "--method", method, mode_arg, str(value),
-        "--execution", "eager", "--dtype", "float64", "--panels", "6",
+    launch = native_command(a.driver, a.port) + [
+        "--deck", str(a.deck), "--checkpoint", str(checkpoint),
+        "--method", method, mode_arg, str(value), "--execution", "eager",
         "--output", str(a.output / name), "--seconds", str(a.seconds),
-        "--collect-interior-floor-clips",
     ]
     if method == "ark3":
-        launch += ["--preconditioner", "fixed-compact", "--true-rtol", "1e-8"]
+        launch += ["--true-rtol", "1e-8"]
     if profile:
-        launch += ["--cuda-events", "--nvtx", "--steps", str(a.profile_steps)]
+        launch += ["--profile", "true", "--steps", str(a.profile_steps), "--warmup-steps", "0"]
         return ["nsys", "profile", "--trace=cuda,nvtx,osrt", "--sample=none",
                 "-o", str(a.output / f"{name}-nsys"), *launch]
     return launch
@@ -72,6 +80,53 @@ def measured_budget(control, implicit):
     }
 
 
+def summarize(case_dir, models, command_line):
+    rows = [json.loads((case_dir / f"rank-{rank}.json").read_text()) for rank in range(6)]
+    slow = max(rows, key=lambda row: row["step_seconds"])
+    if any(r["rank_count"] != 6 or r["execution"] != "eager" for r in rows):
+        raise RuntimeError("wrong execution mode or decomposition")
+    if any(r["end_time"] != slow["end_time"] for r in rows):
+        raise RuntimeError("ranks disagreed about the accepted time")
+    for rank, row in enumerate(rows):
+        row["gpu_model"] = models[rank]
+        row["memory_GiB"] = {
+            key.removesuffix("_bytes"): value / 2**30
+            for key, value in row.items() if key.endswith("_bytes")
+        }
+        memory = row["memory_GiB"]
+        mesh_estimate = MEMORY_PLANNING_GIB["mesh_cpu_RSS_estimate"]
+        basis_upper = MEMORY_PLANNING_GIB["GMRES_basis_estimate_range"][1]
+        total_upper = (mesh_estimate + basis_upper
+                       + MEMORY_PLANNING_GIB["assembly_residual_cpu_RSS_estimate"]
+                       + MEMORY_PLANNING_GIB["cached_coefficients_cpu_measured"])
+        row["memory_vs_planning_GiB"] = {
+            "mesh_delta_from_cpu_RSS": memory["mesh_allocated"] - mesh_estimate,
+            "basis_capacity_delta_from_upper": memory["basis_capacity"] - basis_upper,
+            "peak_allocated_delta_from_combined_upper": memory["peak_allocated"] - total_upper,
+            "peak_reserved_delta_from_combined_upper": memory["peak_reserved"] - total_upper,
+        }
+    phases = slow["phases"]
+    actions, rhs = phases.get("action", {}), phases.get("rhs", {})
+    data = {**slow, "rank_timings": rows, "command": command_line,
+            "slowest_rank": slow["rank"], "execution": "eager",
+            "stable": all(r["stable"] for r in rows)}
+    if actions and rhs and slow["accepted_steps"]:
+        n = slow["accepted_steps"]
+        data.update(
+            rhs_seconds=rhs["seconds"] / rhs["count"],
+            action_seconds=actions["seconds"] / actions["count"],
+            actions_per_step=actions["count"] / n,
+            other_seconds_per_step=(slow["step_seconds"] - (rhs["seconds"] + actions["seconds"])/n),
+            k_per_stage=[statistics.fmean(k) for k in slow["stages_k"]],
+            k_per_step=[sum(k) for k in zip(*slow["stages_k"])],
+        )
+        groups = [s["seconds"] for name, s in phases.items() if name.startswith("exchange_")]
+        if groups:
+            data["exchange_seconds"] = sum(groups) / actions["count"]
+    (case_dir / "summary.json").write_text(json.dumps(data, indent=2) + "\n")
+    return data
+
+
 def main():
     a = arguments()
     if a.max_cfl < 1.5 or a.seconds <= 0 or a.profile_steps <= 0:
@@ -92,9 +147,10 @@ def main():
         return
     if "OWNER_TO_FILL" in {a.machine, a.allocation}:
         raise SystemExit("fill the machine and allocation after owner approval")
-    for path in (a.driver, a.deck, a.standard, a.developed):
+    for path in (a.driver, a.deck):
         if not path.is_file():
             raise SystemExit(f"missing driver or input: {path}")
+    sha = {str(p): manifest(p, a.deck) for p in (a.standard, a.developed)}
     import torch
     if torch.cuda.device_count() != 6:
         raise SystemExit("expose six matching CUDA devices inside the allocation")
@@ -102,6 +158,8 @@ def main():
     if len(set(models)) != 1:
         raise SystemExit(f"expected one GPU model, got {models}")
     metadata["gpu_models"] = models
+    metadata["checkpoint_manifests"] = sha
+    metadata["memory_planning_GiB_per_GPU"] = MEMORY_PLANNING_GIB
     a.output.mkdir(parents=True, exist_ok=False)
     (a.output / "run.json").write_text(json.dumps(metadata, indent=2) + "\n")
     cache = {}
@@ -110,10 +168,14 @@ def main():
         cmd = command(a, method, value, checkpoint, name, profile)
         print(shlex.join(cmd), flush=True)
         subprocess.run(cmd, check=True, env={**os.environ, "BACKEND": "ucx"})
-        data = json.loads((a.output / name / "summary.json").read_text())
-        if data["execution"] != "eager" or data["rank_count"] != 6:
-            raise RuntimeError("wrong execution mode or decomposition")
-        return data
+        if profile:
+            report = a.output / f"{name}-nsys.nsys-rep"
+            stats = ["nsys", "stats", "--report", "cuda_gpu_kern_sum,cuda_gpu_trace",
+                     "--format", "csv", str(report)]
+            print(shlex.join(stats), flush=True)
+            with (a.output / f"{name}-kernels.csv").open("w") as stream:
+                subprocess.run(stats, stdout=stream, check=True)
+        return summarize(a.output / name, models, shlex.join(cmd))
 
     def trial(cfl):
         if cfl not in cache:
@@ -148,15 +210,28 @@ def main():
     midpoint = round((lower + upper) / 2, 2)
     winner = midpoint if trial(midpoint) else lower
     control = run("rk3s4", winner, a.developed, "control")
-    if not control["stable"] or control["redo"] or control["interior_floor_clips"]:
+    if (not control["stable"] or not control["accepted_steps"]
+            or control["redo"] or control["interior_floor_clips"]):
         raise RuntimeError("control qualification failed; step down and inspect the logs")
     implicit = {c: run("ark3", c, a.developed, f"implicit-c{c:g}") for c in [2., 4.]}
     run("rk3s4", winner, a.developed, "control-profile", True)
-    for c in implicit:
-        run("ark3", c, a.developed, f"implicit-c{c:g}-profile", True)
+    profiles = {c: run("ark3", c, a.developed, f"implicit-c{c:g}-profile", True)
+                for c in implicit}
+    budgets = {}
+    for c, data in implicit.items():
+        profile = profiles[c]
+        if (not data["stable"] or data["interior_floor_clips"] or not profile["stable"]
+                or "exchange_seconds" not in profile):
+            continue
+        # Exposed exchange comes from the synchronized instrumented companion.
+        budgets[c] = measured_budget(control, {**data, "exchange_seconds": profile["exchange_seconds"]})
+        budgets[c].update(
+            exchange_profile_rank=profile["slowest_rank"],
+            exposed_exchange_share_of_profile_action=profile["exchange_seconds"] / profile["action_seconds"],
+        )
     result = {"highest_stable_cfl": winner, "control": control, "implicit": implicit,
-              "budgets": {c: measured_budget(control, data) for c, data in implicit.items()}}
-    result["clears_2x_at_c4"] = implicit[4.]["stable"] and result["budgets"][4.]["projected_speedup"] > 2
+              "profiles": profiles, "budgets": budgets}
+    result["clears_2x_at_c4"] = 4. in budgets and budgets[4.]["projected_speedup"] > 2
     (a.output / "comparison.json").write_text(json.dumps(result, indent=2) + "\n")
 
 

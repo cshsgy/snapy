@@ -40,3 +40,12 @@ for dir in "$feature_build/lib" "$torch_root/lib" "$pkg"/{kintera,pyharp,pydisor
     if [[ -d "$dir" ]]; then libraries+=("-Wl,-rpath,$dir"); fi
 done
 "$cxx" "$out/sphere.o" "$out/smoke.o" "$out/seam_register.o" "${libraries[@]}" -o "$out/lane_b_sphere"
+for src in tools/lane_b/ark.cpp tools/lane_b/ark_test.cpp; do
+    "$cxx" "${flags[@]}" -c "$root/$src" -o "$out/$(basename "$src" .cpp).o"
+done
+"$cxx" "$out/ark.o" "$out/ark_test.o" "${libraries[@]}" -o "$out/lane_b_ark_test"
+for src in tools/lane_b/mesh_ark.cpp tools/lane_b/jupiter.cpp; do
+    "$cxx" "${flags[@]}" -c "$root/$src" -o "$out/$(basename "$src" .cpp).o"
+done
+libraries+=("$feature_build/lib/libyaml-cpp.a" -L "$pkg/kintera/lib" -lkintera_release)
+"$cxx" "$out/ark.o" "$out/mesh_ark.o" "$out/jupiter.o" "$out/sphere.o" "$out/seam_register.o" "${libraries[@]}" -o "$out/lane_b_jupiter"

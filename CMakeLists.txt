@@ -177,3 +177,8 @@ endif()
   message(STATUS "${Blue}${PROJECT_NAME}-6. Setting up examples ...${ColorReset}")
   add_subdirectory(examples)
 #endif()
+
+option(BUILD_LANE_B "Build the opt-in lane B timing prototype" OFF)
+if (BUILD_LANE_B)
+  add_subdirectory(tools/lane_b)
+endif()

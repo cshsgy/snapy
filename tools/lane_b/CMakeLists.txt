@@ -1,0 +1,22 @@
+add_executable(lane_b_jupiter jupiter.cpp mesh_ark.cpp ark.cpp sphere.cpp)
+target_link_libraries(lane_b_jupiter PRIVATE snapy::snap)
+target_include_directories(lane_b_jupiter PRIVATE
+  ${CMAKE_SOURCE_DIR} ${CMAKE_BINARY_DIR} ${KINTERA_INCLUDE_DIR} ${HARP_INCLUDE_DIR}
+  ${TORCH_INCLUDE_DIR} ${TORCH_API_INCLUDE_DIR} ${NETCDF_INCLUDES})
+set_property(TARGET lane_b_jupiter PROPERTY RUNTIME_OUTPUT_DIRECTORY ${CMAKE_BINARY_DIR}/bin)
+if (CUDA AND CUDAToolkit_FOUND)
+  target_sources(lane_b_jupiter PRIVATE device.cu)
+  target_link_libraries(lane_b_jupiter PRIVATE snapy::snap_cu CUDA::cudart)
+  target_compile_options(lane_b_jupiter PRIVATE $<$<COMPILE_LANGUAGE:CUDA>:--fmad=false>)
+endif()
+add_executable(lane_b_ark_test ark_test.cpp ark.cpp)
+target_link_libraries(lane_b_ark_test PRIVATE snapy::snap)
+target_include_directories(lane_b_ark_test PRIVATE
+  ${CMAKE_BINARY_DIR} ${TORCH_INCLUDE_DIR} ${TORCH_API_INCLUDE_DIR})
+if (CUDA AND CUDAToolkit_FOUND)
+  target_sources(lane_b_ark_test PRIVATE device.cu)
+  target_link_libraries(lane_b_ark_test PRIVATE snapy::snap_cu CUDA::cudart)
+endif()
+if (BUILD_TESTS)
+  add_test(NAME lane_b_ark_dense COMMAND lane_b_ark_test)
+endif()

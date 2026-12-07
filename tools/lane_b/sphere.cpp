@@ -28,6 +28,12 @@ struct Grid {
            (hi[1] - lo[1] + int(dim == 2)) * (hi[2] - lo[2]);
   }
 
+  FaceGrid layout(int dim) const {
+    return {hi[0] - lo[0] + int(dim == 1), hi[1] - lo[1] + int(dim == 2),
+            hi[2] - lo[2], lo[0] * strides[0] + lo[1] * strides[1] + lo[2],
+            strides[0], strides[1]};
+  }
+
   template <typename Body>
   void for_faces(int dim, Body body) const {
     size_t f = 0;
@@ -85,8 +91,11 @@ FrozenSphere::FrozenSphere(Mesh mesh, const std::vector<torch::Tensor>& base)
   TORCH_CHECK(base.size() == mesh_->blocks.size(), "one state per local block");
   std::vector<torch::Tensor> background;
   for (auto& w : base) {
-    TORCH_CHECK(w.is_cpu() && w.scalar_type() == torch::kFloat64,
-                "prototype requires FP64 CPU primitive state");
+    TORCH_CHECK((w.is_cpu() || w.is_cuda()) && w.scalar_type() == torch::kFloat64,
+                "prototype requires FP64 CPU or CUDA primitive state");
+#ifndef USE_CUDA
+    TORCH_CHECK(w.is_cpu(), "lane B was built without CUDA");
+#endif
     background.push_back(w.clone());
   }
   exchange_halo(mesh_, background);
@@ -106,7 +115,9 @@ FrozenSphere::FrozenSphere(Mesh mesh, const std::vector<torch::Tensor>& base)
                 "expected Jupiter WENO5 shock mode, co2 and one block per panel");
     const Grid grid(*block->pcoord);
     const int rows = w.size(0);
-    const auto row_data = row_last(w);
+    // Build the same branch factors as the CPU reference. GPU setups pay
+    // for staging and upload once per attempt, never per operator action.
+    const auto row_data = row_last(w).cpu();
     for (int axis = 0; axis < 2; ++axis) {
       const int dim = kDims[axis];
       cache.axes[axis] = std::make_unique<Direction>(grid.count(dim), rows);
@@ -128,7 +139,7 @@ FrozenSphere::FrozenSphere(Mesh mesh, const std::vector<torch::Tensor>& base)
             if (j < kPrimitiveRows) donors[f][side][j] = coeff.tangent;
           }
         });
-        states[b][axis][side] = row_first(lr);
+        states[b][axis][side] = row_first(lr).to(w.device());
       }
     }
   });
@@ -145,12 +156,12 @@ FrozenSphere::FrozenSphere(Mesh mesh, const std::vector<torch::Tensor>& base)
       auto& [left, right] = states[b][axis];
       const int dim = kDims[axis];
       to_face_frame_(coord, dim, left, right);
-      auto l = row_last(left), r = row_last(right);
+      auto l = row_last(left).cpu(), r = row_last(right).cpu();
       auto [el, gl, cl] = block->phydro->peos->energy_gamma_sound_speed(left);
       auto [er, gr, cr] = block->phydro->peos->energy_gamma_sound_speed(right);
       const std::array<torch::Tensor, 6> thermo{
-          el.contiguous(), gl.contiguous(), cl.contiguous(),
-          er.contiguous(), gr.contiguous(), cr.contiguous()};
+          el.contiguous().cpu(), gl.contiguous().cpu(), cl.contiguous().cpu(),
+          er.contiguous().cpu(), gr.contiguous().cpu(), cr.contiguous().cpu()};
       std::array<const double*, 6> value;
       std::transform(thermo.begin(), thermo.end(), value.begin(),
                      [](const torch::Tensor& t) { return t.data_ptr<double>(); });
@@ -163,6 +174,19 @@ FrozenSphere::FrozenSphere(Mesh mesh, const std::vector<torch::Tensor>& base)
                     "nonphysical face after projection/exchange");
         blocks_[b].axes[axis]->fan.build(f, wl, wr, lt, rt, dim, work);
       });
+      if (left.is_cuda()) {
+        auto& d = *blocks_[b].axes[axis];
+        static_assert(sizeof(Donors) == 2 * kPrimitiveRows * kStencil * sizeof(double));
+        auto host = torch::TensorOptions().dtype(torch::kFloat64);
+        d.device_donors = torch::from_blob(
+            d.donors.data(), {static_cast<int64_t>(d.donors.size()) * 2 * kPrimitiveRows * kStencil},
+            host).to(left.device());
+        d.device_fan = torch::from_blob(
+            d.fan.coefficients(), {d.fan.coefficient_count()},
+            host).to(left.device());
+        std::vector<Donors>().swap(d.donors);
+        d.fan.release();
+      }
     }
   });
 }
@@ -181,7 +205,13 @@ std::vector<PanelFlux> FrozenSphere::face_flux(
     for (int row : {IVY, IVZ, IPR}) w[row].copy_(v[row]);
     projected[b] = w;
   });
-  exchange_halo(mesh_, projected);
+  auto exchanged = [&](const std::string& phase, auto body) {
+    if (timing && timing->split_exchange)
+      timing->measure(phase, projected.front().device(), body);
+    else
+      body();
+  };
+  exchanged("exchange_halo", [&] { exchange_halo(mesh_, projected); });
   mesh_->run_block_jobs([&](size_t b) {
     auto const& w = projected[b];
     auto const& cache = blocks_[b];
@@ -192,6 +222,11 @@ std::vector<PanelFlux> FrozenSphere::face_flux(
       int dim = kDims[axis];
       for (int side = 0; side < 2; ++side) {
         auto lr = torch::zeros_like(data);
+#ifdef USE_CUDA
+        if (w.is_cuda()) {
+          cuda_donors(data, cache.axes[axis]->device_donors, lr, grid.layout(dim), dim, side);
+        } else
+#endif
         grid.for_faces(dim, [&](size_t f, int idx, int stride) {
           const auto* first = data.data_ptr<double>() + (idx + (side - 3) * stride) * rows;
           auto* target = lr.data_ptr<double>() + idx * rows;
@@ -203,7 +238,7 @@ std::vector<PanelFlux> FrozenSphere::face_flux(
       }
     }
   });
-  exchange_faces(mesh_, states);
+  exchanged("exchange_face_states", [&] { exchange_faces(mesh_, states); });
   mesh_->run_block_jobs([&](size_t b) {
     const auto& coord = *mesh_->blocks[b]->pcoord;
     const auto& cache = blocks_[b];
@@ -216,6 +251,11 @@ std::vector<PanelFlux> FrozenSphere::face_flux(
       auto l = row_last(left);
       auto r = row_last(right);
       auto output = torch::zeros_like(l);
+#ifdef USE_CUDA
+      if (l.is_cuda()) {
+        cuda_fan(l, r, cache.axes[axis]->device_fan, output, grid.layout(dim));
+      } else
+#endif
       grid.for_faces(dim, [&](size_t f, int idx, int) {
         cache.axes[axis]->fan.apply(f, l.data_ptr<double>() + idx * rows,
                                    r.data_ptr<double>() + idx * rows,
@@ -224,7 +264,11 @@ std::vector<PanelFlux> FrozenSphere::face_flux(
       flux[b].rows[axis] = row_first(output);
       to_global_frame_(coord, dim, flux[b].rows[axis]);
     }
-    reconcile_panel_response(flux[b].rows, mesh_->blocks[b].get(), kOwnerTag);
+  });
+  exchanged("exchange_owner", [&] {
+    mesh_->run_block_jobs([&](size_t b) {
+      reconcile_panel_response(flux[b].rows, mesh_->blocks[b].get(), kOwnerTag);
+    });
   });
   return flux;
 }
@@ -264,7 +308,8 @@ size_t FrozenSphere::coefficient_bytes() const {
   for (auto& b : blocks_) {
     bytes += b.inverse_sound_square.nbytes();
     for (auto& d : b.axes)
-      bytes += d->donors.capacity() * sizeof(Donors) + d->fan.bytes();
+      bytes += d->device_fan.defined() ? d->device_donors.nbytes() + d->device_fan.nbytes()
+                                      : d->donors.capacity() * sizeof(Donors) + d->fan.bytes();
   }
   return bytes;
 }
