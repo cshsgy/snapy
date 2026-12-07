@@ -1,0 +1,5 @@
+2D FB substep, HLLC dissipation on: max stable c tau/dx = 0.500
+2D FB substep, HLLC dissipation off: max stable c tau/dx = 1.413
+1D FB substep (ty = 0) with dissipation: max stable c tau/dx = 0.828
+ice giant C_run 4.78: n_2D = ceil(4.78/(0.81*0.587)) = 11
+ice giant C_run 4.78: n_2D = ceil(4.78/(0.81*0.5)) = 12

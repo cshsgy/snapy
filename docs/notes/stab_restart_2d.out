@@ -1,0 +1,12 @@
+M=0.29 C=4.78 (ice giant) FB n=11: max rho = 1.2017
+M=0.29 C=4.78 (ice giant) FB n=12: max rho = 1.1987
+M=0.00 control 2D: C_max=1.23
+M=0.29 control 2D: C_max=1.02
+M=0.00 restart exact-fast 2D: C_max=32.00
+M=0.29 restart exact-fast 2D: C_max=0.69
+M=0.00 restart FB 2D n=8: C_max=4.00 per-substep=0.500
+M=0.00 restart FB 2D n=12: C_max=6.00 per-substep=0.500
+M=0.00 restart FB 2D n=16: C_max=8.00 per-substep=0.500
+M=0.29 restart FB 2D n=8: C_max=0.69 per-substep=0.086
+M=0.29 restart FB 2D n=12: C_max=0.69 per-substep=0.057
+M=0.29 restart FB 2D n=16: C_max=0.69 per-substep=0.043

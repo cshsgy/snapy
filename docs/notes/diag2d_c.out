@@ -1,0 +1,12 @@
+B: M=0.00 exact-fast C_max=32.00
+B: M=0.29 exact-fast C_max=4.44
+B: M=0.00 FB n=8: C_max=5.36 per-substep=0.670
+B: M=0.00 FB n=12: C_max=8.05 per-substep=0.671
+B: M=0.00 FB n=16: C_max=10.73 per-substep=0.671
+B: M=0.29 FB n=8: C_max=3.47 per-substep=0.434
+B: M=0.29 FB n=12: C_max=4.06 per-substep=0.339
+B: M=0.29 FB n=16: C_max=4.22 per-substep=0.264
+B: M=0.29 C=4.78 FB n=12: max rho=1.0045
+B: M=0.29 C=4.78 FB n=16: max rho=1.0034
+B: M=0.29 C=4.78 FB n=20: max rho=1.0029
+B bare substep (slow off) FB n=8: C_max=5.36 per-substep=0.670

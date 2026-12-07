@@ -1,0 +1,7 @@
+M=0.05 C=0.5 exact-fast: max rho=1.0000 at (tx,ty)=(0.00,0.13)
+M=0.10 C=0.5 exact-fast: max rho=1.0000 at (tx,ty)=(0.00,0.13)
+M=0.20 C=0.5 exact-fast: max rho=1.0000 at (tx,ty)=(0.13,0.13)
+M=0.29 C=0.5 exact-fast: max rho=1.0000 at (tx,ty)=(0.13,0.13)
+M=0.29 C=0.5 exact-fast, v advection removed: max rho=1.0000 at (1.05,0.00)
+M=0.29 C=0.5 exact-fast, ty=0 only (1D): max rho=1.0000
+M=0.29 C=0.5 exact-fast, tx=0 only: max rho=1.0000
