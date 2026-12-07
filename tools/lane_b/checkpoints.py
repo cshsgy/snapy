@@ -41,6 +41,8 @@ def main():
     p.add_argument("--out", type=Path, default=Path("lane-b-checkpoints"))
     p.add_argument("--spinup-seconds", type=float, default=86400.)
     p.add_argument("--port", type=int, default=29517)
+    p.add_argument("--validation-receipt", type=Path,
+                   default=Path("lane-b-cuda-validation/receipt.json"))
     p.add_argument("--execute", action="store_true")
     a = p.parse_args()
     if a.spinup_seconds <= 0:
@@ -61,6 +63,9 @@ def main():
     if "OWNER_TO_FILL" in {a.machine, a.allocation}:
         p.error("execution needs an owner-confirmed machine and allocation")
     import os
+    from validate_cuda import require_validation
+
+    require_validation(a.validation_receipt, a.machine, a.allocation, a.driver, a.deck)
     for cmd, directory in zip(commands, (standard, developed)):
         subprocess.run(cmd, check=True, env={**os.environ, "BACKEND": "ucx"})
         manifest(directory, a.deck, write=True)

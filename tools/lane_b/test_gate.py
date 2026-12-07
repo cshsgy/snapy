@@ -88,3 +88,24 @@ def test_step3_budget_uses_accepted_timesteps_and_exposed_exchange():
     assert result["exposed_exchange_share_of_action"] == pytest.approx(.3)
     assert result["k_break_even_r7"] == pytest.approx(10 + 2 / 3)
     assert result["projected_speedup"] == pytest.approx(16 / 5.7)
+
+
+def test_vertical_cost_can_reverse_the_horizontal_only_gate():
+    from step3 import vertical_inclusive_budget
+
+    control = dict(simulated_seconds=100., accepted_steps=100, step_seconds=4.)
+    implicit = dict(simulated_seconds=200., accepted_steps=50, step_seconds=5.95,
+                    rhs_per_step=4.25, rhs_seconds=1., timed_attempts=60,
+                    action_seconds=.10, actions_per_step=15., exchange_seconds=.03,
+                    other_seconds_per_step=.20, k_per_stage=[0., 3., 3., 3.])
+    result = vertical_inclusive_budget(
+        control, implicit, {"action_seconds": .12, "setup_seconds": .4})
+    assert result["horizontal_only_speedup_upper_bound"] == pytest.approx(16 / 5.95)
+    assert result["vertical_setup_seconds_per_accepted_step"] == pytest.approx(.48)
+    assert result["vertical_inclusive_projected_step_seconds"] == pytest.approx(8.23)
+    assert result["vertical_inclusive_projected_speedup"] == pytest.approx(16 / 8.23)
+    assert result["vertical_inclusive_projected_speedup"] < 2
+    assert result["k_break_even_r7_vertical_inclusive"] == pytest.approx(
+        ((8 - 4.25 - .20 - .48) / .22 - 6) / 3)
+    assert result["horizontal_exchange_share_of_combined_action"] == pytest.approx(.03 / .22)
+    assert result["k_per_stage_horizontal_only_provisional"] == implicit["k_per_stage"]

@@ -77,7 +77,7 @@ void cuda_donors(const torch::Tensor& input, const torch::Tensor& factors,
   auto stream = at::cuda::getCurrentCUDAStream(input.get_device());
   frozen_weno_action<<<(n + kThreads - 1) / kThreads, kThreads, 0, stream>>>(
       input.data_ptr<double>(), factors.data_ptr<double>(), output.data_ptr<double>(),
-      grid, input.size(-1), dim == 1 ? grid.sk : grid.sj, side, n);
+      grid, input.size(-1), dim == 3 ? 1 : (dim == 1 ? grid.sk : grid.sj), side, n);
   C10_CUDA_KERNEL_LAUNCH_CHECK();
 }
 

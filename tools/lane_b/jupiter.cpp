@@ -1,4 +1,5 @@
 #include "mesh_ark.hpp"
+#include "column.hpp"
 
 #include <snap/eos/ideal_moist.hpp>
 #include <snap/hydro/hydro.hpp>
@@ -158,6 +159,135 @@ void json_array(std::ostream& out, const std::vector<double>& data) {
   out << ']';
 }
 
+torch::Tensor input_direction(const torch::Tensor& w, int phase) {
+  auto seed = torch::arange(w[IPR].numel(), w.options()).view_as(w[IPR]);
+  auto p = torch::zeros_like(w);
+  p[IPR].copy_(w[IPR] * (seed * .731 + phase).sin() * 1e-5);
+  for (int row : {IVX, IVY, IVZ}) {
+    p[row].copy_((seed * (.219 + .112 * row) + phase).cos() * .01);
+  }
+  return p;
+}
+
+torch::Tensor inside(torch::Tensor t, const CoordinateImpl& c) {
+  return t.slice(-3, c.kl(), c.ku() + 1).slice(-2, c.jl(), c.ju() + 1)
+      .slice(-1, c.il(), c.iu() + 1);
+}
+
+double row_error(torch::Tensor actual, torch::Tensor expected) {
+  actual = actual.cpu().flatten(1);
+  expected = expected.cpu().flatten(1);
+  TORCH_CHECK(actual.isfinite().all().item<bool>() && expected.isfinite().all().item<bool>(),
+              "nonfinite validation action");
+  auto scale = expected.abs().amax(1).clamp_min(1e-10);
+  return ((actual - expected).abs().amax(1) / scale).amax().item<double>();
+}
+
+void validate_action(Mesh test, Mesh cpu, const YAML::Node& config,
+                     const fs::path& output, int rank) {
+  MeshVariables cpu_vars(cpu->blocks.size()), test_vars(test->blocks.size());
+  for (size_t b = 0; b < cpu_vars.size(); ++b) {
+    auto base = initial(cpu->blocks[b], config);
+    cpu_vars[b]["hydro_w"] = base;
+    test_vars[b]["hydro_w"] = base.to(test->blocks[b]->pcoord->x1v.device(),
+                                     /*non_blocking=*/false, /*copy=*/true);
+  }
+  cpu->initialize(cpu_vars);
+  test->initialize(test_vars);
+  std::vector<torch::Tensor> wc, wg, dc, dg, dc2, dg2;
+  for (size_t b = 0; b < cpu_vars.size(); ++b) {
+    wc.push_back(cpu_vars[b].at("hydro_w"));
+    wg.push_back(wc.back().to(test_vars[b].at("hydro_w").device(),
+                              /*non_blocking=*/false, /*copy=*/true));
+    const auto d = input_direction(wc.back(), 0);
+    const auto e = input_direction(wc.back(), 1);
+    dc.push_back(d);
+    dg.push_back(d.to(wg.back().device()));
+    dc2.push_back(e);
+    dg2.push_back(e.to(wg.back().device()));
+  }
+  FrozenSphere reference(cpu, wc), candidate(test, wg);
+  auto horizontal_cpu = reference.apply(dc);
+  auto horizontal_test = candidate.apply(dg);
+  double h = 0., v = 0., linear = 0., mass_wall = 0.;
+  for (size_t b = 0; b < wc.size(); ++b) {
+    auto& coord = *cpu->blocks[b]->pcoord;
+    h = std::max(h, row_error(inside(horizontal_test[b], coord), inside(horizontal_cpu[b], coord)));
+    FrozenColumn col_cpu(cpu->blocks[b], wc[b]), col_test(test->blocks[b], wg[b]);
+    auto a = col_cpu.apply(dc[b]);
+    auto d = col_cpu.apply(dc2[b]);
+    v = std::max(v, row_error(col_test.apply(dg[b]), a));
+    linear = std::max(linear, row_error(col_test.apply(dg[b] + dg2[b]), a + d));
+    auto mass = a[IDN] + a.slice(0, ICY).sum(0);
+    auto weighted = mass * inside(coord.cell_volume(), coord);
+    auto balance = weighted.sum(-1).abs() / weighted.abs().sum(-1).clamp_min(1e-30);
+    mass_wall = std::max(mass_wall, balance.max().item<double>());
+  }
+  const bool passed = h <= 5e-10 && v <= 5e-10 && linear <= 5e-10 && mass_wall <= 1e-13;
+  fs::create_directories(output);
+  std::ofstream f(output / ("rank-" + std::to_string(rank) + ".json"));
+  f << std::boolalpha << std::setprecision(17)
+    << "{\"rank\":" << rank << ",\"device\":\"" << wg.front().device().str()
+    << "\",\"horizontal_relative_max\":" << h << ",\"vertical_relative_max\":" << v
+    << ",\"vertical_linearity_relative_max\":" << linear
+    << ",\"wall_mass_relative_max\":" << mass_wall << ",\"passed\":" << passed << "}\n";
+  TORCH_CHECK(passed, "action parity, linearity or mass check failed");
+  std::cout << "action validation rank=" << rank << " horizontal=" << h
+            << " vertical=" << v << " linearity=" << linear << " wall_mass=" << mass_wall << '\n';
+}
+
+void vertical_probe(Mesh mesh, const MeshVariables& vars, const Args& args,
+                    const fs::path& output, int rank, double time) {
+  const int samples = args.number("--vertical-samples", "30");
+  const int builds = args.number("--vertical-builds", "3");
+  TORCH_CHECK(samples > 0 && builds > 0, "empty vertical timing window");
+  const auto device = vars.front().at("hydro_w").device();
+  std::vector<std::unique_ptr<FrozenColumn>> columns(vars.size());
+  std::vector<torch::Tensor> inputs, outputs(vars.size());
+  for (const auto& block : vars) inputs.push_back(input_direction(block.at("hydro_w"), 0));
+  Timing timing;
+  timing.active = true;
+  auto build = [&] {
+    // Drop the last cache before measuring another attempt's setup.
+    for (auto& column : columns) column.reset();
+    mesh->run_block_jobs([&](size_t b) {
+      columns[b] = std::make_unique<FrozenColumn>(mesh->blocks[b], vars[b].at("hydro_w"));
+    });
+  };
+  build();
+  for (int i = 0; i < builds; ++i) timing.measure("vertical_setup", device, build);
+  auto apply = [&] {
+    mesh->run_block_jobs([&](size_t b) {
+      auto out = columns[b]->apply(inputs[b]);
+      // Charge the combination write. Projection and the shared final
+      // state packing are already in the horizontal action measurement.
+      outputs[b].add_(out);
+    });
+  };
+  for (size_t b = 0; b < vars.size(); ++b)
+    outputs[b] = torch::zeros_like(inside(inputs[b], *mesh->blocks[b]->pcoord));
+  for (int i = 0; i < 3; ++i) apply();
+  for (int i = 0; i < samples; ++i) timing.measure("vertical_action", device, apply);
+  size_t coefficients = 0;
+  for (const auto& column : columns) coefficients += column->coefficient_bytes();
+  const auto memory = device_memory(device);
+  for (const auto& out : outputs)
+    TORCH_CHECK(out.isfinite().all().item<bool>(), "nonfinite vertical probe result");
+  const auto& a = timing.samples.at("vertical_action");
+  const auto& s = timing.samples.at("vertical_setup");
+  fs::create_directories(output);
+  std::ofstream f(output / ("rank-" + std::to_string(rank) + ".json"));
+  f << std::setprecision(17) << "{\"rank\":" << rank << ",\"time\":" << time
+    << ",\"execution\":\"eager\",\"vertical_action_seconds\":" << a.seconds/a.count
+    << ",\"vertical_setup_seconds\":" << s.seconds/s.count
+    << ",\"action_samples\":" << a.count << ",\"setup_samples\":" << s.count
+    << ",\"exchange_seconds\":0,\"vertical_coefficient_bytes\":" << coefficients
+    << ",\"peak_allocated_bytes\":" << memory.peak_allocated
+    << ",\"peak_reserved_bytes\":" << memory.peak_reserved << "}\n";
+  std::cout << "separate vertical probe rank=" << rank << " action_samples=" << a.count
+            << " setup_samples=" << s.count << " exchange=0" << '\n';
+}
+
 }  // namespace
 
 int main(int argc, char** argv) {
@@ -174,26 +304,42 @@ int main(int argc, char** argv) {
   TORCH_CHECK(args.get("--execution", "eager") == "eager", "only eager is supported");
   const bool cuda = args.get("--device", "cuda") == "cuda";
   TORCH_CHECK(!cuda || torch::cuda::is_available(), "CUDA requested but unavailable");
-  auto opts = MeshOptionsImpl::from_yaml(deck);
-  opts->blocks_per_process(args.number("--blocks-per-process", "1"));
-  opts->block()->intg()->type("rk3s4");
-  opts->block()->intg()->cfl(args.number("--cfl", "1.4"));
-  opts->block()->intg()->tlim(-1.);
-  opts->block()->intg()->nlim(-1);
-  opts->block()->execution("eager");
-  opts->block()->outputs().clear();  // identical I/O policy, snapshots outside timing
+  auto configure = [&](bool on_cuda) {
+    auto opts = MeshOptionsImpl::from_yaml(deck);
+    opts->blocks_per_process(args.number("--blocks-per-process", "1"));
+    opts->block()->intg()->type("rk3s4");
+    opts->block()->intg()->cfl(args.number("--cfl", "1.4"));
+    opts->block()->intg()->tlim(-1.);
+    opts->block()->intg()->nlim(-1);
+    opts->block()->execution("eager");
+    opts->block()->outputs().clear();  // identical I/O policy, snapshots outside timing
+    auto lay = opts->block()->layout();
+    lay->device(on_cuda ? "cuda" : "cpu");
+    if (on_cuda) lay->device_id(lay->local_rank());
+    return opts;
+  };
+  auto opts = configure(cuda);
   auto lay = opts->block()->layout();
-  lay->device(cuda ? "cuda" : "cpu");
-  if (cuda) lay->device_id(lay->local_rank());
   auto device = cuda ? torch::Device(torch::kCUDA, lay->local_rank()) : torch::Device(torch::kCPU);
   auto mesh = Mesh(opts);
   mesh->to(device, torch::kFloat64);
   auto config = YAML::LoadFile(deck);
+  if (args.get("--validate-action") == "true") {
+    TORCH_CHECK(args.get("--checkpoint").empty(), "action validation runs before checkpoints");
+    auto ref = Mesh(configure(false));
+    ref->to(torch::kCPU, torch::kFloat64);
+    validate_action(mesh, ref, config, case_dir, lay->process_rank());
+    return 0;
+  }
   MeshVariables vars(mesh->blocks.size());
   double t = 0.;
   int cycle = 0;
   initialize(mesh, vars, config, args.get("--checkpoint"), t, cycle);
   mesh->set_cycle(cycle);
+  if (args.get("--vertical-probe") == "true") {
+    vertical_probe(mesh, vars, args, case_dir, lay->process_rank(), t);
+    return 0;
+  }
   if (config["reactions"])
     mesh->set_chemistry(*kintera::KineticsOptionsImpl::from_yaml(deck));
   MeshArk ark(mesh);
@@ -215,7 +361,7 @@ int main(int argc, char** argv) {
   const auto phase_start = Timing::Clock::now();
   double step_seconds_total = 0.;
   double timed_simulated = 0.;
-  int accepted = 0, timed_steps = 0, redo = 0, floors = 0;
+  int accepted = 0, timed_steps = 0, timed_attempts = 0, redo = 0, floors = 0;
   std::vector<double> achieved, ks[4], residuals[4];
   std::map<std::string, int> causes;
   bool stable = true;
@@ -242,6 +388,7 @@ int main(int argc, char** argv) {
       }
     } else {
       for (int trial = 0;; ++trial) {
+        if (timing.active) ++timed_attempts;
         result = ark.attempt(vars, t, dt, timing, solve);
         floors += max_global(floor_stage(mesh));
         if (!result.retry_cause) break;
@@ -278,6 +425,7 @@ int main(int argc, char** argv) {
   out << std::setprecision(17) << std::boolalpha
       << "{\"rank\":" << proc_rank << ",\"execution\":\"eager\",\"stable\":" << stable
       << ",\"rank_count\":" << lay->process_world_size()
+      << ",\"timed_attempts\":" << timed_attempts
       << ",\"accepted_steps\":" << timed_steps << ",\"steps_including_warmup\":" << accepted
       << ",\"simulated_seconds\":" << timed_simulated << ",\"end_time\":" << t
       << ",\"simulated_seconds_including_warmup\":" << t - initial_time

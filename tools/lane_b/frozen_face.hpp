@@ -51,10 +51,7 @@ struct Reconstructed {
   double value;
 };
 
-inline Reconstructed freeze_weno(const Stencil& values, bool plus, bool scale) {
-  double table[SchemeTraits<Scheme::weno5>::ncoeff];
-  for (int i = 0; i < SchemeTraits<Scheme::weno5>::ncoeff; ++i)
-    table[i] = kUniformWeno5(i, plus);
+inline Reconstructed freeze_weno(const Stencil& values, const double* table, bool scale) {
   double phi[kStencil]{};
   const double vscale = weno_scale<kStencil>(values.data(), 1, scale, phi);
   // The primal zero-scale branch returns zero. For the acoustic tangent at
@@ -67,6 +64,13 @@ inline Reconstructed freeze_weno(const Stencil& values, bool plus, bool scale) {
         (a * table[j] + b * table[j + 5] + c * table[j + 10]) / total;
   frozen.value = vscale == 0 ? 0 : weno5_weighted(phi, vscale, table);
   return frozen;
+}
+
+inline Reconstructed freeze_weno(const Stencil& values, bool plus, bool scale) {
+  double table[SchemeTraits<Scheme::weno5>::ncoeff];
+  for (int i = 0; i < SchemeTraits<Scheme::weno5>::ncoeff; ++i)
+    table[i] = kUniformWeno5(i, plus);
+  return freeze_weno(values, table, scale);
 }
 
 struct Fan {
@@ -86,7 +90,8 @@ inline Fan freeze_fan(const double* left, const double* right, FaceThermo l,
 
 template <typename T>
 void evaluate_frozen_fan(T* output, const T* left, const T* right,
-                         T il, T ir, const Fan& fan, FaceAxes axes, int ny) {
+                         T il, T ir, const Fan& fan, FaceAxes axes, int ny,
+                         T* face_pressure = nullptr) {
   const auto& s = fan.waves;
   auto [contact, pressure] = hllc_contact(
       left, right, left[axes.x] - T(s.left), right[axes.x] - T(s.right),
@@ -94,6 +99,7 @@ void evaluate_frozen_fan(T* output, const T* left, const T* right,
   // Only the wave speeds and the branches are constant. In particular the
   // derivative of contact (S*) survives the S* >= 0 tie at rest.
   if (!fan.pressure_active) pressure = T(0.);
+  if (face_pressure) *face_pressure = pressure;
   hllc_flux_in_fan(output, left, right, il, ir, T(s.clipped_left),
                    T(s.clipped_right), left[axes.x] - T(s.clipped_left),
                    right[axes.x] - T(s.clipped_right), contact, pressure,
@@ -109,7 +115,8 @@ class FaceFactors {
       : rows_(rows), response_(faces * 2 * kPrimitiveRows * rows) {}
 
   void build(size_t face, const double* left, const double* right, FaceThermo l,
-             FaceThermo r, int dim, std::vector<Tangent>& work) {
+             FaceThermo r, int dim, std::vector<Tangent>& work,
+             bool append_pressure = false) {
     const auto axes = face_axes(dim);
     const auto fan = freeze_fan(left, right, l, r, axes);
     auto* wl = work.data();
@@ -133,7 +140,8 @@ class FaceFactors {
                                 ld * (row == IDN) + lp * (row == IPR) : 0.),
                             Tangent(r.energy, side == 1 ?
                                 rd * (row == IDN) + rp * (row == IPR) : 0.),
-                            fan, axes, rows_ - ICY);
+                            fan, axes, rows_ - ICY - int(append_pressure),
+                            append_pressure ? flux + rows_ - 1 : nullptr);
         auto* column = data(face, side, row);
         for (int i = 0; i < rows_; ++i) column[i] = flux[i].derivative;
         w[row].derivative = 0.;

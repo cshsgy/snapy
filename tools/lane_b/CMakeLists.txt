@@ -1,4 +1,4 @@
-add_executable(lane_b_jupiter jupiter.cpp mesh_ark.cpp ark.cpp sphere.cpp)
+add_executable(lane_b_jupiter jupiter.cpp mesh_ark.cpp ark.cpp sphere.cpp column.cpp)
 target_link_libraries(lane_b_jupiter PRIVATE snapy::snap)
 target_include_directories(lane_b_jupiter PRIVATE
   ${CMAKE_SOURCE_DIR} ${CMAKE_BINARY_DIR} ${KINTERA_INCLUDE_DIR} ${HARP_INCLUDE_DIR}

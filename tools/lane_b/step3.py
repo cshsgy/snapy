@@ -14,6 +14,7 @@ import subprocess
 import statistics
 
 from checkpoints import manifest, native_command
+from validate_cuda import require_validation
 
 
 MEMORY_PLANNING_GIB = {
@@ -37,6 +38,10 @@ def arguments():
     p.add_argument("--profile-steps", type=int, default=20)
     p.add_argument("--max-cfl", type=float, default=3.)
     p.add_argument("--port", type=int, default=29517)
+    p.add_argument("--validation-receipt", type=Path,
+                   default=Path("lane-b-cuda-validation/receipt.json"))
+    p.add_argument("--vertical-samples", type=int, default=30)
+    p.add_argument("--vertical-builds", type=int, default=3)
     p.add_argument("--execute", action="store_true")
     return p.parse_args()
 
@@ -57,6 +62,29 @@ def command(a, method, value, checkpoint, name, profile=False):
     return launch
 
 
+def vertical_command(a):
+    return native_command(a.driver, a.port) + [
+        "--deck", str(a.deck), "--checkpoint", str(a.developed), "--execution", "eager",
+        "--output", str(a.output / "vertical"), "--vertical-probe", "true",
+        "--vertical-samples", str(a.vertical_samples), "--vertical-builds", str(a.vertical_builds),
+    ]
+
+
+def vertical_measurements(case_dir, command_line, models):
+    rows = [json.loads((case_dir / f"rank-{rank}.json").read_text()) for rank in range(6)]
+    if any(r["rank"] != i or r["execution"] != "eager" or r["exchange_seconds"] != 0
+           or r["time"] != rows[0]["time"] for i, r in enumerate(rows)):
+        raise RuntimeError("unmatched vertical probe ranks, state or exchange")
+    for i, r in enumerate(rows):
+        r["gpu_model"] = models[i]
+    action = max(rows, key=lambda r: r["vertical_action_seconds"])
+    setup = max(rows, key=lambda r: r["vertical_setup_seconds"])
+    return {"action_seconds": action["vertical_action_seconds"],
+            "setup_seconds": setup["vertical_setup_seconds"],
+            "action_rank": action["rank"], "setup_rank": setup["rank"],
+            "exchange_seconds": 0., "command": command_line, "rank_timings": rows}
+
+
 def measured_budget(control, implicit):
     dt_control = control["simulated_seconds"] / control["accepted_steps"]
     dt_implicit = implicit["simulated_seconds"] / implicit["accepted_steps"]
@@ -66,7 +94,8 @@ def measured_budget(control, implicit):
     exchange = implicit["exchange_seconds"]
     other = implicit["other_seconds_per_step"]
     budget = ratio * control["step_seconds"] / 2
-    k_star = ((budget - 4 * rhs - other) / action - 6) / 3
+    rhs_per_step = implicit.get("rhs_per_step", 4)
+    k_star = ((budget - rhs_per_step * rhs - other) / action - 6) / 3
     count = implicit["actions_per_step"]
     return {
         "accepted_dt_ratio": ratio,
@@ -75,8 +104,38 @@ def measured_budget(control, implicit):
         "exposed_exchange_share_of_rhs": exchange / rhs,
         "k_break_even_r7": k_star,
         "k_per_stage": implicit["k_per_stage"],
-        "projected_speedup": ratio * control["step_seconds"] / (4 * rhs + count * action + other),
+        "projected_speedup": ratio * control["step_seconds"] / (rhs_per_step * rhs + count * action + other),
         "observed_speedup": ratio * control["step_seconds"] / implicit["step_seconds"],
+    }
+
+
+def vertical_inclusive_budget(control, implicit, vertical):
+    horizontal = measured_budget(control, implicit)
+    rhs = implicit["rhs_seconds"]
+    horizontal_action = implicit["action_seconds"]
+    action = horizontal_action + vertical["action_seconds"]
+    attempts = implicit["timed_attempts"] / implicit["accepted_steps"]
+    setup = attempts * vertical["setup_seconds"]
+    rhs_cost = implicit["rhs_per_step"] * rhs
+    other = implicit["other_seconds_per_step"]
+    ratio = horizontal["accepted_dt_ratio"]
+    allowed = ratio * control["step_seconds"] / 2
+    projected_cost = rhs_cost + implicit["actions_per_step"] * action + other + setup
+    return {
+        "accepted_dt_ratio": ratio,
+        "horizontal_only_speedup_upper_bound": horizontal["observed_speedup"],
+        "vertical_inclusive_projected_speedup": ratio * control["step_seconds"] / projected_cost,
+        "vertical_inclusive_projected_step_seconds": projected_cost,
+        "combined_action_share_of_one_rhs": action / rhs,
+        "horizontal_action_share_of_one_rhs": horizontal_action / rhs,
+        "vertical_action_share_of_one_rhs": vertical["action_seconds"] / rhs,
+        "horizontal_exchange_share_of_combined_action": implicit["exchange_seconds"] / action,
+        "horizontal_exchange_share_of_one_rhs": implicit["exchange_seconds"] / rhs,
+        "vertical_setup_seconds_per_accepted_step": setup,
+        "vertical_action_seconds": vertical["action_seconds"],
+        "vertical_exchange_seconds": 0.,
+        "k_break_even_r7_vertical_inclusive": ((allowed - rhs_cost - other - setup) / action - 6) / 3,
+        "k_per_stage_horizontal_only_provisional": implicit["k_per_stage"],
     }
 
 
@@ -114,6 +173,7 @@ def summarize(case_dir, models, command_line):
         n = slow["accepted_steps"]
         data.update(
             rhs_seconds=rhs["seconds"] / rhs["count"],
+            rhs_per_step=rhs["count"] / n,
             action_seconds=actions["seconds"] / actions["count"],
             actions_per_step=actions["count"] / n,
             other_seconds_per_step=(slow["step_seconds"] - (rhs["seconds"] + actions["seconds"])/n),
@@ -138,11 +198,18 @@ def main():
             ("ark3", 4., a.developed, "profile-c4", True)]
     metadata = {"machine": a.machine, "allocation": a.allocation, "nodes": 1,
                 "fp64_gpus": 6, "ranks": 6, "node_hours_estimate": [2, 4],
-                "execution": "eager", "precision": "float64", "network": "CUDA UCX"}
+                "execution": "eager", "precision": "float64", "network": "CUDA UCX",
+                "route": "separate frozen radial column",
+                "estimated_validation_and_probe_minutes_within_window": [10, 20],
+                "control_vic": "native rk3s4 stage weights",
+                "implicit_rhs_vic": "common gamma*dt",
+                "checkpoint_spinup": "estimated separately"}
     print(json.dumps(metadata), flush=True)
     if not a.execute:
         for case in jobs:
             print(shlex.join(command(a, *case)))
+        print(shlex.join(vertical_command(a)))
+        print("Require CUDA validation before checkpoints and timing.")
         print("Adaptive CFL bracket: both checkpoints at each CFL, increment 0.10, refine 0.05.")
         return
     if "OWNER_TO_FILL" in {a.machine, a.allocation}:
@@ -150,13 +217,10 @@ def main():
     for path in (a.driver, a.deck):
         if not path.is_file():
             raise SystemExit(f"missing driver or input: {path}")
+    receipt = require_validation(a.validation_receipt, a.machine, a.allocation, a.driver, a.deck)
     sha = {str(p): manifest(p, a.deck) for p in (a.standard, a.developed)}
-    import torch
-    if torch.cuda.device_count() != 6:
-        raise SystemExit("expose six matching CUDA devices inside the allocation")
-    models = [torch.cuda.get_device_name(index) for index in range(6)]
-    if len(set(models)) != 1:
-        raise SystemExit(f"expected one GPU model, got {models}")
+    models = [d["name"] for d in receipt["identity"]["devices"]]
+    metadata["action_validation"] = receipt
     metadata["gpu_models"] = models
     metadata["checkpoint_manifests"] = sha
     metadata["memory_planning_GiB_per_GPU"] = MEMORY_PLANNING_GIB
@@ -217,6 +281,10 @@ def main():
     run("rk3s4", winner, a.developed, "control-profile", True)
     profiles = {c: run("ark3", c, a.developed, f"implicit-c{c:g}-profile", True)
                 for c in implicit}
+    radial_cmd = vertical_command(a)
+    print(shlex.join(radial_cmd), flush=True)
+    subprocess.run(radial_cmd, check=True, env={**os.environ, "BACKEND": "ucx"})
+    vertical = vertical_measurements(a.output / "vertical", shlex.join(radial_cmd), models)
     budgets = {}
     for c, data in implicit.items():
         profile = profiles[c]
@@ -224,14 +292,18 @@ def main():
                 or "exchange_seconds" not in profile):
             continue
         # Exposed exchange comes from the synchronized instrumented companion.
-        budgets[c] = measured_budget(control, {**data, "exchange_seconds": profile["exchange_seconds"]})
+        budgets[c] = vertical_inclusive_budget(
+            control, {**data, "exchange_seconds": profile["exchange_seconds"]}, vertical)
         budgets[c].update(
             exchange_profile_rank=profile["slowest_rank"],
             exposed_exchange_share_of_profile_action=profile["exchange_seconds"] / profile["action_seconds"],
         )
     result = {"highest_stable_cfl": winner, "control": control, "implicit": implicit,
-              "profiles": profiles, "budgets": budgets}
-    result["clears_2x_at_c4"] = 4. in budgets and budgets[4.]["projected_speedup"] > 2
+              "profiles": profiles, "vertical": vertical, "budgets": budgets,
+              "iteration_counts": "provisional at C=2 and C=4",
+              "production_combined_speed": "unmeasured"}
+    result["projected_vertical_inclusive_exceeds_2x_at_c4"] = (
+        4. in budgets and budgets[4.]["vertical_inclusive_projected_speedup"] > 2)
     (a.output / "comparison.json").write_text(json.dumps(result, indent=2) + "\n")
 
 
