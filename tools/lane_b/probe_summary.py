@@ -11,6 +11,18 @@ n = int(sys.argv[4]) if len(sys.argv) > 4 else 11
 rows = [json.load(open(f)) for f in sorted(glob.glob(os.path.join(d, "rank-*.json")))]
 if not rows:
     sys.exit("no rank-*.json in " + d)
+if rows[0].get("probe") == "bare_exchange":  # --bare-exchange: the halo exchange alone, eager and captured
+    print(f"{len(rows)} ranks; bare exchange; nghost {rows[0].get('nghost')}; local blocks {rows[0].get('local_blocks')}; samples {rows[0].get('samples')}")
+    print("rank        eager     captured  capture status")
+    for r in rows:
+        cap = r["bare_exchange_captured_seconds"]
+        cap = f"{cap*1e3:9.3f}ms" if cap >= 0 else "       n/a"
+        print(f"{r['rank']:4d}  {r['bare_exchange_eager_seconds']*1e3:9.3f}ms  {cap}  {r['capture_status']}")
+    worst_e = max(r["bare_exchange_eager_seconds"] for r in rows)
+    caps = [r["bare_exchange_captured_seconds"] for r in rows if r["bare_exchange_captured_seconds"] >= 0]
+    worst_c = f"{max(caps)*1e3:.3f} ms over {len(caps)} ranks" if caps else "n/a"
+    print(f"slowest rank: eager {worst_e*1e3:.3f} ms, captured {worst_c}; reopen threshold (Xi) 0.5 ms per rank")
+    sys.exit()
 keys = ("control_stage_seconds", "substep_build_seconds", "substep_seconds", "substep_exchange_seconds", "halfstep_seconds")
 print(f"{len(rows)} ranks; exchanges per substep: {rows[0].get('exchanges_per_substep', 1)}; local blocks: {rows[0].get('local_blocks')}")
 print("rank  " + "  ".join(f"{k[:-8]:>22s}" for k in keys))

@@ -4,6 +4,14 @@
 #include <iomanip>
 #include <iostream>
 
+#include <configure.h>
+#ifdef USE_CUDA
+#include <ATen/cuda/CUDAEvent.h>
+#include <ATen/cuda/CUDAGraph.h>
+#include <c10/cuda/CUDAGuard.h>
+#include <c10/cuda/CUDAStream.h>
+#endif
+
 #include <snap/snap.h>
 #include <snap/layout/layout.hpp>
 
@@ -205,6 +213,157 @@ void substep_probe(Mesh mesh, MeshVariables& vars, int substeps, int samples,
             << " s) build=" << bld << " s halfstep(build+" << substeps << " substeps)=" << half
             << " s | s=" << sub / stage << " s_kernels=" << (sub - ex) / stage
             << " build/stage=" << bld / stage << " halfstep/stage=" << half / stage << std::endl;
+}
+
+
+void bare_exchange_probe(Mesh mesh, MeshVariables& vars, int samples, bool capture,
+                         const torch::Device& device, const std::filesystem::path& output,
+                         int rank, Timing& timing) {
+  const size_t n = vars.size();
+  timing.active = true;
+  Tensors d(n);
+  const int nghost = mesh->blocks[0]->pcoord->options->nghost();
+  // a perturbation in the exchanged rows (drho, dm2, dm3, dE), interior and ghosts
+  auto seed = [&] {
+    for (size_t b = 0; b < n; ++b) {
+      auto w = vars[b].at("hydro_w");
+      if (!d[b].defined()) d[b] = torch::zeros_like(vars[b].at("hydro_u"));
+      d[b].zero_();
+      auto x = torch::arange(w[IPR].numel(), w.options()).view_as(w[IPR]);
+      d[b][IDN].copy_(w[IDN] * (x * .731).sin() * 1e-6);
+      d[b][IVY].copy_(w[IDN] * (x * .219).cos() * 1e-3);
+      d[b][IVZ].copy_(w[IDN] * (x * .331).cos() * 1e-3);
+      d[b][IPR].copy_(w[IPR] * (x * .731).sin() * 2.5e-6);
+    }
+  };
+  auto interior = [&](size_t b, int row) {
+    auto c = mesh->blocks[b]->pcoord;
+    return d[b][row].slice(-3, c->kl(), c->ku() + 1).slice(-2, c->jl(), c->ju() + 1)
+        .slice(-1, c->il(), c->iu() + 1);
+  };
+  auto report = [&](const std::string& phase) {  // every rank: the run is per rank
+    std::cout << "bare exchange rank=" << rank << ' ' << phase << " max|d| interior:";
+    for (int row : {IDN, IVY, IVZ, IPR}) {
+      double m = 0.;
+      for (size_t b = 0; b < n; ++b) m = std::max(m, interior(b, row).abs().max().item<double>());
+      std::cout << ' ' << row << ':' << m;
+    }
+    std::cout << std::endl;
+  };
+  auto exchange = [&] { exchange_perturbation(mesh, d); };
+
+  seed();
+  report("seed");
+  for (int i = 0; i < 3; ++i) exchange();
+  report("after 3 warm exchanges");
+  for (int i = 0; i < samples; ++i) timing.measure("bare_exchange_eager", device, exchange);
+  report("after timed eager exchanges");
+  for (size_t b = 0; b < n; ++b)
+    TORCH_CHECK(d[b].isfinite().all().item<bool>(), "nonfinite bare exchange result");
+  // the eager result of one exchange from the seed, the reference for a replay
+  seed();
+  exchange();
+  Tensors reference(n);
+  for (size_t b = 0; b < n; ++b) reference[b] = d[b].clone();
+  // how much one exchange changes the seeded field (ghosts): the replay check
+  // below is only meaningful when this is not zero
+  double exchange_effect = 0.;
+  seed();
+  for (size_t b = 0; b < n; ++b)
+    exchange_effect = std::max(exchange_effect, (reference[b] - d[b]).abs().max().item<double>());
+  TORCH_CHECK(exchange_effect > 0., "the exchange left the seeded field unchanged");
+
+  std::string capture_status = capture ? "not attempted" : "off";
+  double captured = -1., replay_max_diff = -1.;
+  if (capture) {
+#ifdef USE_CUDA
+    if (!device.is_cuda()) {
+      capture_status = "failed: device is not cuda";
+    } else {
+      try {
+        seed();
+        device_wait(device);
+        c10::cuda::CUDAGuard device_guard(device);
+        auto side = c10::cuda::getStreamFromPool(false, device.index());
+        at::cuda::CUDAEvent ready;
+        ready.record(c10::cuda::getCurrentCUDAStream(device.index()));
+        ready.block(side);
+        auto graph = std::make_unique<at::cuda::CUDAGraph>();
+        {
+          c10::cuda::CUDAStreamGuard stream_guard(side);
+          graph->capture_begin();
+          try {
+            exchange();
+          } catch (...) {
+            try { graph->capture_end(); } catch (...) {}
+            throw;
+          }
+          graph->capture_end();
+        }
+        device_wait(device);
+        // replay from the seed and compare with the eager exchange from the
+        // same seed: a capture that missed work (another thread or stream)
+        // does not reproduce it and is reported as failed
+        seed();
+        device_wait(device);
+        graph->replay();
+        device_wait(device);
+        double diff = 0., scale = 0.;
+        for (size_t b = 0; b < n; ++b) {
+          diff = std::max(diff, (d[b] - reference[b]).abs().max().item<double>());
+          scale = std::max(scale, reference[b].abs().max().item<double>());
+        }
+        replay_max_diff = diff;
+        if (!(diff <= 1e-12 * scale)) {
+          capture_status = "failed: replay differs from the eager exchange (max|diff| " +
+                           std::to_string(diff) + ", max|eager| " + std::to_string(scale) +
+                           "); the capture did not cover the exchange";
+        } else {
+          for (int i = 0; i < 3; ++i) graph->replay();
+          device_wait(device);
+          for (int i = 0; i < samples; ++i)
+            timing.measure("bare_exchange_captured", device, [&] { graph->replay(); });
+          const auto& s = timing.samples.at("bare_exchange_captured");
+          captured = s.seconds / s.count;
+          capture_status = "ok";
+        }
+      } catch (const c10::Error& e) {
+        capture_status = std::string("failed: ") + e.what_without_backtrace();
+      } catch (const std::exception& e) {
+        capture_status = std::string("failed: ") + e.what();
+      }
+    }
+#else
+    capture_status = "failed: built without CUDA";
+#endif
+  }
+  const auto& e = timing.samples.at("bare_exchange_eager");
+  const double eager = e.seconds / e.count;
+  auto quote = [](std::string s) {
+    std::string o;
+    for (char ch : s) {
+      if (ch == '"' || ch == '\\') o += '\\';
+      if (ch == '\n') { o += ' '; continue; }
+      o += ch;
+    }
+    return o;
+  };
+  std::filesystem::create_directories(output);
+  std::ofstream f(output / ("rank-" + std::to_string(rank) + ".json"));
+  f << std::setprecision(17) << "{\"rank\":" << rank << ",\"device\":\"" << device.str()
+    << "\",\"probe\":\"bare_exchange\",\"local_blocks\":" << n << ",\"nghost\":" << nghost
+    << ",\"samples\":" << samples << ",\"exchanges_per_substep\":1"
+    << ",\"bare_exchange_eager_seconds\":" << eager
+    << ",\"bare_exchange_captured_seconds\":" << captured
+    << ",\"capture_status\":\"" << quote(capture_status) << "\""
+    << ",\"replay_max_diff\":" << replay_max_diff
+    << ",\"exchange_effect_max\":" << exchange_effect << "}\n";
+  f.close();
+  std::cout << std::setprecision(6) << "bare exchange rank=" << rank << " blocks=" << n
+            << " nghost=" << nghost << " samples=" << samples << " eager=" << eager
+            << " s captured=" << (captured < 0 ? std::string("n/a") : std::to_string(captured) + " s")
+            << " capture: " << capture_status << " (replay max|diff| " << replay_max_diff
+            << ", exchange changes the seed by max " << exchange_effect << ")" << std::endl;
 }
 
 }  // namespace snap::lane_b

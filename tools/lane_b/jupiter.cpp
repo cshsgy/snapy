@@ -456,6 +456,13 @@ int main(int argc, char** argv) {
     vertical_probe(mesh, vars, args, case_dir, lay->process_rank(), t);
     return 0;
   }
+  if (args.get("--bare-exchange") == "true") {  // round 2 follow-up: the halo exchange alone
+    Timing probe_timing;
+    bare_exchange_probe(mesh, vars, args.number("--probe-samples", "30"),
+                        args.get("--exchange-capture") == "true", device, case_dir,
+                        lay->process_rank(), probe_timing);
+    return 0;
+  }
   if (args.get("--substep-probe") == "true") {  // round 2 step 2: s on the live state
     Timing probe_timing;
     substep_probe(mesh, vars, args.number("--substeps", "4"), args.number("--probe-samples", "30"),
