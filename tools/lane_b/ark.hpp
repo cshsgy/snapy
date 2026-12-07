@@ -14,7 +14,7 @@ using Admissible = std::function<bool(const torch::Tensor&)>;
 
 struct ArkOptions {
   double rtol = 1e-8;
-  int restart = 24;
+  int restart = 30;
   int max_iterations = 120;
 };
 

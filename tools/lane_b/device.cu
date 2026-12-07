@@ -4,6 +4,7 @@
 #include <c10/cuda/CUDAGuard.h>
 #include <c10/cuda/CUDACachingAllocator.h>
 #include <c10/cuda/CUDAException.h>
+#include <cuda_profiler_api.h>
 
 namespace snap::lane_b {
 namespace {
@@ -107,14 +108,29 @@ void cuda_lines(const torch::Tensor& plus, const torch::Tensor& minus,
 }
 
 void device_wait(const torch::Device& device) {
-  if (device.is_cuda()) at::cuda::getCurrentCUDAStream(device.index()).synchronize();
+  if (!device.is_cuda()) return;
+  c10::cuda::CUDAGuard guard(device);
+  C10_CUDA_CHECK(cudaDeviceSynchronize());
 }
 
-DeviceMemory device_memory(const torch::Device& device) {
+void device_profile(const torch::Device& device, bool start) {
+  if (!device.is_cuda()) return;
+  c10::cuda::CUDAGuard guard(device);
+  if (start) {
+    C10_CUDA_CHECK(cudaProfilerStart());
+  } else {
+    C10_CUDA_CHECK(cudaProfilerStop());
+  }
+}
+
+DeviceMemory device_memory(const torch::Device& device, bool runtime) {
   if (!device.is_cuda()) return {};
+  c10::cuda::CUDAGuard guard(device);
+  size_t free = 0, total = 0;
+  if (runtime) C10_CUDA_CHECK(cudaMemGetInfo(&free, &total));
   auto stats = c10::cuda::CUDACachingAllocator::getDeviceStats(device.index());
   return {stats.allocated_bytes[0].current, stats.allocated_bytes[0].peak,
-          stats.reserved_bytes[0].current, stats.reserved_bytes[0].peak};
+          stats.reserved_bytes[0].current, stats.reserved_bytes[0].peak, free, total};
 }
 
 }  // namespace snap::lane_b

@@ -14,6 +14,7 @@ struct FaceGrid {
 
 struct DeviceMemory {
   int64_t allocated = 0, peak_allocated = 0, reserved = 0, peak_reserved = 0;
+  size_t runtime_free = 0, runtime_total = 0;
 };
 #ifdef USE_CUDA
 void cuda_donors(const torch::Tensor& input, const torch::Tensor& factors,
@@ -24,9 +25,11 @@ void cuda_lines(const torch::Tensor& plus, const torch::Tensor& minus,
                 const torch::Tensor& inverse, const torch::Tensor& carry,
                 torch::Tensor& solved_plus, torch::Tensor& solved_minus);
 void device_wait(const torch::Device& device);
-DeviceMemory device_memory(const torch::Device& device);
+void device_profile(const torch::Device& device, bool start);
+DeviceMemory device_memory(const torch::Device& device, bool runtime = false);
 #else
 inline void device_wait(const torch::Device&) {}
-inline DeviceMemory device_memory(const torch::Device&) { return {}; }
+inline void device_profile(const torch::Device&, bool) {}
+inline DeviceMemory device_memory(const torch::Device&, bool = false) { return {}; }
 #endif
 }  // namespace snap::lane_b

@@ -36,6 +36,7 @@ def arguments():
     p.add_argument("--output", type=Path, default=Path("lane-b-timing"))
     p.add_argument("--seconds", type=float, default=86400.)
     p.add_argument("--profile-steps", type=int, default=20)
+    p.add_argument("--profile-warmup", type=int, default=3)
     p.add_argument("--max-cfl", type=float, default=3.)
     p.add_argument("--port", type=int, default=29517)
     p.add_argument("--validation-receipt", type=Path,
@@ -56,8 +57,10 @@ def command(a, method, value, checkpoint, name, profile=False):
     if method == "ark3":
         launch += ["--true-rtol", "1e-8"]
     if profile:
-        launch += ["--profile", "true", "--steps", str(a.profile_steps), "--warmup-steps", "0"]
+        launch += ["--profile", "true", "--steps", str(a.profile_warmup + a.profile_steps),
+                   "--warmup-steps", str(a.profile_warmup)]
         return ["nsys", "profile", "--trace=cuda,nvtx,osrt", "--sample=none",
+                "--capture-range=cudaProfilerApi", "--capture-range-end=stop",
                 "-o", str(a.output / f"{name}-nsys"), *launch]
     return launch
 
@@ -85,52 +88,37 @@ def vertical_measurements(case_dir, command_line, models):
             "exchange_seconds": 0., "command": command_line, "rank_timings": rows}
 
 
-def measured_budget(control, implicit):
-    dt_control = control["simulated_seconds"] / control["accepted_steps"]
-    dt_implicit = implicit["simulated_seconds"] / implicit["accepted_steps"]
-    ratio = dt_implicit / dt_control
-    rhs = implicit["rhs_seconds"]
-    action = implicit["action_seconds"]
-    exchange = implicit["exchange_seconds"]
-    other = implicit["other_seconds_per_step"]
-    budget = ratio * control["step_seconds"] / 2
-    rhs_per_step = implicit.get("rhs_per_step", 4)
-    k_star = ((budget - rhs_per_step * rhs - other) / action - 6) / 3
-    count = implicit["actions_per_step"]
+def profile_shares(profile):
+    rhs = profile["rhs_seconds"]
+    action = profile["action_seconds"]
+    exchange = profile["exchange_seconds"]
     return {
-        "accepted_dt_ratio": ratio,
-        "action_share_of_rhs": action / rhs,
-        "exposed_exchange_share_of_action": exchange / action,
+        "rank": profile["slowest_rank"],
+        "horizontal_action_share_of_rhs": action / rhs,
+        "exposed_exchange_share_of_horizontal_action": exchange / action,
         "exposed_exchange_share_of_rhs": exchange / rhs,
-        "k_break_even_r7": k_star,
-        "k_per_stage": implicit["k_per_stage"],
-        "projected_speedup": ratio * control["step_seconds"] / (rhs_per_step * rhs + count * action + other),
-        "observed_speedup": ratio * control["step_seconds"] / implicit["step_seconds"],
     }
 
 
 def vertical_inclusive_budget(control, implicit, vertical):
-    horizontal = measured_budget(control, implicit)
-    rhs = implicit["rhs_seconds"]
     horizontal_action = implicit["action_seconds"]
     action = horizontal_action + vertical["action_seconds"]
     attempts = implicit["timed_attempts"] / implicit["accepted_steps"]
     setup = attempts * vertical["setup_seconds"]
-    rhs_cost = implicit["rhs_per_step"] * rhs
+    rhs_cost = implicit["rhs_per_step"] * implicit["rhs_seconds"]
     other = implicit["other_seconds_per_step"]
-    ratio = horizontal["accepted_dt_ratio"]
+    dt_control = control["simulated_seconds"] / control["accepted_steps"]
+    dt_implicit = implicit["simulated_seconds"] / implicit["accepted_steps"]
+    ratio = dt_implicit / dt_control
     allowed = ratio * control["step_seconds"] / 2
-    projected_cost = rhs_cost + implicit["actions_per_step"] * action + other + setup
+    projected_cost = (implicit["step_seconds"]
+                      + implicit["actions_per_step"] * vertical["action_seconds"] + setup)
     return {
         "accepted_dt_ratio": ratio,
-        "horizontal_only_speedup_upper_bound": horizontal["observed_speedup"],
+        "horizontal_only_speedup_upper_bound": ratio * control["step_seconds"] / implicit["step_seconds"],
         "vertical_inclusive_projected_speedup": ratio * control["step_seconds"] / projected_cost,
         "vertical_inclusive_projected_step_seconds": projected_cost,
-        "combined_action_share_of_one_rhs": action / rhs,
-        "horizontal_action_share_of_one_rhs": horizontal_action / rhs,
-        "vertical_action_share_of_one_rhs": vertical["action_seconds"] / rhs,
-        "horizontal_exchange_share_of_combined_action": implicit["exchange_seconds"] / action,
-        "horizontal_exchange_share_of_one_rhs": implicit["exchange_seconds"] / rhs,
+        "horizontal_action_seconds_used_in_budget": horizontal_action,
         "vertical_setup_seconds_per_accepted_step": setup,
         "vertical_action_seconds": vertical["action_seconds"],
         "vertical_exchange_seconds": 0.,
@@ -169,6 +157,9 @@ def summarize(case_dir, models, command_line):
     data = {**slow, "rank_timings": rows, "command": command_line,
             "slowest_rank": slow["rank"], "execution": "eager",
             "stable": all(r["stable"] for r in rows)}
+    native_stages = phases.get("control_native_stage")
+    if native_stages:
+        data["control_native_stage_seconds"] = native_stages["seconds"] / native_stages["count"]
     if actions and rhs and slow["accepted_steps"]:
         n = slow["accepted_steps"]
         data.update(
@@ -189,18 +180,21 @@ def summarize(case_dir, models, command_line):
 
 def main():
     a = arguments()
-    if a.max_cfl < 1.5 or a.seconds <= 0 or a.profile_steps <= 0:
+    if a.max_cfl < 1.5 or a.seconds <= 0 or a.profile_steps <= 0 or a.profile_warmup <= 0:
         raise SystemExit("require positive run lengths and an upper CFL bracket above 1.4")
     jobs = [("rk3s4", 0.45, a.standard, "anchor", False),
             ("rk3s4", 1.4, a.standard, "first-cfl", False),
             ("ark3", 2., a.developed, "implicit-c2", False),
             ("ark3", 4., a.developed, "implicit-c4", False),
+            ("rk3s4", 1.4, a.developed, "control-profile-at-example-cfl", True),
+            ("ark3", 2., a.developed, "profile-c2", True),
             ("ark3", 4., a.developed, "profile-c4", True)]
     metadata = {"machine": a.machine, "allocation": a.allocation, "nodes": 1,
                 "fp64_gpus": 6, "ranks": 6, "node_hours_estimate": [2, 4],
                 "execution": "eager", "precision": "float64", "network": "CUDA UCX",
                 "route": "separate frozen radial column",
                 "estimated_validation_and_probe_minutes_within_window": [10, 20],
+                "profile_warmup_steps": a.profile_warmup, "profile_timed_steps": a.profile_steps,
                 "control_vic": "native rk3s4 stage weights",
                 "implicit_rhs_vic": "common gamma*dt",
                 "checkpoint_spinup": "estimated separately"}
@@ -209,7 +203,7 @@ def main():
         for case in jobs:
             print(shlex.join(command(a, *case)))
         print(shlex.join(vertical_command(a)))
-        print("Require CUDA validation before checkpoints and timing.")
+        print("Job step 0 requires CUDA/CPU parity at 1e-13 before checkpoints and timing.")
         print("Adaptive CFL bracket: both checkpoints at each CFL, increment 0.10, refine 0.05.")
         return
     if "OWNER_TO_FILL" in {a.machine, a.allocation}:
@@ -239,7 +233,10 @@ def main():
             print(shlex.join(stats), flush=True)
             with (a.output / f"{name}-kernels.csv").open("w") as stream:
                 subprocess.run(stats, stdout=stream, check=True)
-        return summarize(a.output / name, models, shlex.join(cmd))
+        data = summarize(a.output / name, models, shlex.join(cmd))
+        if profile and data["stable"] and data["accepted_steps"] != a.profile_steps:
+            raise RuntimeError("short profiling window; inspect the run before using its shares")
+        return data
 
     def trial(cfl):
         if cfl not in cache:
@@ -278,7 +275,7 @@ def main():
             or control["redo"] or control["interior_floor_clips"]):
         raise RuntimeError("control qualification failed; step down and inspect the logs")
     implicit = {c: run("ark3", c, a.developed, f"implicit-c{c:g}") for c in [2., 4.]}
-    run("rk3s4", winner, a.developed, "control-profile", True)
+    control_profile = run("rk3s4", winner, a.developed, "control-profile", True)
     profiles = {c: run("ark3", c, a.developed, f"implicit-c{c:g}-profile", True)
                 for c in implicit}
     radial_cmd = vertical_command(a)
@@ -289,16 +286,13 @@ def main():
     for c, data in implicit.items():
         profile = profiles[c]
         if (not data["stable"] or data["interior_floor_clips"] or not profile["stable"]
+                or profile["interior_floor_clips"] or not data["accepted_steps"]
                 or "exchange_seconds" not in profile):
             continue
-        # Exposed exchange comes from the synchronized instrumented companion.
-        budgets[c] = vertical_inclusive_budget(
-            control, {**data, "exchange_seconds": profile["exchange_seconds"]}, vertical)
-        budgets[c].update(
-            exchange_profile_rank=profile["slowest_rank"],
-            exposed_exchange_share_of_profile_action=profile["exchange_seconds"] / profile["action_seconds"],
-        )
+        budgets[c] = vertical_inclusive_budget(control, data, vertical)
+        budgets[c]["profile_shares"] = profile_shares(profile)
     result = {"highest_stable_cfl": winner, "control": control, "implicit": implicit,
+              "control_profile": control_profile,
               "profiles": profiles, "vertical": vertical, "budgets": budgets,
               "iteration_counts": "provisional at C=2 and C=4",
               "production_combined_speed": "unmeasured"}

@@ -73,21 +73,33 @@ def test_zero_velocity_weno_full_fd_is_direction_dependent(native):
     np.testing.assert_allclose(gaps[0], gaps[1], rtol=0, atol=1e-12)
 
 
-def test_step3_budget_uses_accepted_timesteps_and_exposed_exchange():
-    from step3 import measured_budget
+def test_step3_shares_use_one_profile_rank_and_window():
+    from step3 import profile_shares
 
-    control = dict(simulated_seconds=100., accepted_steps=100, step_seconds=4.)
-    implicit = dict(simulated_seconds=200., accepted_steps=50, step_seconds=7.,
-                    action_seconds=.1, exchange_seconds=.03, rhs_seconds=1.,
-                    other_seconds_per_step=.2, actions_per_step=15.,
-                    k_per_stage=[3., 3., 3.])
-    result = measured_budget(control, implicit)
-    assert result["accepted_dt_ratio"] == 4.
-    assert result["action_share_of_rhs"] == .1
-    assert result["exposed_exchange_share_of_rhs"] == .03
-    assert result["exposed_exchange_share_of_action"] == pytest.approx(.3)
-    assert result["k_break_even_r7"] == pytest.approx(10 + 2 / 3)
-    assert result["projected_speedup"] == pytest.approx(16 / 5.7)
+    result = profile_shares(dict(slowest_rank=3, action_seconds=.3,
+                                 exchange_seconds=.09, rhs_seconds=2.))
+    assert result == {
+        "rank": 3,
+        "horizontal_action_share_of_rhs": pytest.approx(.15),
+        "exposed_exchange_share_of_horizontal_action": pytest.approx(.3),
+        "exposed_exchange_share_of_rhs": pytest.approx(.045),
+    }
+
+
+def test_step0_requires_six_ranks_at_strict_parity():
+    from validate_cuda import check_ranks
+
+    rows = [dict(job_step=0, rank=i, device=f"cuda:{i}", passed=True,
+                 horizontal_relative_tolerance=1e-13, horizontal_relative_max=1e-13)
+            for i in range(6)]
+    check_ranks(rows)
+    rows[5]["horizontal_relative_max"] = 1.01e-13
+    with pytest.raises(ValueError, match="within 1e-13"):
+        check_ranks(rows)
+    rows[5]["horizontal_relative_max"] = 0.
+    del rows[5]["job_step"]
+    with pytest.raises(ValueError, match="within 1e-13"):
+        check_ranks(rows)
 
 
 def test_vertical_cost_can_reverse_the_horizontal_only_gate():
@@ -96,10 +108,11 @@ def test_vertical_cost_can_reverse_the_horizontal_only_gate():
     control = dict(simulated_seconds=100., accepted_steps=100, step_seconds=4.)
     implicit = dict(simulated_seconds=200., accepted_steps=50, step_seconds=5.95,
                     rhs_per_step=4.25, rhs_seconds=1., timed_attempts=60,
-                    action_seconds=.10, actions_per_step=15., exchange_seconds=.03,
+                    action_seconds=.10, actions_per_step=15.,
                     other_seconds_per_step=.20, k_per_stage=[0., 3., 3., 3.])
     result = vertical_inclusive_budget(
         control, implicit, {"action_seconds": .12, "setup_seconds": .4})
+    assert result["accepted_dt_ratio"] == 4.
     assert result["horizontal_only_speedup_upper_bound"] == pytest.approx(16 / 5.95)
     assert result["vertical_setup_seconds_per_accepted_step"] == pytest.approx(.48)
     assert result["vertical_inclusive_projected_step_seconds"] == pytest.approx(8.23)
@@ -107,5 +120,4 @@ def test_vertical_cost_can_reverse_the_horizontal_only_gate():
     assert result["vertical_inclusive_projected_speedup"] < 2
     assert result["k_break_even_r7_vertical_inclusive"] == pytest.approx(
         ((8 - 4.25 - .20 - .48) / .22 - 6) / 3)
-    assert result["horizontal_exchange_share_of_combined_action"] == pytest.approx(.03 / .22)
     assert result["k_per_stage_horizontal_only_provisional"] == implicit["k_per_stage"]

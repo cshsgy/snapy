@@ -2,12 +2,16 @@
 """Run the CUDA and CPU action comparison before checkpoint or timing work."""
 import argparse
 import json
+import math
 import os
 from pathlib import Path
 import shlex
 import subprocess
 
 from checkpoints import native_command, sha256
+
+
+HORIZONTAL_RTOL = 1e-13
 
 
 def gpu_inventory():
@@ -32,13 +36,19 @@ def require_validation(receipt, machine, allocation, driver, deck):
     payload = json.loads(receipt.read_text())
     if payload["identity"] != validation_identity(machine, allocation, driver, deck):
         raise ValueError("rerun CUDA validation for this build, deck and allocation")
-    rows = payload["ranks"]
+    check_ranks(payload["ranks"])
+    return payload
+
+
+def check_ranks(rows):
     if len(rows) != 6 or any(
-        r["rank"] != i or r["device"] != f"cuda:{i}" or not r["passed"]
+        r.get("job_step") != 0 or r["rank"] != i or r["device"] != f"cuda:{i}"
+        or r["passed"] is not True or r.get("horizontal_relative_tolerance") != HORIZONTAL_RTOL
+        or not math.isfinite(r["horizontal_relative_max"])
+        or not 0 <= r["horizontal_relative_max"] <= HORIZONTAL_RTOL
         for i, r in enumerate(rows)
     ):
-        raise ValueError("invalid or unsuccessful CUDA action validation receipt")
-    return payload
+        raise ValueError("step 0 requires all six CUDA actions to match CPU within 1e-13")
 
 
 def write_reduced_deck(deck, path):
@@ -66,7 +76,8 @@ def main():
         "--deck", str(deck), "--output", str(args.output), "--execution", "eager",
         "--validate-action", "true",
     ]
-    print(shlex.join(cmd), flush=True)
+    print(f"Job step 0 (FP64 CUDA vs CPU, relative tolerance {HORIZONTAL_RTOL:g}):",
+          shlex.join(cmd), flush=True)
     if not args.execute:
         return
     if "OWNER_TO_FILL" in {args.machine, args.allocation}:
@@ -76,9 +87,7 @@ def main():
     write_reduced_deck(args.deck, deck)
     subprocess.run(cmd, check=True, env={**os.environ, "BACKEND": "ucx"})
     ranks = [json.loads((args.output / f"rank-{i}.json").read_text()) for i in range(6)]
-    if any(r["rank"] != i or r["device"] != f"cuda:{i}" or not r["passed"]
-           for i, r in enumerate(ranks)):
-        raise ValueError("CUDA action did not pass on all six GPUs")
+    check_ranks(ranks)
     (args.output / "receipt.json").write_text(json.dumps(
         {"identity": identity, "command": shlex.join(cmd), "ranks": ranks}, indent=2) + "\n")
 
