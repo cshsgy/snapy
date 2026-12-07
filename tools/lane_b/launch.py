@@ -10,6 +10,10 @@ import sys
 RANKS = 6
 
 
+def result_role(gpu_model):
+    return "screen-only" if "L40S" in gpu_model.upper() else "gate-candidate"
+
+
 def add_layout_arguments(parser):
     parser.add_argument("--layout", choices=("single-node", "six-node"), default="single-node")
     parser.add_argument("--hostfile", type=Path, help="Open MPI hostfile for six-node layout")
@@ -92,6 +96,7 @@ def main():
     placement = {"rank": rank, "local_rank": local_rank, "host": socket.gethostname(),
                  "cuda_visible_devices": os.environ.get("CUDA_VISIBLE_DEVICES"),
                  "cuda_device_order": os.environ.get("CUDA_DEVICE_ORDER")}
+    gpu_info = None
     if args.inventory:
         import torch
 
@@ -109,6 +114,9 @@ def main():
         expected = json.loads(args.receipt.read_text())["placements"][rank]
         if any(expected[key] != value for key, value in placement.items()):
             raise ValueError("rank placement differs from the step 0 receipt")
+        gpu_info = expected["gpu"]
+    if gpu_info is not None:
+        command += ["--result-role", result_role(gpu_info["name"])]
     if args.profile:
         command = ["nsys", "profile", "--trace=cuda,nvtx,osrt", "--sample=none",
                    "--capture-range=cudaProfilerApi", "--capture-range-end=stop",

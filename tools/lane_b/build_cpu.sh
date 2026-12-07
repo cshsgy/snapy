@@ -44,8 +44,8 @@ for src in tools/lane_b/ark.cpp tools/lane_b/ark_test.cpp; do
     "$cxx" "${flags[@]}" -c "$root/$src" -o "$out/$(basename "$src" .cpp).o"
 done
 "$cxx" "$out/ark.o" "$out/ark_test.o" "${libraries[@]}" -o "$out/lane_b_ark_test"
-for src in tools/lane_b/mesh_ark.cpp tools/lane_b/jupiter.cpp tools/lane_b/column.cpp; do
+for src in tools/lane_b/mesh_ark.cpp tools/lane_b/jupiter.cpp tools/lane_b/column.cpp src/hydro/hydro.cpp; do
     "$cxx" "${flags[@]}" -c "$root/$src" -o "$out/$(basename "$src" .cpp).o"
 done
 libraries+=("$feature_build/lib/libyaml-cpp.a" -L "$pkg/kintera/lib" -lkintera_release)
-"$cxx" "$out/ark.o" "$out/mesh_ark.o" "$out/jupiter.o" "$out/column.o" "$out/sphere.o" "$out/seam_register.o" "${libraries[@]}" -o "$out/lane_b_jupiter"
+"$cxx" "$out/ark.o" "$out/mesh_ark.o" "$out/jupiter.o" "$out/column.o" "$out/sphere.o" "$out/seam_register.o" "$out/hydro.o" "${libraries[@]}" -o "$out/lane_b_jupiter"

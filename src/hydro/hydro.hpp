@@ -120,6 +120,9 @@ class HydroImpl : public torch::nn::Cloneable<HydroImpl> {
   void reset() override;
 
   double max_time_step(torch::Tensor hydro_w) const;
+  //! Omit the x2/x3 transport limits when the caller provides replacements.
+  //! The x1, shear and source limits use the native calculation in either case.
+  double max_time_step(torch::Tensor hydro_w, bool include_horizontal_transport) const;
 
   torch::Tensor const& eb_wall_state() const { return _eb_wall_state; }
   torch::Tensor const& eb_transport_increment() const { return _eb_transport; }

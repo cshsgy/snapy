@@ -8,7 +8,7 @@ import shlex
 import subprocess
 
 from checkpoints import sha256
-from launch import RANKS, add_layout_arguments, layout_identity, native_command
+from launch import RANKS, add_layout_arguments, layout_identity, native_command, result_role
 
 
 ACTION_RTOL = 1e-13
@@ -46,6 +46,7 @@ def check_ranks(rows, placements):
                   for direction in ("horizontal", "vertical")]
         if (row.get("job_step") != 0 or row["rank"] != i
                 or row["device"] != f"cuda:{placement['local_rank']}"
+                or row.get("result_role") != result_role(placement["gpu"]["name"])
                 or row["passed"] is not True or row.get("action_relative_tolerance") != ACTION_RTOL
                 or not all(0 <= error <= ACTION_RTOL for error in errors)):
             raise ValueError("step 0 requires both CUDA actions on all six ranks within 1e-13")

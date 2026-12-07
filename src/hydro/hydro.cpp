@@ -315,6 +315,10 @@ std::pair<int, int> HydroImpl::x1_neighbors() const {
 }
 
 double HydroImpl::max_time_step(torch::Tensor w) const {
+  return max_time_step(std::move(w), true);
+}
+
+double HydroImpl::max_time_step(torch::Tensor w, bool include_horizontal_transport) const {
   auto sub3 = pmb->part({0, 0, 0}, PartOptions().exterior(false).ndim(3));
 
   auto cs = peos->sound_speed(w);
@@ -347,12 +351,12 @@ double HydroImpl::max_time_step(torch::Tensor w) const {
       dt_min[0] = (pmb->pcoord->center_width1() / denom1).index(sub3).min();
     }
 
-    if (cs.size(1) > 1) {
+    if (include_horizontal_transport && cs.size(1) > 1) {
       auto denom2 = !implicit(2) ? (w[IVY].abs() + cs) : w[IVY].abs() * adv;
       dt_min[1] = (pmb->pcoord->center_width2() / denom2).index(sub3).min();
     }
 
-    if (cs.size(0) > 1) {
+    if (include_horizontal_transport && cs.size(0) > 1) {
       auto denom3 = !implicit(3) ? (w[IVZ].abs() + cs) : w[IVZ].abs() * adv;
       dt_min[2] = (pmb->pcoord->center_width3() / denom3).index(sub3).min();
     }
@@ -393,13 +397,13 @@ double HydroImpl::max_time_step(torch::Tensor w) const {
                       .min();
     }
 
-    if (cs.size(1) > 1) {
+    if (include_horizontal_transport && cs.size(1) > 1) {
       dt_min[1] = (pmb->pcoord->center_width2() / (w[IVY].abs() + cs))
                       .index(sub3)
                       .min();
     }
 
-    if (cs.size(0) > 1) {
+    if (include_horizontal_transport && cs.size(0) > 1) {
       dt_min[2] = (pmb->pcoord->center_width3() / (w[IVZ].abs() + cs))
                       .index(sub3)
                       .min();

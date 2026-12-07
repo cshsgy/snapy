@@ -13,7 +13,7 @@ import subprocess
 import statistics
 
 from checkpoints import manifest
-from launch import RANKS, add_layout_arguments, layout_identity, native_command
+from launch import RANKS, add_layout_arguments, layout_identity, native_command, result_role
 from validate_cuda import require_validation
 
 
@@ -71,19 +71,28 @@ def vertical_command(a):
     ], receipt=a.validation_receipt)
 
 
-def vertical_measurements(case_dir, command_line, models):
+def rank_reports(case_dir, placements):
     rows = [json.loads((case_dir / f"rank-{rank}.json").read_text()) for rank in range(RANKS)]
-    if any(r["rank"] != i or r["execution"] != "eager" or r["exchange_seconds"] != 0
-           or r["time"] != rows[0]["time"] for i, r in enumerate(rows)):
+    for rank, (row, placement) in enumerate(zip(rows, placements)):
+        row["gpu_model"] = placement["gpu"]["name"]
+        if (row["rank"] != rank or row["execution"] != "eager"
+                or row.get("device") != f"cuda:{placement['local_rank']}"
+                or row.get("result_role") != result_role(row["gpu_model"])):
+            raise RuntimeError("timing row disagrees with the step 0 GPU inventory or placement")
+    return rows
+
+
+def vertical_measurements(case_dir, command_line, placements):
+    rows = rank_reports(case_dir, placements)
+    if any(r["exchange_seconds"] != 0 or r["time"] != rows[0]["time"] for r in rows):
         raise RuntimeError("unmatched vertical probe ranks, state or exchange")
-    for i, r in enumerate(rows):
-        r["gpu_model"] = models[i]
     action = max(rows, key=lambda r: r["vertical_action_seconds"])
     setup = max(rows, key=lambda r: r["vertical_setup_seconds"])
     return {"action_seconds": action["vertical_action_seconds"],
             "setup_seconds": setup["vertical_setup_seconds"],
             "action_rank": action["rank"], "setup_rank": setup["rank"],
-            "exchange_seconds": 0., "command": command_line, "rank_timings": rows}
+            "exchange_seconds": 0., "command": command_line, "rank_timings": rows,
+            "result_role": action["result_role"]}
 
 
 def profile_shares(profile):
@@ -125,15 +134,31 @@ def vertical_inclusive_budget(control, implicit, vertical):
     }
 
 
-def summarize(case_dir, models, command_line):
-    rows = [json.loads((case_dir / f"rank-{rank}.json").read_text()) for rank in range(RANKS)]
+def retry_summary(row):
+    proposals = row["timed_step_proposals"]
+    retried = row["timed_steps_with_retry"]
+    return {"result_role": row["result_role"], "slowest_rank": row["slowest_rank"],
+            "stable": row["stable"], "timed_step_proposals": proposals,
+            "timed_steps_with_retry": retried, "timed_retry_fraction": retried / proposals if proposals else None,
+            "timed_retry_signals": row["timed_retry_signals"],
+            "timed_retry_causes": row["timed_retry_causes"]}
+
+
+def gate_summary(budgets, role):
+    c4 = budgets.get(4.)
+    projected = c4["vertical_inclusive_projected_speedup"] > 2 if c4 else None
+    return {"result_role": role, "projected_vertical_inclusive_exceeds_2x_at_c4": projected,
+            "deciding_gate_exceeds_2x_at_c4": projected if role != "screen-only" else None}
+
+
+def summarize(case_dir, placements, command_line):
+    rows = rank_reports(case_dir, placements)
     slow = max(rows, key=lambda row: row["step_seconds"])
-    if any(r["rank_count"] != RANKS or r["execution"] != "eager" for r in rows):
-        raise RuntimeError("wrong execution mode or decomposition")
+    if any(r["rank_count"] != RANKS for r in rows):
+        raise RuntimeError("wrong timing decomposition")
     if any(r["end_time"] != slow["end_time"] for r in rows):
         raise RuntimeError("ranks disagreed about the accepted time")
-    for rank, row in enumerate(rows):
-        row["gpu_model"] = models[rank]
+    for row in rows:
         row["memory_GiB"] = {
             key.removesuffix("_bytes"): value / 2**30
             for key, value in row.items() if key.endswith("_bytes")
@@ -213,6 +238,8 @@ def main():
     receipt = require_validation(a.validation_receipt, a)
     sha = {str(p): manifest(p, a.deck) for p in (a.standard, a.developed)}
     models = [p["gpu"]["name"] for p in receipt["placements"]]
+    role = result_role(models[0])
+    metadata["result_role"] = role
     metadata["action_validation"] = receipt
     metadata["gpu_models"] = models
     metadata["checkpoint_manifests"] = sha
@@ -228,7 +255,7 @@ def main():
         if profile:
             case_dir.mkdir()
         subprocess.run(cmd, check=True)
-        data = summarize(case_dir, models, shlex.join(cmd))
+        data = summarize(case_dir, receipt["placements"], shlex.join(cmd))
         if profile and data["stable"]:
             if data["accepted_steps"] != a.profile_steps:
                 raise RuntimeError("short profiling window; inspect the run before using its shares")
@@ -279,13 +306,15 @@ def main():
             or control["redo"] or control["interior_floor_clips"]):
         raise RuntimeError("control qualification failed; step down and inspect the logs")
     implicit = {c: run("ark3", c, a.developed, f"implicit-c{c:g}") for c in [2., 4.]}
+    c4_retries = retry_summary(implicit[4.])
+    (a.output / "c4-retries.json").write_text(json.dumps(c4_retries, indent=2) + "\n")
     control_profile = run("rk3s4", winner, a.developed, "control-profile", True)
     profiles = {c: run("ark3", c, a.developed, f"implicit-c{c:g}-profile", True)
                 for c in implicit}
     radial_cmd = vertical_command(a)
     print(shlex.join(radial_cmd), flush=True)
     subprocess.run(radial_cmd, check=True)
-    vertical = vertical_measurements(a.output / "vertical", shlex.join(radial_cmd), models)
+    vertical = vertical_measurements(a.output / "vertical", shlex.join(radial_cmd), receipt["placements"])
     budgets = {}
     for c, data in implicit.items():
         profile = profiles[c]
@@ -294,14 +323,14 @@ def main():
                 or "exchange_seconds" not in profile):
             continue
         budgets[c] = vertical_inclusive_budget(control, data, vertical)
+        budgets[c]["result_role"] = role
         budgets[c]["profile_shares"] = profile_shares(profile)
     result = {"highest_stable_cfl": winner, "control": control, "implicit": implicit,
               "control_profile": control_profile,
               "profiles": profiles, "vertical": vertical, "budgets": budgets,
-              "iteration_counts": "provisional at C=2 and C=4",
+              "c4_retries": c4_retries, "iteration_counts": "provisional at C=2 and C=4",
               "production_combined_speed": "unmeasured"}
-    result["projected_vertical_inclusive_exceeds_2x_at_c4"] = (
-        4. in budgets and budgets[4.]["vertical_inclusive_projected_speedup"] > 2)
+    result.update(gate_summary(budgets, role))
     (a.output / "comparison.json").write_text(json.dumps(result, indent=2) + "\n")
 
 

@@ -174,22 +174,17 @@ torch::Tensor inside(torch::Tensor t, const CoordinateImpl& c) {
       .slice(-1, c.il(), c.iu() + 1);
 }
 
-// Evaluate native bounds with only the horizontal acoustic CFL removed.
-// Restore the options before any stage can invoke a VIC line solve.
-double native_non_acoustic_dt(Mesh mesh, const MeshVariables& vars) {
+// Keep the native radial advection, shear and source bounds. ARK supplies
+// its own horizontal acoustic and advection limits on the cubed sphere.
+double native_remaining_dt(Mesh mesh, const MeshVariables& vars) {
   double local = std::numeric_limits<double>::infinity();
   for (size_t b = 0; b < vars.size(); ++b) {
     auto& block = mesh->blocks[b];
     auto vic = block->phydro->options->icorr();
     TORCH_CHECK(vic && vic->directions() == std::vector<int>{1},
                 "the Jupiter timing cap requires native x1-only VIC");
-    struct RestoreDirections {
-      ImplicitOptions options;
-      std::vector<int> directions;
-      ~RestoreDirections() { options->directions(std::move(directions)); }
-    } restore{vic, vic->directions()};
-    vic->directions({1, 2, 3});
-    local = std::min(local, block->local_max_time_step(vars[b]));
+    local = std::min(local, block->phydro->max_time_step(
+        vars[b].at("hydro_w"), /*include_horizontal_transport=*/false));
   }
   return mesh->blocks.front()->global_time_step(local);
 }
@@ -207,7 +202,7 @@ double row_error(torch::Tensor actual, torch::Tensor expected) {
 }
 
 void validate_action(Mesh test, Mesh cpu, const YAML::Node& config,
-                     const fs::path& output, int rank) {
+                     const fs::path& output, int rank, const std::string& result_role) {
   MeshVariables cpu_vars(cpu->blocks.size()), test_vars(test->blocks.size());
   for (size_t b = 0; b < cpu_vars.size(); ++b) {
     auto base = initial(cpu->blocks[b], config);
@@ -253,6 +248,7 @@ void validate_action(Mesh test, Mesh cpu, const YAML::Node& config,
   std::ofstream f(output / ("rank-" + std::to_string(rank) + ".json"));
   f << std::boolalpha << std::setprecision(17)
     << "{\"job_step\":0,\"rank\":" << rank << ",\"device\":\"" << wg.front().device().str()
+    << "\",\"result_role\":\"" << result_role
     << "\",\"action_relative_tolerance\":" << action_tolerance
     << ",\"horizontal_relative_max\":" << h << ",\"vertical_relative_max\":" << v
     << ",\"vertical_linearity_relative_max\":" << linear
@@ -304,8 +300,11 @@ void vertical_probe(Mesh mesh, const MeshVariables& vars, const Args& args,
   const auto& s = timing.samples.at("vertical_setup");
   fs::create_directories(output);
   std::ofstream f(output / ("rank-" + std::to_string(rank) + ".json"));
-  f << std::setprecision(17) << "{\"rank\":" << rank << ",\"time\":" << time
-    << ",\"execution\":\"eager\",\"vertical_action_seconds\":" << a.seconds/a.count
+  f << std::setprecision(17) << "{\"rank\":" << rank << ",\"device\":\"" << device.str()
+    << "\",\"time\":" << time
+    << ",\"execution\":\"eager\",\"result_role\":\""
+    << args.get("--result-role", "unclassified")
+    << "\",\"vertical_action_seconds\":" << a.seconds/a.count
     << ",\"vertical_setup_seconds\":" << s.seconds/s.count
     << ",\"action_samples\":" << a.count << ",\"setup_samples\":" << s.count
     << ",\"exchange_seconds\":0,\"vertical_coefficient_bytes\":" << coefficients
@@ -327,6 +326,9 @@ int main(int argc, char** argv) {
   const auto deck = args.get("--deck");
   const auto case_dir = fs::path(args.get("--output"));
   const auto method = args.get("--method", "rk3s4");
+  const auto result_role = args.get("--result-role", "unclassified");
+  TORCH_CHECK(result_role == "screen-only" || result_role == "gate-candidate" ||
+              result_role == "unclassified", "unexpected timing result role");
   const bool implicit = method == "ark3";
   TORCH_CHECK(!deck.empty() && !case_dir.empty() && (method == "rk3s4" || implicit),
               "specify --deck, --output and --method rk3s4|ark3");
@@ -357,7 +359,7 @@ int main(int argc, char** argv) {
     TORCH_CHECK(args.get("--checkpoint").empty(), "action validation runs before checkpoints");
     auto ref = Mesh(configure(false));
     ref->to(torch::kCPU, torch::kFloat64);
-    validate_action(mesh, ref, config, case_dir, lay->process_rank());
+    validate_action(mesh, ref, config, case_dir, lay->process_rank(), result_role);
     return 0;
   }
   MeshVariables vars(mesh->blocks.size());
@@ -394,10 +396,11 @@ int main(int argc, char** argv) {
   double step_seconds_total = 0.;
   double timed_simulated = 0.;
   int accepted = 0, timed_steps = 0, timed_attempts = 0, redo = 0, floors = 0;
-  int native_non_acoustic_would_bind_steps = 0;
-  double min_native_non_acoustic_dt = std::numeric_limits<double>::infinity();
+  int horizontal_wind_binding_steps = 0, native_remaining_binding_steps = 0;
+  int timed_step_proposals = 0, timed_steps_with_retry = 0, timed_retry_signals = 0;
+  double min_native_remaining_dt = std::numeric_limits<double>::infinity();
   std::vector<double> achieved, ks[4], residuals[4];
-  std::map<std::string, int> causes;
+  std::map<std::string, int> causes, timed_causes;
   bool stable = true;
   while (!initialise_only && t < horizon && (!step_limit || accepted < step_limit)) {
     timing.active = accepted >= warmup;
@@ -409,22 +412,24 @@ int main(int argc, char** argv) {
     // The control's achieved-C diagnostic does not choose its timestep.
     // Leave it outside the timed envelope and out of the control kernel trace.
     // ARK uses rates for its cap.
-    double sound = !implicit && timing.active && !profile ? ark.rates(vars) : 0.;
-    // In the steady candidate runs, report what the native bound would do.
-    // The diagnostic neither changes the requested acoustic step nor costs the candidate time.
-    const double native_dt = implicit && !profile ? native_non_acoustic_dt(mesh, vars)
-                                                   : std::numeric_limits<double>::infinity();
+    double sound = !implicit && timing.active && !profile ? ark.rates(vars).sound : 0.;
     if (timing.active) device_wait(device);
     const auto start = Timing::Clock::now();
     const auto output = output_interval > 0. ? (std::floor(t / output_interval) + 1.) * output_interval
                                              : horizon;
     double dt;
-    bool native_binding = false;
+    bool horizontal_wind_binding = false, native_remaining_binding = false;
     if (implicit) {
-      sound = ark.rates(vars);
-      dt = std::min({target / sound, horizon - t, output - t});
-      native_binding = native_dt < dt;
-      min_native_non_acoustic_dt = std::min(min_native_non_acoustic_dt, native_dt);
+      const auto rates = ark.rates(vars, /*include_wind=*/true);
+      sound = rates.sound;
+      const double requested = std::min({target / sound, horizon - t, output - t});
+      const double wind_dt = rates.wind > 0. ? 1.86 / rates.wind
+                                             : std::numeric_limits<double>::infinity();
+      const double native_dt = native_remaining_dt(mesh, vars);
+      dt = std::min({requested, wind_dt, native_dt});
+      horizontal_wind_binding = wind_dt < requested && wind_dt <= native_dt;
+      native_remaining_binding = native_dt < requested && native_dt < wind_dt;
+      if (timing.active) min_native_remaining_dt = std::min(min_native_remaining_dt, native_dt);
     } else {
       dt = std::min({mesh->max_time_step(vars), horizon - t, output - t});
     }
@@ -441,12 +446,18 @@ int main(int argc, char** argv) {
         break;
       }
     } else {
+      if (timing.active) ++timed_step_proposals;
       for (int trial = 0;; ++trial) {
         if (timing.active) ++timed_attempts;
         result = ark.attempt(vars, t, dt, timing, solve);
         floors += max_global(floor_stage(mesh));
         if (!result.retry_cause) break;
         ++causes[result.retry_cause];
+        if (timing.active) {
+          timed_steps_with_retry += trial == 0;
+          ++timed_retry_signals;
+          ++timed_causes[result.retry_cause];
+        }
         ++redo;
         dt *= .5;
         if (trial == 7) { stable = false; break; }
@@ -458,11 +469,12 @@ int main(int argc, char** argv) {
           residuals[s].push_back(result.relative_residual[s]);
         }
     }
-    native_non_acoustic_would_bind_steps += native_binding;
     ++accepted;
     mesh->set_cycle(++cycle);
     t += dt;
     if (timing.active) {
+      horizontal_wind_binding_steps += horizontal_wind_binding;
+      native_remaining_binding_steps += native_remaining_binding;
       device_wait(device);
       step_seconds_total += Timing::elapsed(start);
       timed_simulated += dt;
@@ -483,18 +495,24 @@ int main(int argc, char** argv) {
   std::ofstream out(case_dir / ("rank-" + std::to_string(proc_rank) + ".json"));
   TORCH_CHECK(out.good(), "could not open rank report");
   out << std::setprecision(17) << std::boolalpha
-      << "{\"rank\":" << proc_rank << ",\"execution\":\"eager\",\"stable\":" << stable
+      << "{\"rank\":" << proc_rank << ",\"device\":\"" << device.str()
+      << "\",\"execution\":\"eager\",\"result_role\":\""
+      << result_role << "\",\"stable\":" << stable
       << ",\"rank_count\":" << lay->process_world_size()
       << ",\"timed_attempts\":" << timed_attempts
+      << ",\"timed_step_proposals\":" << timed_step_proposals
+      << ",\"timed_steps_with_retry\":" << timed_steps_with_retry
+      << ",\"timed_retry_signals\":" << timed_retry_signals
       << ",\"accepted_steps\":" << timed_steps << ",\"steps_including_warmup\":" << accepted
       << ",\"simulated_seconds\":" << timed_simulated << ",\"end_time\":" << t
       << ",\"simulated_seconds_including_warmup\":" << t - initial_time
       << ",\"run_seconds\":" << Timing::elapsed(phase_start)
       << ",\"step_seconds\":" << (timed_steps ? step_seconds_total/timed_steps : 0.)
       << ",\"redo\":" << redo << ",\"interior_floor_clips\":" << floors
-      << ",\"native_non_acoustic_would_bind_steps_including_warmup\":"
-      << native_non_acoustic_would_bind_steps << ",\"min_native_non_acoustic_dt_seconds\":";
-  if (std::isfinite(min_native_non_acoustic_dt)) out << min_native_non_acoustic_dt;
+      << ",\"horizontal_wind_binding_steps\":" << horizontal_wind_binding_steps
+      << ",\"native_remaining_binding_steps\":" << native_remaining_binding_steps
+      << ",\"min_native_remaining_dt_seconds\":";
+  if (std::isfinite(min_native_remaining_dt)) out << min_native_remaining_dt;
   else out << "null";
   out << ",\"gmres_restart\":" << solve.restart
       << ",\"mesh_allocated_bytes\":" << mesh_memory.allocated
@@ -516,6 +534,11 @@ int main(int argc, char** argv) {
   out << "],\"retry_causes\":{";
   const char* comma = "";
   for (auto const& [cause, count] : causes) {
+    out << comma << '"' << cause << "\":" << count; comma = ",";
+  }
+  out << "},\"timed_retry_causes\":{";
+  comma = "";
+  for (auto const& [cause, count] : timed_causes) {
     out << comma << '"' << cause << "\":" << count; comma = ",";
   }
   out << "},\"phases\":{";

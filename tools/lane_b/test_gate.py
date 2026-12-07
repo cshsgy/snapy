@@ -91,15 +91,19 @@ def test_step0_requires_six_ranks_at_strict_parity():
 
     rows = [dict(job_step=0, rank=i, device=f"cuda:{i}", passed=True,
                  action_relative_tolerance=1e-13, horizontal_relative_max=1e-13,
-                 vertical_relative_max=1e-13)
+                 vertical_relative_max=1e-13, result_role="gate-candidate")
             for i in range(6)]
-    placements = [dict(local_rank=i) for i in range(6)]
+    placements = [dict(local_rank=i, gpu=dict(name="NVIDIA H100")) for i in range(6)]
     check_ranks(rows, placements)
     for direction in ("horizontal", "vertical"):
         rows[5][f"{direction}_relative_max"] = 1.01e-13
         with pytest.raises(ValueError, match="within 1e-13"):
             check_ranks(rows, placements)
         rows[5][f"{direction}_relative_max"] = 0.
+    del rows[5]["vertical_relative_max"]
+    with pytest.raises(ValueError, match="within 1e-13"):
+        check_ranks(rows, placements)
+    rows[5]["vertical_relative_max"] = 0.
     del rows[5]["job_step"]
     with pytest.raises(ValueError, match="within 1e-13"):
         check_ranks(rows, placements)
@@ -110,7 +114,8 @@ def test_launch_plan_and_receipt_bind_topology(tmp_path, layout):
     import json
     from argparse import Namespace
 
-    from launch import layout_identity, native_command, rank_environment
+    from launch import layout_identity, native_command, rank_environment, result_role
+    from step3 import rank_reports
     from validate_cuda import require_validation, validation_identity
 
     hosts = [f"node{i}.example" for i in range(6)]
@@ -140,19 +145,56 @@ def test_launch_plan_and_receipt_bind_topology(tmp_path, layout):
             rank_environment(layout, mpi)
     identity = validation_identity(args)
     size = layout_identity(args)["ranks_per_node"]
+    model = "NVIDIA L40S" if layout == "single-node" else "NVIDIA GH200"
     placements = [dict(rank=i, local_rank=i % size, host=hosts[i // size],
-                       gpu=dict(name="GPU", total_memory=42)) for i in range(6)]
+                       gpu=dict(name=model, total_memory=42)) for i in range(6)]
     rows = [dict(job_step=0, rank=i, device=f"cuda:{i % size}", passed=True,
                  action_relative_tolerance=1e-13, horizontal_relative_max=0.,
-                 vertical_relative_max=0.) for i in range(6)]
+                 vertical_relative_max=0., result_role=result_role(model)) for i in range(6)]
     receipt.write_text(json.dumps(dict(identity=identity, placements=placements, ranks=rows)))
     require_validation(receipt, args)
+    for row in rows:
+        row["execution"] = "eager"
+        (tmp_path / f"rank-{row['rank']}.json").write_text(json.dumps(row))
+    assert all(row["result_role"] == result_role(model) for row in rank_reports(tmp_path, placements))
+    reported_device = rows[-1]["device"]
+    rows[-1]["device"] = "cuda:1" if layout == "six-node" else "cuda:0"
+    (tmp_path / "rank-5.json").write_text(json.dumps(rows[-1]))
+    with pytest.raises(RuntimeError, match="disagrees with the step 0"):
+        rank_reports(tmp_path, placements)
+    receipt.write_text(json.dumps(dict(identity=identity, placements=placements, ranks=rows)))
+    with pytest.raises(ValueError, match="within 1e-13"):
+        require_validation(receipt, args)
+    rows[-1]["device"] = reported_device
+    receipt.write_text(json.dumps(dict(identity=identity, placements=placements, ranks=rows)))
     if layout == "single-node":
         args.layout, args.hostfile, args.master_addr = "six-node", hostfile, hosts[0]
     else:
         hostfile.write_text("\n".join(hosts[:-2] + hosts[-2:][::-1]))
     with pytest.raises(ValueError, match="rerun step 0"):
         require_validation(receipt, args)
+
+
+def test_l40s_screen_reports_retries_without_deciding_gate():
+    from launch import result_role
+    from step3 import gate_summary, retry_summary
+
+    role = result_role("NVIDIA L40S")
+    budgets = {4.: {"vertical_inclusive_projected_speedup": 2.1}}
+    assert gate_summary(budgets, role) == {
+        "result_role": "screen-only",
+        "projected_vertical_inclusive_exceeds_2x_at_c4": True,
+        "deciding_gate_exceeds_2x_at_c4": None,
+    }
+    assert gate_summary(budgets, result_role("NVIDIA GH200"))["deciding_gate_exceeds_2x_at_c4"]
+    assert gate_summary({}, role)["projected_vertical_inclusive_exceeds_2x_at_c4"] is None
+    row = dict(result_role=role, slowest_rank=3, stable=True, timed_step_proposals=10,
+               timed_steps_with_retry=2, timed_retry_signals=3, redo=7,
+               timed_retry_causes={"stage_positivity": 3})
+    assert retry_summary(row) == dict(result_role=role, slowest_rank=3, stable=True,
+                                     timed_step_proposals=10, timed_steps_with_retry=2,
+                                     timed_retry_signals=3, timed_retry_fraction=.2,
+                                     timed_retry_causes={"stage_positivity": 3})
 
 
 def test_vertical_cost_can_reverse_the_horizontal_only_gate():
