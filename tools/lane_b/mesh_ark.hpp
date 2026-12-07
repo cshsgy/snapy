@@ -8,8 +8,7 @@ namespace snap::lane_b {
 class MeshArk {
  public:
   explicit MeshArk(Mesh mesh);
-  struct Rates { double sound, wind; };
-  Rates rates(MeshVariables const& vars);
+  double rates(MeshVariables const& vars);
   ArkStep attempt(MeshVariables& vars, double t, double dt,
                   Timing& timing, const ArkOptions& options);
   bool admissible(MeshVariables const& vars) const;
@@ -17,7 +16,7 @@ class MeshArk {
 
  private:
   Mesh mesh_;
-  std::vector<std::array<torch::Tensor, 2>> face_spacing_, face_normal_;
+  std::vector<std::array<torch::Tensor, 2>> face_spacing_;
 };
 
 }  // namespace snap::lane_b

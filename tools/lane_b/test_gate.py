@@ -90,16 +90,69 @@ def test_step0_requires_six_ranks_at_strict_parity():
     from validate_cuda import check_ranks
 
     rows = [dict(job_step=0, rank=i, device=f"cuda:{i}", passed=True,
-                 horizontal_relative_tolerance=1e-13, horizontal_relative_max=1e-13)
+                 action_relative_tolerance=1e-13, horizontal_relative_max=1e-13,
+                 vertical_relative_max=1e-13)
             for i in range(6)]
-    check_ranks(rows)
-    rows[5]["horizontal_relative_max"] = 1.01e-13
-    with pytest.raises(ValueError, match="within 1e-13"):
-        check_ranks(rows)
-    rows[5]["horizontal_relative_max"] = 0.
+    placements = [dict(local_rank=i) for i in range(6)]
+    check_ranks(rows, placements)
+    for direction in ("horizontal", "vertical"):
+        rows[5][f"{direction}_relative_max"] = 1.01e-13
+        with pytest.raises(ValueError, match="within 1e-13"):
+            check_ranks(rows, placements)
+        rows[5][f"{direction}_relative_max"] = 0.
     del rows[5]["job_step"]
     with pytest.raises(ValueError, match="within 1e-13"):
-        check_ranks(rows)
+        check_ranks(rows, placements)
+
+
+@pytest.mark.parametrize("layout", ["single-node", "six-node"])
+def test_launch_plan_and_receipt_bind_topology(tmp_path, layout):
+    import json
+    from argparse import Namespace
+
+    from launch import layout_identity, native_command, rank_environment
+    from validate_cuda import require_validation, validation_identity
+
+    hosts = [f"node{i}.example" for i in range(6)]
+    hostfile = tmp_path / "hosts"
+    hostfile.write_text("\n".join(hosts))
+    binary = tmp_path / "driver"
+    binary.write_bytes(b"driver")
+    args = Namespace(machine="test", allocation="test", driver=binary, deck=binary,
+                     layout=layout, port=29517, hostfile=None, master_addr=None)
+    receipt = tmp_path / "receipt.json"
+    if layout == "six-node":
+        args.hostfile, args.master_addr = hostfile, hosts[0]
+    launch = native_command(args, ["--profile", "true"], receipt=receipt, profile=tmp_path)
+    if layout == "single-node":
+        assert launch[1:6] == ["-m", "torch.distributed.run", "--standalone",
+                               "--nproc-per-node=6", "--no-python"]
+        assert rank_environment(layout, dict(RANK="5", WORLD_SIZE="6", LOCAL_RANK="5",
+                                             LOCAL_WORLD_SIZE="6")) == (5, 5)
+    else:
+        assert launch[:11] == ["mpirun", "--hostfile", str(hostfile), "-np", "6",
+                               "--map-by", "ppr:1:node", "--rank-by", "slot", "--bind-to", "none"]
+        mpi = {f"OMPI_COMM_WORLD_{k}": v for k, v in
+               dict(RANK="5", SIZE="6", LOCAL_RANK="0", LOCAL_SIZE="1").items()}
+        assert rank_environment(layout, mpi) == (5, 0)
+        mpi["OMPI_COMM_WORLD_LOCAL_SIZE"] = "2"
+        with pytest.raises(ValueError, match="did not place ranks"):
+            rank_environment(layout, mpi)
+    identity = validation_identity(args)
+    size = layout_identity(args)["ranks_per_node"]
+    placements = [dict(rank=i, local_rank=i % size, host=hosts[i // size],
+                       gpu=dict(name="GPU", total_memory=42)) for i in range(6)]
+    rows = [dict(job_step=0, rank=i, device=f"cuda:{i % size}", passed=True,
+                 action_relative_tolerance=1e-13, horizontal_relative_max=0.,
+                 vertical_relative_max=0.) for i in range(6)]
+    receipt.write_text(json.dumps(dict(identity=identity, placements=placements, ranks=rows)))
+    require_validation(receipt, args)
+    if layout == "single-node":
+        args.layout, args.hostfile, args.master_addr = "six-node", hostfile, hosts[0]
+    else:
+        hostfile.write_text("\n".join(hosts[:-2] + hosts[-2:][::-1]))
+    with pytest.raises(ValueError, match="rerun step 0"):
+        require_validation(receipt, args)
 
 
 def test_vertical_cost_can_reverse_the_horizontal_only_gate():

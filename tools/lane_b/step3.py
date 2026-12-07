@@ -7,13 +7,13 @@ without spawning processes. This script does not allocate hardware.
 import argparse
 import json
 import math
-import os
 from pathlib import Path
 import shlex
 import subprocess
 import statistics
 
-from checkpoints import manifest, native_command
+from checkpoints import manifest
+from launch import RANKS, add_layout_arguments, layout_identity, native_command
 from validate_cuda import require_validation
 
 
@@ -38,7 +38,7 @@ def arguments():
     p.add_argument("--profile-steps", type=int, default=20)
     p.add_argument("--profile-warmup", type=int, default=3)
     p.add_argument("--max-cfl", type=float, default=3.)
-    p.add_argument("--port", type=int, default=29517)
+    add_layout_arguments(p)
     p.add_argument("--validation-receipt", type=Path,
                    default=Path("lane-b-cuda-validation/receipt.json"))
     p.add_argument("--vertical-samples", type=int, default=30)
@@ -49,7 +49,7 @@ def arguments():
 
 def command(a, method, value, checkpoint, name, profile=False):
     mode_arg = "--cfl" if method == "rk3s4" else "--acoustic-c"
-    launch = native_command(a.driver, a.port) + [
+    launch = [
         "--deck", str(a.deck), "--checkpoint", str(checkpoint),
         "--method", method, mode_arg, str(value), "--execution", "eager",
         "--output", str(a.output / name), "--seconds", str(a.seconds),
@@ -59,22 +59,20 @@ def command(a, method, value, checkpoint, name, profile=False):
     if profile:
         launch += ["--profile", "true", "--steps", str(a.profile_warmup + a.profile_steps),
                    "--warmup-steps", str(a.profile_warmup)]
-        return ["nsys", "profile", "--trace=cuda,nvtx,osrt", "--sample=none",
-                "--capture-range=cudaProfilerApi", "--capture-range-end=stop",
-                "-o", str(a.output / f"{name}-nsys"), *launch]
-    return launch
+    return native_command(a, launch, receipt=a.validation_receipt,
+                          profile=a.output / name if profile else None)
 
 
 def vertical_command(a):
-    return native_command(a.driver, a.port) + [
+    return native_command(a, [
         "--deck", str(a.deck), "--checkpoint", str(a.developed), "--execution", "eager",
         "--output", str(a.output / "vertical"), "--vertical-probe", "true",
         "--vertical-samples", str(a.vertical_samples), "--vertical-builds", str(a.vertical_builds),
-    ]
+    ], receipt=a.validation_receipt)
 
 
 def vertical_measurements(case_dir, command_line, models):
-    rows = [json.loads((case_dir / f"rank-{rank}.json").read_text()) for rank in range(6)]
+    rows = [json.loads((case_dir / f"rank-{rank}.json").read_text()) for rank in range(RANKS)]
     if any(r["rank"] != i or r["execution"] != "eager" or r["exchange_seconds"] != 0
            or r["time"] != rows[0]["time"] for i, r in enumerate(rows)):
         raise RuntimeError("unmatched vertical probe ranks, state or exchange")
@@ -128,9 +126,9 @@ def vertical_inclusive_budget(control, implicit, vertical):
 
 
 def summarize(case_dir, models, command_line):
-    rows = [json.loads((case_dir / f"rank-{rank}.json").read_text()) for rank in range(6)]
+    rows = [json.loads((case_dir / f"rank-{rank}.json").read_text()) for rank in range(RANKS)]
     slow = max(rows, key=lambda row: row["step_seconds"])
-    if any(r["rank_count"] != 6 or r["execution"] != "eager" for r in rows):
+    if any(r["rank_count"] != RANKS or r["execution"] != "eager" for r in rows):
         raise RuntimeError("wrong execution mode or decomposition")
     if any(r["end_time"] != slow["end_time"] for r in rows):
         raise RuntimeError("ranks disagreed about the accepted time")
@@ -189,8 +187,9 @@ def main():
             ("rk3s4", 1.4, a.developed, "control-profile-at-example-cfl", True),
             ("ark3", 2., a.developed, "profile-c2", True),
             ("ark3", 4., a.developed, "profile-c4", True)]
-    metadata = {"machine": a.machine, "allocation": a.allocation, "nodes": 1,
-                "fp64_gpus": 6, "ranks": 6, "node_hours_estimate": [2, 4],
+    layout = layout_identity(a)
+    metadata = {"machine": a.machine, "allocation": a.allocation, "placement_layout": layout,
+                "fp64_gpus": RANKS, "ranks": RANKS, "pilot_wall_hours_estimate": [2, 4],
                 "execution": "eager", "precision": "float64", "network": "CUDA UCX",
                 "route": "separate frozen radial column",
                 "estimated_validation_and_probe_minutes_within_window": [10, 20],
@@ -211,9 +210,9 @@ def main():
     for path in (a.driver, a.deck):
         if not path.is_file():
             raise SystemExit(f"missing driver or input: {path}")
-    receipt = require_validation(a.validation_receipt, a.machine, a.allocation, a.driver, a.deck)
+    receipt = require_validation(a.validation_receipt, a)
     sha = {str(p): manifest(p, a.deck) for p in (a.standard, a.developed)}
-    models = [d["name"] for d in receipt["identity"]["devices"]]
+    models = [p["gpu"]["name"] for p in receipt["placements"]]
     metadata["action_validation"] = receipt
     metadata["gpu_models"] = models
     metadata["checkpoint_manifests"] = sha
@@ -223,19 +222,24 @@ def main():
     cache = {}
 
     def run(method, value, checkpoint, name, profile=False):
+        case_dir = a.output / name
         cmd = command(a, method, value, checkpoint, name, profile)
         print(shlex.join(cmd), flush=True)
-        subprocess.run(cmd, check=True, env={**os.environ, "BACKEND": "ucx"})
         if profile:
-            report = a.output / f"{name}-nsys.nsys-rep"
+            case_dir.mkdir()
+        subprocess.run(cmd, check=True)
+        data = summarize(case_dir, models, shlex.join(cmd))
+        if profile and data["stable"]:
+            if data["accepted_steps"] != a.profile_steps:
+                raise RuntimeError("short profiling window; inspect the run before using its shares")
+            report = case_dir / f"rank-{data['slowest_rank']}.nsys-rep"
             stats = ["nsys", "stats", "--report", "cuda_gpu_kern_sum,cuda_gpu_trace",
                      "--format", "csv", str(report)]
             print(shlex.join(stats), flush=True)
-            with (a.output / f"{name}-kernels.csv").open("w") as stream:
+            with (case_dir / "slowest-rank-kernels.csv").open("w") as stream:
                 subprocess.run(stats, stdout=stream, check=True)
-        data = summarize(a.output / name, models, shlex.join(cmd))
-        if profile and data["stable"] and data["accepted_steps"] != a.profile_steps:
-            raise RuntimeError("short profiling window; inspect the run before using its shares")
+            data["nsys_stats_command"] = shlex.join(stats)
+            (case_dir / "summary.json").write_text(json.dumps(data, indent=2) + "\n")
         return data
 
     def trial(cfl):
@@ -280,7 +284,7 @@ def main():
                 for c in implicit}
     radial_cmd = vertical_command(a)
     print(shlex.join(radial_cmd), flush=True)
-    subprocess.run(radial_cmd, check=True, env={**os.environ, "BACKEND": "ucx"})
+    subprocess.run(radial_cmd, check=True)
     vertical = vertical_measurements(a.output / "vertical", shlex.join(radial_cmd), models)
     budgets = {}
     for c, data in implicit.items():

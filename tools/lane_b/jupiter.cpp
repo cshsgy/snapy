@@ -246,19 +246,19 @@ void validate_action(Mesh test, Mesh cpu, const YAML::Node& config,
     auto balance = weighted.sum(-1).abs() / weighted.abs().sum(-1).clamp_min(1e-30);
     mass_wall = std::max(mass_wall, balance.max().item<double>());
   }
-  constexpr double horizontal_tolerance = 1e-13;
-  const bool passed = h <= horizontal_tolerance && v <= 5e-10 &&
+  constexpr double action_tolerance = 1e-13;
+  const bool passed = h <= action_tolerance && v <= action_tolerance &&
                       linear <= 5e-10 && mass_wall <= 1e-13;
   fs::create_directories(output);
   std::ofstream f(output / ("rank-" + std::to_string(rank) + ".json"));
   f << std::boolalpha << std::setprecision(17)
     << "{\"job_step\":0,\"rank\":" << rank << ",\"device\":\"" << wg.front().device().str()
-    << "\",\"horizontal_relative_tolerance\":" << horizontal_tolerance
+    << "\",\"action_relative_tolerance\":" << action_tolerance
     << ",\"horizontal_relative_max\":" << h << ",\"vertical_relative_max\":" << v
     << ",\"vertical_linearity_relative_max\":" << linear
     << ",\"wall_mass_relative_max\":" << mass_wall << ",\"passed\":" << passed << "}\n";
   std::cout << "step 0 action validation rank=" << rank << " horizontal=" << h
-            << " threshold=" << horizontal_tolerance << " vertical=" << v
+            << " threshold=" << action_tolerance << " vertical=" << v
             << " linearity=" << linear << " wall_mass=" << mass_wall << std::endl;
   TORCH_CHECK(passed, "action parity, linearity or mass check failed");
 }
@@ -394,7 +394,7 @@ int main(int argc, char** argv) {
   double step_seconds_total = 0.;
   double timed_simulated = 0.;
   int accepted = 0, timed_steps = 0, timed_attempts = 0, redo = 0, floors = 0;
-  int native_non_acoustic_binding_steps = 0;
+  int native_non_acoustic_would_bind_steps = 0;
   double min_native_non_acoustic_dt = std::numeric_limits<double>::infinity();
   std::vector<double> achieved, ks[4], residuals[4];
   std::map<std::string, int> causes;
@@ -409,7 +409,11 @@ int main(int argc, char** argv) {
     // The control's achieved-C diagnostic does not choose its timestep.
     // Leave it outside the timed envelope and out of the control kernel trace.
     // ARK uses rates for its cap.
-    double sound = !implicit && timing.active && !profile ? ark.rates(vars).sound : 0.;
+    double sound = !implicit && timing.active && !profile ? ark.rates(vars) : 0.;
+    // In the steady candidate runs, report what the native bound would do.
+    // The diagnostic neither changes the requested acoustic step nor costs the candidate time.
+    const double native_dt = implicit && !profile ? native_non_acoustic_dt(mesh, vars)
+                                                   : std::numeric_limits<double>::infinity();
     if (timing.active) device_wait(device);
     const auto start = Timing::Clock::now();
     const auto output = output_interval > 0. ? (std::floor(t / output_interval) + 1.) * output_interval
@@ -417,15 +421,10 @@ int main(int argc, char** argv) {
     double dt;
     bool native_binding = false;
     if (implicit) {
-      const auto rates = ark.rates(vars);
-      sound = rates.sound;
-      const double wind_dt = rates.wind > 0. ? 1.86 / rates.wind
-                                             : std::numeric_limits<double>::infinity();
-      const double native_dt = native_non_acoustic_dt(mesh, vars);
-      const double requested_dt = std::min({target / sound, wind_dt, horizon - t, output - t});
-      native_binding = native_dt < requested_dt;
+      sound = ark.rates(vars);
+      dt = std::min({target / sound, horizon - t, output - t});
+      native_binding = native_dt < dt;
       min_native_non_acoustic_dt = std::min(min_native_non_acoustic_dt, native_dt);
-      dt = std::min(requested_dt, native_dt);
     } else {
       dt = std::min({mesh->max_time_step(vars), horizon - t, output - t});
     }
@@ -459,7 +458,7 @@ int main(int argc, char** argv) {
           residuals[s].push_back(result.relative_residual[s]);
         }
     }
-    native_non_acoustic_binding_steps += native_binding;
+    native_non_acoustic_would_bind_steps += native_binding;
     ++accepted;
     mesh->set_cycle(++cycle);
     t += dt;
@@ -493,8 +492,8 @@ int main(int argc, char** argv) {
       << ",\"run_seconds\":" << Timing::elapsed(phase_start)
       << ",\"step_seconds\":" << (timed_steps ? step_seconds_total/timed_steps : 0.)
       << ",\"redo\":" << redo << ",\"interior_floor_clips\":" << floors
-      << ",\"native_non_acoustic_binding_steps_including_warmup\":"
-      << native_non_acoustic_binding_steps << ",\"min_native_non_acoustic_dt_seconds\":";
+      << ",\"native_non_acoustic_would_bind_steps_including_warmup\":"
+      << native_non_acoustic_would_bind_steps << ",\"min_native_non_acoustic_dt_seconds\":";
   if (std::isfinite(min_native_non_acoustic_dt)) out << min_native_non_acoustic_dt;
   else out << "null";
   out << ",\"gmres_restart\":" << solve.restart

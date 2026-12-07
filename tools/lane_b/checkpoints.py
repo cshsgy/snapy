@@ -6,7 +6,8 @@ import json
 from pathlib import Path
 import shlex
 import subprocess
-import sys
+
+from launch import add_layout_arguments, native_command
 
 
 def sha256(path):
@@ -26,12 +27,6 @@ def manifest(directory, deck, write=False):
     return pins
 
 
-def native_command(executable, port=29517):
-    return [sys.executable, "-m", "torch.distributed.run", "--nproc-per-node=6",
-            "--master-addr=127.0.0.1", f"--master-port={port}",
-            "--no-python", str(executable)]
-
-
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--machine", default="OWNER_TO_FILL")
@@ -40,7 +35,7 @@ def main():
     p.add_argument("--deck", type=Path, default=Path("examples/jupiter_gcm.yaml"))
     p.add_argument("--out", type=Path, default=Path("lane-b-checkpoints"))
     p.add_argument("--spinup-seconds", type=float, default=86400.)
-    p.add_argument("--port", type=int, default=29517)
+    add_layout_arguments(p)
     p.add_argument("--validation-receipt", type=Path,
                    default=Path("lane-b-cuda-validation/receipt.json"))
     p.add_argument("--execute", action="store_true")
@@ -48,26 +43,26 @@ def main():
     if a.spinup_seconds <= 0:
         p.error("spinup duration must be positive")
     standard, developed = a.out / "standard", a.out / "developed"
-    common = native_command(a.driver, a.port) + ["--deck", str(a.deck), "--method", "rk3s4",
-           "--execution", "eager", "--cfl", "0.45", "--warmup-steps", "0"]
-    commands = [
+    common = ["--deck", str(a.deck), "--method", "rk3s4", "--execution", "eager",
+              "--cfl", "0.45", "--warmup-steps", "0"]
+    cases = [
         common + ["--initialize-only", "true", "--output", str(a.out / "initial-log"),
                   "--write-checkpoint", str(standard)],
         common + ["--checkpoint", str(standard), "--seconds", str(a.spinup_seconds),
                   "--output", str(a.out / "spinup-log"), "--write-checkpoint", str(developed)],
     ]
+    commands = [native_command(a, case, receipt=a.validation_receipt) for case in cases]
     for cmd in commands:
         print(shlex.join(cmd), flush=True)
     if not a.execute:
         return
     if "OWNER_TO_FILL" in {a.machine, a.allocation}:
         p.error("execution needs an owner-confirmed machine and allocation")
-    import os
     from validate_cuda import require_validation
 
-    require_validation(a.validation_receipt, a.machine, a.allocation, a.driver, a.deck)
+    require_validation(a.validation_receipt, a)
     for cmd, directory in zip(commands, (standard, developed)):
-        subprocess.run(cmd, check=True, env={**os.environ, "BACKEND": "ucx"})
+        subprocess.run(cmd, check=True)
         manifest(directory, a.deck, write=True)
 
 

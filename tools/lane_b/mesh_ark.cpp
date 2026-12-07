@@ -129,8 +129,7 @@ struct Compact {
 }  // namespace
 
 MeshArk::MeshArk(Mesh mesh)
-    : mesh_(std::move(mesh)), face_spacing_(mesh_->blocks.size()),
-      face_normal_(mesh_->blocks.size()) {
+    : mesh_(std::move(mesh)), face_spacing_(mesh_->blocks.size()) {
   MeshVariables geometry(mesh_->blocks.size());
   for (size_t b = 0; b < geometry.size(); ++b) {
     auto block = mesh_->blocks[b];
@@ -176,7 +175,6 @@ MeshArk::MeshArk(Mesh mesh)
       normal /= normal.square().sum(0).sqrt();
       face_spacing_[b][j] = (delta * normal).sum(0).abs();
       TORCH_CHECK(face_spacing_[b][j].min().item<double>() > 0., "zero face normal spacing");
-      face_normal_[b][j] = std::move(normal);
     }
   }
 }
@@ -193,24 +191,19 @@ torch::Tensor MeshArk::global(torch::Tensor value, bool maximum) const {
   return value;
 }
 
-MeshArk::Rates MeshArk::rates(MeshVariables const& vars) {
+double MeshArk::rates(MeshVariables const& vars) {
   MeshVariables state(vars.size());
   for (size_t b = 0; b < vars.size(); ++b) {
     auto block = mesh_->blocks[b];
-    auto c = block->pcoord;
     auto w = vars[b].at("hydro_w");
-    auto wind = w.narrow(0, IVX, 3).clone();
-    auto a = c->x2v.view({1, -1, 1});
-    auto beta = c->x3v.view({-1, 1, 1});
-    cs_contra_to_cart_(wind, a, beta, panel_number(block));
-    state[b]["sound_wind"] = torch::cat({block->phydro->peos->sound_speed(w).unsqueeze(0), wind});
+    state[b]["sound"] = block->phydro->peos->sound_speed(w).unsqueeze(0);
   }
   mesh_->exchange(state, SyncOptions().type(kScalar).cross_panel_only(true)
                                          .interpolate(false).phyid(26));
-  Rates rates{};
+  double rate = 0.;
   for (size_t b = 0; b < state.size(); ++b) {
     auto c = mesh_->blocks[b]->pcoord;
-    auto all = state[b].at("sound_wind");
+    auto all = state[b].at("sound");
     for (int j = 0; j < 2; ++j) {
       int axis = -2-j;
       auto slice = j == 0 ? all.slice(1, c->kl(), c->ku()+1)
@@ -220,16 +213,10 @@ MeshArk::Rates MeshArk::rates(MeshVariables const& vars) {
       int end = (j == 0 ? c->ju() : c->ku()) + 1;
       auto left = slice.slice(axis, start-1, end), right = slice.slice(axis, start, end+1);
       auto acoustic = torch::maximum(left[0], right[0]) / face_spacing_[b][j];
-      auto normal_speed = [&](Tensor x) {
-        return (x.narrow(0, 1, 3) * face_normal_[b][j]).sum(0).abs();
-      };
-      auto wind = torch::maximum(normal_speed(left), normal_speed(right))/face_spacing_[b][j];
-      rates.sound = std::max(rates.sound, acoustic.max().item<double>());
-      rates.wind = std::max(rates.wind, wind.max().item<double>());
+      rate = std::max(rate, acoustic.max().item<double>());
     }
   }
-  auto reduced = global(torch::tensor({rates.sound, rates.wind}, torch::kFloat64), true);
-  return {reduced[0].item<double>(), reduced[1].item<double>()};
+  return global(torch::tensor(rate, torch::kFloat64), true).item<double>();
 }
 
 bool MeshArk::admissible(MeshVariables const& vars) const {
