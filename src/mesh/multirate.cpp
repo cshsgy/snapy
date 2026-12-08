@@ -428,6 +428,20 @@ void MultirateImpl::combine(torch::Tensor& hydro_u, torch::Tensor const& u0,
   // enters through the forcing state Ybar_i only. The forcing increment per
   // substep is c_i dt F_i / n_i: no dt here, no host read
   if (stage == 0) _cf.zero_();
+  // the species rows are passive for the fast operator; they follow the
+  // control's Shu-Osher combination of the repaired previous stage state,
+  // Y_i = w0 u0 + w1 Y_{i-1} + w2 du, not the forcing form u0 + c_i dt F_i
+  // below: the two agree in exact arithmetic, but the forcing form sums the
+  // stages' tendencies on the unrepaired state and keeps the round-off
+  // negatives the EOS limiter zeroed at each stage end, which its species
+  // positivity mark then sees (a redo under the library's gate). Only the
+  // tracer correction is added to this state, in tracer_correction_
+  int ns = static_cast<int>(hydro_u.size(0)) - ICY;
+  torch::Tensor species_ssp;
+  if (ns > 0)
+    species_ssp = u0.narrow(0, ICY, ns) * w.wght0() +
+                  hydro_u.narrow(0, ICY, ns) * w.wght1() +
+                  du.narrow(0, ICY, ns) * w.wght2();
   _yrk.copy_(du).mul_(w.wght2()).add_(_cf, w.wght1());
   _cf.copy_(_yrk);
   _yrk.div_(static_cast<double>(ni));
@@ -465,6 +479,9 @@ void MultirateImpl::combine(torch::Tensor& hydro_u, torch::Tensor const& u0,
   for (int a = 0; a < 2; ++a) _avg[a].div_(static_cast<double>(ni));
   StepDt cdt = dt / (1.0 / ci);  // c_i dt
   seam_correction_(_e, cdt);
+  // Ybar_i + e = the Shu-Osher species state before the tracer correction
+  if (ns > 0)
+    _e.narrow(0, ICY, ns).copy_(species_ssp - _ybar.narrow(0, ICY, ns));
   tracer_correction_(_e, cdt);
   // the operator-zero path leaves Y_i to the control's own combine
   // (bitwise main); the bookkeeping above ran as for n > 0
@@ -531,10 +548,38 @@ void MultirateImpl::tracer_correction_(torch::Tensor& e, StepDt cdt) {
         _reg.total(a + 2)[IDN].narrow(d.dim, _ng, nf).narrow(-1, c.il(), ni);
     auto donor_left = A >= 0.;
     auto& ff = _ff[a];
+    double dt = cdt.value();
     for (int s = 0; s < ns; ++s) {
       auto q = _ybar[ICY + s].narrow(-1, c.il(), ni) / rho;
       auto qf = torch::where(donor_left, cell(q, -1), cell(q, 0));
-      ff[ICY + s].narrow(d.dim, _ng, nf).narrow(-1, c.il(), ni).copy_(A * qf);
+      auto F = A * qf;
+      // positivity (Zalesak's outflow limiter): a cell whose outgoing fast
+      // tracer flow over c_i dt exceeds its content (Ybar + e, the state the
+      // correction is applied to) has every outgoing face flux scaled by
+      // content / outflow, on both sides of the face, so the row stays
+      // conservative and non-negative; cells with enough content see the
+      // flux unchanged. Without it a near-empty condensate cell next to a
+      // cloud edge goes negative inside a stage at C_big >~ 1.2, the EOS
+      // limiter repairs it and marks the step (a redo under the library's
+      // gate, a failed step at a fixed dt)
+      auto amount = _area[a] * F;
+      auto outflow = dt *
+                     (amount.narrow(d.dim, 1, nf - 1).clamp_min(0.) -
+                      amount.narrow(d.dim, 0, nf - 1).clamp_max(0.)) /
+                     _vol[a];
+      auto content = (_ybar[ICY + s] + e[ICY + s])
+                         .narrow(-1, c.il(), ni)
+                         .narrow(d.dim, _ng, nf - 1)
+                         .clamp_min(0.);
+      auto alpha = torch::where(outflow > content,
+                                content / outflow.clamp_min(1e-300),
+                                torch::ones_like(content));
+      auto one = torch::ones_like(alpha.narrow(d.dim, 0, 1));
+      auto pad = torch::cat({one, alpha, one}, d.dim);  // cell m -> pad m + 1
+      auto scale = torch::where(donor_left, pad.narrow(d.dim, 0, nf),
+                                pad.narrow(d.dim, 1, nf));
+      F = F * scale;
+      ff[ICY + s].narrow(d.dim, _ng, nf).narrow(-1, c.il(), ni).copy_(F);
       e[ICY + s]
           .narrow(-1, c.il(), ni)
           .narrow(d.dim, _ng, nf - 1)
