@@ -17,8 +17,8 @@ record line:
                 the division; a row whose reference maximum is 0 is skipped
   report        Mesh.execution_report() after the step and its deltas from
                 the previous step: step 1 captures = graphs = replays > 0;
-                later d_replays = graphs, d_eager = 0, d_host = the scheduled
-                host segments (0 on the Mesh path), captures and cuts
+                later d_replays = graphs x attempts, d_eager = 0, d_host = the
+                scheduled host segments x attempts (0 on the Mesh path), captures and cuts
                 constant except on a step with re-captures, which are listed
                 (execution_recaptures, one line each)
   clips         the EOS limiter's floor mark (an interior density or energy
@@ -368,16 +368,20 @@ def main():
         viol = []
         if rep.get("eager", 0) != 0:
             viol.append(f"eager {rep['eager']}")
+        # the identities are read after all of a step's attempts: a step of A
+        # attempts replays every graph A times and runs every scheduled host
+        # segment A times (Zoey, recheck of 58c792c4)
         if k == 1:
-            if not (rep["captures"] == rep["graphs"] == rep["replays"] > 0):
-                viol.append(f"step 1: captures {rep['captures']} graphs {rep['graphs']} replays {rep['replays']}")
-            if rep.get("host", 0) != args.host_segments:
-                viol.append(f"step 1: host {rep.get('host', 0)} != {args.host_segments}")
+            if not (rep["captures"] == rep["graphs"] > 0 and rep["replays"] == rep["graphs"] * attempts):
+                viol.append(f"step 1: captures {rep['captures']} graphs {rep['graphs']} replays {rep['replays']} "
+                            f"(attempts {attempts})")
+            if rep.get("host", 0) != args.host_segments * attempts:
+                viol.append(f"step 1: host {rep.get('host', 0)} != {args.host_segments} x {attempts} attempts")
         else:
-            if delta["replays"] != rep["graphs"]:
-                viol.append(f"d_replays {delta['replays']} != graphs {rep['graphs']}")
-            if delta.get("host", 0) != args.host_segments:
-                viol.append(f"d_host {delta.get('host', 0)} != {args.host_segments}")
+            if delta["replays"] != rep["graphs"] * attempts:
+                viol.append(f"d_replays {delta['replays']} != graphs {rep['graphs']} x {attempts} attempts")
+            if delta.get("host", 0) != args.host_segments * attempts:
+                viol.append(f"d_host {delta.get('host', 0)} != {args.host_segments} x {attempts} attempts")
             if not new_recaps and (delta["captures"] != 0 or delta.get("cuts", 0) != 0):
                 viol.append(f"captures/cuts moved without a re-capture: d_captures {delta['captures']} d_cuts {delta.get('cuts', 0)}")
             if new_recaps and delta["captures"] != len(new_recaps):
