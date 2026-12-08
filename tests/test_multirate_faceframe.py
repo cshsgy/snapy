@@ -64,9 +64,10 @@ def reference(blk, v, e, a):
     bufs = dict(blk.named_buffers())
     il, iu = c.il(), c.iu()
     ni = iu - il + 1
-    w = v["hydro_w"]
-    rho = w[kIDN][..., il:iu + 1].double()
-    p = w[kIPR][..., il:iu + 1].double()
+    w = v["hydro_w"].double().cpu()  # the reference is composed on the host
+    bufs = {k: t.double().cpu() for k, t in bufs.items() if k.startswith("coord.")}
+    rho = w[kIDN][..., il:iu + 1]
+    p = w[kIPR][..., il:iu + 1]
     cs = torch.sqrt(GAMMA * p / rho)
     rhoc = rho * cs
     h = cs * cs / (GAMMA - 1.)
