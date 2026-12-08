@@ -105,11 +105,9 @@ def run(nb2, nb3, substeps, device, nsteps=NSTEPS):
 
 
 def row_errors(a, b):
-    """per row: max over the interior of |a - b| over the row's scale, the max
-    over the interior of |b|; the three momentum rows share one scale (the
-    momentum vector's), because a one-ulp change of the pressure moves every
-    momentum tendency by the same absolute amount through the pressure
-    gradient, which is 1e5 times the vertical momentum here"""
+    """per row: max over the interior of |a - b| over the row's own scale,
+    the max over the interior of |b| (rev 7's per-row norm); the operator-zero
+    path leaves Y_i to the control's combine, so this is 0 bitwise"""
     nrow = a[0].shape[0]
     num = [0.] * nrow
     den = [0.] * nrow
@@ -119,9 +117,6 @@ def row_errors(a, b):
             ib = ub[r, NG:-NG, NG:-NG, NG:-NG]
             num[r] = max(num[r], float((ia - ib).abs().max()))
             den[r] = max(den[r], float(ib.abs().max()))
-    mom = max(den[1:4])
-    for r in (1, 2, 3):
-        den[r] = mom
     return [n / d if d > 0 else 0. for n, d in zip(num, den)]
 
 
@@ -148,6 +143,27 @@ def check_conservation(dev):
     print(f"M slab 2x2       substeps {NSUB} vs 0 over {NSTEPS_CONS} steps, total mass/energy/m2/m3 "
           f"rel change {['%.1e' % e for e in err]} {'ok' if ok else 'FAIL'}", flush=True)
     return int(not ok)
+
+
+def check_refusal(dev):
+    """a deck with Scalar-module tracers is refused: their transport rides on
+    the hydro flux register, which never sees the fast mass flux"""
+    d = deck(1, 1, 4)
+    d["scalar"] = {"nvar": 1, "names": ["tracer"]}
+    f = tempfile.NamedTemporaryFile("w", suffix=".yaml", delete=False)
+    yaml.safe_dump(d, f)
+    f.close()
+    try:
+        Mesh(MeshOptions.from_yaml(f.name))
+    except RuntimeError as err:
+        ok = "Scalar-module" in str(err)
+        print(f"M refusal      multirate with a passive scalar row: refused "
+              f"({'the expected message' if ok else 'an unexpected message: ' + str(err)[:120]})", flush=True)
+        return int(not ok)
+    finally:
+        os.unlink(f.name)
+    print("M refusal      multirate with a passive scalar row: NOT refused", flush=True)
+    return 1
 
 
 def main():
@@ -177,6 +193,7 @@ def main():
             print(f"M {name:13s} substeps 1 finite {finite}", flush=True)
             fails += int(not finite)
     fails += check_conservation(dev)
+    fails += check_refusal(dev)
     print("PASSED" if fails == 0 else f"FAILED ({fails})")
     return 0 if fails == 0 else 1
 

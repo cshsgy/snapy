@@ -52,7 +52,9 @@ def setup(substeps, device):
         seed = 1.e-3 * torch.sin(2 * math.pi * 4 * X2 / 2.e3)
         w[kIDN] = 1.2 * (1. + 0.1 * field(X1, X2, X3))
         w[kIPR] = 1.e5 * (1. + 0.05 * field(X1, X3, X2) + seed)
-        w[kIV1] = 0.
+        # a vertical velocity too, so the m1 row has a scale of its own under
+        # the per-row norm (a row that is zero up to round-off reads as noise)
+        w[kIV1] = 2. * field(X1, X2, X3) * torch.sin(math.pi * X1 / 1.e3)
         w[kIV2] = 20. + 5. * field(X1, X2, X3) + 340. * seed
         w[kIV3] = -10. + 5. * field(X1, X3, X2)
         mv.append({"hydro_w": w.to(dev)})

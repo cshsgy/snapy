@@ -5,11 +5,13 @@ acoustic wave in the local face frame of one horizontal direction, the fast
 flux of that direction equals an independent python composition of the
 transforms of section 1 to round-off:
 
-  cell normal velocity  u_n = raise(dm / rho_bar)^(a) sin(theta_c)   (the
-                        contravariant component of the covariant momentum,
-                        times the cell's sine)
-  characteristics       w+- = dp +- rho_bar c_bar u_n, dp = (gamma - 1) dE
-  face values           upwind5 linear weights, each in its own direction
+  cell quantities       dp = (gamma - 1) dE and q = rho_bar c_bar v^a with
+                        v^a = raise(dm / rho_bar)^(a), the contravariant
+                        normal component of the covariant momentum
+  face values           upwind5 linear weights of dp and q, each
+                        characteristic in its own direction, then
+                        w+-_f = dp+-_f +- sin(theta_f) q+-_f (the face sine
+                        at the face, as the control's prim2local2_/3_)
   Godunov               dp* = (w+_f + w-_f) / 2, du* = (w+_f - w-_f) / (2 rho c)_f
   flux rows             F_m(normal) = dp* sin(theta_f), F_m(tangential) = 0
                         (the inverse face rotation of (dp*, 0)), F_rho =
@@ -85,8 +87,7 @@ def reference(blk, v, e, a):
     s2 = sin_c * sin_c
     v2 = (m2 - m3 * cos_c) / s2      # raise: contravariant from covariant
     v3 = (m3 - m2 * cos_c) / s2
-    un = (v2 if a == 0 else v3) * sin_c
-    wp, wm = dp + rhoc * un, dp - rhoc * un
+    q = rhoc * (v2 if a == 0 else v3)  # rho c v^a, the face sine comes at the face
     dim = 1 if a == 0 else 0
     N = e.shape[dim + 1]
     nf = N - 5
@@ -94,11 +95,6 @@ def reference(blk, v, e, a):
     def cell(t, off, nf=nf):
         return t.narrow(dim, 3 + off, nf)
 
-    wp_f = upwind5(lambda o, n: cell(wp, o, n), WEIGHTS_PLUS, (-3, -2, -1, 0, 1), nf)
-    wm_f = upwind5(lambda o, n: cell(wm, o, n), WEIGHTS_MINUS, (-2, -1, 0, 1, 2), nf)
-    face_mean = lambda t: 0.5 * (cell(t, -1) + cell(t, 0))
-    dp_star = 0.5 * (wp_f + wm_f)
-    du_star = (wp_f - wm_f) * (0.5 / face_mean(rhoc))
     # the face angle: alpha at x2f (face 2) and beta at x3v, or alpha at x2v
     # and beta at x3f (face 3)
     if a == 0:
@@ -108,6 +104,15 @@ def reference(blk, v, e, a):
         cos_f, sin_f = angles(x2v, bufs["coord.x3f"].double().view(-1, 1, 1).narrow(0, 3, nf))
         cf = bufs["coord.cosine_face3_kj"].double().reshape(nc3 + 1, nc2, 1).narrow(0, 3, nf)
     assert float((cf - cos_f).abs().max()) < 1e-14
+    # w+- at the face: each characteristic reconstructed in its own direction
+    # from dp and rho c v^a, the face sine applied at the face
+    wp_f = upwind5(lambda o, n: cell(dp, o, n), WEIGHTS_PLUS, (-3, -2, -1, 0, 1), nf) \
+        + sin_f * upwind5(lambda o, n: cell(q, o, n), WEIGHTS_PLUS, (-3, -2, -1, 0, 1), nf)
+    wm_f = upwind5(lambda o, n: cell(dp, o, n), WEIGHTS_MINUS, (-2, -1, 0, 1, 2), nf) \
+        - sin_f * upwind5(lambda o, n: cell(q, o, n), WEIGHTS_MINUS, (-2, -1, 0, 1, 2), nf)
+    face_mean = lambda t: 0.5 * (cell(t, -1) + cell(t, 0))
+    dp_star = 0.5 * (wp_f + wm_f)
+    du_star = (wp_f - wm_f) * (0.5 / face_mean(rhoc))
     f_rho = face_mean(rho) * du_star
     f_e = face_mean(h) * f_rho
     f_n = dp_star * sin_f

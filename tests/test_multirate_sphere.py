@@ -7,9 +7,9 @@ integration.type rk3s4 and the vertical implicit correction on
 (implicit-scheme 1):
 
   zero      substeps 0 against main (the option absent) over NSTEPS steps,
-            eager: every conservative row within TOL_ZERO of main, with the
-            momentum rows sharing the momentum vector's scale (design delta
-            r3 section 7, test 1, the six-block case of gate (i-a))
+            eager: every conservative row within TOL_ZERO of main on its own
+            scale (rev 7's per-row norm; the operator-zero path leaves Y_i to
+            the control's combine, so this is bitwise)
   capture   substeps N under strict cuda-graph execution against the same
             step eagerly, bitwise after every stage; execution_report() shows
             eager = 0, captures = graphs = 4 stages x 6 blocks x segments,
@@ -65,9 +65,6 @@ def row_errors(a, b, blocks):
         for r in range(nrow):
             num[r] = max(num[r], float((ua[r] - ub[r]).abs().max()))
             den[r] = max(den[r], float(ub[r].abs().max()))
-    mom = max(den[1:4])
-    for r in (1, 2, 3):
-        den[r] = mom
     return [n / d if d > 0 else 0. for n, d in zip(num, den)]
 
 

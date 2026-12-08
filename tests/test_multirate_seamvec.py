@@ -104,8 +104,8 @@ def check(mesh, blocks, mv, field, name, assert_vec):
         e[1:4] = cov
         es.append(e)
     expected = [e.clone() for e in es]
-    for e in es:  # the ghosts start empty
-        e[1:4][:, ghost_mask(blocks[0], e).to(e.device)] = 0.
+    for e in es:  # every row's ghosts start empty, so the scalar check is real
+        e[:, ghost_mask(blocks[0], e).to(e.device)] = 0.
     mesh.multirate_exchange(es)
     worst = [0.] * 5
     for i, (blk, e) in enumerate(zip(blocks, es)):

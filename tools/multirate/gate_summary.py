@@ -69,6 +69,70 @@ def main():
             m = max(r["summary"]["wall_per_simulated_second"] or float("inf") for r in ranks)
             cm = max(r["summary"]["wall_per_simulated_second"] or float("inf") for r in control)
             print(f"  S = control / multirate (slowest rank each) = {cm / m:.4g}" if m and cm else "  S: no timed steps")
+            arm_rule(ranks, control)
+
+
+def arm_rule(ranks, control, baseline=10, factor=2.0, flat_tolerance=2.0):
+    """the (iv-b) growth rule as the arm comparison (Xi 1796710427): per row,
+    both readings are printed and the verdict uses the second:
+      literal   the multirate arm's growth_norm ratio (last step over the
+                baseline step) over the control's stage-increment ratio over
+                the same step indices (Xi 1796710166)
+      ruled     the stage-increment norm on both arms over the same simulated
+                time: the multirate ratio (last step over the baseline step)
+                over the control's ratio read at its step nearest the
+                multirate arm's end time (and nearest its baseline time)
+    A row is growing when the ruled ratio exceeds the factor. The control's
+    own ratio over the window is printed next to each row; when it is far
+    from flat (outside 1/flat_tolerance .. flat_tolerance) the summary says
+    so instead of reading the row as clean."""
+    mr = ranks[0]["records"]
+    cr = control[0]["records"]
+    if len(mr) <= baseline or len(cr) <= baseline:
+        print(f"  arm rule: fewer than {baseline + 1} steps on an arm, not applied")
+        return
+    rows = ranks[0]["rows"]
+    n = len(mr)
+    t0, t_end = mr[baseline - 1]["t"], mr[n - 1]["t"]
+    # the control's steps nearest the multirate arm's baseline and end times
+    cb_i = min(range(len(cr)), key=lambda i: abs(cr[i]["t"] - t0))
+    ce_i = min(range(len(cr)), key=lambda i: abs(cr[i]["t"] - t_end))
+    nc = min(len(mr), len(cr))
+    print(f"  arm rule: multirate steps {baseline}..{n} (t {t0:.6g} .. {t_end:.6g} s); control steps nearest in time "
+          f"{cb_i + 1}..{ce_i + 1} (t {cr[cb_i]['t']:.6g} .. {cr[ce_i]['t']:.6g} s); literal reading over steps {baseline}..{nc}")
+    short = (t_end - cr[ce_i]["t"]) / max(t_end - t0, 1e-300)
+    if short > 0.02:
+        print(f"  arm rule caution: the control run ends at t {cr[ce_i]['t']:.6g} s, {100 * short:.0f}% of the window before "
+              f"the multirate arm's end; the ruled reading is over a shorter simulated time than the rule asks for, "
+              f"a control run reaching t {t_end:.6g} s is needed for the verdict")
+    print(f"  {'row':>6s} {'literal':>9s} {'ruled':>9s} {'control':>9s}  note")
+    growing, not_flat = [], []
+    for r, name in enumerate(rows):
+        mg_b, mg_e = mr[baseline - 1]["growth_norm"][r], mr[n - 1]["growth_norm"][r]
+        mi_b, mi_e = mr[baseline - 1]["stage_increment_norm"][r], mr[n - 1]["stage_increment_norm"][r]
+        cs_b, cs_e = cr[baseline - 1]["stage_increment_norm"][r], cr[nc - 1]["stage_increment_norm"][r]
+        ct_b, ct_e = cr[cb_i]["stage_increment_norm"][r], cr[ce_i]["stage_increment_norm"][r]
+        literal = (mg_e / mg_b) / (cs_e / cs_b) if mg_b > 0 and cs_b > 0 and cs_e > 0 else None
+        control_ratio = ct_e / ct_b if ct_b > 0 else None
+        ruled = (mi_e / mi_b) / control_ratio if mi_b > 0 and control_ratio else None
+        note = ""
+        if ruled is None:
+            note = "skipped (zero reference)"
+        else:
+            if ruled > factor:
+                growing.append(name)
+                note = "GROWING"
+            if control_ratio is not None and not (1. / flat_tolerance <= control_ratio <= flat_tolerance):
+                not_flat.append(name)
+                note += (", " if note else "") + "control not flat"
+        fmt = lambda x: f"{x:9.3g}" if x is not None else f"{'-':>9s}"
+        print(f"  {name:>6s} {fmt(literal)} {fmt(ruled)} {fmt(control_ratio)}  {note}")
+    per_step = factor ** (1.0 / max(1, n - baseline))
+    print(f"  arm rule verdict (ruled reading): {'GROWING ' + str(growing) if growing else 'STABLE'} "
+          f"(factor {factor} over {n - baseline} steps = {per_step:.6f} per step)")
+    if not_flat:
+        print(f"  arm rule caution: the control's own stage-increment ratio over the window is not flat for "
+              f"{not_flat}; those rows are not read as clean, the state is still adjusting under the control")
 
 
 if __name__ == "__main__":
