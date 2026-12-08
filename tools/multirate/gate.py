@@ -22,7 +22,12 @@ record line:
                 constant except on a step with re-captures, which are listed
                 (execution_recaptures, one line each)
   clips         the EOS limiter's floor mark (an interior density or energy
-                floored) and NaN mark, the check_redo flag, and finiteness
+                floored) and NaN mark, the check_redo flag, and finiteness;
+                on a redo the step is retried at a halved dt from the saved
+                state (up to --max-attempts), the attempts and the time spent
+                in redone attempts are recorded, every attempt is in the arm's
+                cost (S stays end to end), and a retry on the multirate arm
+                makes the run "growing" (Xi 1796713600, 1796713662)
   wall          the step's wall time after a device synchronisation, and
                 forward_wall, the four forward calls alone (each synchronised);
                 the harness's own diagnostics (norms, counters, clip
@@ -179,6 +184,8 @@ def main():
     ap.add_argument("--implicit-scheme", type=int)
     ap.add_argument("--blocks-per-process", type=int)
     ap.add_argument("--device", default="cuda")
+    ap.add_argument("--max-attempts", type=int, default=8, help="attempts per step, each at half the dt of the last")
+    ap.add_argument("--no-retry", action="store_true", help="stop at the first redo flag instead of retrying")
     ap.add_argument("--host-segments", type=int, default=0,
                     help="scheduled host segments per step on this deck (expected d_host)")
     args = ap.parse_args()
@@ -277,10 +284,18 @@ def main():
     timed_forward = 0.   # the forward calls only (Xi 1796712423)
     timed_sim = 0.
     timed_steps = 0
+    attempts_total = 0
+    retries_total = 0
+    redone_wall_total = 0.
     for k in range(1, args.steps + 1):
         sync()
         start = time.perf_counter()
         forward_wall = 0.
+        redone_wall = 0.
+        attempts = 0
+        # the pre-step state, for a retry at a halved dt (harness bookkeeping,
+        # outside the timed region; the driver's own restore is not bound)
+        saved = [{key: v[key].clone() for key in v} for v in mv]
         if args.control:
             dt_k = torch.tensor([float(mesh.max_time_step(mv))], dtype=torch.float64)
             if group is not None:
@@ -288,41 +303,58 @@ def main():
             dt = float(dt_k[0])
         else:
             dt = dt_big
-        norm = [0.] * nrow
-        inc = [0.] * nrow
-        for s in range(4):
-            ref = allmax(row_max(blocks, mv, "hydro_u", nrow))
-            starts = [v["hydro_u"].clone() for v in mv]
-            sync()
-            f0 = time.perf_counter()
-            mesh.forward(mv, dt, s)
-            sync()
-            forward_wall += time.perf_counter() - f0
-            # the stage increment's norm on the same scale, both arms: the
-            # state's own evolution, to read the multirate norm against
-            di = torch.zeros(nrow, dtype=torch.float64)
-            for blk, v, u0 in zip(blocks, mv, starts):
-                di = torch.maximum(di, interior(blk, v["hydro_u"] - u0).abs().flatten(1).max(dim=1).values.double().cpu())
-            di = allmax(di)
-            if not args.control:
-                dl = allmax(row_max(blocks, mv, "multirate.e", nrow))
-            for r in range(nrow):
-                if float(ref[r]) > 0.:
-                    inc[r] = max(inc[r], float(di[r]) / float(ref[r]))
-                    if not args.control:
-                        norm[r] = max(norm[r], float(dl[r]) / float(ref[r]))
-            del starts
-        flag = int(mesh.check_redo(mv))
-        marks = [0, 0]
-        for blk in blocks:
-            eos = eos_of(blk)
-            if hasattr(eos, "limiter_marks"):
-                m = eos.limiter_marks()
-                if m.numel() >= 2:
-                    marks = [max(marks[0], int(m[0])), max(marks[1], int(m[1]))]
-        finite = all(bool(torch.isfinite(v["hydro_u"]).all()) for v in mv)
-        glob = allmax(torch.tensor([float(flag != 0), float(marks[0]), float(marks[1]), float(not finite)],
-                                   dtype=torch.float64))
+        while True:
+          attempts += 1
+          attempt_forward = 0.
+          norm = [0.] * nrow
+          inc = [0.] * nrow
+          for s in range(4):
+              ref = allmax(row_max(blocks, mv, "hydro_u", nrow))
+              starts = [v["hydro_u"].clone() for v in mv]
+              sync()
+              f0 = time.perf_counter()
+              mesh.forward(mv, dt, s)
+              sync()
+              attempt_forward += time.perf_counter() - f0
+              # the stage increment's norm on the same scale, both arms: the
+              # state's own evolution, to read the multirate norm against
+              di = torch.zeros(nrow, dtype=torch.float64)
+              for blk, v, u0 in zip(blocks, mv, starts):
+                  di = torch.maximum(di, interior(blk, v["hydro_u"] - u0).abs().flatten(1).max(dim=1).values.double().cpu())
+              di = allmax(di)
+              if not args.control:
+                  dl = allmax(row_max(blocks, mv, "multirate.e", nrow))
+              for r in range(nrow):
+                  if float(ref[r]) > 0.:
+                      inc[r] = max(inc[r], float(di[r]) / float(ref[r]))
+                      if not args.control:
+                          norm[r] = max(norm[r], float(dl[r]) / float(ref[r]))
+              del starts
+          flag = int(mesh.check_redo(mv))
+          marks = [0, 0]
+          for blk in blocks:
+              eos = eos_of(blk)
+              if hasattr(eos, "limiter_marks"):
+                  m = eos.limiter_marks()
+                  if m.numel() >= 2:
+                      marks = [max(marks[0], int(m[0])), max(marks[1], int(m[1]))]
+          finite = all(bool(torch.isfinite(v["hydro_u"]).all()) for v in mv)
+          glob = allmax(torch.tensor([float(flag != 0), float(marks[0]), float(marks[1]), float(not finite)],
+                                     dtype=torch.float64))
+          forward_wall += attempt_forward  # every attempt is part of the arm's cost (Xi 1796713662)
+          if glob[0] > 0 and attempts < args.max_attempts and not args.no_retry:
+              # a redo: the step is retried at a halved dt from the saved state,
+              # as the driver does; the time of the redone attempt is kept apart
+              redone_wall += attempt_forward
+              for v, sv in zip(mv, saved):
+                  for key in v:
+                      v[key].copy_(sv[key])
+              dt *= 0.5
+              continue
+          break
+        attempts_total += attempts
+        retries_total += attempts - 1
+        redone_wall_total += redone_wall
         sync()
         wall = time.perf_counter() - start
         cycle += 1
@@ -356,6 +388,7 @@ def main():
         if args.execution == "cuda-graph" and not args.no_strict:
             identity_violations += [f"step {k}: {v}" for v in viol]
         rec = {"step": k, "t": t, "dt": dt, "wall": wall, "forward_wall": forward_wall,
+               "attempts": attempts, "redone_wall": redone_wall,
                "growth_norm": norm, "stage_increment_norm": inc,
                "redo_flag": int(glob[0] > 0), "floor_mark": int(glob[1] > 0), "nan_mark": int(glob[2] > 0),
                "finite": not bool(glob[3] > 0), "report": rep, "delta": delta,
@@ -369,7 +402,8 @@ def main():
         if k == args.baseline_step:
             baseline = list(norm)
         if rank == 0:
-            print(f"step {k} wall={wall:.4f} forward={forward_wall:.4f} dt={dt:.6g} growth_norm={['%.3e' % x for x in norm]} "
+            print(f"step {k} wall={wall:.4f} forward={forward_wall:.4f} attempts={attempts} dt={dt:.6g} "
+                  f"growth_norm={['%.3e' % x for x in norm]} "
                   f"stage_increment_norm={['%.3e' % x for x in inc]} "
                   f"redo={rec['redo_flag']} floor={rec['floor_mark']} nan={rec['nan_mark']} finite={rec['finite']} "
                   f"report={ {x: rep[x] for x in ('captures', 'graphs', 'replays', 'eager', 'host', 'cuts', 'recaptures') if x in rep} }"
@@ -377,9 +411,13 @@ def main():
                   f"{' RECAPTURE ' + ' | '.join(new_recaps) if new_recaps else ''}"
                   f"{' VIOLATION ' + '; '.join(viol) if viol else ''}", flush=True)
         prev = rep
+        if attempts > 1 and not args.control and stable:
+            # a retry at a halved dt counts as growing for the multirate arm
+            # (section 7 (iv-b)); the run goes on so the report is complete
+            stable, reason = False, f"retry at a halved dt at step {k}"
         if rec["redo_flag"] or rec["floor_mark"] or rec["nan_mark"] or not rec["finite"]:
-            stable, reason = False, ("redo flag" if rec["redo_flag"] else "floor mark" if rec["floor_mark"]
-                                     else "nan mark" if rec["nan_mark"] else "non-finite state")
+            stable, reason = False, ("redo flag after the attempts" if rec["redo_flag"] else "floor mark"
+                                     if rec["floor_mark"] else "nan mark" if rec["nan_mark"] else "non-finite state")
             break
 
     growth = None
@@ -396,6 +434,8 @@ def main():
             stable, reason = False, f"growth factor above 2 at the end: {over}"
     summary = {"stable": stable, "reason": reason, "accepted_steps": len(records),
                "timed_steps": timed_steps, "timed_wall": timed_wall, "timed_forward": timed_forward,
+               "attempts_total": attempts_total, "retries_total": retries_total,
+               "redone_wall_total": redone_wall_total,
                "timed_simulated": timed_sim,
                "wall_per_simulated_second": (timed_wall / timed_sim) if timed_sim > 0 else None,
                "forward_per_simulated_second": (timed_forward / timed_sim) if timed_sim > 0 else None,
@@ -417,6 +457,8 @@ def main():
         print(f"gate: {'STABLE' if stable else 'GROWING'}{(' (' + reason + ')') if reason else ''}; "
               f"{len(records)} steps; forward-only wall per simulated second {summary['forward_per_simulated_second']} "
               f"(whole step incl. diagnostics {summary['wall_per_simulated_second']}); "
+              f"attempts {attempts_total} for {len(records)} steps, retries {retries_total}, "
+              f"time in redone attempts {redone_wall_total:.3f} s; "
               f"identity violations {len(identity_violations)}; re-captures {prev_recaptures}; "
               f"growth {growth}; stage-increment growth {inc_growth}", flush=True)
     if group is not None:

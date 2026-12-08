@@ -39,6 +39,11 @@ def describe(run, ranks):
                      f"re-captures {ss['recaptures_total']}, final report {ss['final_report']}, "
                      f"forward-only wall/sim {ss.get('forward_per_simulated_second')}, "
                      f"whole-step wall/sim {ss['wall_per_simulated_second']}")
+        fw = ss.get("timed_forward") or 0.
+        rw = ss.get("redone_wall_total") or 0.
+        lines.append(f"  rank {r['rank']}: steps {ss['accepted_steps']}, attempts {ss.get('attempts_total', '-')}, "
+                     f"retries {ss.get('retries_total', '-')}, time in redone attempts {rw:.3f} s"
+                     f"{f' ({100 * rw / fw:.1f}% of the timed forward wall)' if fw > 0 else ''}")
         for v in ss["identity_violations"][:5]:
             lines.append(f"    violation: {v}")
         for rec in r["records"]:
@@ -88,6 +93,11 @@ def main():
                   "  S (forward-only timing): not recorded on one of the runs")
             print(f"  S (whole-step wall incl. diagnostics, the old reading) = {s_wall:.4g}" if s_wall else
                   "  S (whole-step wall): no timed steps")
+            mr = sum(r["summary"].get("retries_total", 0) for r in ranks)
+            cr = sum(r["summary"].get("retries_total", 0) for r in control)
+            print(f"  retries: multirate arm {mr}, control {cr}" +
+                  ("  REPORTED: the multirate arm retries where the control does not" if mr > cr else ""))
+            failed |= mr > cr
             failed |= not arm_rule(ranks, control)
         elif not ranks[0]["control"]:
             print("  arm rule: no --control run given, not applied")
