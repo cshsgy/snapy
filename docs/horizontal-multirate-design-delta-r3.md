@@ -6,9 +6,9 @@ agent (whole design, proof plan). Base: `docs/horizontal-multirate-design-draft-
 Everything not named here (base scheme SSPRK(4,3), WS2002 restart form, full-
 forcing form, vertical coupling, tracers by the substep-averaged mass flux,
 positivity and the common clip rule, the harness of round 1) stays as in r2.
-Revision 6 (this file) folds the reviews of e6360158, cdc95206, 9e62abeb,
-c9a0e221 and 30bd90fe by Zoey, Cheng's agent and Jiachen, and Xi's rulings:
-§9 lists every finding and where it went.
+Revision 7 (this file) folds the reviews of e6360158, cdc95206, 9e62abeb,
+c9a0e221, 30bd90fe and 6db46298 by Zoey, Cheng's agent and Jiachen, and
+Xi's rulings: §9 lists every finding and where it went.
 
 ## 0. Summary
 
@@ -76,7 +76,9 @@ face metric g22, g23, g33). B does the same: δu_n in w± is the face-normal
 component of (δm_2, δm_3)/ρ̄ in that frame (the `rotate_face_rows` transform
 with T22, T32, T33 of the face), the Godunov state is formed there, and the
 momentum flux (F_m,n, 0) is taken back to covariant components with the
-`flux2global` transform before the divergence. On a Cartesian grid both
+`flux2global` transform before the divergence; call this pair of transforms
+R_f (prim2local on the way in, flux2global on the way out), the symbol used
+below. On a Cartesian grid both
 transforms are the identity. Without this B is not the control's acoustic
 operator on the sphere; the probe left it out (cost only) and the arithmetic
 is a per-face 2×2 product, charged in §6.
@@ -322,8 +324,9 @@ the substep uses it as is:
   backward kernels captured between them.
   Across ranks each exchange is two host steps, the posts in `launch_exchange`
   and the waits in `finalize_exchange` (`src/mesh/meshblock_exchange.cpp:
-  121-128` and `:136-141`), so the report counts about 136 cuts per step at
-  n 11 and 160 at n 13; the
+  121-128` and `:136-141`), so the cached entries of one step's four stages
+  hold about 136 cut steps at n 11 and 160 at n 13 (the report's `cuts` is
+  that count over the cached entries, a snapshot, not a running total); the
   graph between a post and its wait is empty and silenced (`CutCapture::close`),
   so the kernel-graph boundaries per exchange are the two the probe's round
   already contains (Zoey's finding 3). No new capture code; the exchange
@@ -354,24 +357,27 @@ the substep uses it as is:
   fallback. `advance_local` goes through the same executor (`run_local`,
   `src/mesh/meshblock_advance.cpp:108`), so there is no second path outside
   it. The harness prints `Mesh::execution_report()` per rank at the end
-  (counters captures, replays, eager, host, graphs, cuts, seam_captures,
-  seam_replays; `StageExecutor::report`; the counters are incremented in
-  `StageExecutor::capture` and `StageExecutor::replay`, one replay per
-  captured segment, and a segment is replayed right after its capture as
-  well as at every later step), and the gate requires on every rank: eager =
-  0 (0 by construction under strict), captures > 0, and a per-rank replay
-  schedule, checked on every rank from that rank's own report: `graphs` is
-  the number of cached captured entries, one per (block, stage, capturable
-  segment); a cut is a host step inside one such entry, counted under `cuts`,
-  and does not add an entry; `replays` is incremented once per segment visit
-  (`StageExecutor::replay`), whether or not the entry holds cuts. So after
-  step 1, captures = graphs = the number of capturable segments summed over
-  the stages, and replays = graphs (each entry is replayed once right after
-  its capture); for every later step k, replays(k) − replays(k−1) = graphs
-  and captures stays constant; host = cuts × steps. Step 1 is checked on its
-  own (captures and replays), the later steps as deltas (Cheng's agent's
-  finding 5 and re-reviews; Jiachen 1796694372, 1796695290). A violation
-  makes the run invalid
+  (`StageExecutor::report`: captures, replays, eager, host, graphs, cuts,
+  seam_captures, seam_replays), and the gate reads them per rank, from that
+  rank's own report, as the executor keeps them (Xi 1796696045; Zoey and
+  Cheng's agent on rev 6): `captures` is incremented once per capture of a
+  (block, stage, capturable segment) entry (`StageExecutor::capture`);
+  `graphs` is the number of such cached entries; `replays` is incremented
+  once per visit of a cached entry (`StageExecutor::replay`), whether or
+  not the entry holds cuts; `cuts` is a snapshot of the host steps inside
+  the cached entries, not a running total; `eager` is incremented once per
+  visit of an eager segment (`run_segments`); `host` is incremented once per
+  visit of a host-exchange segment scheduled in the stage (`run_segments`),
+  of which the Mesh path of the gate deck has none, its stage-end exchange
+  running outside the executor. The identities checked, per rank: eager = 0
+  (0 by construction under strict); after step 1, captures = graphs =
+  replays, each entry captured once and replayed once; for every later step
+  k, replays(k) − replays(k−1) = graphs, captures constant and cuts
+  constant, as long as nothing is re-captured; host grows per step by the
+  number of host segments scheduled that step, 0 on this deck. Step 1 is
+  checked on its own, the later steps as deltas (Cheng's agent's finding 5
+  and re-reviews; Jiachen 1796694372, 1796695290). A violation makes the run
+  invalid
   for the gate, not merely slower: the eager substep costs 4.52 ms and fails
   every bound.
 * Subdivided panels (more than one block per panel) make two rounds per
@@ -414,7 +420,7 @@ N_sub = 40 substeps per step, bound 4 (3 T_stage/1.5 − T_stage − T_once)/40 
 ρ 3.0, n 13 (per-substep Courant 3.256/13 = 0.25 against B's per-substep
 limit of 0.34 at n 12 and 0.26 at n 16 with wind), with n 11 kept in the
 tables as the 33×33 figure. The growth the finer grids expose is slow:
-1.0004 per step doubles in about 1700 steps, which no 30000 s window can
+1.0004 per step doubles in about 1700 steps, which no 114-step window can
 see; this is why the model's n, not the 3-D scan, sets the margin against
 slow growth, and why (iv-b) in §7 states its detection floor.
 
@@ -549,10 +555,14 @@ seeded wave whether or not s and q are discretely orthogonal on M (Jiachen's
 truncated-window case, 0.877 under the plain quadrature formula against 1.0
 with the fit); on a mask where they are orthogonal with equal norms it
 reduces to the quadrature formula. Time: both arms are evaluated at t* =
-round(T/Δt_big) · Δt_big, T = 48Δx/(c + U) with Δx the gnomonic cell length
-along the seeded direction at the seed's location, c the sound speed and U
-the wind component along that direction, all read from the checkpoint and
-printed by the run; Δt_big = ρ C_0 limit is the multirate step and the
+round(T/Δt_big) · Δt_big, where round() is round-half-up (a tie goes to the
+larger step count), T = 48Δx/(c + U) with Δx the gnomonic cell length along
+the seeded direction at the seed's centre, c the sound speed and U the wind
+component along that direction at the seed's centre, taken from the
+checkpoint in the panel that holds the centre (for the panel-edge case the
+run also prints the other panel's c and U at the edge and the T they would
+give, so a disagreement is visible; the centre's panel decides), all printed
+by the run; Δt_big = ρ C_0 limit is the multirate step and the
 control's step is Δt_big/3 (264 s against 88 s on the ice-giant deck, so
 the control lands on t* exactly); both arms use fixed dt for this run. The
 criterion is A_multirate / A_control at t*, at least 0.97. A real projection
@@ -566,15 +576,16 @@ endpoint used for the growth rule, the cost table and the control bracket
 Common clip rule, clips counted and reported per rank as in round 1, no hard
 clip, and the growth rule of (iv-b) applied over the whole run with the
 step-10 baseline (factor-2 threshold 2^(1/1126) = 1.000616 per step). This single run is both the stability
-run and the growth check at the gate n; the 30000 s figure of r2 is
-superseded (Jiachen's finding 3 of 1796692808). (ii) and (iii) are measured
+run and the growth check at the gate n; r2's 30000 s window (114 big steps
+= 30096 s here) is superseded for the gate n (Jiachen's finding 3 of
+1796692808). (ii) and (iii) are measured
 on this same n.
 (iv-b) Gate (Xi's ruling; Zoey): the stable n measured in 3-D on the
 ice-giant deck at ρ 3.0 with wind and seams. Rule (Cheng's agent's finding 4):
-  * Window: 30000 s per n for the scan (the gate n itself gets the 300000 s
-    run of (iv)), not 2000 s. At the big step of
-    ρ 3.0 (about 264 s) that is about 114 steps, which detects a growth factor
-    of 2 at 1.006687 per step; a 2000 s window (8 steps) would see only growth
+  * Window: 114 big steps per n for the scan (30096 s at the 264 s step of
+    ρ 3.0; the gate n itself gets the 1136-step run of (iv)), not 2000 s.
+    114 steps detect a growth factor of 2 at 1.006687 per step; a 2000 s
+    window (8 steps) would see only growth
     above 1.09 per step, below the rates the model shows next to the limit
     (1.0009 per step at n 10). A run is about 25 s of wall time on six GPUs at
     the probe's times, so the scan is cheap.
@@ -589,7 +600,9 @@ ice-giant deck at ρ 3.0 with wind and seams. Rule (Cheng's agent's finding 4):
     stage start, both maxima reduced over the ranks by an allreduce before
     the division; δ is the multirate arm's perturbation from the stage's
     forcing state. Per step N_r = max over the four stages. A row whose
-    reference maximum is zero is skipped. The reduced values are printed on
+    reference maximum is zero is skipped, and such a row is therefore not
+    monitored by the growth rule (it is still covered by the hard-clip and
+    finiteness criteria). The reduced values are printed on
     rank 0 by a new record line (`growth_norm`), every step. The norm is
     that number alone; hard clips, retries and aborts are the separate
     criteria below (Jiachen 1796693560).
@@ -610,13 +623,13 @@ ice-giant deck at ρ 3.0 with wind and seams. Rule (Cheng's agent's finding 4):
   * Gate n = max(13, n_g + 2): the model's fine-grid margin n is the floor
     (§5), the 3-D scan can only raise it. The gate n is then itself run
     stable before it counts: if it was not in the scan (13 stable, 12
-    growing gives 14), a 30000 s run at the gate n is added and must be
-    stable, and the 300000 s run of (iv) at the gate n must pass its growth
+    growing gives 14), a 114-step run at the gate n is added and must be
+    stable, and the 1136-step run of (iv) at the gate n must pass its growth
     rule. S is recomputed at the gate n from the measured step times; the
     gate fails by cost if the gate n is above 18 at the probe's T_sub
     (recomputed with the gate run's T_sub).
-  * Detection floor, stated: the 30000 s scan windows detect growth of
-    1.006687 per step and more; the 300000 s run of (iv) at the gate n
+  * Detection floor, stated: the 114-step scan windows detect growth of
+    1.006687 per step and more; the 1136-step run of (iv) at the gate n
     (1136 steps) detects 1.000616 per step and more. The slow growth the
     model shows next to the margin (1.0004186 per step at n 11 on fine grids,
     1.61× in 1136 steps) is below both and is excluded by the model's n 13,
@@ -643,10 +656,10 @@ are on the same lines; GPU-hours = steps × step time × 6 / 3600.
 | control bracket for (ii) | 299904 s | 3408 | 119 ms | 6.8 min | 0.68 |
 | (i-a), (i-b), (iii) 3-D cases | short | | | minutes | < 0.5 |
 
-Total about 2.2 GPU-hours at the probe's times with the 300000 s windows,
-about 1.0–1.1 GPU-hours with 30000 s, plus the single-node CI of the tests. The
-300000 s control bracket is the longest item and still under seven minutes of
-wall time.
+Total about 2.2 GPU-hours at the probe's times with the 1136-step windows
+(299904 s), about 1.0–1.1 GPU-hours with the 114-step windows (30096 s),
+plus the single-node CI of the tests. The 299904 s control bracket is the
+longest item and still under seven minutes of wall time.
 
 RED/GREEN tests on the step 2 branch (fail on main, pass on the branch):
 1. `multirate` integrator option parses and runs; `substeps: 0` reproduces
@@ -811,3 +824,15 @@ counted under `cuts` (§4); 2 which c, U, Δx set T and the rounding rule
 (§7); 4 test 8 with a cube-corner case (§7); 5 3408 / 342 control steps
 (§7); 6 the header; 7 the D_n(δp) shorthand (§1). Zoey's items: 3408 steps,
 q and the mask, the 1.000616 figure in §9.
+
+Revision 7, ruled by Xi (1796696045) on the rev-6 reviews (Zoey CHANGES
+1796695920, Cheng's agent CHANGES 1796696018, one shared blocker): the
+counter identities of §4 rewritten as the executor keeps them (host grows
+by the scheduled host segments per step, 0 on the Mesh path; after step 1
+cuts constant and captures = graphs = replays; each later step adds exactly
+`graphs` replays). Cheng's agent's non-blocking items in the same revision:
+where c and U are taken for a seed at a panel edge and the round-half-up tie
+rule (§7); R_f defined at its first use (§1); the cut-count wording (§4);
+the counter increment sites and the blocks/stages wording (§4); the 114-step
+window written as such wherever "30000 s" stood (§5, §7); rows skipped for
+a zero reference are not monitored by the growth rule (§7).
