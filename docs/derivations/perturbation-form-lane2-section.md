@@ -23,7 +23,7 @@ One thing to change on the snapy side: `stage_combine` routes to the fused CUDA 
 ## 2.4 "No casts inside a stage": how it is checked
 
 Two checks, one in the suite and one in the PR body:
-* Suite (one test, promise: an FP32 perturbation step performs no dtype conversion): run one captured step of the Straka deck under `torch.profiler` and assert that no `aten::to`, `aten::_to_copy` or `aten::copy_` with mismatched source/destination dtypes occurs between the stage-begin and stage-end markers, and that `hydro_u`, `hydro_w`, u0, the flux register slots and the scalar state are FP32 after the step. Key off: the same probe reports the FP64 state unchanged and the test is skipped on main's path (not a promise there).
+* Suite (one test, promise: an FP32 perturbation step performs no dtype conversion): `tests/test_perturbation_no_cast.py` runs one step of the Straka deck under a `TorchDispatchMode` probe (not the profiler: the mode sees every aten op the C++ step dispatches, with the real tensors, so dtypes are read directly rather than parsed from a trace) and asserts that no op mixes floating dtypes among its tensor inputs and outputs with more than one element (the host dt scalar is the one allowed single-element exception), that `hydro_u`, `hydro_w`, `scalar_s`, `scalar_r` are FP32 after the step, and that three cuda-graph strict steps replay bitwise against the eager block (captures = stages, eager 0). Key off (`--key-off`): the state stays FP64 and the probe is not a promise; the test only checks the dtype. RED today: the deck with `dynamics.perturbation` cannot be built and the test exits 1 saying so.
 * Body: the kernel-count and dtype table of one stage from the profiler (launches, FP64 kernels = 0 on the FP32 arm).
 
 ## 2.5 pyharp radiation (audit only)
@@ -85,7 +85,7 @@ With `dynamics.perturbation` absent the policy table, the combine path and `conf
 | stage dtype assertions (debug) | 15 |
 | total | ≈ 175 |
 
-Tests (not counted): exactly two, one per caller-facing promise — the no-cast capture probe (2.4) and key-off bitwise parity against today's path. The paired benchmark (2.7) and the Straka accuracy runner (gate 2: θ' fields, front position, min θ', mass/energy drift at 300/600/900 s against the stock FP64 deck) are measurements: scripts outside the suite, numbers in the PR body.
+Tests (not counted): exactly two, one per caller-facing promise — the no-cast probe (2.4) and `tests/test_rk_stage_dtypes.cpp` (the fused CUDA stage combine is pyharp's `Integrator::forward` bitwise in FP64 and in FP32, the one kernel this lane adds a dtype to). Key-off bitwise parity against today's path is not a single-build test: it is measured across two builds (the main package and the branch package, hash of the state after N steps of the stock FP64 deck and the anomaly `precision: float32` deck, CPU and CUDA) and recorded in the PR body, with the existing capture and fp32-labelled ctests (test_stage_executor_capture, test_graph_rk3s4_strict, fp32-foundations/compute/dynamics/pressure-scan) staying green as the suite's side of it. The paired benchmark (2.7) and the Straka accuracy runner (gate 2: θ' fields, front position, min θ', mass/energy drift at 300/600/900 s against the stock FP64 deck) are measurements: scripts outside the suite, numbers in the PR body.
 
 ## 2.10 Dependencies and order
 
