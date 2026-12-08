@@ -6,6 +6,9 @@ agent (whole design, proof plan). Base: `docs/horizontal-multirate-design-draft-
 Everything not named here (base scheme SSPRK(4,3), WS2002 restart form, full-
 forcing form, vertical coupling, tracers by the substep-averaged mass flux,
 positivity and the common clip rule, the harness of round 1) stays as in r2.
+Revision 2 (this file) folds the review findings on e6360158 of Zoey
+(1796691484) and Cheng's agent (1796691777) and Xi's rulings (1796691275):
+see §9 for the finding-by-finding list.
 
 ## 0. Summary
 
@@ -22,17 +25,26 @@ positivity and the common clip rule, the harness of round 1) stays as in r2.
 * Step 0 (measured, Xi 1796690891, probe 668f251f, six GPUs, one panel each):
   T_stage 29.70 ms, T_once 0.234 ms, B's compute 0.77 ms per substep, one
   captured exchange 0.60 ms, gating T_sub (two captured exchanges) 2.067 ms on
-  the slowest rank against its bound 3.571 ms at n 11 (58 %). S = 1.90 at n 11
-  from the probe. Without capture T_sub is 4.52 ms and fails every bound.
+  the slowest rank. With n_i = ceil(n c_i) a step has 34 substeps at n 11 (3n+1
+  at odd n: 6, 11, 6, 11), so the bound is 4 (3 T_stage/1.5 − T_stage −
+  T_once)/34 = 3.467 ms (60 %) and S = 1.876 from the probe (Zoey's finding 1;
+  the step 0 post said 3n, 3.571 ms and 1.90). On finer wavenumber grids the
+  margin rule gives n 13 (Jiachen's finding 3, §5): 40 substeps, bound
+  2.947 ms (70 %), S = 1.76. Without capture T_sub is 4.52 ms and fails every
+  bound.
 * Decisions in this delta: two exchanges per substep (§3, fixed before step 2);
   the exchange capture is the existing segment capture of `StageExecutor`
   (pack | host | unpack through `exchange_cut`), no new capture code (§4); the
-  gate run must not fall back to eager on any rank (§4, §7); n = 11 at ρ 3.0 is
-  the model's number and is confirmed in 3-D by a stable-n scan added to (iv)
-  (§5, §7); ρ 3.3 is out (§5).
+  gate run uses strict execution, so a capture failure stops it (Xi's ruling,
+  §4, §7); n = 13 at ρ 3.0 is the model's number on fine wavenumber grids and
+  is confirmed in 3-D by the stable-n scan (iv-b), a gate item (Xi's ruling,
+  §5, §7); ρ 3.3 is out (§5);
+  the seam-cell correction is applied per stage (§2; Cheng's agent's
+  recommendation, Xi to confirm).
 * Gate (Xi 1796689600): measured S ≥ 1.5 end to end on the six-GPU ice-giant
-  deck with (i), (iii), (iv) of r2 passing. The probe's 1.90 leaves room for
-  B's full operator in src to cost up to 3× the probe's compute (§6).
+  deck with (i), (iii), (iv), (iv-b) passing. The probe's 1.76 at n 13 leaves
+  room for B's full operator in src to cost about 2.0× the probe's measured
+  compute share (§6).
 
 ## 1. The fast operator (replaces r2 §2.3)
 
@@ -52,18 +64,70 @@ Per horizontal direction n (x2, then x3; dimension by dimension, as the control)
 of WENO5, no nonlinear weights: the operator must stay linear for the restart
 form and its stability analysis). The Godunov state of a linear acoustic system
 is exactly the upwind pick of each characteristic, so this is the control's
-acoustic flux at rest and at linear weights. The face stencil spans cells f−2
+acoustic flux at rest and at linear weights.
+
+Face frame on the sphere (Cheng's agent's finding 2): on the gnomonic grid the
+control forms its face states in the local orthonormal frame of the face and
+returns the flux to covariant components (`prim2local2_`/`prim2local3_` and
+`flux2global2_`/`flux2global3_` of `src/coord/gnomonic_equiangle.cpp`, with the
+face metric g22, g23, g33). B does the same: δu_n in w± is the face-normal
+component of (δm_2, δm_3)/ρ̄ in that frame (the `rotate_face_rows` transform
+with T22, T32, T33 of the face), the Godunov state is formed there, and the
+momentum flux (F_m,n, 0) is taken back to covariant components with the
+`flux2global` transform before the divergence. On a Cartesian grid both
+transforms are the identity. Without this B is not the control's acoustic
+operator on the sphere; the probe left it out (cost only) and the arithmetic
+is a per-face 2×2 product, charged in §6.
+
+Pressure linearisation at rest: δp = p_E δE + p_ρ δρ with the frozen partial
+derivatives of the EOS at fixed composition (ideal gas: (γ−1) δE); the ū·δm
+part of the full linearisation of r2 §2.3 belongs to the advective residual,
+i.e. the slow part, because B's fast operator is the operator at rest. So δp
+does not depend on δm and is not recomputed after the forward update; it
+changes only with δρ, δE in the backward update (Zoey's finding 2).
+
+Rows per exchange (Zoey's finding 2): the backward flux reads δu from the
+ghosts, so the exchange after the forward update has to refresh the momentum
+rows; the next forward flux reads δp and δu, so the exchange after the
+backward update has to refresh δρ and δE (δu is already fresh). Both
+exchanges go through the conserved exchange path with the full `hydro_u` row
+layout (§2), so each carries five rows; the probe, which sent the four
+perturbation rows in both rounds, measured the same volume. A trimmed layout
+per round (three momentum rows, then two scalar rows) is a step 2 option, not
+assumed in §6. The face stencil spans cells f−2
 .. f+3: with the deck's three ghost layers the faces 2 .. N−4 of a block are
 computable and they are exactly the faces of the interior cells 3 .. N−4.
 There is no slack: nothing in the first ghost layer can be updated from local
 data (this decides §3).
 
-Substep (forward-backward, as r2 §3.2, τ = c_i dt / n_i): forward momentum
-δm_n ← δm_n − τ div F_m,n from the current δp, δu; exchange; backward mass and
-energy δρ ← δρ − τ div F_ρ, δE ← δE − τ div F_E from the updated δu and the
-current δp; exchange. The lateral metric pressure source of r2 §2.2 is a
-cell-local term in δp and stays in the forward update; the divergence uses the
-face areas and cell volumes of the block (the probe left both out: cost only).
+Substep in conserved variables (Jiachen's finding 1; forward-backward as r2
+§3.2, τ = c_i dt / n_i). On a panel with cell volume V_c, face areas a_f and
+the face frame of the paragraph above, writing D_n(F) = (1/V_c) Σ_{f ∈ faces
+in direction n} ± a_f F_f for the divergence of a face flux along the
+horizontal direction n ∈ {x2, x3}:
+
+    forward:   δm_h ← δm_h − τ Σ_n R_f^{-1}[ (δp*_f, 0) ]_n   (D_n applied per component)
+                      − τ S_h(δp)                                  (lateral metric source)
+    exchange (momentum rows fresh)
+    backward:  δρ ← δρ − τ Σ_n D_n( ρ̄_f δu*_f )
+               δE ← δE − τ Σ_n D_n( h̄_f ρ̄_f δu*_f )
+    exchange (δρ, δE fresh)
+
+where δm_h = (δm_2, δm_3) are the covariant momentum components the state
+carries, R_f is the face transform of §1 (prim2local on the way in, flux2global
+on the way out, so the momentum flux (δp*, 0) in the face frame returns as
+covariant components), δu*_f and δp*_f are the Godunov state from the
+upwind5 characteristics built with the face-normal δu in the face frame, and
+S_h(δp) is the lateral geometric pressure source of r2 §2.2 linearised in δp
+(cell-local, the Christoffel terms of the gnomonic metric at the cell, the
+same coefficients the control's source uses, frozen). Nothing else of the
+control's horizontal operator is in the fast part: the frozen wind ū enters
+only the slow residual (advection of δ at ū, the ū·δm part of δp, the ū parts
+of the energy flux), which is evaluated once per stage as part of R(Y_j) and
+is a constant forcing inside the substeps (full-forcing form, r2 §2.3). The
+vertical rows (δm_1, the x1 fluxes) are untouched by the fast operator. The
+probe implemented the x2/x3 divergence with the physical spacing and no face
+frame or metric source (cost only).
 
 What is unchanged: the full-forcing form v' = Σ w_ij R(Y_j) + L(v − Ȳ_i) with
 L the operator above, the restart from u0 per stage, n_i = ceil(n c_i), the
@@ -71,32 +135,97 @@ accumulation of the fast face flux into the flux register, tracers once per
 half step by the substep-averaged mass flux, the stage-end limiter on the
 summed state, the vertical implicit correction once per half step.
 
-n = 1: as in r2 §2.4 the restart form at n = 1 is `rk3s4` plus the splitting
-term c_i dt L(u0 − Ȳ_i) = O(dt²) per step, so n = 1 is not the explicit step to
-round-off with B either; (i-a) is the fast operator identically zero in the
-shared loop, (i-b) is the n = 1 ratio check (§7).
+n = 1 (Jiachen's finding 2, stated exactly). With n = 1 each stage i runs one
+forward-backward substep of length c_i dt from u0 with the constant forcing
+F_i = Σ_j w_ij R(Y_j) (full-forcing form, r2 §2.3; w_ij = a_ij / c_i): the
+forward step gives δm_h^(1) = c_i dt [F_i,m − L_m(u0 − Ȳ_i)] with L_m the
+momentum part of the fast operator acting on the perturbation of u0 from the
+forcing state Ȳ_i = Σ_j w_ij Y_j, and the backward step gives δρ^(1), δE^(1) =
+c_i dt [F_i,(ρ,E) − L_(ρ,E)(u0 − Ȳ_i; δm_h^(1))], where the mass/energy part
+reads the just-updated momentum. The stage state is Y_i = u0 + δ^(1). The
+explicit `rk3s4` stage is Y_i^rk = u0 + c_i dt F_i = u0 + dt Σ_j a_ij R(Y_j).
+The expected difference is therefore
+
+    Y_i − Y_i^rk = − c_i dt L(u0 − Ȳ_i)  +  c_i² dt² (backward-reads-forward term),
+
+the first term the splitting term of r2 §2.4 (zero for the stage forced by
+Y_1 = u0 alone, O(dt²) per step overall because u0 − Ȳ_i = O(dt)), the second
+the forward-backward coupling, O(dt³) per stage. Summed over the step the
+difference to `rk3s4` is O(dt²) per step, O(dt) over a fixed window. That is
+what (i-b) in §7 compares: the same deck, the same u0, n = 1 against unmodified
+main, over 20 steps at the control's dt and 40 steps at dt/2, expecting the
+window difference to halve (ratio in [1.7, 2.3]) and the one-step difference to
+quarter (ratio in [3.5, 4.5]). It is a check of the splitting term's order, not
+a round-off identity: with B, as with r2's operator, n = 1 is not the explicit
+step to round-off. The round-off identity is (i-a): the fast operator
+identically zero in the same loop, 1e-13 per row against main (§7).
 
 ## 2. B in 3-D on the cubed sphere (replaces r2 §6, first paragraph)
 
-The operator acts on each panel's gnomonic directions separately. The
-exchanged rows are the four perturbation rows, through the conserved
-interpolating exchange path the probe timed (`MeshBlockImpl::exchange_state`
-with kConserved): δρ and δE are scalars; (δm_2, δm_3) is a vector and is
-rotated at a panel edge by the owner-copy rotation of that path (round 1's
-`cart_to_face_rows_` row). The characteristics w± are formed after the
-exchange, in each panel's own frame and direction, from the rotated ghost
-momentum, so the stencil across a seam reads values already in the local
-frame; no second rotation is needed and none is applied to w±.
+The operator acts on each panel's gnomonic directions separately (with the
+face frame of §1). The perturbation is carried in the full `hydro_u` row
+layout, (δρ, δm_1 = 0, δm_2, δm_3, δE), and exchanged through the conserved
+interpolating path the probe timed (`MeshBlockImpl::exchange_state` with
+kConserved). That layout is required, not a convenience: the cubed-sphere
+exchange rotates rows IVX..IVX+2 together as one momentum vector with the
+metric cosine (`_transform_velocity_`, `src/layout/cubed_sphere_layout.cpp:207`),
+panel frame to the local geographic frame at both ends; a four-row tensor
+would have δE rotated as a momentum component (Cheng's agent's finding 1). δρ
+and δE are scalars and pass through unrotated; δm_1 is zero and stays zero.
+The rotation is this cell-centre conserved-momentum transform, not the
+owner-copy `cart_to_face_rows_` of the flux path (the e6360158 text was
+wrong on this). The characteristics w± are formed after the exchange, in each
+panel's own frame and direction, from the rotated ghost momentum, so the
+stencil across a seam reads values already in the local frame; no second
+rotation is applied to w±. The perturbation rows carry no species, so the
+substep exchange is the hydro round of `exchange_state` only (no kScalar
+round). Corner ghosts are not read: the stencils are lines along x2 or x3
+through interior cells, so a cell that is a ghost in both directions never
+enters (Cheng's agent's finding 9).
 
 On a seam face the two panels compute their own Godunov flux from their own
 (interpolated) ghosts, so the two fluxes are not identical to round-off. The
-per-substep updates use each panel's own flux; at the end of the stage the
-accumulated fast face flux on seam faces is reconciled between the two panels
-by `reconcile_panel_seams` as the slow flux is, and the seam-cell rows receive
-the stage-end correction of r2 §5 (Zoey's B2). Global mass and energy are then
-conserved per stage to round-off; within a stage the seam-face mismatch is a
-local O(interpolation error) term. Block faces inside a panel are exact: both
-sides hold the same values after the exchange.
+per-substep updates use each panel's own flux. Mass and energy are then made
+exact per stage by the seam-cell correction below, written out here in full
+(Zoey's round 2 finding B2, 1796678944; Cheng's agent's finding 3), applied
+once per stage (Cheng's agent's recommendation; the alternative, once per
+step on the summed flux, would correct seam cells with a flux the stage
+limiter has not seen). Block faces inside a panel need none of this: both
+sides hold the same values after the exchange and compute the same flux.
+
+Seam-cell correction, per stage:
+1. Owner. The owner of a seam face is the block with the smaller global rank
+   (`SeamOwner::lower_rank`, `src/layout/seam_register.hpp`), the convention of
+   `reconcile_panel_seams`.
+2. Accumulation. During the stage each panel P accumulates, on each of its
+   seam faces f and for each row, A_P(f) = (1/n_i) Σ_k F_P^k(f): the
+   substep-averaged fast flux it advanced its own seam cell with, in P's
+   covariant face basis (the quantity r2 §5 posts to the flux register).
+3. Mapping. At the end of the stage the owner's A_owner is sent to the
+   non-owner and mapped exactly as `reconcile_panel_seams` maps the slow
+   flux: along the panel edge (reversed where CS_FACE_EDGES says so), every
+   row times −1 where the two normals are opposite, the momentum rows through
+   the global Cartesian frame into the non-owner's covariant face basis. Call
+   the result A_owner'(f).
+4. Correction. The non-owner's seam cell c at face f receives, before the
+   stage limiter and before the register post,
+       U_c += − c_i dt (a_f / V_c) s_f [A_owner'(f) − A_nonowner(f)]
+   per row, with a_f the face area, V_c the cell volume and s_f = ±1 the
+   orientation of f's outward normal for c: the cell ends the stage as if it
+   had been advanced with the owner's flux throughout. The owner's cell is
+   unchanged.
+5. Register. The non-owner's accumulated strip in the flux register is
+   replaced by A_owner'(f), which is what `reconcile_panel_seams` does for the
+   slow flux; the register then holds one flux per seam face and both cells
+   were advanced with it. Mass and energy are conserved per stage to
+   round-off.
+6. Tracers. The stage mass flux of the species rows is the slow mass flux of
+   the forcing state plus the reconciled A(f) for the density row (r2 §5), so
+   on a seam face the non-owner's species see the owner's mass flux, the same
+   flux its corrected density saw; a constant mixing ratio stays exact.
+7. Cost. One send and one axpy on the seam strips per stage, ≤ 1.3 % of a
+   step on Cheng's agent's estimate, inside the captured segment through a
+   cut (it is a cross-block exchange).
 
 Test consequences (Cheng's agent): the (i-a)/(i-b) runs and the 48Δx case in
 §7 each include a configuration where the wave crosses a panel edge, so the
@@ -149,11 +278,22 @@ the substep uses it as is:
   0.35–0.39 ms, captured unpack 0.17–0.18 ms, 0.59–0.60 ms per round on six
   GPUs (Xi's tables, round 2 and step 0).
 * The substep loop therefore runs inside the stage's captured segment with two
-  cuts per substep (2 n_i per stage, 66 per step at n 11 for the four stages
-  of lengths dt/2, dt, dt/2, dt), the forward and backward kernels captured
-  between them. No new capture code; the exchange buffers are the cached ones
-  of the existing path (`host` must touch only storage that outlives the
-  capture, as the header requires).
+  exchanges per substep (2 n_i per stage: 68 per step at n 11, with the 34
+  substeps of §5), the forward and backward kernels captured between them.
+  Across ranks each exchange is two host steps, the posts in `launch_exchange`
+  and the waits in `finalize_exchange` (`src/mesh/meshblock_exchange.cpp:
+  121-128` and `:136-141`), so the report counts about 136 cuts per step; the
+  graph between a post and its wait is empty and silenced (`CutCapture::close`),
+  so the kernel-graph boundaries per exchange are the two the probe's round
+  already contains (Zoey's finding 3). No new capture code; the exchange
+  buffers are the cached ones of the existing path (`host` must touch only
+  storage that outlives the capture, as the header requires).
+* Graph key: n_i (equivalently n and the stage) is not in `GraphKey`
+  (`src/mesh/stage_executor.hpp:54-77`, which holds the state layout, store and
+  config generations, block, stage, segment, the host dt where read, the
+  implicit options and the thermo epoch). Step 2 adds the substep count to the
+  key or bumps the config generation when it changes, so a new n recaptures
+  (Zoey's finding 5).
 * Several blocks per process are supported by src (each block captures on its
   worker thread in thread-local mode and the cuts align across the blocks,
   `align_captures`), unlike the probe's one-block-per-process restriction, which
@@ -162,13 +302,25 @@ the substep uses it as is:
   executor's device dt (V3 D, `StepDt::device`), not baked into a graph; n_i is
   fixed per stage and part of the graph key. The frozen coefficients are built
   once per step in a captured kernel.
-* Fallback and its reporting: `execution: auto` runs a stage as graphs when
-  `capture_reasons()` is empty, else eager with the reasons logged once;
-  `execution-strict: true` refuses instead. The gate run uses strict execution,
-  and the harness prints `Mesh::execution_report()` (captures, replays, eager
-  block-stages) per rank at the end: a run with a non-zero eager block-stage
-  count on any rank is invalid for the gate, not merely slower (Cheng's agent),
-  because the eager substep costs 4.52 ms and fails every bound.
+* Strict execution (Xi's ruling): `execution: auto` runs a stage as graphs
+  when `capture_reasons()` is empty, else eager with the reasons logged once;
+  `execution-strict: true` refuses any eager segment before launch
+  (`check_strict`, `src/mesh/stage_executor.cpp:831-853`) and a capture error
+  throws in every mode. The gate run uses strict execution, so a capture
+  failure stops the run instead of producing a slower number; it is not a
+  fallback. `advance_local` goes through the same executor (`run_local`,
+  `src/mesh/meshblock_advance.cpp:108`), so there is no second path outside
+  it. The harness prints `Mesh::execution_report()` per rank at the end
+  (counters captures, replays, eager, host, graphs, cuts, seam_captures,
+  seam_replays; `src/mesh/stage_executor.cpp:1191`), and the gate requires on
+  every rank: eager = 0 (0 by construction under strict), captures > 0, and
+  replays equal to the expected count (stages per step × steps minus the
+  captures) (Cheng's agent's finding 5). A violation makes the run invalid
+  for the gate, not merely slower: the eager substep costs 4.52 ms and fails
+  every bound.
+* Subdivided panels (more than one block per panel) make two rounds per
+  exchange (`src/mesh/meshblock_exchange.cpp:47-58`); the six-GPU deck has one
+  block per panel and is not affected (Zoey's finding 8).
 
 ## 5. Stability of B with wind (replaces r2 §3.3 for the 2-D case)
 
@@ -182,25 +334,47 @@ wavenumbers, tolerance 1e-6), fast operator = L at M 0, slow = L − L(M 0)
 | exact fast integration, C_max | 4.44 (32+ at M 0) | diag2d_c.out |
 | FB, C_max at n 8 / 12 / 16 | 3.47 / 4.06 / 4.22 (per substep 0.43 / 0.34 / 0.26) | diag2d_c.out |
 | per-substep limit at M 0 | 0.67 | diag2d_c.out |
-| ρ 3.0, C_big 3.256: n stable raw / at margin 0.81 | 6 / 11 (n 10: 1.0009) | stab_B_n.out |
+| ρ 3.0, C_big 3.256: n stable raw / at margin 0.81, 33×33 grid | 6 / 11 (n 10: 1.0009) | stab_B_n.out |
+| the same on 65×65 and 129×129 grids | raw: n 11 stable, n 6 1.00009; margin: n 11 1.00038/1.00042, n 12 1.00018/1.00020, n 13 stable | stab_B_fine.out |
 | ρ 3.3, C_big 3.581: n stable raw / at margin 0.81 | 9 / 40 (C 4.42 against the 4.44 limit) | stab_B_n.out |
 | control, 2-D model | 1.23 (M 0), 1.02 (M 0.29) | stab_restart_2d.out |
 
 C_big = ρ · 1.4/(1+M) as in r2 §7; the margin rule is r2's (stable at
-C_big/0.81, 0.81 = 1.4/1.73 the control's 1-D margin). Operating point of
-round 3: ρ 3.0, n 11, per-substep Courant 3.256/11 = 0.30 against B's
-per-substep limit of 0.34 at n 12 with wind. ρ 3.3 at the margin needs n 40
-and its bound (45.9/40 = 1.15 ms) is below the two captured exchanges alone,
-so it is out before any run (Xi 1796689874).
+C_big/0.81, 0.81 = 1.4/1.73 the control's 1-D margin). ρ 3.3 at the margin
+needs n 40 and its bound (45.9/40 = 1.15 ms) is below the two captured
+exchanges alone, so it is out before any run (Xi 1796689874).
+
+Wavenumber resolution (Jiachen's finding 3): the 33×33 grid misses slow
+growth at the margin point. On 65×65 and 129×129 grids (`stab_B_fine.out`,
+same model and tolerance) the margin point C 4.02 at n 11 has spectral radius
+1.00038 and 1.00042 per step, n 12 1.00018 and 1.00020, and n 13 is stable on
+both; the raw point C 3.256 at n 11 is stable on all three grids (n 6 reaches
+1.00009 on the finer ones). So the margin rule gives n 13, not 11, once the
+grid is fine enough, and the figures of this delta are restated for n 13:
+N_sub = 40 substeps per step, bound 4 (3 T_stage/1.5 − T_stage − T_once)/40 =
+2.947 ms against the measured T_sub 2.067 ms (70 %), S = 356.4/(119.74 + 40 ·
+2.067) = 1.76 from the probe. The operating point of round 3 is therefore
+ρ 3.0, n 13 (per-substep Courant 3.256/13 = 0.25 against B's per-substep
+limit of 0.34 at n 12 and 0.26 at n 16 with wind), with n 11 kept in the
+tables as the 33×33 figure. The growth the finer grids expose is slow:
+1.0004 per step doubles in about 1700 steps, which no 30000 s window can
+see; this is why the model's n, not the 3-D scan, sets the margin against
+slow growth, and why (iv-b) in §7 states its detection floor.
 
 Caveat (Zoey, Cheng's agent): the model's control limit is 1.23 (M 0) / 1.02
 (M 0.29) on c dt/dx against production's cfl 1.4 on (|u|+c) dt/dx: the model is
 linear upwind5 with a Godunov flux, dimension by dimension, without the x1
 implicit correction, WENO's nonlinear weights or the HLLC fan on nonlinear
-data. So n 11 is the model's number. It is confirmed in 3-D by the stable-n
-scan of §7 (iv-b) on the ice-giant deck with wind and seams, and the gate
-tolerates an upward correction: at the probe's T_sub, S ≥ 1.5 holds up to
-n 19 (S = 356.4/(119.74 + 3 n · 2.067)); S is 1.84 at n 12, 1.66 at n 15.
+data. So n 13 (n 11 on the coarse grid) is the model's number. The 3-D scan
+of §7 (iv-b) on the ice-giant deck with wind and seams confirms it against
+strong instability and against effects the model has not got (seams, the
+face frame, the implicit vertical, nonlinear data), and the gate tolerates an
+upward correction. With N_sub(n) = Σ_i ceil(n c_i) substeps per step over
+c = (1/2, 1, 1/2, 1), i.e. 3n for even n and 3n+1 for odd n (34 at n 11, 36 at
+n 12, 40 at n 13, 58 at n 19), S = 356.4/(119.74 + N_sub(n) · 2.067) at the
+probe's T_sub: 1.876 at n 11, 1.84 at n 12, 1.76 at n 13, 1.66 at n 15, 1.540
+at n 18 and 1.487 at n 19, so the last n that passes S ≥ 1.5 is 18 (Zoey's
+finding 1, Cheng's agent's findings 4 and 6).
 
 1-D: B's fast operator and the slow residual commute exactly in 1-D (both are
 functions of the same upwind5 symbol), so the 1-D restart form shows no
@@ -231,23 +405,26 @@ rank, captured exchanges bitwise equal to eager on every rank), slowest rank:
 | T_sub, two captured exchanges (gating; 2.011–2.067 across ranks) | 2.067 |
 | T_sub, one captured exchange (non-gating) | 1.62 |
 | T_sub, two eager exchanges | 4.52 |
-| bound 4 (3.0 T_stage/1.5 − T_stage − T_once)/(3·11) | 3.571 (3.274 at n 12) |
+| bound 4 (3.0 T_stage/1.5 − T_stage − T_once)/N_sub, N_sub 34 at n 11 | 3.467 (3.274 at n 12, N_sub 36) |
 
-S = 4 ρ T_stage / (4 T_stage + 4 T_once + 3 n T_sub) at ρ 3.0: 1.90 at n 11,
-1.84 at n 12, 2.06 with one exchange. These are probe numbers; the gate is the
-end-to-end run (§7).
+S = 4 ρ T_stage / (4 T_stage + 4 T_once + N_sub T_sub) at ρ 3.0: 1.876 at n 11,
+1.84 at n 12, 2.06 with one exchange (Zoey's finding 1; the step 0 post's 3.571
+and 1.90 used 3n). These are probe numbers; the gate is the end-to-end run
+(§7).
 
-What src will add to the probe's 0.77 ms of compute: the face areas and
-volumes in the divergence, the (γ−1)(δE − ū·δm) part of δp, the lateral
-metric source, the accumulation of the fast flux into the register and of the
-mass flux for the tracers, and the stage-end seam correction. The bound
-leaves 3.571 − 1.20 = 2.37 ms per substep for compute at n 11, 3.1× the
-probe's; the compute is launch-bound at this size (the r2 probe's arithmetic
-was 3.6 ms eager for a simpler operator), and inside the captured segment the
-launches are replayed, so the src figure should sit below the probe's eager
-0.77 ms rather than above it. The one number that is not in the probe and is
-charged against the bound is the per-cut graph boundary (66 cuts per step),
-which the step 0 round already contains (each round is two graph boundaries).
+The measured rows do not add exactly: 0.77 + 2 × 0.60 = 1.97 against the
+measured 2.067 ms, so 0.87 ms of the gating T_sub is compute and overhead
+(Zoey's finding 6). What src will add to that: the face-frame transforms of
+§1, the face areas and volumes in the divergence, the EOS partials in δp, the
+lateral metric source, the accumulation of the fast flux into the register and
+of the mass flux for the tracers, and the per-stage seam correction. The bound
+leaves 3.467 − 1.20 = 2.27 ms per substep for compute at n 11: 2.6× the
+measured 0.87 ms (2.9× the isolated 0.77 ms); at the operating n 13 of §5 the
+bound is 2.947 ms and the headroom 1.75 ms, 2.0× the measured compute share. That the src compute stays at or
+below the probe's figure inside the captured segment is a hypothesis (the
+probe's arithmetic is launch-bound and the launches are replayed in a graph);
+only the gate run measures it (Zoey's finding 7). The per-exchange graph
+boundaries are already in the measured round (§4).
 
 ## 7. Tests and GO criteria (replaces r2 §8)
 
@@ -267,18 +444,43 @@ brief; the 1e-13 row metric is for the operator-zero path, whose sums are
 reordered).
 (i-b) Non-gating. n = 1 against main over 20 steps at the control's dt and 40
 at dt/2: global difference ratio about 2, per-step ratio 4 (r2 §3.5).
-(iii) Linear model as above (`stab_B_amp.py`), rerun by Cheng's agent; 3-D
-check on the ice-giant deck: the 48Δx acoustic mode amplitude after one period
-at ρ 3.0, n 11 within 0.9 of the control's.
-(iv) Gate. 30000 s on the ice-giant deck at ρ 3.0, n 11 with the common clip
-rule, clips counted and reported per rank as in round 1, no hard clip.
-(iv-b) Gate, new (Zoey): the stable n measured in 3-D. Short windows (2000 s)
-on the ice-giant deck at ρ 3.0 with n = 11, 10, 9, 8, 7, 6: the record lines of
-round 1 (max|δ| per row, clips, floored states) decide stable or growing. The
-gate n is 11 if 11 and 10 are stable (one step of margin in 3-D); if 11 is not
-stable, n is stepped up (12, 13, …) until two consecutive values are stable
-and S is recomputed at that n; above n 19 at the measured T_sub the gate fails
-by cost.
+(iii) Linear model as above (`stab_B_amp.py`, rerun by Cheng's agent, byte-
+identical); 3-D check on the ice-giant deck: the 48Δx acoustic mode amplitude
+after one period at ρ 3.0, n 11 relative to the control's. Xi's threshold is
+0.9; since the model predicts a ratio of 1.0004 and r2's split sat at 0.990,
+0.97 is proposed as the 3-D threshold (Cheng's agent's finding 8; open point
+5, Xi to rule). A case whose wave crosses a panel edge is included.
+(iv) Gate. 30000 s on the ice-giant deck at ρ 3.0 at the gate n of (iv-b)
+(13 unless the scan moves it) with the common clip rule, clips counted and
+reported per rank as in round 1, no hard clip.
+(iv-b) Gate (Xi's ruling; Zoey): the stable n measured in 3-D on the
+ice-giant deck at ρ 3.0 with wind and seams. Rule (Cheng's agent's finding 4):
+  * Window: 30000 s per n, the length of (iv), not 2000 s. At the big step of
+    ρ 3.0 (about 264 s) that is about 114 steps, which detects a growth factor
+    of 2 at 1.006 per step; a 2000 s window (8 steps) would see only growth
+    above 1.09 per step, below the rates the model shows next to the limit
+    (1.0009 per step at n 10). A run is about 25 s of wall time on six GPUs at
+    the probe's times, so the scan is cheap.
+  * Growing: over the window, for any conservative row, max|δ| at the end
+    exceeds twice its value after the first 10 steps, or any hard clip (the
+    1e-8 rule of round 1) occurs, or the run aborts. Stable otherwise. The
+    record lines of round 1 (max|δ| per row, clips, floored states) are the
+    evidence.
+  * Scan: start at n = 13 and step down by one until the first growing n,
+    call it n_g (stop at n = 4 if none grows: then n_g = 3 by convention).
+    If n = 13 grows, step up by one until the first stable n and continue up
+    until two consecutive n are stable; n_g is then the last growing one.
+  * Gate n = max(13, n_g + 2): the model's fine-grid margin n is the floor
+    (§5), the 3-D scan can only raise it. S is recomputed at the gate n from
+    the measured step times; the gate fails by cost if the gate n is above 18
+    at the probe's T_sub (recomputed with the gate run's T_sub).
+  * Detection floor, stated: a 30000 s window (114 steps) with the factor-2
+    rule detects growth of 1.006 per step and more; the slow growth the model
+    shows next to the margin (1.0004 per step at n 11 on fine grids) is below
+    it and is excluded by the model's n, not by the scan. The gate n run of
+    (iv) is extended to 300000 s (about 1140 steps, a few minutes of wall time
+    at the probe's step time) to lower the floor to 1.0006 per step for the
+    gate n itself.
 (ii) S from the step times of the (iv) run (wall per simulated time, control
 bracket as in round 1), not from the probe.
 
@@ -286,29 +488,71 @@ RED/GREEN tests on the step 2 branch (fail on main, pass on the branch):
 1. `multirate` integrator option parses and runs; `substeps: 0` reproduces
    main to 1e-13 per row on a 6-block cubed-sphere case over 100 steps (i-a
    short form) and a Cartesian case.
-2. n = 1 ratio test (i-b) on the Cartesian case, 20/40 steps.
-3. Conservation: total mass and energy per stage to round-off on a 6-block
-   cubed-sphere case with n 4, with and without the stage-end seam correction
-   (fails without).
+2. n = 1 ratio test (i-b) on the Cartesian case, 20/40 steps: global
+   difference ratio in [1.7, 2.3], per-step ratio in [3.5, 4.5].
+3. Conservation: total mass and energy per stage on a 6-block cubed-sphere
+   case with n 4: relative change ≤ 1e-13 per stage with the per-stage seam
+   correction, and > 1e-10 without it (the test fails without).
 4. Seam rotation: a rotated-panel invariance test of the fast flux (the state
-   rotated by a panel symmetry gives the rotated result to round-off; round 1
-   step 0 pattern) on one rotated panel.
+   rotated by a panel symmetry gives the rotated result; round 1 step 0
+   pattern) on one rotated panel, ≤ 1e-13 relative per row.
 5. Capture: the multirate stage captures and replays bitwise against its eager
    run per rank on CUDA with two blocks (the existing rank-capture test
-   pattern), and `execution_report()` shows zero eager block-stages.
+   pattern); `execution_report()` shows eager = 0, captures > 0 and the
+   expected replay count; changing n recaptures (the key of §4).
 6. Default path: with the option absent the existing tests are bitwise.
+7. Tracer consistency: a constant mixing ratio on the 6-block cubed-sphere
+   case stays constant to 1e-14 through a stage with n 4, including the seam
+   cells (the reconciled mass flux of §2).
+8. Ghost validity: one substep on one block against the same substep on two
+   blocks split along x2 and then along x3, bitwise on the interior (the rows
+   each exchange refreshes, §1).
+9. Face frame: on a single panel, the fast flux of a state that is a pure
+   acoustic wave in the local face frame equals the control's linearised
+   acoustic flux for that state to round-off (the transforms of §1).
+   (Tolerances and tests 7–9 added on Cheng's agent's finding 7.)
 
 Steps (Xi 1796689600): step 1 is this delta and its review; step 2 the src
 branch on the fork with the tests above, then the six-GPU gate run with (i),
 (iii), (iv), (iv-b) and S.
 
-## 8. Open points for the reviewers
+## 8. Open points
 
-1. (iv-b) as a gate item with the two-consecutive-stable rule, or Xi's single
-   30000 s run only.
-2. The "n = 1 round-off per row" wording of the brief against r2's (i-a)/(i-b)
-   split kept here (restart form: n = 1 differs from main at O(dt²)).
-3. Strict execution as the gate run's mode (a capture refusal stops the run)
-   against auto with the per-rank eager count checked after the fact.
-4. Whether the stage-end seam correction (r2 §5, Zoey's B2) is kept per stage
-   or applied once per step on the accumulated flux.
+1. Settled (Xi 1796691275): (iv-b) is a gate item, with the rule of §7.
+2. Open: the "n = 1 round-off per row" wording of the brief against r2's
+   (i-a)/(i-b) split kept here (restart form: n = 1 differs from main at
+   O(dt²)); Jiachen's review and Xi's ruling.
+3. Settled (Xi 1796691275): the gate run uses `execution-strict: true`; a
+   capture failure stops the run.
+4. Proposed: the seam-cell correction per stage (§2; Cheng's agent's
+   recommendation); Xi to confirm.
+5. New: the 3-D threshold of (iii), 0.97 proposed against the brief's 0.9.
+
+## 9. Revision 2: findings on e6360158 and what changed
+
+Zoey (1796691484): 1 (blocking) substeps per step are N_sub(n) = Σ ceil(n c_i),
+34 at n 11, bound 3.467 ms, S 1.876, last passing n 18: §0, §5, §6, §7 (iv-b).
+2 rows per exchange and δp after the forward update: §1. 3 two host steps per
+exchange, about 136 cuts per step: §4. 4 strict mode and the report confirmed:
+§4 as written. 5 n_i into the graph key: §4. 6 headroom 2.27 ms, about 2.6×:
+§0, §6. 7 src compute below the probe's is a hypothesis: §6. 8 subdivided
+panels: §4.
+
+Cheng's agent (1796691777): 1 (blocking) exchange layout rotates IVX..IVX+2 as
+one vector; carry the full `hydro_u` layout with δm_1 = 0; rotation is the
+cell-centre transform, not `cart_to_face_rows_`: §2. 2 (blocking) gnomonic face
+frame in B's flux: §1. 3 (blocking) seam-cell correction written out: §2.
+4 (blocking) (iv-b) rule: §7. 5 eager count and `advance_local`, captures > 0,
+expected replays: §4. 6 counts: §5. 7 tolerances and three more tests: §7.
+8 (iii) threshold: §7, open point 5. 9 corner ghosts and the scalar round: §2.
+Seam correction per stage: §2, open point 4.
+
+Jiachen (1796692158): 1 B's update in conserved variables with the frozen
+wind and the gnomonic metric terms per panel: §1. 2 the n = 1 diagnostic
+stated exactly, with the forward and backward updates and the expected
+splitting difference: §1, §7 (i-b). 3 stability margin qualified by
+wavenumber resolution; (iv-b) kept as the 3-D gate; rounded substep sums:
+§5 (n 13 on 65×65 and 129×129, `stab_B_fine.out`), §0, §6, §7.
+
+Xi (1796691275): (iv-b) a gate item; strict execution for the gate run: §0,
+§4, §7, §8.
