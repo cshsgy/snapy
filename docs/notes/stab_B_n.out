@@ -1,0 +1,35 @@
+rho=3.0 C_big=3.256 raw: C_test=3.256 n=8 max rho=1.000000
+RESULT rho=3.0 raw: minimal n = 8
+rho=3.0 C_big=3.256 margin 0.81: C_test=4.020 n=8 max rho=1.004641
+rho=3.0 C_big=3.256 margin 0.81: C_test=4.020 n=10 max rho=1.000919
+rho=3.0 C_big=3.256 margin 0.81: C_test=4.020 n=12 max rho=1.000000
+RESULT rho=3.0 margin 0.81: minimal n = 12
+rho=3.3 C_big=3.581 raw: C_test=3.581 n=8 max rho=1.001221
+rho=3.3 C_big=3.581 raw: C_test=3.581 n=10 max rho=1.000000
+RESULT rho=3.3 raw: minimal n = 10
+rho=3.3 C_big=3.581 margin 0.81: C_test=4.421 n=8 max rho=1.005579
+rho=3.3 C_big=3.581 margin 0.81: C_test=4.421 n=10 max rho=1.003442
+rho=3.3 C_big=3.581 margin 0.81: C_test=4.421 n=12 max rho=1.002305
+rho=3.3 C_big=3.581 margin 0.81: C_test=4.421 n=14 max rho=1.001627
+rho=3.3 C_big=3.581 margin 0.81: C_test=4.421 n=16 max rho=1.001190
+rho=3.3 C_big=3.581 margin 0.81: C_test=4.421 n=18 max rho=1.000891
+rho=3.3 C_big=3.581 margin 0.81: C_test=4.421 n=20 max rho=1.000678
+rho=3.3 C_big=3.581 margin 0.81: C_test=4.421 n=22 max rho=1.000521
+rho=3.3 C_big=3.581 margin 0.81: C_test=4.421 n=24 max rho=1.000402
+rho=3.3 C_big=3.581 margin 0.81: C_test=4.421 n=26 max rho=1.000309
+rho=3.3 C_big=3.581 margin 0.81: C_test=4.421 n=28 max rho=1.000236
+rho=3.3 C_big=3.581 margin 0.81: C_test=4.421 n=30 max rho=1.000176
+rho=3.3 C_big=3.581 margin 0.81: C_test=4.421 n=32 max rho=1.000128
+rho=3.3 C_big=3.581 margin 0.81: C_test=4.421 n=36 max rho=1.000054
+rho=3.3 C_big=3.581 margin 0.81: C_test=4.421 n=40 max rho=1.000001
+RESULT rho=3.3 margin 0.81: minimal n = 40
+exact-fast at rho 3.3 margin C=4.421: max rho=1.000000
+# fill-in points (odd n next to the minima, same model)
+rho=3.0 C_test=4.020 n=11 max rho=1.000000
+rho=3.3 C_test=3.581 n=9 max rho=1.000000
+rho=3.3 C_test=4.421 n=38 max rho=1.000025
+rho=3.0 C_test=3.256 n=7 max rho=1.000000
+rho=3.0 C_test=3.256 n=6 max rho=1.000000
+rho=3.0 C_test=3.256 n=5 max rho=1.005808
+rho=3.0 C_test=3.256 n=4 max rho=47.164409
+rho=3.3 C_test=4.421 n=39 max rho=1.000010
