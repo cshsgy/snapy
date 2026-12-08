@@ -605,6 +605,9 @@ snapy_add_python_test(test_multirate_seamvec TIMEOUT 900 LABELS "python;hydro;mu
 snapy_add_python_test(test_multirate_forcing TIMEOUT 600 LABELS "python;hydro;multirate")
 # the limiter's retry signal survives the stage-0 coefficient freeze
 snapy_add_python_test(test_multirate_limiter TIMEOUT 600 LABELS "python;hydro;multirate")
+# the gate summary's exit status on synthetic runs (no Mesh): a retried
+# multirate run and a control row with a zero endpoint must fail
+snapy_add_python_test(test_gate_summary TIMEOUT 120 LABELS "python;multirate")
 # V3 C: the chemistry slot as an eager segment beside captured ones, and the
 # vertical implicit correction (with its predicated FP64 retry) under graph
 snapy_add_python_test(test_graph_chemistry_slot TIMEOUT 600 LABELS "python;hydro;eos")
