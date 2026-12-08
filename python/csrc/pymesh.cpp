@@ -289,6 +289,9 @@ without its closure (the flux-form Coriolis torque only).)doc")
                &snap::MeshBlockImpl::check_redo),
            py::arg("vars"), py::arg("refresh_primitives") = true)
       .def("execution_report", &snap::MeshBlockImpl::execution_report)
+      .def("execution_recaptures", &snap::MeshBlockImpl::execution_recaptures)
+      .def("state_storage", &snap::MeshBlockImpl::state_storage,
+           py::arg("name"))
       .def(
           "execution_capability",
           [](snap::MeshBlockImpl const& self, snap::Variables const& vars) {
@@ -383,6 +386,7 @@ last-stage op, before the axial closure, as on a bare block.)doc")
            py::arg("vars"), py::arg("refresh_primitives") = true)
       .def("set_cycle", &snap::MeshImpl::set_cycle, py::arg("cycle"))
       .def("execution_report", &snap::MeshImpl::execution_report)
+      .def("execution_recaptures", &snap::MeshImpl::execution_recaptures)
       .def("finalize", &snap::MeshImpl::finalize, py::arg("vars"),
            py::arg("time"));
 }

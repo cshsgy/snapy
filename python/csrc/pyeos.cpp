@@ -73,6 +73,8 @@ void bind_eos(py::module &m) {
       .def("__str__", &snap_python::module_repr<snap::EquationOfStateImpl>,
            py::prepend())
       .def("nvar", &snap::EquationOfStateImpl::nvar)
+      .def("limiter_marks", &snap::EquationOfStateImpl::limiter_marks,
+           py::return_value_policy::copy)
       .def("species_weight", &snap::EquationOfStateImpl::species_weight,
            py::arg("n") = 0)
       .def("species_cv_ref", &snap::EquationOfStateImpl::species_cv_ref,

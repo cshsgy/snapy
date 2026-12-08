@@ -435,6 +435,10 @@ std::map<std::string, int64_t> MeshBlockImpl::execution_report() const {
   return _executor->report();
 }
 
+std::vector<std::string> MeshBlockImpl::execution_recaptures() const {
+  return _executor ? _executor->recaptures() : std::vector<std::string>{};
+}
+
 Capability MeshBlockImpl::execution_capability(Variables const &vars) const {
   return _executor->capability(_executor_index, vars);
 }

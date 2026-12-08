@@ -295,6 +295,14 @@ class MeshBlockImpl : public torch::nn::Cloneable<MeshBlockImpl> {
 
   //! the stage executor's counters: captures, replays, eager stages, graphs
   std::map<std::string, int64_t> execution_report() const;
+  //! the executor's re-capture log (StageExecutor::recaptures)
+  std::vector<std::string> execution_recaptures() const;
+  //! a tensor an owner registered with the state store under name (for
+  //! example "multirate.e", the multirate step's perturbation at the end of
+  //! the last stage); throws if no such storage
+  torch::Tensor state_storage(std::string const& name) const {
+    return _state.storage(name);
+  }
   //! this block's row of the capability matrix for vars (V3 X7)
   Capability execution_capability(Variables const& vars) const;
   //! an option or prescribed-mask change a captured stage depends on

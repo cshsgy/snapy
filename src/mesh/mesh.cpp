@@ -311,6 +311,10 @@ std::map<std::string, int64_t> MeshImpl::execution_report() const {
   return executor_->report();
 }
 
+std::vector<std::string> MeshImpl::execution_recaptures() const {
+  return executor_->recaptures();
+}
+
 std::vector<void*> MeshImpl::worker_streams() const {
   return workers_ ? workers_->streams() : std::vector<void*>{};
 }

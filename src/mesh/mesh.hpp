@@ -95,6 +95,8 @@ class MeshImpl : public torch::nn::Cloneable<MeshImpl> {
   std::shared_ptr<StageExecutor> executor() const { return executor_; }
   //! its counters: captures, replays, eager block-stages, graphs
   std::map<std::string, int64_t> execution_report() const;
+  //! its re-capture log, one line per re-capture (StageExecutor::recaptures)
+  std::vector<std::string> execution_recaptures() const;
 
  private:
   class BlockWorkerPool;

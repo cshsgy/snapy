@@ -1,0 +1,406 @@
+#!/usr/bin/env python3
+"""Gate harness for the horizontal multirate step (design delta r3, section 7,
+runs (iv) and (iv-b); the per-rank counter identities of the step-2 rulings).
+
+One arm per invocation on a cubed-sphere deck: the multirate arm (--substeps
+n at the big step rho x the deck's acoustic step) or the control arm (the
+deck's own rk3s4 step at its cfl). Both run through the StageExecutor with
+the deck's execution mode (strict cuda-graph for the gate). Every accepted
+step records, per rank, into <out>/rank-<rank>.json and on rank 0 as one
+record line:
+
+  growth_norm   per conservative row r, N_r = max over the four stages of
+                [max over ranks of max interior |delta_r| at the stage end]
+                / [max over ranks of max interior |U_r| at the stage start],
+                delta the multirate arm's perturbation from the stage's
+                forcing state (multirate.e), both maxima allreduced before
+                the division; a row whose reference maximum is 0 is skipped
+  report        Mesh.execution_report() after the step and its deltas from
+                the previous step: step 1 captures = graphs = replays > 0;
+                later d_replays = graphs, d_eager = 0, d_host = the scheduled
+                host segments (0 on the Mesh path), captures and cuts
+                constant except on a step with re-captures, which are listed
+                (execution_recaptures, one line each)
+  clips         the EOS limiter's floor mark (an interior density or energy
+                floored) and NaN mark, the check_redo flag, and finiteness
+  wall          the step's wall time after a device synchronisation
+
+The growth rule (iv-b): over the run, with the baseline after --baseline-step
+steps, any row's norm at the end above twice its baseline, any floor mark,
+any redo flag or a non-finite state is "growing"; the identities are checked
+separately and a violation invalidates the run rather than counting as growth.
+
+Multi-rank: run under torchrun with the deck's blocks_per_process 1 and
+WORLD_SIZE 6 (one panel per rank); the harness opens its own gloo group on
+MASTER_PORT + 1 for the two allreduces. Single process: blocks_per_process 6.
+
+  python gate.py --deck deck.yaml --out DIR [--checkpoint DIR | --init isothermal]
+                 [--substeps N --rho 3.0 | --control] [--steps 1136]
+                 [--execution cuda-graph|eager] [--no-strict]
+"""
+import argparse
+import json
+import math
+import os
+import sys
+import tempfile
+import time
+
+import torch
+import yaml
+
+ROWS = ("rho", "m1", "m2", "m3", "E")
+
+
+def rank_env():
+    rank = int(os.environ.get("RANK", "0"))
+    world = int(os.environ.get("WORLD_SIZE", "1"))
+    local = int(os.environ.get("LOCAL_RANK", str(rank)))
+    return rank, world, local
+
+
+def patched_deck(path, args):
+    with open(path) as f:
+        d = yaml.safe_load(f)
+    intg = d.setdefault("integration", {})
+    intg["type"] = "rk3s4"
+    intg["execution"] = args.execution
+    intg["execution-strict"] = not args.no_strict
+    intg["nlim"] = -1
+    intg["tlim"] = 1.0e30
+    if args.control:
+        intg.pop("multirate", None)
+    else:
+        intg["multirate"] = {"substeps": args.substeps,
+                             "seam-correction": not args.no_seam_correction}
+    if args.implicit_scheme is not None:
+        intg["implicit-scheme"] = args.implicit_scheme
+    if args.blocks_per_process is not None:
+        d.setdefault("distribute", {})["blocks_per_process"] = args.blocks_per_process
+    d.pop("outputs", None)
+    return d
+
+
+def interior(blk, t):
+    c = blk.module("coord")
+    return t[..., c.kl():c.ku() + 1, c.jl():c.ju() + 1, c.il():c.iu() + 1]
+
+
+def panel_of(blk, index=0):
+    """the block's panel: its rank's third loc_of entry; the rank from the
+    layout options when bound, else RANK x blocks_per_process + index"""
+    layout = blk.get_layout()
+    opts = layout.options
+    try:
+        r = opts.rank()
+    except AttributeError:
+        rank, _, _ = rank_env()
+        r = rank * int(os.environ.get("SNAPY_BLOCKS_PER_PROCESS", "1")) + index
+    return layout.loc_of(r)[2]
+
+
+def eos_of(blk):
+    for _, m in blk.named_modules():
+        if type(m).__name__ in ("IdealMoist", "IdealGas", "MoistMixture"):
+            return m
+    raise RuntimeError("no EOS module on the block")
+
+
+def load_checkpoint(path, blk, index=0):
+    """the lane-b panel checkpoint: torch::save({hydro_u (cpu), [t, cycle]})"""
+    m = torch.jit.load(os.path.join(path, f"panel-{panel_of(blk, index)}.pt"), map_location="cpu")
+    ts = list(m.parameters()) + list(m.buffers())
+    if len(ts) != 2:
+        # torch::save of a vector stores the tensors as attributes
+        ts = [getattr(m, n) for n in ("0", "1")]
+    u, meta = ts[0].double(), ts[1].double()
+    return u, float(meta[0]), int(meta[1])
+
+
+def isothermal_state(blk, w, panel, smooth=False):
+    """a hydrostatic isothermal column at rest; "isothermal": a 1e-3 random
+    density perturbation keyed by the panel (cell-wise noise); "smooth": a
+    smooth warm anomaly (1 K Gaussian in longitude and latitude, panel 0
+    only). Smoke-test states, not the gate's developed checkpoint"""
+    from snapy import kIDN, kIPR, kIV1, kIV2, kIV3
+    rd, t0, p0 = 287.0, 280.0, 1.0e5
+    bufs = dict(blk.named_buffers())
+    x1v = bufs["coord.x1v"].double()
+    z = (x1v - float(x1v[blk.module("coord").il()])).view(1, 1, -1)
+    if smooth:
+        x2v, x3v = bufs["coord.x2v"].double().cpu(), bufs["coord.x3v"].double().cpu()
+        X3, X2 = torch.meshgrid(x3v, x2v, indexing="ij")
+        bump = 1.0e-3 * torch.exp(-((X2 / 0.3) ** 2 + (X3 / 0.3) ** 2) / 2.)
+        pert = -(bump if panel == 0 else torch.zeros_like(bump)).unsqueeze(-1)
+    else:
+        g = torch.Generator().manual_seed(1234 + panel)
+        pert = 1.0e-3 * (torch.rand(w.shape[1:], generator=g, dtype=torch.float64) - 0.5)
+    p = p0 * torch.exp(-9.8 * z / (rd * t0))
+    w[kIPR] = p.expand_as(w[kIPR])
+    w[kIDN] = (p / (rd * t0)).expand_as(w[kIDN]) * (1. + pert.to(w.device))
+    w[kIV1] = 0.
+    w[kIV2] = 0.
+    w[kIV3] = 0.
+    if w.shape[0] > 5:
+        w[5:] = 0.
+
+
+def row_max(blocks, mv, key, rows):
+    """per row, the max over this rank's blocks of the interior max |.|"""
+    out = torch.zeros(rows, dtype=torch.float64)
+    for blk, v in zip(blocks, mv):
+        t = interior(blk, v[key]) if key in v else interior(blk, blk.state_storage("multirate.e"))
+        out = torch.maximum(out, t.abs().flatten(1).max(dim=1).values.double().cpu())
+    return out
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--deck", required=True)
+    ap.add_argument("--out", required=True)
+    ap.add_argument("--checkpoint", help="lane-b panel checkpoint directory (panel-N.pt)")
+    ap.add_argument("--init", default="checkpoint", choices=("checkpoint", "isothermal", "smooth"))
+    ap.add_argument("--substeps", type=int, default=13)
+    ap.add_argument("--control", action="store_true", help="the control arm: no multirate, the deck's step")
+    ap.add_argument("--no-seam-correction", action="store_true")
+    ap.add_argument("--rho", type=float, default=3.0, help="big step = rho x the deck's acoustic step")
+    ap.add_argument("--courant", type=float,
+                    help="big step by its acoustic Courant number C_big = rho x cfl (overrides --rho)")
+    ap.add_argument("--dt", type=float, help="fixed big step in seconds (overrides --rho and --courant)")
+    ap.add_argument("--steps", type=int, default=1136)
+    ap.add_argument("--warmup", type=int, default=10, help="steps left out of the timing")
+    ap.add_argument("--baseline-step", type=int, default=10)
+    ap.add_argument("--execution", default="cuda-graph", choices=("cuda-graph", "eager"))
+    ap.add_argument("--no-strict", action="store_true")
+    ap.add_argument("--implicit-scheme", type=int)
+    ap.add_argument("--blocks-per-process", type=int)
+    ap.add_argument("--device", default="cuda")
+    ap.add_argument("--host-segments", type=int, default=0,
+                    help="scheduled host segments per step on this deck (expected d_host)")
+    args = ap.parse_args()
+    rank, world, local = rank_env()
+    os.environ["DEVICE"] = args.device
+    os.environ["DEVICE_ID"] = str(local)
+    device = torch.device(args.device, local) if args.device == "cuda" else torch.device("cpu")
+    os.makedirs(args.out, exist_ok=True)
+
+    from snapy import Mesh, MeshOptions
+    deck = patched_deck(args.deck, args)
+    with tempfile.NamedTemporaryFile("w", suffix=".yaml", delete=False) as f:
+        yaml.safe_dump(deck, f)
+    try:
+        mesh = Mesh(MeshOptions.from_yaml(f.name))
+    finally:
+        os.unlink(f.name)
+    blocks = list(mesh.blocks)
+    mv = []
+    t0, cycle0 = 0., 0
+    ckpt = []
+    os.environ.setdefault("SNAPY_BLOCKS_PER_PROCESS", str(len(blocks)))
+    for i, blk in enumerate(blocks):
+        blk.to(device, torch.float64)
+        w = dict(blk.named_buffers())["hydro.D"].detach().clone().zero_()
+        if args.init == "checkpoint":
+            if not args.checkpoint:
+                sys.exit("--init checkpoint needs --checkpoint DIR")
+            u, t0, cycle0 = load_checkpoint(args.checkpoint, blk, i)
+            u = u.to(device)
+            eos_of(blk).compute("U->W", [u, w])
+            ckpt.append(u)
+        else:
+            isothermal_state(blk, w, panel_of(blk, i), smooth=args.init == "smooth")
+        mv.append({"hydro_w": w})
+    mv, _ = mesh.initialize(mv)
+    for i, u in enumerate(ckpt):  # the checkpoint state bitwise, ghosts included
+        mv[i]["hydro_u"].copy_(u)
+        eos_of(blocks[i]).compute("U->W", [mv[i]["hydro_u"], mv[i]["hydro_w"]])
+    mesh.set_cycle(cycle0)
+    nrow = mv[0]["hydro_u"].shape[0]
+    rows = list(ROWS) + [f"y{i}" for i in range(nrow - 5)]
+
+    group = None
+    if world > 1:
+        import torch.distributed as dist
+        port = int(os.environ.get("MASTER_PORT", "29500")) + 1
+        dist.init_process_group("gloo", init_method=f"tcp://{os.environ.get('MASTER_ADDR', '127.0.0.1')}:{port}",
+                                rank=rank, world_size=world)
+        group = dist
+
+    def allmax(t):
+        if group is not None:
+            group.all_reduce(t, op=group.ReduceOp.MAX)
+        return t
+
+    for i, blk in enumerate(blocks):
+        why = blk.execution_capability(mv[i]).get("eager_reasons", [])
+        if why and args.execution == "cuda-graph" and not args.no_strict:
+            sys.exit(f"rank {rank} block {i}: capture refused: {why}")
+
+    dt_acoustic = float(mesh.max_time_step(mv))
+    dt_a = torch.tensor([dt_acoustic], dtype=torch.float64)
+    if group is not None:
+        group.all_reduce(dt_a, op=group.ReduceOp.MIN)
+    dt_acoustic = float(dt_a[0])
+    cfl = float(deck["integration"].get("cfl", 1.0))
+    if args.dt:
+        dt_big = args.dt
+    elif args.courant:
+        dt_big = args.courant * dt_acoustic / cfl
+    else:
+        dt_big = args.rho * dt_acoustic
+    rho = dt_big / dt_acoustic
+    courant = rho * cfl  # the big step's acoustic Courant number (the control's step is cfl x the unit-Courant step)
+    arm = "control" if args.control else f"multirate n={args.substeps}"
+    if rank == 0:
+        print(f"gate: arm {arm}, execution {args.execution}{'' if args.no_strict else ' strict'}, "
+              f"acoustic step {dt_acoustic:.6g} s at cfl {cfl}, big step {dt_big:.6g} s "
+              f"(rho {rho:.4g}, C_big {courant:.4g}), rows {rows}, world {world}, t0 {t0}, cycle {cycle0}",
+              flush=True)
+
+    def sync():
+        if device.type == "cuda":
+            torch.cuda.synchronize(device)
+
+    records = []
+    prev = None
+    prev_recaptures = 0
+    baseline = None
+    t = t0
+    cycle = cycle0
+    stable, reason = True, ""
+    identity_violations = []
+    timed_wall = 0.
+    timed_sim = 0.
+    timed_steps = 0
+    for k in range(1, args.steps + 1):
+        sync()
+        start = time.perf_counter()
+        if args.control:
+            dt_k = torch.tensor([float(mesh.max_time_step(mv))], dtype=torch.float64)
+            if group is not None:
+                group.all_reduce(dt_k, op=group.ReduceOp.MIN)
+            dt = float(dt_k[0])
+        else:
+            dt = dt_big
+        norm = [0.] * nrow
+        inc = [0.] * nrow
+        for s in range(4):
+            ref = allmax(row_max(blocks, mv, "hydro_u", nrow))
+            starts = [v["hydro_u"].clone() for v in mv]
+            mesh.forward(mv, dt, s)
+            # the stage increment's norm on the same scale, both arms: the
+            # state's own evolution, to read the multirate norm against
+            di = torch.zeros(nrow, dtype=torch.float64)
+            for blk, v, u0 in zip(blocks, mv, starts):
+                di = torch.maximum(di, interior(blk, v["hydro_u"] - u0).abs().flatten(1).max(dim=1).values.double().cpu())
+            di = allmax(di)
+            if not args.control:
+                dl = allmax(row_max(blocks, mv, "multirate.e", nrow))
+            for r in range(nrow):
+                if float(ref[r]) > 0.:
+                    inc[r] = max(inc[r], float(di[r]) / float(ref[r]))
+                    if not args.control:
+                        norm[r] = max(norm[r], float(dl[r]) / float(ref[r]))
+            del starts
+        flag = int(mesh.check_redo(mv))
+        marks = [0, 0]
+        for blk in blocks:
+            eos = eos_of(blk)
+            if hasattr(eos, "limiter_marks"):
+                m = eos.limiter_marks()
+                if m.numel() >= 2:
+                    marks = [max(marks[0], int(m[0])), max(marks[1], int(m[1]))]
+        finite = all(bool(torch.isfinite(v["hydro_u"]).all()) for v in mv)
+        glob = allmax(torch.tensor([float(flag != 0), float(marks[0]), float(marks[1]), float(not finite)],
+                                   dtype=torch.float64))
+        sync()
+        wall = time.perf_counter() - start
+        cycle += 1
+        mesh.set_cycle(cycle)
+        t += dt
+        rep = mesh.execution_report()
+        recaps = mesh.execution_recaptures()
+        new_recaps = recaps[prev_recaptures:]
+        prev_recaptures = len(recaps)
+        delta = {key: rep[key] - prev[key] for key in rep} if prev else None
+        viol = []
+        if rep.get("eager", 0) != 0:
+            viol.append(f"eager {rep['eager']}")
+        if k == 1:
+            if not (rep["captures"] == rep["graphs"] == rep["replays"] > 0):
+                viol.append(f"step 1: captures {rep['captures']} graphs {rep['graphs']} replays {rep['replays']}")
+        else:
+            if delta["replays"] != rep["graphs"]:
+                viol.append(f"d_replays {delta['replays']} != graphs {rep['graphs']}")
+            if delta.get("host", 0) != args.host_segments:
+                viol.append(f"d_host {delta.get('host', 0)} != {args.host_segments}")
+            if not new_recaps and (delta["captures"] != 0 or delta.get("cuts", 0) != 0):
+                viol.append(f"captures/cuts moved without a re-capture: d_captures {delta['captures']} d_cuts {delta.get('cuts', 0)}")
+        if args.execution == "cuda-graph" and not args.no_strict:
+            identity_violations += [f"step {k}: {v}" for v in viol]
+        rec = {"step": k, "t": t, "dt": dt, "wall": wall, "growth_norm": norm, "stage_increment_norm": inc,
+               "redo_flag": int(glob[0] > 0), "floor_mark": int(glob[1] > 0), "nan_mark": int(glob[2] > 0),
+               "finite": not bool(glob[3] > 0), "report": rep, "delta": delta,
+               "recaptures": new_recaps, "identity_violations": viol}
+        records.append(rec)
+        if k > args.warmup:
+            timed_wall += wall
+            timed_sim += dt
+            timed_steps += 1
+        if k == args.baseline_step:
+            baseline = list(norm)
+        if rank == 0:
+            print(f"step {k} wall={wall:.4f} dt={dt:.6g} growth_norm={['%.3e' % x for x in norm]} "
+                  f"stage_increment_norm={['%.3e' % x for x in inc]} "
+                  f"redo={rec['redo_flag']} floor={rec['floor_mark']} nan={rec['nan_mark']} finite={rec['finite']} "
+                  f"report={ {x: rep[x] for x in ('captures', 'graphs', 'replays', 'eager', 'host', 'cuts', 'recaptures') if x in rep} }"
+                  f"{' delta=' + str({x: delta[x] for x in ('captures', 'replays', 'eager', 'host', 'cuts') if x in delta}) if delta else ''}"
+                  f"{' RECAPTURE ' + ' | '.join(new_recaps) if new_recaps else ''}"
+                  f"{' VIOLATION ' + '; '.join(viol) if viol else ''}", flush=True)
+        prev = rep
+        if rec["redo_flag"] or rec["floor_mark"] or rec["nan_mark"] or not rec["finite"]:
+            stable, reason = False, ("redo flag" if rec["redo_flag"] else "floor mark" if rec["floor_mark"]
+                                     else "nan mark" if rec["nan_mark"] else "non-finite state")
+            break
+
+    growth = None
+    inc_growth = None
+    if len(records) >= args.baseline_step:
+        b = records[args.baseline_step - 1]["stage_increment_norm"]
+        e = records[-1]["stage_increment_norm"]
+        inc_growth = {rows[r]: (e[r] / b[r] if b[r] > 0 else None) for r in range(nrow)}
+    if baseline is not None and records and not args.control:
+        end = records[-1]["growth_norm"]
+        growth = {rows[r]: (end[r] / baseline[r] if baseline[r] > 0 else None) for r in range(nrow)}
+        over = [r for r, g in growth.items() if g is not None and g > 2.]
+        if over and stable:
+            stable, reason = False, f"growth factor above 2 at the end: {over}"
+    summary = {"stable": stable, "reason": reason, "accepted_steps": len(records),
+               "timed_steps": timed_steps, "timed_wall": timed_wall, "timed_simulated": timed_sim,
+               "wall_per_simulated_second": (timed_wall / timed_sim) if timed_sim > 0 else None,
+               "baseline": baseline, "growth_factor_end_over_baseline": growth,
+               "stage_increment_growth_end_over_baseline": inc_growth,
+               "identity_violations": identity_violations,
+               "final_report": records[-1]["report"] if records else None,
+               "recaptures_total": prev_recaptures}
+    out = {"rank": rank, "world": world, "device": str(device), "arm": arm, "control": args.control,
+           "substeps": None if args.control else args.substeps,
+           "seam_correction": not args.no_seam_correction, "rho": rho, "courant": courant, "cfl": cfl,
+           "dt_acoustic": dt_acoustic,
+           "dt_big": dt_big, "execution": args.execution, "strict": not args.no_strict,
+           "deck": os.path.abspath(args.deck), "checkpoint": args.checkpoint, "init": args.init,
+           "t0": t0, "cycle0": cycle0, "rows": rows, "records": records, "summary": summary}
+    with open(os.path.join(args.out, f"rank-{rank}.json"), "w") as f:
+        json.dump(out, f, indent=1)
+    if rank == 0:
+        print(f"gate: {'STABLE' if stable else 'GROWING'}{(' (' + reason + ')') if reason else ''}; "
+              f"{len(records)} steps; wall per simulated second {summary['wall_per_simulated_second']}; "
+              f"identity violations {len(identity_violations)}; re-captures {prev_recaptures}; "
+              f"growth {growth}; stage-increment growth {inc_growth}", flush=True)
+    if group is not None:
+        group.destroy_process_group()
+    return 0 if stable and not identity_violations else 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())
