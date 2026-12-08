@@ -10,6 +10,7 @@
 #include <torch/torch.h>
 
 // snap
+#include <snap/hydro/flux_register.hpp>
 #include <snap/layout/layout.hpp>
 #include <snap/utils/step_dt.hpp>
 
@@ -90,6 +91,17 @@ class MultirateImpl {
   void forward_(torch::Tensor& e, StepDt tau);
   void backward_(torch::Tensor& e, StepDt tau);
   void exchange_(torch::Tensor& e);
+  //! the per-stage seam-cell correction (design section 2): the substep-
+  //! averaged fast flux of the stage is reconciled across the panel seams as
+  //! the slow flux is (the owner's mapped strip replaces the non-owner's),
+  //! and each non-owner seam cell takes the flux difference over c_i dt, so
+  //! it ends the stage as if advanced with the owner's flux; a no-op off the
+  //! cubed sphere. Leaves the reconciled flux in _reg
+  void seam_correction_(torch::Tensor& e, StepDt cdt);
+  //! the species rows' fast mass flux (design section 2, item 6): the
+  //! reconciled averaged mass flux times the upwind face mixing ratio of the
+  //! forcing state, over c_i dt, so a constant mixing ratio stays exact
+  void tracer_correction_(torch::Tensor& e, StepDt cdt);
   //! the view of a cell field restricted to the interior of all three dims
   torch::Tensor interior_(torch::Tensor const& t) const;
 
@@ -100,6 +112,11 @@ class MultirateImpl {
   std::array<Dir, 2> _dir{{{1, 0, 0}, {0, 0, 0}}};
   std::array<bool, 2> _active{{false, false}};  //!< resolved directions
   SyncOptions _opts;
+  bool _seam = true;   //!< the seam-cell correction (option)
+  //! the fast flux's own register: the stage's averaged fast flux per
+  //! direction, reconciled across panel seams by reconcile_panel_seams
+  FluxRegister _reg;
+  bool _reg_ready = false;
   // frozen per step
   torch::Tensor _rho, _rhoc, _gm1, _h;  //!< cell: rho, rho c, gamma - 1, h
   torch::Tensor _cos, _sin;             //!< cell metric (sphere)

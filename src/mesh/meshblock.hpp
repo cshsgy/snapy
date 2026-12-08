@@ -100,6 +100,10 @@ struct MeshBlockOptionsImpl {
   //! substeps per unit stage abscissa (n_i = ceil(n c_i)); 0 keeps the loop
   //! with the fast tendency zero; -1 (absent) is main's step, bit for bit
   ADD_ARG(int, multirate_substeps) = -1;
+  //! integration.multirate.seam-correction: the per-stage seam-cell
+  //! correction of the fast flux on the cubed sphere (default on; off is for
+  //! the conservation test only)
+  ADD_ARG(bool, multirate_seam_correction) = true;
 
   //! output
   ADD_ARG(std::string, basename) = "";

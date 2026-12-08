@@ -1,4 +1,5 @@
 // C/C++
+#include <iostream>
 #include <algorithm>
 #include <cmath>
 #include <functional>
@@ -49,6 +50,27 @@ bool GraphKey::operator==(GraphKey const& other) const {
          implicit_precision == other.implicit_precision &&
          implicit_fallback_fp64 == other.implicit_fallback_fp64 &&
          thermo_epoch == other.thermo_epoch;
+}
+
+//! the fields of two keys that differ, for the re-capture log (the gate of
+//! the horizontal multirate step lists every re-capture per rank with the
+//! changed key fields, docs/horizontal-multirate-design-delta-r3.md section 4)
+static std::string key_changes(GraphKey const& a, GraphKey const& b) {
+  std::string out;
+  auto add = [&](char const* name) {
+    if (!out.empty()) out += ", ";
+    out += name;
+  };
+  if (a.device_index != b.device_index) add("device_index");
+  if (a.names != b.names || a.layout != b.layout) add("state layout");
+  if (a.store_generation != b.store_generation) add("store_generation");
+  if (a.config_generation != b.config_generation) add("config_generation");
+  if (a.dt != b.dt) add("dt");
+  if (a.implicit_precision != b.implicit_precision ||
+      a.implicit_fallback_fp64 != b.implicit_fallback_fp64)
+    add("implicit options");
+  if (a.thermo_epoch != b.thermo_epoch) add("thermo_epoch");
+  return out.empty() ? "none" : out;
 }
 
 // the given-back streams per device; never destroyed (no exit order)
@@ -589,7 +611,15 @@ void StageExecutor::align_captures(std::vector<Variables>& vars, double dt,
     for (int i = 0; i < static_cast<int>(segs.size()); ++i) {
       if (runs_on_host(segs[i].kind) || !segs[i].capturable) continue;
       auto g = graph_at({b, stage, i});
-      if (!g || g->key != make_key(b, i, vars[b], dt, stage)) stale.insert(i);
+      if (!g) {
+        stale.insert(i);
+        continue;
+      }
+      auto key = make_key(b, i, vars[b], dt, stage);
+      if (g->key != key) {
+        stale.insert(i);
+        note_recapture(b, stage, i, key_changes(g->key, key));
+      }
     }
   }
   if (stale.empty()) return;
@@ -915,7 +945,13 @@ void StageExecutor::run_segments(int block, Variables& vars, double dt,
       continue;
     }
     auto g = graph_at({block, stage, i});
-    if (!g || g->key != make_key(block, i, vars, dt, stage)) try {
+    bool stale = !g;
+    if (g) {
+      auto key = make_key(block, i, vars, dt, stage);
+      stale = g->key != key;
+      if (stale) note_recapture(block, stage, i, key_changes(g->key, key));
+    }
+    if (stale) try {
         capture(block, i, vars, dt, stage);
       } catch (c10::Error const& e) {  // OutOfMemoryError, cudaGraphInstantiate
         if (!strstr(e.what(), "out of memory")) throw;
@@ -1150,6 +1186,27 @@ void StageExecutor::invalidate(int block) {
     it = std::get<0>(it->first) == block ? _graphs.erase(it) : std::next(it);
 }
 
+void StageExecutor::note_recapture(int block, int stage, int segment,
+                                   std::string const& changed) {
+  // a cached entry replaced by a new capture: counted and logged once per
+  // event with the key fields that changed, so a gate run can list every
+  // re-capture per rank (the per-step counter check reads the deltas)
+  ++_recaptures;
+  std::lock_guard<std::mutex> lock(_graphs_mutex);
+  if (_recapture_log.size() < 10000)
+    _recapture_log.push_back("block " + std::to_string(block) + " stage " +
+                             std::to_string(stage) + " segment " +
+                             std::to_string(segment) + ": " + changed);
+  std::cerr << "[StageExecutor] re-capture of block " << block << " stage "
+            << stage << " segment " << segment << ": changed " << changed
+            << std::endl;
+}
+
+std::vector<std::string> StageExecutor::recaptures() const {
+  std::lock_guard<std::mutex> lock(_graphs_mutex);
+  return _recapture_log;
+}
+
 std::map<std::string, int64_t> StageExecutor::report() const {
   int64_t ngraphs, ncuts = 0;
   {
@@ -1161,6 +1218,7 @@ std::map<std::string, int64_t> StageExecutor::report() const {
 #endif
   }
   return {{"captures", _captures.load()},
+          {"recaptures", _recaptures.load()},
           {"replays", _replays.load()},
           {"eager", _eager.load()},
           {"host", _host.load()},

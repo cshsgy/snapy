@@ -6,7 +6,10 @@
 
 #include <snap/coord/coord_utils.hpp>
 #include <snap/coord/gnomonic_equiangle.hpp>
+#include <snap/layout/exchange.hpp>
+#include <snap/layout/seam_register.hpp>
 #include <snap/mesh/meshblock.hpp>
+#include <snap/mesh/precision_policy.hpp>
 
 #include "../eos/equation_of_state.hpp"
 #include "../hydro/hydro.hpp"
@@ -48,6 +51,7 @@ MultirateImpl::MultirateImpl(MeshBlockImpl* pmb, int substeps)
   _dir[1] = Dir{0, IVZ, IVY};  // x3: dim 0
   _opts = SyncOptions().type(kConserved).interpolate(true).phyid(
       kMultiratePhyid);
+  _seam = pmb->options->multirate_seam_correction();
 }
 
 int MultirateImpl::stage_substeps(int stage) const {
@@ -105,6 +109,21 @@ void MultirateImpl::begin_step(Variables const& vars) {
     fixed_(a == 0 ? "ff2" : "ff3", _ff[a], u, u.scalar_type());
     fixed_(a == 0 ? "avg2" : "avg3", _avg[a], u, u.scalar_type());
   }
+  // the fast flux's register (kFlux FP64 for the FP64 state), on the state's
+  // device; its totals are the seam-reconciled averaged fast fluxes
+  if (!_reg_ready || !_reg.total(2).defined() ||
+      _reg.total(2).device() != u.device() ||
+      _reg.total(2).size(0) != u.size(0)) {
+    RegisterRequest req;
+    _reg.reset(&c, PrecisionPolicy(_pmb->options->hydro()->precision()),
+               static_cast<int>(u.size(0)), req);
+    _reg_ready = true;
+    for (int d = 1; d <= 3; ++d)
+      if (_reg.total(d).defined())
+        _pmb->_state.register_storage("multirate.reg" + std::to_string(d),
+                                      _reg.total(d));
+  }
+  _reg.begin_step();
   // the frozen coefficients of the step state (design section 1): rho, c,
   // rho c, h = c^2 / (gamma - 1) in the at-rest form, dp_fast = (gamma - 1) dE
   auto [gamma, cs] = _pmb->phydro->peos->gamma_sound_speed(w);
@@ -376,7 +395,70 @@ void MultirateImpl::combine(torch::Tensor& hydro_u, torch::Tensor const& u0,
     exchange_(_e);
   }
   for (int a = 0; a < 2; ++a) _avg[a].div_(static_cast<double>(ni));
+  StepDt cdt = dt / (1.0 / ci);  // c_i dt
+  seam_correction_(_e, cdt);
+  tracer_correction_(_e, cdt);
   hydro_u.copy_(_ybar).add_(_e);
+}
+
+void MultirateImpl::seam_correction_(torch::Tensor& e, StepDt cdt) {
+  auto const& c = *_pmb->pcoord;
+  int ni = c.iu() - c.il() + 1;
+  // the stage's averaged fast flux into the register's totals
+  for (int a = 0; a < 2; ++a) {
+    if (!_active[a]) continue;
+    _reg.total(a + 2).copy_(_avg[a]);
+  }
+  if (!_seam) return;
+  // owner = SeamOwner::lower_rank; the owner's strip, taken to the global
+  // Cartesian frame, mapped by the panel edge (order, sign, basis) and
+  // written over the non-owner's strip: one flux per seam face. Inside a
+  // captured stage the transfer is a cut (exchange_cut), as the slow flux's
+  reconcile_panel_seams(_reg, _pmb, kTagMultirateSeams);
+  // the non-owner's seam cells: U += -c_i dt D(A_owner' - A_nonowner), the
+  // divergence of the strip difference, nonzero on the seam faces only (the
+  // face's area over the cell volume, signed by the face's side of the cell)
+  for (int a = 0; a < 2; ++a) {
+    if (!_active[a]) continue;
+    auto const& d = _dir[a];
+    int N = e.size(d.dim + 1);
+    int nf = N - 5;
+    auto dA = _reg.total(a + 2) - _avg[a];
+    for (int r : {IDN, IVY, IVZ, IPR})
+      e[r].narrow(-1, c.il(), ni).narrow(d.dim, kFirstFace, nf - 2).sub_(
+          cdt * divergence_(dA[r], a));
+  }
+}
+
+void MultirateImpl::tracer_correction_(torch::Tensor& e, StepDt cdt) {
+  int ns = static_cast<int>(e.size(0)) - ICY;
+  if (ns <= 0) return;
+  auto const& c = *_pmb->pcoord;
+  int ni = c.iu() - c.il() + 1;
+  // the mixing ratios of the forcing state (its ghosts are exchanged ones)
+  auto rho = _ybar[IDN].narrow(-1, c.il(), ni);
+  for (int a = 0; a < 2; ++a) {
+    if (!_active[a]) continue;
+    auto const& d = _dir[a];
+    int N = e.size(d.dim + 1);
+    int nf = N - 5;
+    auto cell = [&](torch::Tensor const& x, int off) {
+      return x.narrow(d.dim, kFirstFace + off, nf);
+    };
+    // the reconciled averaged fast mass flux on the computable faces
+    auto A = _reg.total(a + 2)[IDN].narrow(d.dim, kFirstFace, nf).narrow(
+        -1, c.il(), ni);
+    auto donor_left = A >= 0.;
+    auto& ff = _ff[a];
+    for (int s = 0; s < ns; ++s) {
+      auto q = _ybar[ICY + s].narrow(-1, c.il(), ni) / rho;
+      auto qf = torch::where(donor_left, cell(q, -1), cell(q, 0));
+      ff[ICY + s].narrow(d.dim, kFirstFace, nf).narrow(-1, c.il(), ni).copy_(
+          A * qf);
+      e[ICY + s].narrow(-1, c.il(), ni).narrow(d.dim, kFirstFace, nf - 2).sub_(
+          cdt * divergence_(ff[ICY + s], a));
+    }
+  }
 }
 
 }  // namespace snap

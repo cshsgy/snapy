@@ -69,8 +69,11 @@ MeshBlockOptions MeshBlockOptionsImpl::from_yaml(std::string input_file,
         intg["execution-strict"].as<bool>(op->execution_strict());
     // integration.multirate.substeps (round 3 variant B); absent: main's step
     if (intg["multirate"]) {
-      check_keys(intg["multirate"], "integration/multirate", {"substeps"});
+      check_keys(intg["multirate"], "integration/multirate",
+                 {"substeps", "seam-correction"});
       op->multirate_substeps() = intg["multirate"]["substeps"].as<int>();
+      op->multirate_seam_correction() =
+          intg["multirate"]["seam-correction"].as<bool>(true);
       TORCH_CHECK(op->multirate_substeps() >= 0,
                   "integration/multirate/substeps must be >= 0, got ",
                   op->multirate_substeps());

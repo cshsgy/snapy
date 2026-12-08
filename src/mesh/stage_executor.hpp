@@ -156,6 +156,9 @@ class StageExecutor {
   void invalidate(int block);  // drops this block's graphs
   void bump_config_generation() { ++_config_generation; }
   std::map<std::string, int64_t> report() const;
+  //! the re-captures so far, one line each with the changed key fields
+  //! (report()["recaptures"] counts them)
+  std::vector<std::string> recaptures() const;
 
  private:
   struct Captured;
@@ -227,6 +230,10 @@ class StageExecutor {
   int _config_generation = 0;
   //! run_stage runs on the block worker pool
   std::atomic<int64_t> _captures{0}, _replays{0}, _eager{0};
+  std::atomic<int64_t> _recaptures{0};
+  std::vector<std::string> _recapture_log;  //!< under _graphs_mutex
+  void note_recapture(int block, int stage, int segment,
+                      std::string const& changed);
   //! the eager reasons already logged, per block (log_eager)
   std::vector<std::set<std::string>> _logged;
   std::mutex _logged_mutex;

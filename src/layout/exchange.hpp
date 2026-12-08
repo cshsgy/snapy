@@ -43,6 +43,7 @@ enum ExchangeTag : int {
   kTagScalarCov = 0x7740,      // hydro: scalar covariance, + 4 for x3
   kTagPanelSeams = 0x7750,     // hydro: reconcile_panel_seams
   kTagDiffusionSeam = 0x7760,  // diffusion cubed sphere: row 18 face slabs
+  kTagMultirateSeams = 0x7770, // multirate: the fast flux's seam strips
 };
 
 //! The transport of a block's within-stage exchanges (V3 lane S, step (3),
