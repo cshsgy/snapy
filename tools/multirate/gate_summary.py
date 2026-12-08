@@ -86,6 +86,10 @@ def main():
         for line in describe(run, ranks):
             print(line)
         failed |= any(r["summary"]["identity_violations"] for r in ranks)
+        # a run that read growing on its own (a retry on the multirate arm,
+        # a redo flag after the attempts, a floor or NaN mark, a non-finite
+        # state) fails the summary whatever the arm comparison says
+        failed |= not all(r["summary"]["stable"] for r in ranks)
         if control:
             s_fwd = speedup(ranks, control, "forward_per_simulated_second")
             s_wall = speedup(ranks, control, "wall_per_simulated_second")
@@ -153,7 +157,12 @@ def arm_rule(ranks, control, baseline=10, factor=2.0, flat_tolerance=2.0):
         control_ratio = ct_e / ct_b if ct_b > 0 else None
         ruled = (mi_e / mi_b) / control_ratio if mi_b > 0 and control_ratio else None
         note = ""
-        if ruled is None:
+        if ruled is None and (mi_b > 0 or ct_b > 0) and (ct_b == 0 or ct_e == 0):
+            # a baseline without an endpoint on the control (or the reverse):
+            # the row cannot be read and the run is not clean
+            not_flat.append(name)
+            note = "control endpoint zero with a nonzero baseline: not readable"
+        elif ruled is None:
             note = "skipped (zero reference)"
         else:
             if ruled > factor:
