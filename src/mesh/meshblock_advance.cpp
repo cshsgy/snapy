@@ -16,6 +16,7 @@
 
 // snap
 #include <snap/chemistry/chemistry_source.hpp>
+#include <snap/mesh/multirate.hpp>
 #include <snap/coord/coord_utils.hpp>
 #include <snap/coord/gnomonic_equiangle.hpp>
 #include <snap/eos/ideal_moist.hpp>
@@ -173,6 +174,8 @@ void MeshBlockImpl::stage_advance(Variables& vars, StepDt dt, int stage) {
       exchange_ghost_zones(vars);
     }
     _state.backup();
+    // the multirate step freezes its coefficients from the step state
+    if (_multirate) _multirate->begin_step(vars);
     // the EfStatus meters too: a rejected attempt's census is dropped
     for (int s = EfStatus::kPosHits; s < EfStatus::kNumSlots; ++s)
       if (pefs->slot(EfStatus::Slot(s)).defined())
@@ -375,7 +378,10 @@ void MeshBlockImpl::stage_combine(Variables& vars, StepDt dt, int stage) {
       pintg->forward(stage, initial, state, tendency, state);
     }
   };
-  combine(_state.u0(), hydro_u, fut_hydro_du);
+  if (_multirate)
+    _multirate->combine(hydro_u, _state.u0(), fut_hydro_du, dt, stage);
+  else
+    combine(_state.u0(), hydro_u, fut_hydro_du);
   if (stage + 1 == static_cast<int>(pintg->stages.size()))
     for (auto& s : phydro->sources.splits()) s->finish_split(hydro_u, dt, freg);
   // The RK combination and external sources never evolve covered storage.

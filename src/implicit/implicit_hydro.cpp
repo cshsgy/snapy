@@ -31,7 +31,7 @@ ImplicitOptions ImplicitOptionsImpl::from_yaml(const std::string& filename,
   check_keys(intg, "integration",
              {"implicit-scheme", "implicit-advection-cfl", "shear-cfl",
               "implicit-precision", "implicit-fallback-fp64", "execution",
-              "execution-strict", "redo"},
+              "execution-strict", "redo", "multirate"},
              "pyharp",
              {"type", "cfl", "tlim", "nlim", "ncycle_out", "verbose"});
   auto op =

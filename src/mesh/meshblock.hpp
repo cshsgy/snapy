@@ -50,6 +50,8 @@ using OutputOptions = std::shared_ptr<OutputOptionsImpl>;
  * It can be initialized from a YAML input file using the `from_yaml` method,
  * or by setting the individual options manually.
  */
+class MultirateImpl;
+
 struct MeshBlockOptionsImpl {
   static std::shared_ptr<MeshBlockOptionsImpl> create() {
     return std::make_shared<MeshBlockOptionsImpl>();
@@ -93,6 +95,11 @@ struct MeshBlockOptionsImpl {
   ADD_ARG(bool, execution_strict) = false;
   //! Check accepted steps for retry causes (integration.redo).
   ADD_ARG(bool, redo) = true;
+  //! integration.multirate.substeps: the horizontal multirate step (round 3
+  //! variant B, docs/horizontal-multirate-design-delta-r3.md) with n
+  //! substeps per unit stage abscissa (n_i = ceil(n c_i)); 0 keeps the loop
+  //! with the fast tendency zero; -1 (absent) is main's step, bit for bit
+  ADD_ARG(int, multirate_substeps) = -1;
 
   //! output
   ADD_ARG(std::string, basename) = "";
@@ -427,6 +434,9 @@ class MeshBlockImpl : public torch::nn::Cloneable<MeshBlockImpl> {
   void carry_dry_source(Variables& vars, int stage, torch::Tensor const& dry,
                         torch::Tensor const& scalar_base);
   bool _mesh_executor = false;  //!< _executor is a Mesh's: reset keeps it
+  //! the horizontal multirate step (integration.multirate), else null
+  std::shared_ptr<MultirateImpl> _multirate;
+  friend class MultirateImpl;
 };
 
 TORCH_MODULE(MeshBlock);

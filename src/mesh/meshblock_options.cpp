@@ -67,6 +67,17 @@ MeshBlockOptions MeshBlockOptionsImpl::from_yaml(std::string input_file,
     op->execution() = intg["execution"].as<std::string>(op->execution());
     op->execution_strict() =
         intg["execution-strict"].as<bool>(op->execution_strict());
+    // integration.multirate.substeps (round 3 variant B); absent: main's step
+    if (intg["multirate"]) {
+      check_keys(intg["multirate"], "integration/multirate", {"substeps"});
+      op->multirate_substeps() = intg["multirate"]["substeps"].as<int>();
+      TORCH_CHECK(op->multirate_substeps() >= 0,
+                  "integration/multirate/substeps must be >= 0, got ",
+                  op->multirate_substeps());
+      TORCH_CHECK(op->intg()->type() == "rk3s4",
+                  "integration/multirate needs integration type rk3s4, got '",
+                  op->intg()->type(), "'");
+    }
   }
   TORCH_CHECK(op->execution() == "auto" || op->execution() == "eager" ||
                   op->execution() == "cuda-graph",

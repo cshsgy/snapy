@@ -1,0 +1,116 @@
+#pragma once
+
+// C/C++
+#include <array>
+#include <map>
+#include <string>
+#include <vector>
+
+// torch
+#include <torch/torch.h>
+
+// snap
+#include <snap/layout/layout.hpp>
+#include <snap/utils/step_dt.hpp>
+
+namespace snap {
+
+class MeshBlockImpl;
+using Variables = std::map<std::string, torch::Tensor>;
+
+//! Horizontal multirate step, round 3 variant B
+//! (docs/horizontal-multirate-design-delta-r3.md, sections 1 to 4).
+//!
+//! The fast part is the control's horizontal acoustic operator at rest:
+//! upwind5 (the linear optimal weights) of the two characteristics
+//! w+- = dp +- rho c du_n of each horizontal direction, the Godunov state at
+//! the face, F_m = dp*, F_rho = rho du*, F_E = h F_rho, linearised about the
+//! step state and frozen for the step. Each rk3s4 stage i restarts from u0 and
+//! runs n_i = ceil(n c_i) forward-backward substeps of the full-forcing form
+//!
+//!     e' = F_i + L(e),   e = v - Ybar_i,   v(0) = u0,   Y_i = Ybar_i + e(c_i dt)
+//!
+//! with F_i the stage's constant forcing (the explicit stage result Y_i^rk =
+//! w0 u0 + w1 Y_{i-1} + w2 dt R(Y_{i-1}) gives c_i dt F_i = Y_i^rk - u0) and
+//! Ybar_i = sum_j w_ij Y_j the forcing state. A substep is: forward (momentum
+//! rows), exchange, backward (mass and energy rows), exchange; the forcing
+//! increment (Y_i^rk - u0) / n_i is added once per substep.
+//!
+//! `substeps: 0` keeps every call and zeroes the fast tendency (the operator-
+//! zero path of test (i-a)); with the option absent the block has no
+//! MultirateImpl and the stage combine is main's, bit for bit.
+class MultirateImpl {
+ public:
+  MultirateImpl(MeshBlockImpl* pmb, int substeps);
+
+  int substeps() const { return _n; }
+  //! n_i = ceil(n c_i), at least one substep
+  int stage_substeps(int stage) const;
+  //! the stage abscissa c_i of the Shu-Osher weights (rk3s4: 1/2, 1, 1/2, 1)
+  double abscissa(int stage) const { return _c.at(stage); }
+  int num_stages() const { return static_cast<int>(_c.size()); }
+
+  //! stage 0, after the u0 backup: freeze the coefficients from the step's
+  //! primitive state (hydro_w) and size the fixed storage
+  void begin_step(Variables const& vars);
+
+  //! the stage combine of the multirate step, in place of the RK combine
+  //! Y <- w0 u0 + w1 Y + w2 dt du: hydro_u holds Y_{i-1} on entry and Y_i on
+  //! exit, du is the stage tendency R(Y_{i-1})
+  void combine(torch::Tensor& hydro_u, torch::Tensor const& u0,
+               torch::Tensor const& du, StepDt dt, int stage);
+
+  //! the last substep-averaged fast face fluxes of direction a (x2: a = 0,
+  //! x3: a = 1), full face layout, covariant momentum rows; defined after a
+  //! stage with n > 0
+  torch::Tensor const& stage_fast_flux(int a) const { return _avg[a]; }
+
+ private:
+  struct Dir {
+    int dim;   //!< the row tensor's dim of the direction (x2: 1, x3: 0)
+    int nrow;  //!< the normal momentum row (x2: IVY, x3: IVZ)
+    int trow;  //!< the tangential momentum row
+  };
+  //! a slot allocated once per shape/device/dtype and registered in the
+  //! block's state store, then written in place
+  void fixed_(char const* name, torch::Tensor& slot, torch::Tensor const& like,
+              torch::ScalarType dtype);
+  void fixed_(char const* name, torch::Tensor& slot, at::IntArrayRef sizes,
+              torch::TensorOptions const& opt);
+  //! the frozen face coefficients and the metric source of direction a
+  void freeze_direction_(int a);
+  //! the normal velocity perturbation of the cells in their local frame
+  torch::Tensor normal_velocity_(torch::Tensor const& e, int a) const;
+  //! the Godunov state dp*, du* on the computable faces of direction a
+  void godunov_(torch::Tensor const& e, int a, torch::Tensor& dp_star,
+                torch::Tensor& du_star) const;
+  //! the area-weighted divergence of a face field f (computable faces) into
+  //! the interior cells of direction a, divided by the cell volume
+  torch::Tensor divergence_(torch::Tensor const& f, int a) const;
+  void forward_(torch::Tensor& e, StepDt tau);
+  void backward_(torch::Tensor& e, StepDt tau);
+  void exchange_(torch::Tensor& e);
+  //! the view of a cell field restricted to the interior of all three dims
+  torch::Tensor interior_(torch::Tensor const& t) const;
+
+  MeshBlockImpl* _pmb;
+  int _n;
+  std::vector<double> _c;  //!< stage abscissae
+  bool _sphere = false;    //!< gnomonic-equiangle panel: face frames and metric
+  std::array<Dir, 2> _dir{{{1, 0, 0}, {0, 0, 0}}};
+  std::array<bool, 2> _active{{false, false}};  //!< resolved directions
+  SyncOptions _opts;
+  // frozen per step
+  torch::Tensor _rho, _rhoc, _gm1, _h;  //!< cell: rho, rho c, gamma - 1, h
+  torch::Tensor _cos, _sin;             //!< cell metric (sphere)
+  std::array<torch::Tensor, 2> _rho_f, _inv2rhoc_f, _h_f;  //!< face means
+  std::array<torch::Tensor, 2> _area, _vol;  //!< computable faces, interior
+  std::array<torch::Tensor, 2> _S;  //!< metric source rows (2, cells)
+  // fixed storage
+  torch::Tensor _ybar, _e, _yrk;
+  std::array<torch::Tensor, 2> _ff;   //!< face flux buffer, full layout
+  std::array<torch::Tensor, 2> _avg;  //!< substep-averaged fast flux
+  torch::Device _device = torch::kCPU;
+};
+
+}  // namespace snap

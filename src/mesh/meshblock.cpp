@@ -12,6 +12,7 @@
 
 // snap
 #include <snap/chemistry/chemistry_source.hpp>
+#include <snap/mesh/multirate.hpp>
 #include <snap/coord/coord_utils.hpp>
 #include <snap/coord/gnomonic_equiangle.hpp>
 #include <snap/diagnostics/budget.hpp>
@@ -189,6 +190,11 @@ void MeshBlockImpl::reset() {
   //// -------- (6) set up hydro model -------- ////
   pefs = std::make_shared<EfStatus>();
   phydro = HydroImpl::create(options->hydro(), this);
+  // the horizontal multirate step reads the integrator, the coordinate and
+  // the hydro's EOS, so it comes after them
+  if (options->multirate_substeps() >= 0)
+    _multirate =
+        std::make_shared<MultirateImpl>(this, options->multirate_substeps());
   _reset_policy(torch::TensorOptions().device());
 
   //// -------- (7) set up scalar model ------- ////
