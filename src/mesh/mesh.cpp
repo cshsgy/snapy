@@ -315,6 +315,24 @@ std::vector<std::string> MeshImpl::execution_recaptures() const {
   return executor_->recaptures();
 }
 
+void MeshImpl::multirate_begin(MeshVariables const& vars) {
+  TORCH_CHECK(vars.size() == blocks.size(),
+              "multirate_begin: one Variables per block");
+  run_block_jobs([&](size_t i) { blocks[i]->multirate_begin(vars[i]); });
+}
+
+void MeshImpl::multirate_substep(std::vector<torch::Tensor>& es, double tau) {
+  TORCH_CHECK(es.size() == blocks.size(),
+              "multirate_substep: one tensor per block");
+  run_block_jobs([&](size_t i) { blocks[i]->multirate_substep(es[i], tau); });
+}
+
+void MeshImpl::multirate_exchange(std::vector<torch::Tensor>& es) {
+  TORCH_CHECK(es.size() == blocks.size(),
+              "multirate_exchange: one tensor per block");
+  run_block_jobs([&](size_t i) { blocks[i]->multirate_exchange(es[i]); });
+}
+
 std::vector<void*> MeshImpl::worker_streams() const {
   return workers_ ? workers_->streams() : std::vector<void*>{};
 }

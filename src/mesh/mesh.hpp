@@ -98,6 +98,14 @@ class MeshImpl : public torch::nn::Cloneable<MeshImpl> {
   //! its re-capture log, one line per re-capture (StageExecutor::recaptures)
   std::vector<std::string> execution_recaptures() const;
 
+  //! the multirate operator entry points over all blocks at once, each
+  //! block on its worker (the exchanges between local blocks need every
+  //! block to post before any takes): freeze the coefficients from vars,
+  //! one substep on each block's perturbation, the perturbation exchange
+  void multirate_begin(MeshVariables const& vars);
+  void multirate_substep(std::vector<torch::Tensor>& es, double tau);
+  void multirate_exchange(std::vector<torch::Tensor>& es);
+
  private:
   class BlockWorkerPool;
 

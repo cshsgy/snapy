@@ -591,6 +591,15 @@ snapy_add_python_test(test_multirate_ratio TIMEOUT 600 LABELS "python;hydro;mult
 snapy_add_python_test(test_multirate_sphere TIMEOUT 900 LABELS "python;hydro;multirate")
 snapy_add_python_test(test_multirate_seam TIMEOUT 900 LABELS "python;hydro;multirate")
 snapy_add_python_test(test_multirate_rest TIMEOUT 600 LABELS "python;hydro;multirate")
+# the fast operator's entry points (MeshBlock.multirate_begin/substep/exchange/
+# flux): ghost validity across block decompositions (bitwise), the gnomonic
+# face frame against an independent composition of the transforms, the panel
+# symmetry of the operator, and the seam exchange of the perturbation layout
+# (scalars exact, vector rows at the interpolation's order); CPU or CUDA
+snapy_add_python_test(test_multirate_ghosts TIMEOUT 900 LABELS "python;hydro;multirate")
+snapy_add_python_test(test_multirate_faceframe TIMEOUT 600 LABELS "python;hydro;multirate")
+snapy_add_python_test(test_multirate_symmetry TIMEOUT 900 LABELS "python;hydro;multirate")
+snapy_add_python_test(test_multirate_seamvec TIMEOUT 900 LABELS "python;hydro;multirate")
 # V3 C: the chemistry slot as an eager segment beside captured ones, and the
 # vertical implicit correction (with its predicated FP64 retry) under graph
 snapy_add_python_test(test_graph_chemistry_slot TIMEOUT 600 LABELS "python;hydro;eos")

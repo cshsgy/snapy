@@ -404,6 +404,24 @@ last-stage op, before the axial closure, as on a bare block.)doc")
       .def("set_cycle", &snap::MeshImpl::set_cycle, py::arg("cycle"))
       .def("execution_report", &snap::MeshImpl::execution_report)
       .def("execution_recaptures", &snap::MeshImpl::execution_recaptures)
+      .def("multirate_begin", &snap::MeshImpl::multirate_begin, py::arg("vars"),
+           py::call_guard<py::gil_scoped_release>())
+      .def(
+          "multirate_substep",
+          [](snap::MeshImpl& self, std::vector<torch::Tensor> es, double tau) {
+            py::gil_scoped_release release;
+            self.multirate_substep(es, tau);
+            return es;
+          },
+          py::arg("es"), py::arg("tau"))
+      .def(
+          "multirate_exchange",
+          [](snap::MeshImpl& self, std::vector<torch::Tensor> es) {
+            py::gil_scoped_release release;
+            self.multirate_exchange(es);
+            return es;
+          },
+          py::arg("es"))
       .def("finalize", &snap::MeshImpl::finalize, py::arg("vars"),
            py::arg("time"));
 }
