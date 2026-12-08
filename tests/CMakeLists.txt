@@ -603,6 +603,8 @@ snapy_add_python_test(test_multirate_seamvec TIMEOUT 900 LABELS "python;hydro;mu
 # the forcing's Butcher form and the coefficient freeze from the conserved
 # state (the step-2 review fixes; both fail at 1a7c8913)
 snapy_add_python_test(test_multirate_forcing TIMEOUT 600 LABELS "python;hydro;multirate")
+# the limiter's retry signal survives the stage-0 coefficient freeze
+snapy_add_python_test(test_multirate_limiter TIMEOUT 600 LABELS "python;hydro;multirate")
 # V3 C: the chemistry slot as an eager segment beside captured ones, and the
 # vertical implicit correction (with its predicated FP64 retry) under graph
 snapy_add_python_test(test_graph_chemistry_slot TIMEOUT 600 LABELS "python;hydro;eos")

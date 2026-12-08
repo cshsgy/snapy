@@ -23,7 +23,11 @@ record line:
                 (execution_recaptures, one line each)
   clips         the EOS limiter's floor mark (an interior density or energy
                 floored) and NaN mark, the check_redo flag, and finiteness
-  wall          the step's wall time after a device synchronisation
+  wall          the step's wall time after a device synchronisation, and
+                forward_wall, the four forward calls alone (each synchronised);
+                the harness's own diagnostics (norms, counters, clip
+                accounting) sit outside forward_wall, and S is read from it
+                (Xi 1796712423); the whole-step reading is kept beside it
 
 The growth rule (iv-b): over the run, with the baseline after --baseline-step
 steps, any row's norm at the end above twice its baseline, any floor mark,
@@ -250,7 +254,7 @@ def main():
         dt_big = args.rho * dt_acoustic
     rho = dt_big / dt_acoustic
     courant = rho * cfl  # the big step's acoustic Courant number (the control's step is cfl x the unit-Courant step)
-    arm = "control" if args.control else f"multirate n={args.substeps}"
+    arm = "control (its own step)" if args.control else f"multirate n={args.substeps}"
     if rank == 0:
         print(f"gate: arm {arm}, execution {args.execution}{'' if args.no_strict else ' strict'}, "
               f"acoustic step {dt_acoustic:.6g} s at cfl {cfl}, big step {dt_big:.6g} s "
@@ -269,12 +273,14 @@ def main():
     cycle = cycle0
     stable, reason = True, ""
     identity_violations = []
-    timed_wall = 0.
+    timed_wall = 0.      # the old reading: the whole step, diagnostics included
+    timed_forward = 0.   # the forward calls only (Xi 1796712423)
     timed_sim = 0.
     timed_steps = 0
     for k in range(1, args.steps + 1):
         sync()
         start = time.perf_counter()
+        forward_wall = 0.
         if args.control:
             dt_k = torch.tensor([float(mesh.max_time_step(mv))], dtype=torch.float64)
             if group is not None:
@@ -287,7 +293,11 @@ def main():
         for s in range(4):
             ref = allmax(row_max(blocks, mv, "hydro_u", nrow))
             starts = [v["hydro_u"].clone() for v in mv]
+            sync()
+            f0 = time.perf_counter()
             mesh.forward(mv, dt, s)
+            sync()
+            forward_wall += time.perf_counter() - f0
             # the stage increment's norm on the same scale, both arms: the
             # state's own evolution, to read the multirate norm against
             di = torch.zeros(nrow, dtype=torch.float64)
@@ -329,6 +339,8 @@ def main():
         if k == 1:
             if not (rep["captures"] == rep["graphs"] == rep["replays"] > 0):
                 viol.append(f"step 1: captures {rep['captures']} graphs {rep['graphs']} replays {rep['replays']}")
+            if rep.get("host", 0) != args.host_segments:
+                viol.append(f"step 1: host {rep.get('host', 0)} != {args.host_segments}")
         else:
             if delta["replays"] != rep["graphs"]:
                 viol.append(f"d_replays {delta['replays']} != graphs {rep['graphs']}")
@@ -336,21 +348,28 @@ def main():
                 viol.append(f"d_host {delta.get('host', 0)} != {args.host_segments}")
             if not new_recaps and (delta["captures"] != 0 or delta.get("cuts", 0) != 0):
                 viol.append(f"captures/cuts moved without a re-capture: d_captures {delta['captures']} d_cuts {delta.get('cuts', 0)}")
+            if new_recaps and delta["captures"] != len(new_recaps):
+                # a re-capture step: one capture per listed re-capture, no more
+                viol.append(f"d_captures {delta['captures']} != the {len(new_recaps)} re-captures listed")
+            if new_recaps and delta.get("recaptures", 0) != len(new_recaps):
+                viol.append(f"d_recaptures {delta.get('recaptures', 0)} != the {len(new_recaps)} re-captures listed")
         if args.execution == "cuda-graph" and not args.no_strict:
             identity_violations += [f"step {k}: {v}" for v in viol]
-        rec = {"step": k, "t": t, "dt": dt, "wall": wall, "growth_norm": norm, "stage_increment_norm": inc,
+        rec = {"step": k, "t": t, "dt": dt, "wall": wall, "forward_wall": forward_wall,
+               "growth_norm": norm, "stage_increment_norm": inc,
                "redo_flag": int(glob[0] > 0), "floor_mark": int(glob[1] > 0), "nan_mark": int(glob[2] > 0),
                "finite": not bool(glob[3] > 0), "report": rep, "delta": delta,
                "recaptures": new_recaps, "identity_violations": viol}
         records.append(rec)
         if k > args.warmup:
             timed_wall += wall
+            timed_forward += forward_wall
             timed_sim += dt
             timed_steps += 1
         if k == args.baseline_step:
             baseline = list(norm)
         if rank == 0:
-            print(f"step {k} wall={wall:.4f} dt={dt:.6g} growth_norm={['%.3e' % x for x in norm]} "
+            print(f"step {k} wall={wall:.4f} forward={forward_wall:.4f} dt={dt:.6g} growth_norm={['%.3e' % x for x in norm]} "
                   f"stage_increment_norm={['%.3e' % x for x in inc]} "
                   f"redo={rec['redo_flag']} floor={rec['floor_mark']} nan={rec['nan_mark']} finite={rec['finite']} "
                   f"report={ {x: rep[x] for x in ('captures', 'graphs', 'replays', 'eager', 'host', 'cuts', 'recaptures') if x in rep} }"
@@ -376,8 +395,10 @@ def main():
         if over and stable:
             stable, reason = False, f"growth factor above 2 at the end: {over}"
     summary = {"stable": stable, "reason": reason, "accepted_steps": len(records),
-               "timed_steps": timed_steps, "timed_wall": timed_wall, "timed_simulated": timed_sim,
+               "timed_steps": timed_steps, "timed_wall": timed_wall, "timed_forward": timed_forward,
+               "timed_simulated": timed_sim,
                "wall_per_simulated_second": (timed_wall / timed_sim) if timed_sim > 0 else None,
+               "forward_per_simulated_second": (timed_forward / timed_sim) if timed_sim > 0 else None,
                "baseline": baseline, "growth_factor_end_over_baseline": growth,
                "stage_increment_growth_end_over_baseline": inc_growth,
                "identity_violations": identity_violations,
@@ -394,7 +415,8 @@ def main():
         json.dump(out, f, indent=1)
     if rank == 0:
         print(f"gate: {'STABLE' if stable else 'GROWING'}{(' (' + reason + ')') if reason else ''}; "
-              f"{len(records)} steps; wall per simulated second {summary['wall_per_simulated_second']}; "
+              f"{len(records)} steps; forward-only wall per simulated second {summary['forward_per_simulated_second']} "
+              f"(whole step incl. diagnostics {summary['wall_per_simulated_second']}); "
               f"identity violations {len(identity_violations)}; re-captures {prev_recaptures}; "
               f"growth {growth}; stage-increment growth {inc_growth}", flush=True)
     if group is not None:

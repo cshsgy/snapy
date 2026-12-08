@@ -107,12 +107,15 @@ def check_capture():
                                                                    "block", i, k)
         r = graph.execution_report()
         assert r["eager"] == 0, (n, r)
+        assert r.get("host", 0) == 0, (n, "a scheduled host segment on the Mesh path", r)
+        assert r.get("recaptures", 0) == 0, (n, "a re-capture", r)
         if n == 0:
             graphs = r["graphs"]
             assert r["captures"] == graphs > 0 and r["replays"] == graphs, (n, r)
-            captures0, replays0 = r["captures"], r["replays"]
+            captures0, replays0, cuts0 = r["captures"], r["replays"], r.get("cuts", 0)
         else:
             assert r["captures"] == captures0 and r["graphs"] == graphs, (n, r)
+            assert r.get("cuts", 0) == cuts0, (n, "the cut count moved", r)
             assert r["replays"] - replays0 == graphs, (n, r)
             replays0 = r["replays"]
     print(f"capture: strict cuda-graph equals eager bitwise over {NSTEPS} steps at substeps {NSUB}, "

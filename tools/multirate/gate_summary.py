@@ -11,6 +11,7 @@ import argparse
 import glob
 import json
 import os
+import sys
 
 
 def load(run):
@@ -26,15 +27,18 @@ def load(run):
 def describe(run, ranks):
     r0 = ranks[0]
     s = r0["summary"]
+    step = (f"its own step, {r0['dt_acoustic']:.6g} s at cfl {r0.get('cfl', 1.0)}" if r0["control"]
+            else f"big step {r0['dt_big']:.6g} s (acoustic {r0['dt_acoustic']:.6g} s)")
     lines = [f"{run}: {r0['arm']}, {r0['execution']}{' strict' if r0['strict'] else ''}, "
-             f"world {r0['world']}, big step {r0['dt_big']:.6g} s (acoustic {r0['dt_acoustic']:.6g} s), "
+             f"world {r0['world']}, {step}, "
              f"{s['accepted_steps']} steps, {'STABLE' if s['stable'] else 'GROWING'}"
              f"{' (' + s['reason'] + ')' if s['reason'] else ''}"]
     for r in ranks:
         ss = r["summary"]
         lines.append(f"  rank {r['rank']}: identity violations {len(ss['identity_violations'])}, "
                      f"re-captures {ss['recaptures_total']}, final report {ss['final_report']}, "
-                     f"wall/sim {ss['wall_per_simulated_second']}")
+                     f"forward-only wall/sim {ss.get('forward_per_simulated_second')}, "
+                     f"whole-step wall/sim {ss['wall_per_simulated_second']}")
         for v in ss["identity_violations"][:5]:
             lines.append(f"    violation: {v}")
         for rec in r["records"]:
@@ -51,25 +55,47 @@ def describe(run, ranks):
     return lines
 
 
+def speedup(ranks, control, key):
+    """S = control over multirate, each the slowest rank's wall per simulated
+    second under the given timing key; None when a run has no timed steps"""
+    m = [r["summary"].get(key) for r in ranks]
+    c = [r["summary"].get(key) for r in control]
+    if any(x is None for x in m + c):
+        return None
+    return max(c) / max(m)
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("runs", nargs="+")
     ap.add_argument("--control")
     args = ap.parse_args()
     control = load(args.control) if args.control else None
+    failed = False
     if control:
         for line in describe(args.control, control):
             print(line)
-        c = control[0]["summary"]["wall_per_simulated_second"]
+        failed |= any(r["summary"]["identity_violations"] for r in control)
     for run in args.runs:
         ranks = load(run)
         for line in describe(run, ranks):
             print(line)
+        failed |= any(r["summary"]["identity_violations"] for r in ranks)
         if control:
-            m = max(r["summary"]["wall_per_simulated_second"] or float("inf") for r in ranks)
-            cm = max(r["summary"]["wall_per_simulated_second"] or float("inf") for r in control)
-            print(f"  S = control / multirate (slowest rank each) = {cm / m:.4g}" if m and cm else "  S: no timed steps")
-            arm_rule(ranks, control)
+            s_fwd = speedup(ranks, control, "forward_per_simulated_second")
+            s_wall = speedup(ranks, control, "wall_per_simulated_second")
+            print(f"  S (forward-only timing, the gate's reading) = {s_fwd:.4g}" if s_fwd else
+                  "  S (forward-only timing): not recorded on one of the runs")
+            print(f"  S (whole-step wall incl. diagnostics, the old reading) = {s_wall:.4g}" if s_wall else
+                  "  S (whole-step wall): no timed steps")
+            failed |= not arm_rule(ranks, control)
+        elif not ranks[0]["control"]:
+            print("  arm rule: no --control run given, not applied")
+            failed = True
+    # exit status: non-zero on any gate failure (a growing row under the ruled
+    # reading, a control that does not reach the window, an identity
+    # violation, a multirate run without its control)
+    sys.exit(1 if failed else 0)
 
 
 def arm_rule(ranks, control, baseline=10, factor=2.0, flat_tolerance=2.0):
@@ -90,7 +116,7 @@ def arm_rule(ranks, control, baseline=10, factor=2.0, flat_tolerance=2.0):
     cr = control[0]["records"]
     if len(mr) <= baseline or len(cr) <= baseline:
         print(f"  arm rule: fewer than {baseline + 1} steps on an arm, not applied")
-        return
+        return False
     rows = ranks[0]["rows"]
     n = len(mr)
     t0, t_end = mr[baseline - 1]["t"], mr[n - 1]["t"]
@@ -101,7 +127,8 @@ def arm_rule(ranks, control, baseline=10, factor=2.0, flat_tolerance=2.0):
     print(f"  arm rule: multirate steps {baseline}..{n} (t {t0:.6g} .. {t_end:.6g} s); control steps nearest in time "
           f"{cb_i + 1}..{ce_i + 1} (t {cr[cb_i]['t']:.6g} .. {cr[ce_i]['t']:.6g} s); literal reading over steps {baseline}..{nc}")
     short = (t_end - cr[ce_i]["t"]) / max(t_end - t0, 1e-300)
-    if short > 0.02:
+    truncated = short > 0.02
+    if truncated:
         print(f"  arm rule caution: the control run ends at t {cr[ce_i]['t']:.6g} s, {100 * short:.0f}% of the window before "
               f"the multirate arm's end; the ruled reading is over a shorter simulated time than the rule asks for, "
               f"a control run reaching t {t_end:.6g} s is needed for the verdict")
@@ -133,6 +160,7 @@ def arm_rule(ranks, control, baseline=10, factor=2.0, flat_tolerance=2.0):
     if not_flat:
         print(f"  arm rule caution: the control's own stage-increment ratio over the window is not flat for "
               f"{not_flat}; those rows are not read as clean, the state is still adjusting under the control")
+    return not growing and not truncated and not not_flat
 
 
 if __name__ == "__main__":
