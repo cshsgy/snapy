@@ -422,6 +422,16 @@ void MultirateImpl::combine(torch::Tensor& hydro_u, torch::Tensor const& u0,
   hydro_u.copy_(_ybar).add_(_e);
 }
 
+void MultirateImpl::substep(torch::Tensor& e, double tau) {
+  TORCH_CHECK(_n > 0,
+              "multirate substep: substeps is 0 (the operator-zero path)");
+  for (int a = 0; a < 2; ++a) _avg[a].zero_();
+  forward_(e, StepDt(tau));
+  exchange_(e);
+  backward_(e, StepDt(tau));
+  exchange_(e);
+}
+
 void MultirateImpl::seam_correction_(torch::Tensor& e, StepDt cdt) {
   auto const& c = *_pmb->pcoord;
   int ni = c.iu() - c.il() + 1;

@@ -439,6 +439,26 @@ std::vector<std::string> MeshBlockImpl::execution_recaptures() const {
   return _executor ? _executor->recaptures() : std::vector<std::string>{};
 }
 
+void MeshBlockImpl::multirate_begin(Variables const &vars) {
+  TORCH_CHECK(_multirate, "integration.multirate is not set on this block");
+  _multirate->begin_step(vars);
+}
+
+void MeshBlockImpl::multirate_substep(torch::Tensor &e, double tau) {
+  TORCH_CHECK(_multirate, "integration.multirate is not set on this block");
+  _multirate->substep(e, tau);
+}
+
+void MeshBlockImpl::multirate_exchange(torch::Tensor &e) {
+  TORCH_CHECK(_multirate, "integration.multirate is not set on this block");
+  _multirate->exchange(e);
+}
+
+torch::Tensor MeshBlockImpl::multirate_flux(int a) const {
+  TORCH_CHECK(_multirate, "integration.multirate is not set on this block");
+  return _multirate->flux(a);
+}
+
 Capability MeshBlockImpl::execution_capability(Variables const &vars) const {
   return _executor->capability(_executor_index, vars);
 }

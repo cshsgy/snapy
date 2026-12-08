@@ -303,6 +303,13 @@ class MeshBlockImpl : public torch::nn::Cloneable<MeshBlockImpl> {
   torch::Tensor state_storage(std::string const& name) const {
     return _state.storage(name);
   }
+  //! the multirate step's operator entry points (tests of design delta r3
+  //! section 7): freeze the coefficients from vars, one substep of the fast
+  //! operator on e, the perturbation exchange, the last face flux
+  void multirate_begin(Variables const& vars);
+  void multirate_substep(torch::Tensor& e, double tau);
+  void multirate_exchange(torch::Tensor& e);
+  torch::Tensor multirate_flux(int a) const;
   //! this block's row of the capability matrix for vars (V3 X7)
   Capability execution_capability(Variables const& vars) const;
   //! an option or prescribed-mask change a captured stage depends on

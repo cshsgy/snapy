@@ -67,6 +67,16 @@ class MultirateImpl {
   //! stage with n > 0
   torch::Tensor const& stage_fast_flux(int a) const { return _avg[a]; }
 
+  //! the operator entry points for the tests of design section 7 (4, 8, 9,
+  //! 11), after begin_step: one forward-backward substep of the fast
+  //! operator on the perturbation e (full hydro_u layout) with the two
+  //! exchanges, the exchange alone, and the last face flux of direction a
+  //! (x2: a = 0, x3: a = 1; momentum rows after the forward half, mass and
+  //! energy rows after the backward half)
+  void substep(torch::Tensor& e, double tau);
+  void exchange(torch::Tensor& e) { exchange_(e); }
+  torch::Tensor const& flux(int a) const { return _ff[a]; }
+
  private:
   struct Dir {
     int dim;   //!< the row tensor's dim of the direction (x2: 1, x3: 0)

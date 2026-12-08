@@ -292,6 +292,23 @@ without its closure (the flux-form Coriolis torque only).)doc")
       .def("execution_recaptures", &snap::MeshBlockImpl::execution_recaptures)
       .def("state_storage", &snap::MeshBlockImpl::state_storage,
            py::arg("name"))
+      .def("multirate_begin", &snap::MeshBlockImpl::multirate_begin,
+           py::arg("vars"))
+      .def(
+          "multirate_substep",
+          [](snap::MeshBlockImpl& self, torch::Tensor e, double tau) {
+            self.multirate_substep(e, tau);
+            return e;
+          },
+          py::arg("e"), py::arg("tau"))
+      .def(
+          "multirate_exchange",
+          [](snap::MeshBlockImpl& self, torch::Tensor e) {
+            self.multirate_exchange(e);
+            return e;
+          },
+          py::arg("e"))
+      .def("multirate_flux", &snap::MeshBlockImpl::multirate_flux, py::arg("a"))
       .def(
           "execution_capability",
           [](snap::MeshBlockImpl const& self, snap::Variables const& vars) {
