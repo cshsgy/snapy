@@ -21,10 +21,11 @@ namespace {
 // the exchange of the perturbation rows: its own phyid (0 <= phyid < 64),
 // distinct from the state exchanges of the step
 constexpr int kMultiratePhyid = 9;
-// faces j = 3 .. N-3 of a direction with N cells (the left face of cell j
-// sits between cells j-1 and j): the faces whose upwind5 stencils lie inside
-// the deck's three ghost layers. They are the faces of the interior cells
-// 3 .. N-4, with no slack (design section 1)
+// faces j = ng .. N-ng of a direction with N cells and ng ghost layers (the
+// left face of cell j sits between cells j-1 and j): the faces whose upwind5
+// stencils lie inside the ghost layers (ng >= 3). They are the faces of the
+// interior cells ng .. N-ng-1, with no slack (design section 1); _ng holds
+// the deck's nghost
 }  // namespace
 
 MultirateImpl::MultirateImpl(MeshBlockImpl* pmb, int substeps)
@@ -105,8 +106,19 @@ void MultirateImpl::begin_step(Variables const& vars) {
               "integration/multirate does not run on an anomaly state");
   // the frozen coefficients come from the step's conserved state: the
   // primitives in vars may predate the previous step's saturation and
-  // chemistry (they are refreshed at the next advance), so convert here
-  auto w = _pmb->phydro->peos->compute("U->W", {u});
+  // chemistry (they are refreshed at the next advance), so convert here.
+  // The conversion limits its input and books into the EfStatus (floor
+  // marks, hit counters): the live state must keep whatever the step's
+  // own limiter is to find and flag (the retry signal of check_redo), so
+  // the input is a clone and the status slots are put back afterwards
+  std::array<torch::Tensor, EfStatus::kNumSlots> saved;
+  for (int s = 0; s < EfStatus::kNumSlots; ++s) {
+    auto const& t = _pmb->pefs->slot(EfStatus::Slot(s));
+    if (t.defined()) saved[s] = t.clone();
+  }
+  auto w = _pmb->phydro->peos->compute("U->W", {u.clone()});
+  for (int s = 0; s < EfStatus::kNumSlots; ++s)
+    if (saved[s].defined()) _pmb->pefs->slot(EfStatus::Slot(s)).copy_(saved[s]);
   auto const& c = *_pmb->pcoord;
   // a direction with one cell (a 2-D deck) has no fast operator; a resolved
   // one needs the upwind5 stencil inside the three ghost layers
@@ -183,7 +195,7 @@ void MultirateImpl::freeze_direction_(int a) {
   auto const& c = *_pmb->pcoord;
   auto const& d = _dir[a];
   int N = _rho.size(d.dim);
-  int nf = N - 2 * _ng + 1;                           // faces 3 .. N-3
+  int nf = N - 2 * _ng + 1;                           // faces ng .. N-ng
   auto cell = [&](torch::Tensor const& x, int off) {  // cell j + off
     return x.narrow(d.dim, _ng + off, nf);
   };
