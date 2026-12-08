@@ -104,6 +104,10 @@ struct Capability {
 //! one-block one. Blocks are addressed by their index in the executor.
 class StageExecutor {
  public:
+  //! tests only: every capture pass performs a synchronising (pageable)
+  //! host-to-device copy before the stage, so the capture fails as a real
+  //! host synchronisation in a stage would (cudaErrorStreamCaptureUnsupported)
+  static void inject_capture_fault_for_testing(bool on);
   explicit StageExecutor(MeshBlockImpl* block);
   explicit StageExecutor(std::vector<MeshBlockImpl*> blocks);
   ~StageExecutor();
@@ -234,6 +238,16 @@ class StageExecutor {
   std::vector<std::string> _recapture_log;  //!< under _graphs_mutex
   void note_recapture(int block, int stage, int segment,
                       std::string const& changed);
+  //! per block, the captures that failed under execution: auto (non-strict,
+  //! one block): from then on the block runs eager, and config_reasons names
+  //! the failure, so the capability report and the log show it
+  std::vector<std::vector<std::string>> _capture_failures;
+  mutable std::mutex _capture_failures_mutex;
+  //! a failed capture may fall back to eager: execution: auto, not strict,
+  //! and a lone block (a Mesh's blocks or a process group's ranks capture
+  //! together; one falling back alone would meet the others' exchanges a
+  //! different number of times, so those still raise)
+  bool capture_fallback(int block) const;
   //! the eager reasons already logged, per block (log_eager)
   std::vector<std::set<std::string>> _logged;
   std::mutex _logged_mutex;

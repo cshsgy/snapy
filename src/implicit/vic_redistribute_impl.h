@@ -93,7 +93,13 @@ template <typename T, int N>
 void DISPATCH_MACRO vic_constituent_column(T* du, T* w, T* mass_fix,
                                            Eigen::Matrix<T, N, 1>* delta,
                                            T* vol, int nlayer, int dir, int ny,
-                                           int stride1, int stride2) {
+                                           int stride1, int stride2,
+                                           bool periodic = false, T M0 = 0) {
+  // A periodic line (periodic, task c2) has a face between its last and first
+  // cells, the seam: M starts at the seam's solved transfer M0 (from cell
+  // nlayer-1 into cell 0) instead of a closed bottom's 0, and the seam moves
+  // dry gas, species and (partial matrix) tangential momentum like any other
+  // face, its slots at cell 0. A closed column takes none of these branches.
   // pass 1: per-cell mass increments and the column residual
   T R = 0, S = 0;
   for (int i = 0; i < nlayer; ++i) {
@@ -108,7 +114,7 @@ void DISPATCH_MACRO vic_constituent_column(T* du, T* w, T* mass_fix,
   }
 
   // pass 2: face transfers by prefix sum of the zero-sum part
-  T M = 0;
+  T M = periodic ? M0 : T(0);
   for (int i = 0; i < nlayer; ++i) {
     MASS(IVX + dir, i) = M;
     M -= MASS(IPR, i) - R * (W(IDN, i) * VOL(i) / S);
@@ -121,10 +127,35 @@ void DISPATCH_MACRO vic_constituent_column(T* du, T* w, T* mass_fix,
   for (int n = 0; n < ny; ++n) dryfrac -= W(ICY + n, 0);
   T avail = (W(IDN, 0) * dryfrac + DU(IDN, 0)) * VOL(0);
   if (avail < 0) avail = 0;
+  int const top = nlayer - 1;
+  T seam = 0;  // what the seam moved out of the top cell
+  if (periodic) {
+    T dryfrac_top = 1;
+    for (int n = 0; n < ny; ++n) dryfrac_top -= W(ICY + n, top);
+    T avail_top = (W(IDN, top) * dryfrac_top + DU(IDN, top)) * VOL(top);
+    if (avail_top < 0) avail_top = 0;
+    T Mf = MASS(IVX + dir, 0);
+    T q = Mf > 0 ? Mf * dryfrac_top : Mf * dryfrac;
+    if (q > avail_top) {
+      q = avail_top;
+      MASS(IPR, top) = 1;
+    }
+    if (q < -avail) {
+      q = -avail;
+      MASS(IPR, 0) = 1;
+    }
+    MASS(IDN, top) -= q / VOL(top);
+    MASS(IDN, 0) += q / VOL(0);
+    MASS(IVX + (dir + 1) % 3, 0) = q;
+    MASS(IVX + (dir + 2) % 3, 0) = q;
+    avail += q;
+    seam = q;
+  }
   for (int i = 0; i + 1 < nlayer; ++i) {
     T dryfrac_up = 1;
     for (int n = 0; n < ny; ++n) dryfrac_up -= W(ICY + n, i + 1);
     T avail_up = (W(IDN, i + 1) * dryfrac_up + DU(IDN, i + 1)) * VOL(i + 1);
+    if (periodic && i + 1 == top) avail_up -= seam;
     if (avail_up < 0) avail_up = 0;
 
     T Mf = MASS(IVX + dir, i + 1);
@@ -156,11 +187,27 @@ void DISPATCH_MACRO vic_constituent_column(T* du, T* w, T* mass_fix,
   for (int n = 0; n < ny; ++n) {
     avail = (W(IDN, 0) * W(ICY + n, 0) * keep + DU(ICY + n, 0)) * VOL(0);
     if (avail < 0) avail = 0;
+    T seam_n = 0;
+    if (periodic) {
+      T avail_top =
+          (W(IDN, top) * W(ICY + n, top) * keep + DU(ICY + n, top)) * VOL(top);
+      if (avail_top < 0) avail_top = 0;
+      T Mf = MASS(IVX + dir, 0);
+      T q = Mf > 0 ? Mf * W(ICY + n, top) : Mf * W(ICY + n, 0);
+      if (q > avail_top) q = avail_top;
+      if (q < -avail) q = -avail;
+      MASS(ICY + n, top) -= q / VOL(top);
+      MASS(ICY + n, 0) += q / VOL(0);
+      MASS(IVX + (dir + 2) % 3, 0) += q;
+      avail += q;
+      seam_n = q;
+    }
     for (int i = 0; i + 1 < nlayer; ++i) {
       T Mf = MASS(IVX + dir, i + 1);  // face between cells i and i+1
       T avail_up =
           (W(IDN, i + 1) * W(ICY + n, i + 1) * keep + DU(ICY + n, i + 1)) *
           VOL(i + 1);
+      if (periodic && i + 1 == top) avail_up -= seam_n;
       if (avail_up < 0) avail_up = 0;
 
       T q = Mf > 0 ? Mf * W(ICY + n, i) : Mf * W(ICY + n, i + 1);
@@ -186,7 +233,20 @@ void DISPATCH_MACRO vic_constituent_column(T* du, T* w, T* mass_fix,
 template <typename T>
 void DISPATCH_MACRO vic_tangential_momentum_column(T* du, T* w, T* mass_fix,
                                                    T* vol, int nlayer, int dir,
-                                                   int stride1, int stride2) {
+                                                   int stride1, int stride2,
+                                                   bool periodic = false) {
+  if (periodic) {  // the seam: from the top cell into cell 0 (slot 0)
+    int top = nlayer - 1;
+    T q = MASS(IVX + (dir + 2) % 3, 0);
+    int donor = q > 0 ? top : 0;
+    for (int t = 1; t < 3; ++t) {
+      int m = IVX + (dir + t) % 3;
+      T p = q * W(m, donor);
+      if (p == 0) continue;
+      DU(m, top) -= p / VOL(top);
+      DU(m, 0) += p / VOL(0);
+    }
+  }
   for (int i = 0; i + 1 < nlayer; ++i) {
     T q = MASS(IVX + (dir + 2) % 3, i + 1);
     int donor = q > 0 ? i : i + 1;

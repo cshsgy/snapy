@@ -15,6 +15,7 @@
 #include "forward_sweep_impl.h"
 #include "implicit_dispatch.hpp"
 #include "vic_assemble_impl.h"
+#include "vic_cyclic_impl.h"
 #include "vic_redistribute_impl.h"
 
 namespace snap {
@@ -62,7 +63,8 @@ DISPATCH_MACRO bool vic_skipped(char* const* p) {
 //! assemble a[i], b[i], c[i] of cell i
 template <typename T, int N>
 DISPATCH_MACRO void vic_assemble_cell(char* const* p, VicLayout const& L, int i,
-                                      double dt, double grav, int dir) {
+                                      double dt, double grav, int dir,
+                                      bool periodic = false) {
   using Matrix = Eigen::Matrix<T, N, N>;
   using Vector = Eigen::Matrix<T, N, 1>;
   auto du = vic_op<T>(p, kVicDu);
@@ -88,15 +90,17 @@ DISPATCH_MACRO void vic_assemble_cell(char* const* p, VicLayout const& L, int i,
     return;
   }
   if constexpr (N == 3) {
+    // one call site, periodic a runtime flag: two sites (a periodic and a
+    // closed one) let nvcc emit vic_assemble_impl<T, 3> as a separate device
+    // function, whose registers (213 for float) exceed this kernel's cap
     vic_assemble_partial_impl(a, b, c, w, gamma, area, vol, work_lo, work_hi, i,
                               0, nlayer - 1, dt, grav, dir, L.ny, L.stride1,
                               stride2, /*first_block=*/true,
-                              /*last_block=*/true, du, delta);
+                              /*last_block=*/true, du, delta, periodic);
   } else {
     vic_assemble_full_impl(a, b, c, w, gamma, area, vol, work_lo, work_hi, i, 0,
                            nlayer - 1, dt, grav, dir, L.ny, L.stride1, stride2,
-                           /*first_block=*/true, /*last_block=*/true,
-                           /*periodic=*/false);
+                           /*first_block=*/true, /*last_block=*/true, periodic);
   }
 }
 
@@ -179,12 +183,88 @@ DISPATCH_MACRO void vic_solve_column(char* const* p, VicLayout const& L,
   status[0] = static_cast<T>(bits);
 }
 
+//! the cyclic solve of one periodic line (vic_cyclic_impl.h), with the
+//! column's status as vic_solve_column's
+template <typename T, int N>
+DISPATCH_MACRO void vic_solve_cyclic_column(char* const* p, VicLayout const& L,
+                                            double dt, int dir) {
+  using Matrix = Eigen::Matrix<T, N, N>;
+  using Vector = Eigen::Matrix<T, N, 1>;
+  auto status = vic_op<T>(p, kVicStatus);
+  int32_t bits = static_cast<int32_t>(status[0]);
+  if (bits & kVicSkipColumn) return;
+  if (!vic_column_finite<T>(p, L)) bits |= kVicInputNonfinite;
+  if (!vic_cyclic_sweep<T, N>(
+          vic_op<Matrix>(p, kVicA), vic_op<Matrix>(p, kVicB),
+          vic_op<Matrix>(p, kVicC), vic_op<Vector>(p, kVicDelta),
+          vic_op<T>(p, kVicDu), dt, L.nlayer, dir, L.ny, L.stride1,
+          L.stride2)) {
+    status[0] = static_cast<T>(bits | kVicSingular);
+    return;
+  }
+  status[0] = static_cast<T>(bits);
+}
+
+//! a periodic line's seam transfer (task c2): the mass the solved line
+//! moves per step through the face between its last cell (image: ghost -1)
+//! and cell 0, dt A F with F the mass row of the face flux increment of the
+//! operator, F = (m_n,-1 + m_n,0) / 2 + |A|_0 . (x_-1 - x_0) / 2 (the
+//! flux Jacobian's mass row is e_{m_n}), |A| the Roe dissipation the
+//! assembly built at that face. Partial matrix: the m_t entries of x are
+//! v_t drho + q_t, as the assembly's fold. Reads du before the column pass
+//! changes it
+template <typename T, int N>
+VIC_FORCEINLINE DISPATCH_MACRO T vic_seam_transfer(char* const* p,
+                                                   VicLayout const& L,
+                                                   double dt, int dir) {
+  using Vector = Eigen::Matrix<T, N, 1>;
+  auto du = vic_op<T>(p, kVicDu);
+  auto w = vic_op<T>(p, kVicW);
+  auto gamma = vic_op<T>(p, kVicGamma);
+  auto area = vic_op<T>(p, kVicArea);
+  auto delta = vic_op<Vector>(p, kVicDelta);
+  int s1 = L.stride1, s2 = L.stride2, top = L.nlayer - 1;
+  T wl[5], wr[5], prim[5];
+  CopyPrimitives(wl, wr, w, 0, s1, s2, L.ny);
+  T gm1 = 0.5 * (gamma[-s2] + gamma[0]) - 1.;
+  RoeAverage(prim, gm1, wl, wr);
+  T cs = SoundSpeed(prim, gm1);
+  Eigen::Matrix<T, 5, 1> Lambda;
+  Eigenvalue(Lambda, prim[IVX + dir], cs);
+  Eigen::Matrix<T, 5, 5> R, Ri;
+  Eigenvector(R, Ri, prim, cs, gm1, dir);
+  Eigen::Matrix<T, 5, 5> Am = R * Lambda.asDiagonal() * Ri;
+  auto expand = [&](int j) {  // cell j's solution in the 5-row basis
+    Eigen::Matrix<T, 5, 1> x;
+    if constexpr (N == 5) {
+      x = delta[j];
+    } else {
+      T drho = du[IDN * s1 + j * s2];
+      for (int n = 0; n < L.ny; ++n) drho += du[(ICY + n) * s1 + j * s2];
+      x(0) = delta[j](0);
+      x(1) = delta[j](1);
+      x(4) = delta[j](2);
+      for (int k = 0; k < 2; ++k) {
+        int m = IVX + (dir + 1 + k) % 3;
+        T v = w[m * s1 + j * s2];
+        x(2 + k) = v * x(0) + (du[m * s1 + j * s2] - v * drho);
+      }
+    }
+    return x;
+  };
+  Eigen::Matrix<T, 5, 1> xl = expand(top), xr = expand(0);
+  T F = 0.5 * (xl(1) + xr(1)) + 0.5 * Am.row(0).dot(xl - xr);
+  return T(dt) * area[0] * F;
+}
+
 //! the redistribution's serial column pass, per fluid segment: constituents
 //! (and, for the partial matrix, the tangential momenta). It writes mass_fix
-//! and the m_t rows of du, which vic_redistribute_one does not touch.
+//! and the m_t rows of du, which vic_redistribute_one does not touch. A
+//! periodic line (no embedded boundary) is one segment with a seam
 template <typename T, int N>
 DISPATCH_MACRO void vic_redistribute_column(char* const* p, VicLayout const& L,
-                                            int dir) {
+                                            int dir, bool periodic = false,
+                                            double dt = 0.) {
   using Vector = Eigen::Matrix<T, N, 1>;
   auto du = vic_op<T>(p, kVicDu);
   auto mass_fix = vic_op<T>(p, kVicMassFix);
@@ -194,6 +274,15 @@ DISPATCH_MACRO void vic_redistribute_column(char* const* p, VicLayout const& L,
   int nlayer = L.nlayer, stride1 = L.stride1, stride2 = L.stride2;
   if (vic_skipped<T>(p)) return;
   auto area = vic_op<T>(p, kVicArea);
+  if (periodic) {
+    T M0 = vic_seam_transfer<T, N>(p, L, dt, dir);
+    vic_constituent_column<T, N>(du, w, mass_fix, delta, vol, nlayer, dir, L.ny,
+                                 stride1, stride2, true, M0);
+    if constexpr (N == 3)
+      vic_tangential_momentum_column(du, w, mass_fix, vol, nlayer, dir, stride1,
+                                     stride2, true);
+    return;
+  }
   for (int lo = 0; lo < nlayer;) {
     if (vol[lo * stride2] == 0) {
       ++lo;
@@ -236,16 +325,23 @@ void vic_stage_run(at::TensorIterator& iter, VicLayout L,
   // so its graph replays with whatever dt the executor wrote there
   double const* dt_device = prm.dt_device;
   int dir = prm.dir;
+  bool periodic = prm.periodic;
   switch (prm.stage) {
     case VicStage::assemble:
       Launch::template cells<kVicStatus + 1>(
           iter, L.nlayer, [=] DISPATCH_MACRO(char* const* p, int i) {
             double dt = dt_device ? *dt_device : host_dt;
-            vic_assemble_cell<T, N>(p, L, i, dt, grav, dir);
+            vic_assemble_cell<T, N>(p, L, i, dt, grav, dir, periodic);
           });
       break;
     case VicStage::solve:
-      if (prm.woodbury)  // 64 threads per block: more registers per thread
+      if (periodic)  // the cyclic solve: Woodbury's N + 1 + N columns
+        Launch::template columns<kVicStatus + 1, 64>(
+            iter, [=] DISPATCH_MACRO(char* const* p) {
+              double dt = dt_device ? *dt_device : host_dt;
+              vic_solve_cyclic_column<T, N>(p, L, dt, dir);
+            });
+      else if (prm.woodbury)  // 64 threads per block: more registers per thread
         Launch::template columns<kVicKt1 + 1, 64>(
             iter, [=] DISPATCH_MACRO(char* const* p) {
               double dt = dt_device ? *dt_device : host_dt;
@@ -262,7 +358,8 @@ void vic_stage_run(at::TensorIterator& iter, VicLayout L,
       Launch::template redistribute<kVicStatus + 1>(
           iter, L.nlayer,
           [=] DISPATCH_MACRO(char* const* p) {
-            vic_redistribute_column<T, N>(p, L, dir);
+            double dt = dt_device ? *dt_device : host_dt;
+            vic_redistribute_column<T, N>(p, L, dir, periodic, dt);
           },
           [=] DISPATCH_MACRO(char* const* p, int i) {
             vic_redistribute_one<T, N>(p, L, i, dir);

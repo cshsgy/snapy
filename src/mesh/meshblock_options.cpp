@@ -1,5 +1,6 @@
 // C/C++
 #include <array>
+#include <cmath>
 #include <string>
 
 // yaml
@@ -89,6 +90,20 @@ MeshBlockOptions MeshBlockOptionsImpl::from_yaml(std::string input_file,
   TORCH_CHECK(!(op->execution() == "eager" && op->execution_strict()),
               "integration/execution-strict needs execution: cuda-graph "
               "(eager is never refused)");
+
+  // ------------- chemistry ------------- //
+  // chemistry/dt_max (m6, opt-in): the chemistry step's largest substep; 0,
+  // the default, keeps one call per step at the step's dt
+  if (config["chemistry"]) {
+    auto chem = config["chemistry"];
+    TORCH_CHECK(chem.IsMap(), "chemistry must be a map");
+    check_keys(chem, "chemistry", {"dt_max"});
+    double v = chem["dt_max"].as<double>(0.);
+    TORCH_CHECK(std::isfinite(v) && v >= 0.,
+                "chemistry/dt_max must be a finite number >= 0 (0 = off), got ",
+                v);
+    op->chemistry_dt_max() = v;
+  }
 
   // --------------- outputs ------------- //
   int fid = 0;

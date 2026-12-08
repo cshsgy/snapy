@@ -62,6 +62,14 @@ set_tests_properties(test_eb_sphere_transport.${buildl} test_eb_sphere_decomp
                      PROPERTIES LABELS "weighted-srd;cubed-sphere" TIMEOUT 150)
 setup_test(test_eb_vic)
 set_tests_properties(test_eb_vic.${buildl} PROPERTIES LABELS "weighted-srd;implicit")
+setup_test(test_vic_directions)
+set_tests_properties(test_vic_directions.${buildl} PROPERTIES LABELS "implicit")
+setup_test(test_vic_cyclic)
+setup_test(test_vic_theta)
+setup_test(test_sed_split)
+setup_test(test_m6_subcycle)
+set_tests_properties(test_vic_theta.${buildl} PROPERTIES LABELS "implicit")
+set_tests_properties(test_vic_cyclic.${buildl} PROPERTIES LABELS "implicit")
 set_tests_properties(test_eb_geometry.${buildl} test_weighted_srd.${buildl}
                      test_eb_transport.${buildl} PROPERTIES LABELS "weighted-srd")
 setup_test(test_cubed_sphere_exchange)
@@ -276,6 +284,9 @@ setup_test(test_mesh_disagree)
 setup_test(test_mesh_worker_streams)
 # the capture save list holds the register monitor's amounts
 setup_test(test_graph_monitor_amounts)
+# the x2/x3 VIC sweeps capture; execution: auto falls back to eager when a
+# capture fails (CUDA only; skips without it)
+setup_test(test_graph_vic_directions)
 # V3 A2: the segment types of the graph interface
 setup_test(test_stage_schedule)
 # V3 A2: one segment per stage, keyed (block, stage, segment)

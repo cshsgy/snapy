@@ -80,6 +80,37 @@ class ImplicitOptions:
     @overload
     def shear_cfl(self, value: float) -> "ImplicitOptions": ...
 
+    @overload
+    def directions(self) -> list[int]:
+        """Directions of the line correction (integration/implicit-directions),
+        x1 first: [1] (default), [1, 2], [1, 3] or [1, 2, 3]; applied in every
+        RK3 stage."""
+        ...
+
+    @overload
+    def directions(self, value: list[int]) -> "ImplicitOptions": ...
+
+    @overload
+    def theta(self) -> float:
+        """Theta of the x2/x3 line corrections (integration/implicit-theta, in
+        (0, 1], default 0.55): each stage solves (I + theta w2 dt J) x = du.
+        Horizontal acoustic Courant number C <= 4 is the validated range for 0.55
+        (Skamarock-Klemp: <= 45 deg phase, >= 0.5 amplitude per buoyancy period
+        vs explicit RK3 at cfl 0.9); not enforced by max_time_step."""
+        ...
+
+    @overload
+    def theta(self, value: float) -> "ImplicitOptions": ...
+
+    @overload
+    def theta_x1(self) -> float:
+        """Theta of the vertical correction (integration/implicit-theta-x1, in
+        (0, 1], default 1.0, the correction as before)."""
+        ...
+
+    @overload
+    def theta_x1(self, value: float) -> "ImplicitOptions": ...
+
 class ImplicitHydro:
     """
     Implicit hydrodynamics solver.

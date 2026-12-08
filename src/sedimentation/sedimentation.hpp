@@ -62,6 +62,22 @@ struct SedHydroOptionsImpl {
   //! id of precipitating particles in hydro
   ADD_ARG(std::vector<int>, hydro_ids) = {};
 
+  //! sedimentation/split: keep the settling flux out of the dynamics' x1
+  //! flux; the caller applies it with HydroImpl::apply_sedimentation at its
+  //! own dt (settling divergence, its face gravity work, the positivity
+  //! clamp and the register's "sedimentation" part). Default false: in the
+  //! x1 flux, as before
+  ADD_ARG(bool, split) = false;
+
+  //! sedimentation/subcycle (m6, opt-in; needs split: true): the library
+  //! applies the split settling itself, interleaved with the registered
+  //! chemistry step in its slot (the last op of the last RK stage):
+  //! n x (apply_sedimentation(u, dt/n); chemistry forward(dt/n)), with n from
+  //! chemistry/dt_max (MeshBlockImpl::chemistry_substeps). The ghosts are
+  //! refilled once before the first substep. A driver must then not call
+  //! apply_sedimentation itself. Default false: the caller applies it
+  ADD_ARG(bool, subcycle) = false;
+
   //! submodules options
   ADD_ARG(EquationOfStateOptions, eos);
   ADD_ARG(SedVelOptions, sedvel);

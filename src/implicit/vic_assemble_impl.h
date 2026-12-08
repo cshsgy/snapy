@@ -42,7 +42,7 @@ namespace snap {
 // b, c and the right-hand side unchanged bit for bit. Without du / rhs_corr the
 // assembly is the frozen-m_t one.
 template <typename T, int N>
-void DISPATCH_MACRO vic_assemble_impl(
+VIC_FORCEINLINE void DISPATCH_MACRO vic_assemble_impl(
     Eigen::Matrix<T, N, N>* a, Eigen::Matrix<T, N, N>* b,
     Eigen::Matrix<T, N, N>* c, T* w, T* gamma, T* area, T* vol, T* work_lo,
     T* work_hi, int i, int is, int ie, double dt, double grav, int dir, int ny,
@@ -198,9 +198,11 @@ void DISPATCH_MACRO vic_assemble_impl(
       }
     };
     fold_cell(a[i], aT, i);
-    // a neighbour outside the fluid segment keeps the frozen coupling
-    if (!merged_lower && i > is) fold_cell(b[i], bT, i - 1);
-    if (!merged_upper && i < ie) fold_cell(c[i], cT, i + 1);
+    // a neighbour outside the fluid segment keeps the frozen coupling; a
+    // periodic line's ends couple to their images (the ghost cells, which
+    // the caller fills with them)
+    if (!merged_lower && (i > is || periodic)) fold_cell(b[i], bT, i - 1);
+    if (!merged_upper && (i < ie || periodic)) fold_cell(c[i], cT, i + 1);
   }
 }
 
@@ -224,10 +226,11 @@ void DISPATCH_MACRO vic_assemble_partial_impl(
     Eigen::Matrix<T, 3, 3>* c, T* w, T* gamma, T* area, T* vol, T* work_lo,
     T* work_hi, int i, int is, int ie, double dt, double grav, int dir, int ny,
     int stride1, int stride2, bool first_block, bool last_block,
-    T* du = nullptr, Eigen::Matrix<T, 3, 1>* rhs_corr = nullptr) {
+    T* du = nullptr, Eigen::Matrix<T, 3, 1>* rhs_corr = nullptr,
+    bool periodic = false) {
   vic_assemble_impl<T, 3>(a, b, c, w, gamma, area, vol, work_lo, work_hi, i, is,
                           ie, dt, grav, dir, ny, stride1, stride2, first_block,
-                          last_block, /*periodic=*/false, du, rhs_corr);
+                          last_block, periodic, du, rhs_corr);
 }
 
 }  // namespace snap

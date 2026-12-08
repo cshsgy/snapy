@@ -30,8 +30,9 @@ ImplicitOptions ImplicitOptionsImpl::from_yaml(const std::string& filename,
   // pyharp's integrator reads this block too, so its keys are listed by name
   check_keys(intg, "integration",
              {"implicit-scheme", "implicit-advection-cfl", "shear-cfl",
-              "implicit-precision", "implicit-fallback-fp64", "execution",
-              "execution-strict", "redo", "multirate"},
+              "implicit-precision", "implicit-fallback-fp64",
+              "implicit-directions", "implicit-theta", "implicit-theta-x1",
+              "execution", "execution-strict", "redo", "multirate"},
              "pyharp",
              {"type", "cfl", "tlim", "nlim", "ncycle_out", "verbose"});
   auto op =
@@ -39,7 +40,9 @@ ImplicitOptions ImplicitOptionsImpl::from_yaml(const std::string& filename,
   if (!op) {
     TORCH_CHECK(!intg["implicit-advection-cfl"] && !intg["shear-cfl"] &&
                     !intg["implicit-precision"] &&
-                    !intg["implicit-fallback-fp64"],
+                    !intg["implicit-fallback-fp64"] &&
+                    !intg["implicit-directions"] && !intg["implicit-theta"] &&
+                    !intg["implicit-theta-x1"],
                 "integration/implicit-advection-cfl and shear-cfl bound an "
                 "implicit direction: set implicit-scheme or remove them");
     return nullptr;
@@ -47,6 +50,14 @@ ImplicitOptions ImplicitOptionsImpl::from_yaml(const std::string& filename,
   op->precision() = intg["implicit-precision"].as<std::string>(op->precision());
   op->fallback_fp64() =
       intg["implicit-fallback-fp64"].as<bool>(op->fallback_fp64());
+  if (intg["implicit-directions"]) {
+    auto node = intg["implicit-directions"];
+    TORCH_CHECK(node.IsSequence() && node.size() > 0,
+                "integration/implicit-directions must be a list such as [1] "
+                "or [1, 2, 3]");
+    op->directions() = node.as<std::vector<int>>();
+  }
+  check_directions(op->directions());
   TORCH_CHECK(
       op->precision() == "auto" || op->precision() == "float32" ||
           op->precision() == "float64",
@@ -73,11 +84,31 @@ ImplicitOptions ImplicitOptionsImpl::from_yaml(const std::string& filename,
                 "integration/implicit-advection-cfl must be > 0, got ",
                 op->advection_cfl(), " (use a large value to relax the bound)");
     op->shear_cfl(read_finite("shear-cfl", 0.0));
+    // theta: the implicit weight of the correction operator, in (0, 1];
+    // below 0.5 a linear sweep is no longer A-stable (allowed, for tests)
+    for (auto [key, value] :
+         {std::pair<char const*, double*>{"implicit-theta", &op->theta()},
+          {"implicit-theta-x1", &op->theta_x1()}}) {
+      *value = read_finite(key, *value);
+      TORCH_CHECK(*value > 0. && *value <= 1., "integration/", key,
+                  " must be in (0, 1], got ", *value);
+    }
     TORCH_CHECK(op->shear_cfl() >= 0.,
                 "integration/shear-cfl must be >= 0, got ", op->shear_cfl(),
                 " (0 switches the bound off)");
   }
   return op;
+}
+
+void check_directions(std::vector<int> const& dirs) {
+  // x1 first: the vertical correction (its gravity work, register posts and
+  // FP64 retry) stays the first operator; the horizontal lines follow it
+  TORCH_CHECK(!dirs.empty() && dirs[0] == 1,
+              "integration/implicit-directions must start with 1 (x1)");
+  for (size_t n = 1; n < dirs.size(); ++n)
+    TORCH_CHECK(dirs[n] > dirs[n - 1] && dirs[n] <= 3,
+                "integration/implicit-directions must be increasing values "
+                "from {1, 2, 3}, e.g. [1, 2] or [1, 2, 3]");
 }
 
 ImplicitOptions ImplicitOptionsImpl::from_yaml(const YAML::Node& node) {
@@ -156,6 +187,23 @@ void ImplicitHydroImpl::prepare(torch::Device device, torch::Dtype dtype,
     ensure_workspace(shape, opts.dtype(*retry_dtype));
     swap_scratch_();
   }
+  // the x2 / x3 lines of implicit-directions, in their line layouts
+  for (int dir : options->directions()) {
+    if (dir == 1) continue;
+    auto lshape = shape.vec();
+    if (dir == 2)
+      std::swap(lshape[2], lshape[3]);  // [nvar, nc3, nc1, nc2]
+    else
+      lshape = {shape[0], shape[2], shape[3],
+                shape[1]};  // [nvar, nc2, nc1, nc3]
+    auto& L = _line[dir - 2];
+    ensure_line_(dir, L, lshape, opts);
+    if (retry_dtype) {
+      L.swap();
+      ensure_line_(dir, L, lshape, opts.dtype(*retry_dtype));
+      L.swap();
+    }
+  }
 }
 
 std::vector<std::pair<std::string, torch::Tensor>>
@@ -168,6 +216,13 @@ ImplicitHydroImpl::capture_storage() const {
         {"icorr.clamp_residual", _clamp_residual},
         {"icorr.dry_clamp_step", _dry_clamp_step}})
     if (t.defined()) out.emplace_back(name, t);
+  for (int n = 0; n < 2; ++n) {  // the x2 / x3 lines, when used
+    auto tag = std::string(n == 0 ? ".x2" : ".x3");
+    if (_line[n].status.defined())
+      out.emplace_back("icorr.status" + tag, _line[n].status);
+    if (_line[n].stage_failed.defined())
+      out.emplace_back("icorr.stage_failed" + tag, _line[n].stage_failed);
+  }
   return out;
 }
 
@@ -223,7 +278,18 @@ void ImplicitHydroImpl::ensure_workspace(at::IntArrayRef wshape,
 torch::Tensor ImplicitHydroImpl::col_status() const { return _status; }
 
 torch::Tensor ImplicitHydroImpl::status() const {
-  if (!_status.defined()) return torch::zeros({}, torch::kBool);
+  if (!_status.defined()) {  // no x1 solve yet: the lines' status alone
+    auto any = torch::zeros({}, torch::kBool);
+    for (auto const& L : _line) {
+      if (!L.status.defined()) continue;
+      auto failed = (L.status & kVicFailBits) != 0;
+      auto retried = (L.status & kVicFp64Retried) != 0;
+      auto fp64 = (L.status & kVicFp64Failed) != 0;
+      any = any.to(L.status.device()) |
+            (fp64 | (failed & retried.logical_not())).any();
+    }
+    return any;
+  }
   // V3 I-6: a column whose last solve failed: the FP64 retry failed, or a
   // failure that no FP64 retry followed (an FP64 solve, or the fallback off)
   // V3 S4: the five status bits index a cached truth table, one gather and
@@ -241,12 +307,23 @@ torch::Tensor ImplicitHydroImpl::status() const {
         torch::tensor(lut, torch::kUInt8).to(torch::kBool).to(_status.device());
   }
   auto word = (_status & kLow).to(torch::kLong).reshape({-1});
-  return _status_lut.index_select(0, word).any();
+  auto any = _status_lut.index_select(0, word).any();
+  // the x2 / x3 lines' status, when used (an x1-only block reads as before)
+  for (auto const& L : _line) {
+    if (!L.status.defined()) continue;
+    auto lw = (L.status.to(_status.device()) & kLow).to(torch::kLong);
+    any = any | _status_lut.index_select(0, lw.reshape({-1})).any();
+  }
+  return any;
 }
 
 void ImplicitHydroImpl::reset_status() {
   if (_status.defined()) _status.zero_();
   if (_stage_failed.defined()) _stage_failed.zero_();
+  for (auto& L : _line) {
+    if (L.status.defined()) L.status.zero_();
+    if (L.stage_failed.defined()) L.stage_failed.zero_();
+  }
 }
 
 void ImplicitHydroImpl::swap_scratch_() {
@@ -292,6 +369,23 @@ void ImplicitHydroImpl::report_failure(std::ostream& os) const {
        << " step=" << phydro->pmb->cycle + 1
        << " retry=" << phydro->pmb->pintg->current_redo
        << "; check_redo will restore step input." << std::endl;
+  }
+  for (int n = 0; n < 2; ++n) {  // the x2 / x3 lines, when used
+    if (!_line[n].status.defined()) continue;
+    auto ls = _line[n].status.to(torch::kCPU);
+    auto bad = ls.nonzero();
+    auto la = ls.accessor<int32_t, 2>();
+    auto li = bad.accessor<int64_t, 2>();
+    for (int64_t q = 0; q < bad.size(0); ++q) {
+      int32_t bits = la[li[q][0]][li[q][1]];
+      if (!(bits & kVicFailBits)) continue;
+      os << "[ImplicitHydro] rank=" << get_rank() << " VIC x" << n + 2
+         << " line=(" << li[q][0] << "," << li[q][1]
+         << ") failed:" << (bits & kVicInputNonfinite ? " nonfinite input" : "")
+         << (bits & kVicSingular ? " singular/near-singular" : "")
+         << (bits & kVicResultNonfinite ? " nonfinite result" : "")
+         << " step=" << phydro->pmb->cycle + 1 << std::endl;
+    }
   }
 }
 

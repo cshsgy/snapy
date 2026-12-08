@@ -463,12 +463,45 @@ void MeshBlockImpl::stage_saturation(Variables& vars, StepDt dt, int stage) {
   }
 }
 
+int MeshBlockImpl::chemistry_substeps(double dt) const {
+  double dt_max = options->chemistry_dt_max();
+  if (!(dt_max > 0.)) return 1;
+  return std::max(1, static_cast<int>(std::ceil(dt / dt_max - 1.e-12)));
+}
+
+bool MeshBlockImpl::sed_subcycle() const {
+  return phydro->psed && phydro->psed->options->subcycle();
+}
+
 void MeshBlockImpl::stage_chemistry(Variables& vars, StepDt dt, int stage) {
   DeferVaporCheck defer(phydro->peos.get());
   // S-K4 (K.rst 3.5): the chemistry step, the last op of the last stage, on a
   // bare block and on a Mesh's block alike (before the axial closure)
-  if (stage == pintg->stages.size() - 1 && _chemistry)
+  if (stage != pintg->stages.size() - 1) return;
+  bool subcycle = sed_subcycle();
+  if (!_chemistry && !subcycle) return;
+  int n = chemistry_substeps(dt.value());
+  if (!subcycle && n == 1) {  // the default: one call at the step's dt
     _chemistry->forward(*this, vars, dt.value());
+    return;
+  }
+  double h = dt.value() / n;
+  if (!subcycle) {  // chemistry/dt_max (m6): n chemistry substeps of dt/n
+    for (int k = 0; k < n; ++k) _chemistry->forward(*this, vars, h);
+    return;
+  }
+  // sedimentation/subcycle (m6, split): the ghosts the settling flux reads
+  // are refilled once from the final stage state, as a driver calling
+  // apply_sedimentation after the step sees them; then n x (settling dt/n;
+  // chemistry dt/n). The stage's own boundary op refills them afterwards
+  auto hydro_u = vars.at("hydro_u");
+  auto scalar_s =
+      vars.count("scalar_s") ? vars.at("scalar_s") : torch::Tensor();
+  apply_boundaries(vars, hydro_u, scalar_s);
+  for (int k = 0; k < n; ++k) {
+    phydro->apply_sedimentation(vars.at("hydro_u"), h);
+    if (_chemistry) _chemistry->forward(*this, vars, h);
+  }
 }
 
 void MeshBlockImpl::stage_boundaries(Variables& vars, StepDt dt, int stage) {

@@ -7,6 +7,17 @@
 #include <ATen/TensorIterator.h>
 #include <ATen/native/DispatchStub.h>
 
+//! the VIC device helpers called from a kernel: always inlined under nvcc.
+//! The cell kernels run under torch's launch_legacy_kernel bounds (128
+//! threads, 4 blocks per SM: at most 128 registers), and a helper emitted as
+//! a separate device function must fit the caller's cap; inlined, ptxas
+//! spills instead. Host builds: a plain inline (no change to the arithmetic)
+#ifdef __CUDACC__
+#define VIC_FORCEINLINE __forceinline__
+#else
+#define VIC_FORCEINLINE inline
+#endif
+
 namespace snap {
 
 //! the three stages of the VIC column solve
@@ -41,6 +52,10 @@ struct VicParams {
   //! serves every dt; null: the host dt above
   double const* dt_device = nullptr;
   int dir = 0;
+  //! a periodic line held in one block (x2 / x3, task c2): the assembly
+  //! couples the two ends (no wall merge) and the solve is the cyclic block
+  //! Thomas plus block Woodbury (vic_cyclic_impl.h); false everywhere else
+  bool periodic = false;
 };
 
 }  // namespace snap

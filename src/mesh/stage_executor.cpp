@@ -1,6 +1,8 @@
 // C/C++
 #include <algorithm>
+#include <atomic>
 #include <cmath>
+#include <exception>
 #include <functional>
 #include <iostream>
 #include <set>
@@ -163,6 +165,23 @@ struct StageExecutor::Captured {
   std::map<std::string, torch::Tensor> inputs, outputs;
 };
 
+namespace {
+std::atomic<bool> g_capture_fault{false};
+}  // namespace
+
+void StageExecutor::inject_capture_fault_for_testing(bool on) {
+  g_capture_fault = on;
+}
+
+bool StageExecutor::capture_fallback(int block) const {
+  auto* pmb = block_at(block);
+  auto const& op = pmb->options;
+  bool multi = num_blocks() > 1 ||
+               pmb->_playout->options->blocks_per_process() > 1 ||
+               pmb->_playout->has_process_group();
+  return op->execution() == "auto" && !op->execution_strict() && !multi;
+}
+
 StageExecutor::StageExecutor(MeshBlockImpl* block)
     : StageExecutor(std::vector<MeshBlockImpl*>{block}) {}
 StageExecutor::StageExecutor(std::vector<MeshBlockImpl*> blocks)
@@ -172,6 +191,7 @@ StageExecutor::StageExecutor(std::vector<MeshBlockImpl*> blocks)
   _dt.resize(_blocks.size());
   _vars_reasons.resize(_blocks.size());
   _logged.resize(_blocks.size());
+  _capture_failures.resize(_blocks.size());
   _schedules.resize(_blocks.size());
   _schedule_sig.assign(_blocks.size(), -1);
   _schedule_rebuilt.assign(_blocks.size(), 0);
@@ -205,7 +225,10 @@ bool StageExecutor::user_forcing(int block) const {
 }
 
 bool StageExecutor::chemistry_slot(int block) const {
-  return block_at(block)->_chemistry != nullptr;
+  // a registered chemistry step, or sedimentation/subcycle (m6), which runs
+  // the split settling in this slot even without one
+  return block_at(block)->_chemistry != nullptr ||
+         block_at(block)->sed_subcycle();
 }
 
 int StageExecutor::schedule_signature(int block) const {
@@ -316,7 +339,10 @@ void StageExecutor::build_schedule(int block) const {
   if (chem) {
     chemistry.capturable = false;
     chemistry.eager_reason =
-        "a chemistry step is registered (eager FP64 kinetics, V3 C2)";
+        block_at(block)->_chemistry != nullptr
+            ? "a chemistry step is registered (eager FP64 kinetics, V3 C2)"
+            : "sedimentation/subcycle runs the split settling in the "
+              "chemistry slot (eager, host dt)";
   }
   chemistry.reads_host_dt = chem;
   chemistry.run = [this, block](Variables& vars, StageContext const& ctx) {
@@ -761,6 +787,10 @@ std::vector<std::string> StageExecutor::config_reasons(int block) const {
     why.push_back(
         "an outflow boundary is set with conversion-order 4 (the hydro step "
         "refills its primitive ghosts with it)");
+  {
+    std::lock_guard<std::mutex> lock(_capture_failures_mutex);
+    for (auto const& r : _capture_failures[block]) why.push_back(r);
+  }
   return why;
 }
 
@@ -932,6 +962,7 @@ void StageExecutor::run_segments(int block, Variables& vars, double dt,
   }
   pmb->_state.adopt(vars);  // a rebound tensor bumps the generation
   pmb->register_flux_storage();
+  bool eager_rest = false;
   for (int i = 0; i < static_cast<int>(segs.size()); ++i) {
     if (runs_on_host(segs[i].kind)) {  // the exchange: a boundary
       ++_host;
@@ -940,6 +971,11 @@ void StageExecutor::run_segments(int block, Variables& vars, double dt,
     }
     if (!segs[i].capturable) {  // an eager op's segment
       log_eager(block, segs[i].eager_reasons);
+      ++_eager;
+      run_eager(block, vars, dt, stage, i);
+      continue;
+    }
+    if (eager_rest) {  // this stage's capture failed: the rest runs eager
       ++_eager;
       run_eager(block, vars, dt, stage, i);
       continue;
@@ -954,11 +990,30 @@ void StageExecutor::run_segments(int block, Variables& vars, double dt,
     if (stale) try {
         capture(block, i, vars, dt, stage);
       } catch (c10::Error const& e) {  // OutOfMemoryError, cudaGraphInstantiate
-        if (!strstr(e.what(), "out of memory")) throw;
-        TORCH_CHECK_WITH(OutOfMemoryError, false, "block ", block,
-                         ": a capture ran out of device memory; execution: "
-                         "eager runs this deck. ",
-                         e.what_without_backtrace());
+        if (strstr(e.what(), "out of memory"))
+          TORCH_CHECK_WITH(OutOfMemoryError, false, "block ", block,
+                           ": a capture ran out of device memory; execution: "
+                           "eager runs this deck. ",
+                           e.what_without_backtrace());
+        // execution: auto degrades to eager when a capture fails (a host
+        // synchronisation in the stage, an unsupported op): capture()
+        // restored the save list, so this segment and the rest of the stage
+        // run eager, and so does every later stage (config_reasons)
+        if (!capture_fallback(block)) throw;
+        std::string msg = e.what_without_backtrace();
+        msg = msg.substr(0, msg.find('\n')).substr(0, 300);
+        std::string why = "a capture failed (segment " + std::to_string(i) +
+                          ", stage " + std::to_string(stage) + "): " + msg;
+        {
+          std::lock_guard<std::mutex> lock(_capture_failures_mutex);
+          _capture_failures[block].push_back(why);
+        }
+        invalidate(block);
+        log_eager(block, {why});
+        eager_rest = true;
+        ++_eager;
+        run_eager(block, vars, dt, stage, i);
+        continue;
       }
     replay(block, i, vars, dt, stage);
   }
@@ -1097,6 +1152,7 @@ void StageExecutor::capture(int block, int segment, Variables& vars, double dt,
     auto id = at::cuda::graph_pool_handle();
     _pools[block] = {id.first, id.second};
   }
+  std::exception_ptr failure;
   {
     c10::cuda::CUDAStreamGuard guard(side);
     // a multi-block executor's other blocks keep launching from their worker
@@ -1111,12 +1167,27 @@ void StageExecutor::capture(int block, int segment, Variables& vars, double dt,
       // Radial temperature checks also cut the graph at a single block.
       CutScope scope(multi || !pmb->phydro->sources.splits().empty() ? &cut
                                                                      : nullptr);
+      if (g_capture_fault) {  // tests: a synchronising upload in the stage
+        auto probe =
+            torch::ones({1}, torch::kFloat64).to(vars.at("hydro_u").device());
+        (void)probe;
+      }
       run_eager(block, vars, wdt, stage, segment);
     } catch (...) {
       abandon_capture(cut.open);
-      throw;
+      failure = std::current_exception();
     }
-    cut.close();
+    if (!failure) cut.close();
+  }
+  if (failure) {
+    // the stream has left capture mode; clear the (non-sticky) capture error
+    // and put the save list back as the warm-up left it, on the current
+    // stream (the warm-up's event already ordered it), then let the caller
+    // decide: raise, or run the stage eager (capture_fallback)
+    (void)cudaGetLastError();
+    restore();
+    pmb->register_flux_storage();
+    std::rethrow_exception(failure);
   }
   at::cuda::CUDAEvent captured;
   captured.record(side);

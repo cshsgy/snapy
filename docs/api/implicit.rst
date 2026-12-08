@@ -69,3 +69,39 @@ ImplicitOptions
 
       :return: Shear Courant number (default 0.0)
       :rtype: float
+
+   .. method:: directions() -> list[int]
+               directions(value: list[int]) -> ImplicitOptions
+
+      Get or set the directions of the line correction, x1 first, then
+      increasing values from {2, 3} (the ADI sweep, applied in every RK3 stage).
+      From YAML it is ``integration/implicit-directions``; default ``[1]``. A
+      periodic x2/x3 line must lie in one block (cyclic solve); x2/x3 lines need
+      Cartesian geometry and no embedded boundary.
+
+      :rtype: list[int]
+
+   .. method:: theta() -> float
+               theta(value: float) -> ImplicitOptions
+
+      Get or set theta of the x2/x3 line corrections: each RK3 stage solves
+      ``(I + theta w2 dt J) x = du``, ``w2`` the stage weight. From YAML it is
+      ``integration/implicit-theta``; it must be in (0, 1]. 1 is backward Euler,
+      0.5 Crank-Nicolson. The horizontal acoustic Courant number C <= 4 is the validated range for
+      ``implicit-theta: 0.55`` (Skamarock-Klemp linear gravity wave: at most 45 deg phase
+      error and at least 0.5 amplitude kept per buoyancy period on every resolved branch,
+      against explicit RK3 at cfl 0.9). It is not enforced: ``max_time_step`` bounds the
+      implicit directions by advection only, so the caller's dt sets C.
+
+      :return: Horizontal theta (default 0.55)
+      :rtype: float
+
+   .. method:: theta_x1() -> float
+               theta_x1(value: float) -> ImplicitOptions
+
+      Get or set theta of the vertical (x1) correction, as ``theta`` for the
+      lines. From YAML it is ``integration/implicit-theta-x1``; it must be in
+      (0, 1], and values other than 1 are refused with an embedded boundary.
+
+      :return: Vertical theta (default 1.0, the correction as before)
+      :rtype: float

@@ -178,6 +178,15 @@ class HydroImpl : public torch::nn::Cloneable<HydroImpl> {
   //! retry's; outside a capture, before the stage executor's save list
   void prepare_implicit(torch::Tensor const& w);
 
+  //! sedimentation/split: the settling step the dynamics left out, at the
+  //! caller's dt, outside the RK stages (after a step): from the state u (in
+  //! place) the settling flux of the precipitating species, with the EOS
+  //! positivity clamp when the limiter is on, its x1 divergence, the face
+  //! gravity work of the settled mass (the falling condensate's potential
+  //! energy, as in the x1 flux) and the register's "sedimentation" part
+  //! (post_split, x1). Returns the increment it added to u.
+  torch::Tensor apply_sedimentation(torch::Tensor u, StepDt dt);
+
   //! dry-density increment the forcings added this stage (du[IDN])
   torch::Tensor forcing_dry_increment() const { return _forcing_dry; }
 
@@ -302,6 +311,12 @@ class HydroImpl : public torch::nn::Cloneable<HydroImpl> {
 
   //! Register all forcing modules
   std::vector<std::string> _register_forcings_module();
+
+  //! the face-based gravity work (energy row, interior x1 cells) of an x1
+  //! mass flux: the face form plus the corrected-PE work where
+  //! radial_exact_work(); shared by the dynamics and apply_sedimentation
+  torch::Tensor face_gravity_work_(torch::Tensor const& vertical_mass_flux1,
+                                   StepDt dt);
 
   //! the well-balanced x1 reference and its caches
   X1Reference x1_reference_;

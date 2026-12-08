@@ -344,6 +344,144 @@ torch::Tensor HydroImpl::forward(StepDt dt, torch::Tensor u,
   return forward_into(dt, u, other, {});
 }
 
+torch::Tensor HydroImpl::face_gravity_work_(
+    torch::Tensor const& vertical_mass_flux1, StepDt dt) {
+  // the face-based gravity work of an x1 mass flux (energy row, interior x1
+  // cells): the face form, plus the corrected potential energy's work where
+  // radial_exact_work(). Linear in the flux: the dynamics' x1 flux and a
+  // split sedimentation flux (apply_sedimentation) add up to the in-flux work
+  auto grav1 = options->grav()->grav1();
+  int is = pmb->pcoord->il();
+  int ie = pmb->pcoord->iu() + 1;
+  auto area1 = pmb->pcoord->face_area1();
+  auto volume = pmb->pcoord->cell_volume();
+  auto phi_cell = -grav1 * pmb->pcoord->x1v;
+  auto vertical_mass_div =
+      pmb->pcoord->x1_face_difference(vertical_mass_flux1, area1) /
+      volume.slice(-1, is, ie);
+  torch::Tensor face_gravity_work;
+  if (pmb->pcoord->options->type() == "cartesian") {
+    auto face_mass =
+        area1.narrow(-1, 0, vertical_mass_flux1.size(-1)) * vertical_mass_flux1;
+    face_gravity_work = dt * gravity_work_from_face_mass(
+                                 face_mass, pmb->pcoord->x1f, pmb->pcoord->x1v,
+                                 volume, is, ie, grav1);
+  } else {
+    auto phi_face = -grav1 * pmb->pcoord->x1f;
+    auto potential_flux1 = vertical_mass_flux1 *
+                           phi_face.narrow(0, 0, vertical_mass_flux1.size(-1));
+    auto potential_flux_div =
+        pmb->pcoord->x1_face_difference(potential_flux1, area1) /
+        volume.slice(-1, is, ie);
+    face_gravity_work = dt * (phi_cell.slice(0, is, ie) * vertical_mass_div -
+                              potential_flux_div);
+  }
+
+  // face-based gravity work adds the work of the corrected potential energy
+  // for this stage's x1 density change (derivation sec 7), where the grid has
+  // a form for it
+  bool radial_exact = radial_exact_work();
+  if (radial_exact) {
+    auto drho = -dt * vertical_mass_div;
+    auto measure = x1_measure(pmb->pcoord->options->type());
+    // limit: x1_neighbors() is {-1, -1} on a periodic x1 column, so its
+    // block edges keep the one-sided slope; a gravitating periodic x1
+    // column has no single-valued potential (-g1 x1 jumps at the periodic
+    // face), so the corrected PE is not defined there in any case
+    auto [below, above] = x1_neighbors();
+    if (below < 0 && above < 0) {
+      face_gravity_work +=
+          corrected_pe_work(drho, pmb->pcoord->x1f, pmb->pcoord->x1v, is, ie,
+                            grav1, measure, &_pe_work);
+    } else {
+      // x1 seam: the neighbour's drho one cell past it, so a seam cell
+      // takes the centred slope of one block (#303)
+      auto shape = drho.sizes().vec();
+      shape.back() = pmb->pcoord->x1v.size(0);
+      auto full = torch::zeros(shape, drho.options());
+      full.slice(-1, is, ie).copy_(drho);
+      Exchange(pmb).x1_rows({full}, 1, false, kTagGravityWork);
+      face_gravity_work += corrected_pe_work_seam(
+          full, pmb->pcoord->x1f, pmb->pcoord->x1v, is, ie, grav1, measure,
+          below >= 0, above >= 0, &_pe_work);
+    }
+  }
+  return face_gravity_work;
+}
+
+torch::Tensor HydroImpl::apply_sedimentation(torch::Tensor u, StepDt dt) {
+  TORCH_CHECK(psed && psed->options->split(),
+              "[Hydro] apply_sedimentation needs sedimentation/split: true");
+  auto du = torch::zeros_like(u);
+  if (!psed->settles()) return du;
+  int ny = u.size(0) - ICY;
+  auto interior = pmb->part({0, 0, 0}, PartOptions().exterior(false));
+  auto w = peos->compute("U->W", {u.clone()});
+
+  // the settling flux, as the dynamics' post() computes it, in a register of
+  // its own (x1 only) so the positivity clamp can scale it and add its carry
+  // as in step 4.C, with the whole flux as the settling part (fsed1)
+  auto t = freg.total(1);
+  TORCH_CHECK(t.defined(), "[Hydro] apply_sedimentation needs the x1 flux");
+  FluxRegister local;
+  local.reset(static_cast<int>(t.size(0)), {t.size(1), t.size(2), t.size(3)},
+              {true, false, false}, t.scalar_type(), RegisterRequest{});
+  auto flux = torch::zeros(t.sizes(), t.options());
+  flux.fill_(-0.);
+  psed->forward(fp32() ? w.to(torch::kFloat32) : w, flux);
+  local.totals()[0] = flux;
+  if (options->eos()->limiter() && ny > 0) {
+    PositivityInputs in;
+    in.u = u.narrow(0, ICY, ny);
+    in.rho_dry = dry_density(u).unsqueeze(0);
+    in.flux[0] = flux.narrow(0, ICY, ny);
+    in.mass[0] = flux.narrow(0, IDN, 1);
+    in.fsed1 = flux.narrow(0, ICY, ny);
+    in.first = ICY;
+    in.dt = dt;
+    in.hspec = peos->species_enthalpy(w);
+    if (in.hspec.defined()) in.vel = u.narrow(0, IVX, 3) / w[IDN];
+    PositivityLimiter(pmb, pmb->pefs.get(), EfStatus::kPosHits)
+        .apply(local, in, "hydro_sed", "positivity.withhold");
+  }
+
+  // the settling divergence
+  du.index(interior).sub_(
+      (dt * pmb->pcoord->divergence(flux, torch::Tensor(), torch::Tensor()))
+          .index(interior)
+          .to(du.scalar_type()));
+  // the settled mass's face gravity work, as in the dynamics' x1 flux
+  auto eg = pmb->eb_geometry() && pgrav && options->grav()->grav1() != 0.
+                ? pmb->eb_gravity()
+                : nullptr;
+  if (!eg && options->grav() && options->grav()->grav1() != 0. &&
+      !options->disable_flux_x1()) {
+    auto mass = flux[IDN].clone();
+    if (ny > 0) mass += flux.narrow(0, ICY, ny).sum(0);
+    int is = pmb->pcoord->il(), ie = pmb->pcoord->iu() + 1;
+    du[IPR].slice(-1, is, ie) +=
+        face_gravity_work_(mass, dt).to(du.scalar_type());
+  }
+  // the implicit correction: in-flux, a stage inverts its whole increment with
+  // the settling divergence and its face gravity work in it (step 7 of
+  // forward_into: the face work goes into du before _apply_implicit_correction).
+  // The solve is linear in its right-hand side, so the split increment goes
+  // through the same correction, linearised about the state this operator
+  // read, with its dt as the stage's operator dt (weight 1) and no posts to
+  // the register (post dt 0). Split mode only; split off is unchanged
+  if (picorr) {
+    TORCH_CHECK(!pmb->eb_geometry(),
+                "[Hydro] apply_sedimentation with the implicit correction "
+                "does not support an embedded boundary");
+    _apply_implicit_correction(du, w, dt, StepDt(0.));
+  }
+  // the interior only: the ghosts are refilled by the next step's boundaries
+  u.index(interior).add_(du.index(interior));
+  if (freg.has_step_field(1))
+    freg.post_split(1, "sedimentation", flux.to(t.scalar_type()), 1., dt);
+  return du;
+}
+
 torch::Tensor HydroImpl::forward_into(StepDt dt, torch::Tensor u,
                                       Variables const& other,
                                       torch::Tensor const& out) {
@@ -659,7 +797,8 @@ torch::Tensor HydroImpl::forward_into(StepDt dt, torch::Tensor u,
     // rewritten). Its settling part is read wherever step 4.C can limit
     // species: with the eos limiter, or with the covariance rows that switch
     // it on (cov2, cov3)
-    if (psed && !options->disable_flux_x1() && psed->settles()) {
+    if (psed && !options->disable_flux_x1() && psed->settles() &&
+        !psed->options->split()) {
       auto const& sed = psed->post(freg, fp32() ? w.to(torch::kFloat32) : w);
       if ((options->eos()->limiter() || flux_covariance()) && ny > 0)
         fsed1 = sed.narrow(0, ICY, ny);
@@ -1222,60 +1361,7 @@ torch::Tensor HydroImpl::forward_into(StepDt dt, torch::Tensor u,
 
     int is = pmb->pcoord->il();
     int ie = pmb->pcoord->iu() + 1;
-    auto area1 = pmb->pcoord->face_area1();
-    auto volume = pmb->pcoord->cell_volume();
-    auto phi_cell = -grav1 * pmb->pcoord->x1v;
-    auto vertical_mass_div =
-        pmb->pcoord->x1_face_difference(vertical_mass_flux1, area1) /
-        volume.slice(-1, is, ie);
-    torch::Tensor face_gravity_work;
-    if (pmb->pcoord->options->type() == "cartesian") {
-      auto face_mass = area1.narrow(-1, 0, vertical_mass_flux1.size(-1)) *
-                       vertical_mass_flux1;
-      face_gravity_work = dt * gravity_work_from_face_mass(
-                                   face_mass, pmb->pcoord->x1f,
-                                   pmb->pcoord->x1v, volume, is, ie, grav1);
-    } else {
-      auto phi_face = -grav1 * pmb->pcoord->x1f;
-      auto potential_flux1 =
-          vertical_mass_flux1 *
-          phi_face.narrow(0, 0, vertical_mass_flux1.size(-1));
-      auto potential_flux_div =
-          pmb->pcoord->x1_face_difference(potential_flux1, area1) /
-          volume.slice(-1, is, ie);
-      face_gravity_work = dt * (phi_cell.slice(0, is, ie) * vertical_mass_div -
-                                potential_flux_div);
-    }
-
-    // face-based gravity work adds the work of the corrected potential energy
-    // for this stage's x1 density change (derivation sec 7), where the grid has
-    // a form for it
-    bool radial_exact = radial_exact_work();
-    if (radial_exact) {
-      auto drho = -dt * vertical_mass_div;
-      auto measure = x1_measure(pmb->pcoord->options->type());
-      // limit: x1_neighbors() is {-1, -1} on a periodic x1 column, so its
-      // block edges keep the one-sided slope; a gravitating periodic x1
-      // column has no single-valued potential (-g1 x1 jumps at the periodic
-      // face), so the corrected PE is not defined there in any case
-      auto [below, above] = x1_neighbors();
-      if (below < 0 && above < 0) {
-        face_gravity_work +=
-            corrected_pe_work(drho, pmb->pcoord->x1f, pmb->pcoord->x1v, is, ie,
-                              grav1, measure, &_pe_work);
-      } else {
-        // x1 seam: the neighbour's drho one cell past it, so a seam cell
-        // takes the centred slope of one block (#303)
-        auto shape = drho.sizes().vec();
-        shape.back() = pmb->pcoord->x1v.size(0);
-        auto full = torch::zeros(shape, drho.options());
-        full.slice(-1, is, ie).copy_(drho);
-        Exchange(pmb).x1_rows({full}, 1, false, kTagGravityWork);
-        face_gravity_work += corrected_pe_work_seam(
-            full, pmb->pcoord->x1f, pmb->pcoord->x1v, is, ie, grav1, measure,
-            below >= 0, above >= 0, &_pe_work);
-      }
-    }
+    auto face_gravity_work = face_gravity_work_(vertical_mass_flux1, dt);
 
     auto original_gravity_work = dt * w[IDN].slice(-1, is, ie) *
                                  w[IVX].slice(-1, is, ie) * grav1 *
@@ -1360,6 +1446,11 @@ torch::Tensor HydroImpl::forward_into(StepDt dt, torch::Tensor u,
   // (main's reporting bitwise)
   if (freg.total(1).defined() && (picorr || freg.written_since_prescribed(1)))
     freg.apply_prescribed(1);
+  // the x2 / x3 VIC lines (implicit-directions) post into total(2), total(3)
+  if (picorr)
+    for (int d : options->icorr()->directions())
+      if (d > 1 && freg.total(d).defined() && freg.written_since_prescribed(d))
+        freg.apply_prescribed(d);
 
   //// ------------ (8) x1 mass-flux w in Coriolis and metric sources -------
   // -2 Omega w cos(lat) and -u w / r take rho w from the stage's final x1
