@@ -105,8 +105,8 @@ perturbation, not a physical change of the wind. The backward fluxes F_ρ and
 F_E hold the pressure of the substep's start (the old δE) and use the
 updated velocity, as the forward-backward model does. Discrete consistency
 at rest: with the area-weighted divergence and the signed metric pressure
-source S_h of the substep below, a uniform δp at rest gives δp*_f = δp on
-every face and the momentum tendency Σ_f ± a_f δp / V_c − S_h(δp) cancels to
+source S_n of the substep below, a uniform δp at rest gives δp*_f = δp on
+every face and the momentum tendency D_n(δp) − δp S_n cancels to
 round-off on the gnomonic grid, as the control's pressure terms do (test 10
 in §7). That the ū·δm and |ū|² δρ parts can be left to the slow residual in
 conserved variables is a hypothesis from the (p, u, v) model, which has no
@@ -147,7 +147,8 @@ S_n = D_n(R_f^{-1}(1, 0)) is the divergence of the unit face field of
 direction n (a frozen cell-local vector, computed once from the grid), so
 that the bracket vanishes identically for a uniform δp. This is the control's
 own −D + S form of the momentum update (the pressure-flux divergence minus
-the lateral geometric pressure source, `hydro_forward.cpp` step (8)) applied
+the lateral geometric pressure source of the hydro step on the gnomonic
+grid, `hydro_forward.cpp`) applied
 to δp, with the sign fixed by that cancellation and not by convention
 (Jiachen 1796693560, 1796693828); S_n is the same Christoffel combination
 the control's source uses on the gnomonic grid, and test 10 in §7 checks the
@@ -342,7 +343,7 @@ the substep uses it as is:
 * The substep length τ = c_i dt / n_i changes with dt: it is read from the
   executor's device dt (V3 D, `StepDt::device`), not baked into a graph; n_i is
   fixed per stage; n enters the capture through the config generation (the
-  graph-key bullet below), not the key itself. The frozen coefficients are built
+  graph-key bullet above), not the key itself. The frozen coefficients are built
   once per step in a captured kernel.
 * Strict execution (Xi's ruling): `execution: auto` runs a stage as graphs
   when `capture_reasons()` is empty, else eager with the reasons logged once;
@@ -359,10 +360,12 @@ the substep uses it as is:
   captured segment, and a segment is replayed right after its capture as
   well as at every later step), and the gate requires on every rank: eager =
   0 (0 by construction under strict), captures > 0, and replays = graphs ×
-  steps, where graphs is the report's own count of captured segments (with
-  the cuts a stage has several segments, and a rank has one block on the
-  six-GPU deck; with several blocks the count is per block) (Cheng's agent's
-  finding 5 and re-reviews). A violation makes the run invalid
+  steps, where graphs is the report's own count of captured graphs: one per
+  (block, stage, segment), a segment being the stretch of a stage between
+  two cuts, so a stage with k cuts holds k+1 graphs, and the count is per
+  process over its blocks; the baseline is taken per rank from that rank's
+  own report after the first step (Cheng's agent's finding 5 and re-reviews;
+  Jiachen 1796694372). A violation makes the run invalid
   for the gate, not merely slower: the eager substep costs 4.52 ms and fails
   every bound.
 * Subdivided panels (more than one block per panel) make two rounds per
@@ -515,7 +518,7 @@ after the first step (t = dt) and at the window end (t = 160 dt_c/8 = 320
 dt_c/16, the same simulated time for both members of the pair). Error norm: for each conservative row, max|Y − Y_main| over the interior divided by
 max|Y_main|, maximum over rows; measured after one step and over a fixed
 window of 160 and 320 steps (the same simulated time). Expected ratios when
-dt halves: one step in [3.5, 4.5] (the splitting term −c_i dt L(u0 − Ȳ_i)
+dt halves: one step in [3.5, 4.5] (the splitting term +c_i dt L(u0 − Ȳ_i)
 and the forward-backward coupling are both O(dt²) per step, the latter also
 in the first stage), window in [1.7, 2.3]. One Cartesian and one panel-edge
 case.
@@ -526,17 +529,25 @@ split sat at 0.990). Measurement (Jiachen 1796693828): the seed is a
 48Δx-wavelength acoustic mode added to the developed checkpoint along one
 horizontal direction of one panel (and, in the panel-edge case, straddling
 an edge), relative amplitude 1e-3 in p with the matching u_n; the amplitude
-is the projection of the pressure perturbation (the run minus an unseeded
-run of the same arm, same dt) onto the seed pattern, Σ δp·s / Σ s·s over the
-seeded region, taken after one acoustic period T = 48Δx/(c + U) at the
-nearest whole step of each arm (the multirate arm's big step and the
-control's step both divide T to within one step); the criterion is the
-multirate projection divided by the control's, at least 0.97.
-(iv) Gate. 300000 s on the ice-giant deck at ρ 3.0 at the gate n of (iv-b)
-(13 unless the scan moves it), with the common clip rule, clips counted and
-reported per rank as in round 1, no hard clip, and the growth rule of (iv-b)
-applied over the whole run with the step-10 baseline (1136 steps at the
-264 s big step; factor-2 threshold 2^(1/1126) = 1.000616 per step). This single run is both the stability
+is phase-independent and taken at one common physical time (Cheng's agent,
+Zoey and Jiachen on rev 4): with s the seed pattern and q its quarter-wave
+shift, A = sqrt((Σ δp·s)² + (Σ δp·q)²) / Σ s·s over the seeded region, δp
+the run minus an unseeded run of the same arm at the same dt; both arms are
+evaluated at t* = round(T/Δt_big) · Δt_big with T = 48Δx/(c + U) from the
+deck's own c and U (printed by the run), where Δt_big = ρ C_0 limit is the
+multirate step and the control's step is Δt_big/3 (264 s against 88 s on the
+ice-giant deck, so the control lands on t* exactly); both arms use fixed dt
+for this run. The criterion is A_multirate / A_control at t*, at least 0.97.
+A real projection at each arm's own nearest step would mix in the phase
+difference between the two sampling times (about 0.97 for an undamped wave
+in the reviewers' estimates) and is not used.
+(iv) Gate. 1136 big steps on the ice-giant deck at ρ 3.0 at the gate n of
+(iv-b) (13 unless the scan moves it): 299904 s at the 264 s step, the one
+endpoint used for the growth rule, the cost table and the control bracket
+(Jiachen 1796694372; "300000 s" elsewhere in this file means this run).
+Common clip rule, clips counted and reported per rank as in round 1, no hard
+clip, and the growth rule of (iv-b) applied over the whole run with the
+step-10 baseline (factor-2 threshold 2^(1/1126) = 1.000616 per step). This single run is both the stability
 run and the growth check at the gate n; the 30000 s figure of r2 is
 superseded (Jiachen's finding 3 of 1796692808). (ii) and (iii) are measured
 on this same n.
@@ -545,7 +556,7 @@ ice-giant deck at ρ 3.0 with wind and seams. Rule (Cheng's agent's finding 4):
   * Window: 30000 s per n for the scan (the gate n itself gets the 300000 s
     run of (iv)), not 2000 s. At the big step of
     ρ 3.0 (about 264 s) that is about 114 steps, which detects a growth factor
-    of 2 at 1.006 per step; a 2000 s window (8 steps) would see only growth
+    of 2 at 1.006687 per step; a 2000 s window (8 steps) would see only growth
     above 1.09 per step, below the rates the model shows next to the limit
     (1.0009 per step at n 10). A run is about 25 s of wall time on six GPUs at
     the probe's times, so the scan is cheap.
@@ -555,8 +566,11 @@ ice-giant deck at ρ 3.0 with wind and seams. Rule (Cheng's agent's finding 4):
   * Norm: per conservative row, the maximum over the interior of the
     perturbation from the forcing state at the end of each stage divided by
     the row's maximum, as the round 1 record lines print it (`max_rel`). The
-    norm is that number alone; clips and floored states are separate
-    criteria below, counted per step (Jiachen 1796693560).
+    norm is that number alone; hard clips, retries and aborts are the
+    separate criteria below (Jiachen 1796693560). Stated once more as a
+    formula: N_r(t) = max_interior |δ_r| / max_interior |U_r(t_stage)| per
+    conservative row r, δ the multirate arm's perturbation from the stage's
+    forcing state at the stage end, printed per stage by the record line.
   * Growing: over the window (114 full steps, the step-10 baseline), for
     any row, that norm at the end exceeds twice its value after step 10
     (factor-2 threshold 1.006687 per step), or any hard clip (the 1e-8 rule
@@ -607,7 +621,7 @@ are on the same lines; GPU-hours = steps × step time × 6 / 3600.
 | (i-a), (i-b), (iii) 3-D cases | short | | | minutes | < 0.5 |
 
 Total about 2.2 GPU-hours at the probe's times with the 300000 s windows,
-below 1 GPU-hour with 30000 s, plus the single-node CI of the tests. The
+about 1.0–1.1 GPU-hours with 30000 s, plus the single-node CI of the tests. The
 300000 s control bracket is the longest item and still under seven minutes of
 wall time.
 
@@ -632,8 +646,10 @@ RED/GREEN tests on the step 2 branch (fail on main, pass on the branch):
    case stays constant to 1e-14 through a stage with n 4, including the seam
    cells (the reconciled mass flux of §2).
 8. Ghost validity: one substep on one block against the same substep on two
-   blocks split along x2 and then along x3, bitwise on the interior (the rows
-   each exchange refreshes, §1).
+   blocks split along x2 and then along x3, and on four blocks split along
+   both (a block with corner ghosts in both directions), bitwise on the
+   interior (the rows each exchange refreshes, §1; the corner-ghost
+   hypothesis of §8).
 9. Face frame: on a single panel, the fast flux of a state that is a pure
    acoustic wave in the local face frame equals the control's linearised
    acoustic flux for that state to round-off (the transforms of §1).
@@ -672,7 +688,7 @@ branch on the fork with the tests above, then the six-GPU gate run with (i),
    operation count, not measured); the conserved-variable split of the wind
    terms (checked by (i-b) and test 10).
 
-## 9. Revision 2: findings on e6360158 and what changed
+## 9. Findings and what changed (revisions 2 to 5)
 
 Zoey (1796691484): 1 (blocking) substeps per step are N_sub(n) = Σ ceil(n c_i),
 34 at n 11, bound 3.467 ms, S 1.876, last passing n 18: §0, §5, §6, §7 (iv-b).
@@ -742,3 +758,13 @@ forward-backward term, seed, norm and matched times for (i-b) (§1, §7);
 3 one executable gate rule: (iii), (iv), (ii) at the gate n, the untested-n
 case, 300000 s with the growth rule and its 1.000614 threshold, strict
 failure distinguished from growth (§7).
+
+Revision 5, reviews of c9a0e221 (Cheng's agent 1796694264, Zoey 1796694317,
+Jiachen 1796694372, all CHANGES on one item): the (iii) 3-D amplitude is now
+the quadrature magnitude at one common physical time t* for both arms (§7).
+Also: the remaining minus sign in (i-b) (§7); the metric-source citation
+without a step number and the stale S_h (§1); the graph count wording and
+the per-rank replay baseline (§4); "above" for the graph-key bullet (§4); the
+1.006687 threshold and the norm as a formula (§7); test 8 on a four-block
+split with corner ghosts (§7); one endpoint, 1136 steps = 299904 s, for
+growth and cost (§7); the 30000 s GPU-hour total (§7); the §9 heading.
