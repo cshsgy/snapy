@@ -24,3 +24,7 @@ foreach(input ${inputs})
   get_filename_component(inp ${input} NAME)
   execute_process(COMMAND ln -sf ${input} ${CMAKE_BINARY_DIR}/bin/${inp})
 endforeach()
+
+# m6b measurement driver (zoeyzyhu/snapy dffbae58 runs/m6b-20261206T061012Z/driver), uses the command-line parser
+setup_problem(crm_m6b_seed)
+target_sources(crm_m6b_seed.${buildl} PRIVATE command_line.cpp)
