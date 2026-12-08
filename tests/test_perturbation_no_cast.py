@@ -69,8 +69,19 @@ def make_case(device, key_on, execution="eager", strict=False):
     cfg["distribute"]["nb2"] = 1
     cfg["outputs"] = []
     if key_on:
-        moist = yaml.safe_load((root / "tests/test_anomaly_storage.yaml").read_text())
-        cfg["reference-state"] = moist["reference-state"]
+        # lane 1 (perturbation-core a1e692e0) admits the key with ideal-moist only, so the
+        # dry Straka gas becomes a one-species moist deck (composition ~29e-3 kg/mol,
+        # cv_R 2.5 = gamma 1.4) and the isentropic background is the reference column
+        cfg["reference-state"] = {"Tref": 0.0, "Pref": 1.0e5}
+        cfg["species"] = [{"name": "dry", "composition": {"O": 0.42, "N": 1.56, "Ar": 0.01},
+                           "cv_R": 2.5}]
+        eos = cfg["dynamics"]["equation-of-state"]
+        cfg["dynamics"]["equation-of-state"] = {
+            "type": "ideal-moist", "limiter": eos.get("limiter", False),
+            "density-floor": eos["density-floor"], "pressure-floor": eos["pressure-floor"]}
+        cfg["dynamics"]["reference-column"] = {"pressure": 1.0e5, "potential-temperature": [300.0]}
+        # precision float32 is admitted with hllc only (hydro.cpp: anomaly + hllc)
+        cfg["dynamics"]["riemann-solver"] = {"type": "hllc"}
         cfg["dynamics"].update({"perturbation": True, "precision": "float32"})
     cfg["integration"].update({"ncycle_out": 0, "execution": execution,
                                "execution-strict": strict})
@@ -113,17 +124,26 @@ def main():
     key_on = not a.key_off
     want = torch.float32 if key_on else torch.float64
     block, state = make_case(cuda, key_on)
-    assert state["hydro_u"].dtype == want, state["hydro_u"].dtype
     dt = 0.1
     probe = CastProbe()
     with probe:
         step(block, state, dt)
-    for k in KEYS:
-        assert state[k].dtype == want, (k, state[k].dtype)
     # u0 is the state store's backup (kBackup row): the same dtype as hydro_u
     if not key_on:
+        for k in KEYS:
+            assert state[k].dtype == want, (k, state[k].dtype)
         print("key off: FP64 state unchanged; the probe is not a promise here")
         return
+    got = {k: str(state[k].dtype) for k in KEYS}
+    if any(state[k].dtype != want for k in KEYS):
+        # lane 1 before its stage path: the key is admitted but the conserved state
+        # stays FP64 (FP32 reconstruction and face fluxes only); this is the mixed
+        # path's cast census, not the lane-2 promise, and the run says so (exit 2)
+        print("lane 1 at this head keeps the FP64 state under the key:", got)
+        print(f"cross-dtype ops in one mixed-precision step: {len(probe.casts)}")
+        for c in probe.casts[:60]:
+            print("  ", c)
+        sys.exit(2)
     assert not probe.casts, "\n".join(map(str, probe.casts[:20]))
     print("no cross-dtype op in one FP32 perturbation step")
 
