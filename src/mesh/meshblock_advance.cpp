@@ -16,13 +16,13 @@
 
 // snap
 #include <snap/chemistry/chemistry_source.hpp>
-#include <snap/mesh/multirate.hpp>
 #include <snap/coord/coord_utils.hpp>
 #include <snap/coord/gnomonic_equiangle.hpp>
 #include <snap/eos/ideal_moist.hpp>
 #include <snap/hydro/flux_positivity.hpp>
 #include <snap/hydro/gravity_work_radial.hpp>
 #include <snap/implicit/implicit_dispatch.hpp>
+#include <snap/mesh/multirate.hpp>
 #include <snap/mesh/signal_handler.hpp>
 #include <snap/output/restart.hpp>
 #include <snap/output/restart_metadata.hpp>

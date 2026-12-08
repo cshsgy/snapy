@@ -580,6 +580,17 @@ snapy_add_python_test(test_graph_implicit_dt TIMEOUT 900 LABELS "python;hydro;im
 # rk3s4 in the capture allow-list: four stages capture and replay at every dt,
 # strict, bitwise against eager, with the vertical implicit correction on
 snapy_add_python_test(test_graph_rk3s4_strict TIMEOUT 900 LABELS "python;hydro;implicit")
+# the horizontal multirate step (round 3 variant B, docs/horizontal-multirate-
+# design-delta-r3.md): the operator-zero path against main and the n = 1
+# splitting term's order on a periodic Cartesian slab (CPU); on the six-panel
+# sphere (CUDA): substeps 0 against main and strict capture against eager,
+# the seam-cell correction's conservation and a constant mixing ratio, and
+# the discrete rest-state cancellation of the metric source
+snapy_add_python_test(test_multirate_zero TIMEOUT 600 LABELS "python;hydro;multirate")
+snapy_add_python_test(test_multirate_ratio TIMEOUT 600 LABELS "python;hydro;multirate")
+snapy_add_python_test(test_multirate_sphere TIMEOUT 900 LABELS "python;hydro;multirate")
+snapy_add_python_test(test_multirate_seam TIMEOUT 900 LABELS "python;hydro;multirate")
+snapy_add_python_test(test_multirate_rest TIMEOUT 600 LABELS "python;hydro;multirate")
 # V3 C: the chemistry slot as an eager segment beside captured ones, and the
 # vertical implicit correction (with its predicated FP64 retry) under graph
 snapy_add_python_test(test_graph_chemistry_slot TIMEOUT 600 LABELS "python;hydro;eos")
@@ -611,6 +622,7 @@ set_tests_properties(
   test_graph_eos_limiter_dry_python
   test_sk3_capture_moist_python test_graph_implicit_dt_python
   test_graph_rk3s4_strict_python
+  test_multirate_sphere_python test_multirate_seam_python test_multirate_rest_python
   test_graph_chemistry_slot_python test_graph_mesh_chemistry_python
   test_graph_implicit_python test_graph_stretched_x1_python
   test_graph_positivity_meters_match_eager_python

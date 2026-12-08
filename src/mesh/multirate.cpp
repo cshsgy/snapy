@@ -49,8 +49,8 @@ MultirateImpl::MultirateImpl(MeshBlockImpl* pmb, int substeps)
   _sphere = pmb->pcoord->options->type() == "gnomonic-equiangle";
   _dir[0] = Dir{1, IVY, IVZ};  // x2: dim 1 of a [nc3, nc2, nc1] row
   _dir[1] = Dir{0, IVZ, IVY};  // x3: dim 0
-  _opts = SyncOptions().type(kConserved).interpolate(true).phyid(
-      kMultiratePhyid);
+  _opts =
+      SyncOptions().type(kConserved).interpolate(true).phyid(kMultiratePhyid);
   _seam = pmb->options->multirate_seam_correction();
 }
 
@@ -59,8 +59,7 @@ int MultirateImpl::stage_substeps(int stage) const {
 }
 
 void MultirateImpl::fixed_(char const* name, torch::Tensor& slot,
-                           torch::Tensor const& like,
-                           torch::ScalarType dtype) {
+                           torch::Tensor const& like, torch::ScalarType dtype) {
   fixed_(name, slot, like.sizes(), like.options().dtype(dtype));
 }
 
@@ -117,6 +116,18 @@ void MultirateImpl::begin_step(Variables const& vars) {
     RegisterRequest req;
     _reg.reset(&c, PrecisionPolicy(_pmb->options->hydro()->precision()),
                static_cast<int>(u.size(0)), req);
+    // reset allocates on the host; the hydro's register follows its module
+    // to the device as buffers (Module::to sets the data in place), so this
+    // one is moved the same way: set_data keeps every holder's reference
+    auto move = [&](torch::Tensor t) {
+      if (t.defined() && t.device() != u.device()) t.set_data(t.to(u.device()));
+    };
+    for (int d = 1; d <= 3; ++d) move(_reg.total(d));
+    auto& mon = _reg.monitor();
+    move(mon.counters);
+    move(mon.minima);
+    move(mon.retry_flags);
+    if (mon.counters.defined()) mon.place_amount_storage(u.device());
     _reg_ready = true;
     for (int d = 1; d <= 3; ++d)
       if (_reg.total(d).defined())
@@ -141,10 +152,9 @@ void MultirateImpl::begin_step(Variables const& vars) {
   _gm1.copy_(gamma - 1.);
   _h.copy_(cs * cs / _gm1);
   if (_sphere) {
-    _cos = x1(c.cosine_cell_kj.expand({u.size(1), u.size(2), u.size(3)}))
-               .to(opt);
-    _sin = x1(c.sine_cell_kj.expand({u.size(1), u.size(2), u.size(3)}))
-               .to(opt);
+    _cos =
+        x1(c.cosine_cell_kj.expand({u.size(1), u.size(2), u.size(3)})).to(opt);
+    _sin = x1(c.sine_cell_kj.expand({u.size(1), u.size(2), u.size(3)})).to(opt);
   }
   for (int a = 0; a < 2; ++a)
     if (_active[a]) freeze_direction_(a);
@@ -154,7 +164,7 @@ void MultirateImpl::freeze_direction_(int a) {
   auto const& c = *_pmb->pcoord;
   auto const& d = _dir[a];
   int N = _rho.size(d.dim);
-  int nf = N - 5;  // faces 3 .. N-3
+  int nf = N - 5;                                     // faces 3 .. N-3
   auto cell = [&](torch::Tensor const& x, int off) {  // cell j + off
     return x.narrow(d.dim, kFirstFace + off, nf);
   };
@@ -180,7 +190,7 @@ void MultirateImpl::freeze_direction_(int a) {
                   .narrow(-1, c.il(), ni)
                   .to(opt);
   auto vol = c.cell_volume()
-                 .narrow(d.dim, kFirstFace, nf - 2)
+                 .narrow(d.dim, kFirstFace, nf - 1)
                  .narrow(-1, c.il(), ni)
                  .to(opt);
   _area[a] = area.contiguous();
@@ -208,8 +218,9 @@ torch::Tensor MultirateImpl::divergence_(torch::Tensor const& f, int a) const {
   int N = f.size(d.dim);
   int nf = N - 5;
   int ni = c.iu() - c.il() + 1;
-  auto amount = _area[a] * f.narrow(d.dim, kFirstFace, nf).narrow(-1, c.il(), ni);
-  return (amount.narrow(d.dim, 1, nf - 2) - amount.narrow(d.dim, 0, nf - 2)) /
+  auto amount =
+      _area[a] * f.narrow(d.dim, kFirstFace, nf).narrow(-1, c.il(), ni);
+  return (amount.narrow(d.dim, 1, nf - 1) - amount.narrow(d.dim, 0, nf - 1)) /
          _vol[a];
 }
 
@@ -272,8 +283,10 @@ void MultirateImpl::forward_(torch::Tensor& e, StepDt tau) {
     auto& ff = _ff[a];
     // the face frame rotation writes both momentum rows: start from zero
     ff.narrow(0, IVY, 2).zero_();
-    ff[d.nrow].narrow(d.dim, kFirstFace, nf).narrow(-1, c.il(), ni).copy_(
-        dp_star);
+    ff[d.nrow]
+        .narrow(d.dim, kFirstFace, nf)
+        .narrow(-1, c.il(), ni)
+        .copy_(dp_star);
     if (_sphere) {
       if (a == 0)
         c.flux2global2_(ff);
@@ -281,13 +294,15 @@ void MultirateImpl::forward_(torch::Tensor& e, StepDt tau) {
         c.flux2global3_(ff);
     }
     auto dp = (_gm1 * e[IPR].narrow(-1, c.il(), ni))
-                  .narrow(d.dim, kFirstFace, nf - 2);
+                  .narrow(d.dim, kFirstFace, nf - 1);
     tend[a] = torch::stack({divergence_(ff[IVY], a) - dp * _S[a][0],
                             divergence_(ff[IVZ], a) - dp * _S[a][1]});
-    // the substep-averaged fast momentum flux of the direction, covariant
-    _avg[a].narrow(0, IVY, 2).add_(ff.narrow(0, IVY, 2));
+    // the substep-averaged fast momentum flux of the direction, covariant;
+    // the operator-zero path keeps every call but accumulates nothing, so
+    // the seam and tracer corrections see a zero flux
+    if (_n > 0) _avg[a].narrow(0, IVY, 2).add_(ff.narrow(0, IVY, 2));
   }
-  if (_n == 0) return;  // the operator-zero path keeps every call
+  if (_n == 0) return;
   for (int a = 0; a < 2; ++a) {
     if (!_active[a]) continue;
     auto const& d = _dir[a];
@@ -296,7 +311,7 @@ void MultirateImpl::forward_(torch::Tensor& e, StepDt tau) {
     for (int r = 0; r < 2; ++r)
       e[IVY + r]
           .narrow(-1, c.il(), ni)
-          .narrow(d.dim, kFirstFace, nf - 2)
+          .narrow(d.dim, kFirstFace, nf - 1)
           .sub_(tau * tend[a][r]);
   }
 }
@@ -322,8 +337,10 @@ void MultirateImpl::backward_(torch::Tensor& e, StepDt tau) {
     ff[IPR].narrow(d.dim, kFirstFace, nf).narrow(-1, c.il(), ni).copy_(fe);
     drho[a] = divergence_(ff[IDN], a);
     de[a] = divergence_(ff[IPR], a);
-    _avg[a][IDN].add_(ff[IDN]);
-    _avg[a][IPR].add_(ff[IPR]);
+    if (_n > 0) {
+      _avg[a][IDN].add_(ff[IDN]);
+      _avg[a][IPR].add_(ff[IPR]);
+    }
   }
   if (_n == 0) return;
   for (int a = 0; a < 2; ++a) {
@@ -331,10 +348,14 @@ void MultirateImpl::backward_(torch::Tensor& e, StepDt tau) {
     auto const& d = _dir[a];
     int N = e.size(d.dim + 1);
     int nf = N - 5;
-    e[IDN].narrow(-1, c.il(), ni).narrow(d.dim, kFirstFace, nf - 2).sub_(
-        tau * drho[a]);
-    e[IPR].narrow(-1, c.il(), ni).narrow(d.dim, kFirstFace, nf - 2).sub_(
-        tau * de[a]);
+    e[IDN]
+        .narrow(-1, c.il(), ni)
+        .narrow(d.dim, kFirstFace, nf - 1)
+        .sub_(tau * drho[a]);
+    e[IPR]
+        .narrow(-1, c.il(), ni)
+        .narrow(d.dim, kFirstFace, nf - 1)
+        .sub_(tau * de[a]);
   }
 }
 
@@ -425,8 +446,9 @@ void MultirateImpl::seam_correction_(torch::Tensor& e, StepDt cdt) {
     int nf = N - 5;
     auto dA = _reg.total(a + 2) - _avg[a];
     for (int r : {IDN, IVY, IVZ, IPR})
-      e[r].narrow(-1, c.il(), ni).narrow(d.dim, kFirstFace, nf - 2).sub_(
-          cdt * divergence_(dA[r], a));
+      e[r].narrow(-1, c.il(), ni)
+          .narrow(d.dim, kFirstFace, nf - 1)
+          .sub_(cdt * divergence_(dA[r], a));
   }
 }
 
@@ -446,17 +468,22 @@ void MultirateImpl::tracer_correction_(torch::Tensor& e, StepDt cdt) {
       return x.narrow(d.dim, kFirstFace + off, nf);
     };
     // the reconciled averaged fast mass flux on the computable faces
-    auto A = _reg.total(a + 2)[IDN].narrow(d.dim, kFirstFace, nf).narrow(
-        -1, c.il(), ni);
+    auto A = _reg.total(a + 2)[IDN]
+                 .narrow(d.dim, kFirstFace, nf)
+                 .narrow(-1, c.il(), ni);
     auto donor_left = A >= 0.;
     auto& ff = _ff[a];
     for (int s = 0; s < ns; ++s) {
       auto q = _ybar[ICY + s].narrow(-1, c.il(), ni) / rho;
       auto qf = torch::where(donor_left, cell(q, -1), cell(q, 0));
-      ff[ICY + s].narrow(d.dim, kFirstFace, nf).narrow(-1, c.il(), ni).copy_(
-          A * qf);
-      e[ICY + s].narrow(-1, c.il(), ni).narrow(d.dim, kFirstFace, nf - 2).sub_(
-          cdt * divergence_(ff[ICY + s], a));
+      ff[ICY + s]
+          .narrow(d.dim, kFirstFace, nf)
+          .narrow(-1, c.il(), ni)
+          .copy_(A * qf);
+      e[ICY + s]
+          .narrow(-1, c.il(), ni)
+          .narrow(d.dim, kFirstFace, nf - 1)
+          .sub_(cdt * divergence_(ff[ICY + s], a));
     }
   }
 }

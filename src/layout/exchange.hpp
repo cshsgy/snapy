@@ -31,19 +31,19 @@ enum class FaceKind : uint8_t {
 //! message carries tag and its down message tag + 1; a face-slab or panel
 //! seam exchange adds the receiver's side L, R, B, T (0..3).
 enum ExchangeTag : int {
-  kTagWbRef = 0x7715,          // recon x1_reference: the reference anchor
-  kTagWbGhost = 0x7717,        // recon x1_reference: its ghost rows
-  kTagSeamFlux = 0x7720,       // hydro: x1 seam flux slab
-  kTagFacePressure = 0x7722,   // hydro: x1 face-pressure ghost faces
-  kTagPlainMeans = 0x7724,     // hydro: x1 plain-mean ghost rows
-  kTagGravityWork = 0x7726,    // hydro: x1 gravity-work density rows
-  kTagPrimGhosts = 0x772a,     // hydro: x1 primitive ghost layers
-  kTagFaceX2 = 0x7730,         // hydro: x2 face states (x1_seam_rows)
-  kTagFaceX3 = 0x7734,         // hydro: x3 face states (x1_seam_rows)
-  kTagScalarCov = 0x7740,      // hydro: scalar covariance, + 4 for x3
-  kTagPanelSeams = 0x7750,     // hydro: reconcile_panel_seams
-  kTagDiffusionSeam = 0x7760,  // diffusion cubed sphere: row 18 face slabs
-  kTagMultirateSeams = 0x7770, // multirate: the fast flux's seam strips
+  kTagWbRef = 0x7715,           // recon x1_reference: the reference anchor
+  kTagWbGhost = 0x7717,         // recon x1_reference: its ghost rows
+  kTagSeamFlux = 0x7720,        // hydro: x1 seam flux slab
+  kTagFacePressure = 0x7722,    // hydro: x1 face-pressure ghost faces
+  kTagPlainMeans = 0x7724,      // hydro: x1 plain-mean ghost rows
+  kTagGravityWork = 0x7726,     // hydro: x1 gravity-work density rows
+  kTagPrimGhosts = 0x772a,      // hydro: x1 primitive ghost layers
+  kTagFaceX2 = 0x7730,          // hydro: x2 face states (x1_seam_rows)
+  kTagFaceX3 = 0x7734,          // hydro: x3 face states (x1_seam_rows)
+  kTagScalarCov = 0x7740,       // hydro: scalar covariance, + 4 for x3
+  kTagPanelSeams = 0x7750,      // hydro: reconcile_panel_seams
+  kTagDiffusionSeam = 0x7760,   // diffusion cubed sphere: row 18 face slabs
+  kTagMultirateSeams = 0x7770,  // multirate: the fast flux's seam strips
 };
 
 //! The transport of a block's within-stage exchanges (V3 lane S, step (3),

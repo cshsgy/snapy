@@ -14,6 +14,11 @@ Deck: a periodic Cartesian slab (x1 reflecting), ideal gas, lmars, weno5,
 rk3s4, a smooth field with a horizontal wind; one block, and 2 x 2 blocks in
 one process (block seams in both horizontal directions).
 
+With substeps = 4 on the periodic slab the fast part is a flux divergence
+over faces that two blocks compute identically, so the total mass, energy and
+horizontal momentum of substeps 4 match substeps 0 to round-off (every
+interior cell takes its fast update; the design's test 3, the seam-free form).
+
   python test_multirate_zero.py [cpu|cuda]
 """
 import math
@@ -28,7 +33,10 @@ from snapy import Mesh, MeshOptions, kIDN, kIPR, kIV1, kIV2, kIV3
 
 N1, N2, N3, NG = 8, 12, 12, 3
 NSTEPS = 100
+NSTEPS_CONS = 10
+NSUB = 4
 TOL_ZERO = 1.0e-13
+TOL_CONS = 1.0e-13
 MIN_ONE = 1.0e-9
 
 
@@ -63,7 +71,7 @@ def field(x1, x2, x3):
             + 0.05 * torch.sin(2 * math.pi * (x2 + 2 * x3) / 2.e3))
 
 
-def run(nb2, nb3, substeps, device):
+def run(nb2, nb3, substeps, device, nsteps=NSTEPS):
     f = tempfile.NamedTemporaryFile("w", suffix=".yaml", delete=False)
     yaml.safe_dump(deck(nb2, nb3, substeps), f)
     f.close()
@@ -90,7 +98,7 @@ def run(nb2, nb3, substeps, device):
     nstages = len(blocks[0].module("intg").stages)
     assert nstages == 4, nstages
     dt = 0.5 * mesh.max_time_step(mv)
-    for _ in range(NSTEPS):
+    for _ in range(nsteps):
         for s in range(nstages):
             mesh.forward(mv, dt, s)
     return [v["hydro_u"].detach().cpu() for v in mv]
@@ -115,6 +123,31 @@ def row_errors(a, b):
     for r in (1, 2, 3):
         den[r] = mom
     return [n / d if d > 0 else 0. for n, d in zip(num, den)]
+
+
+def totals(us):
+    """total mass, energy and horizontal momentum over the interior (uniform
+    cells), and the scales of the three"""
+    tot = [0.] * 4
+    scale = [0.] * 4
+    for u in us:
+        for k, r in enumerate((kIDN, kIPR, kIV2, kIV3)):
+            i = u[r, NG:-NG, NG:-NG, NG:-NG]
+            tot[k] += float(i.sum())
+            scale[k] += float(i.abs().sum())
+    return tot, scale
+
+
+def check_conservation(dev):
+    ref = run(2, 2, 0, dev, NSTEPS_CONS)
+    arm = run(2, 2, NSUB, dev, NSTEPS_CONS)
+    t0, s0 = totals(ref)
+    t1, _ = totals(arm)
+    err = [abs(a - b) / s for a, b, s in zip(t1, t0, s0)]
+    ok = max(err) <= TOL_CONS
+    print(f"M slab 2x2       substeps {NSUB} vs 0 over {NSTEPS_CONS} steps, total mass/energy/m2/m3 "
+          f"rel change {['%.1e' % e for e in err]} {'ok' if ok else 'FAIL'}", flush=True)
+    return int(not ok)
 
 
 def main():
@@ -143,6 +176,7 @@ def main():
             finite = all(bool(torch.isfinite(u).all()) for u in one)
             print(f"M {name:13s} substeps 1 finite {finite}", flush=True)
             fails += int(not finite)
+    fails += check_conservation(dev)
     print("PASSED" if fails == 0 else f"FAILED ({fails})")
     return 0 if fails == 0 else 1
 

@@ -29,7 +29,8 @@ using Variables = std::map<std::string, torch::Tensor>;
 //! step state and frozen for the step. Each rk3s4 stage i restarts from u0 and
 //! runs n_i = ceil(n c_i) forward-backward substeps of the full-forcing form
 //!
-//!     e' = F_i + L(e),   e = v - Ybar_i,   v(0) = u0,   Y_i = Ybar_i + e(c_i dt)
+//!     e' = F_i + L(e),   e = v - Ybar_i,   v(0) = u0,   Y_i = Ybar_i + e(c_i
+//!     dt)
 //!
 //! with F_i the stage's constant forcing (the explicit stage result Y_i^rk =
 //! w0 u0 + w1 Y_{i-1} + w2 dt R(Y_{i-1}) gives c_i dt F_i = Y_i^rk - u0) and
@@ -112,7 +113,7 @@ class MultirateImpl {
   std::array<Dir, 2> _dir{{{1, 0, 0}, {0, 0, 0}}};
   std::array<bool, 2> _active{{false, false}};  //!< resolved directions
   SyncOptions _opts;
-  bool _seam = true;   //!< the seam-cell correction (option)
+  bool _seam = true;  //!< the seam-cell correction (option)
   //! the fast flux's own register: the stage's averaged fast flux per
   //! direction, reconciled across panel seams by reconcile_panel_seams
   FluxRegister _reg;
@@ -122,7 +123,7 @@ class MultirateImpl {
   torch::Tensor _cos, _sin;             //!< cell metric (sphere)
   std::array<torch::Tensor, 2> _rho_f, _inv2rhoc_f, _h_f;  //!< face means
   std::array<torch::Tensor, 2> _area, _vol;  //!< computable faces, interior
-  std::array<torch::Tensor, 2> _S;  //!< metric source rows (2, cells)
+  std::array<torch::Tensor, 2> _S;           //!< metric source rows (2, cells)
   // fixed storage
   torch::Tensor _ybar, _e, _yrk;
   std::array<torch::Tensor, 2> _ff;   //!< face flux buffer, full layout
