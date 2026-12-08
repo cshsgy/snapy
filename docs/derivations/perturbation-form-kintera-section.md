@@ -61,14 +61,14 @@ Where FP32 totals would lose the digits: the residual is a difference of logarit
 
 Option A forms totals as ρ_h + ρ′ in FP64 and runs the existing solve. At rest ρ′ = 0 exactly, so the solve sees the reference column itself and returns exactly zero increments only if that column is a fixed point of the same solve. If the cached reference saturation residual r_h(z) = log(ρ_v,h R T_h) − log svp(T_h) is nonzero (the reference was not equilibrated under kintera's own svp and tolerance), option A as written returns the reference's own adjustment as a nonzero Δρ_i every step and breaks gate 1 for moist rest. Two closures, both cheap:
 
-* (i) proposed default: lane 1's reference builder equilibrates the column once with the same `ThermoY::forward` at build time (FP64), so r_h = 0 to the solve's tolerance by construction and the reference is self-consistent for every later call;
-* (ii) fallback: `forward_increments` evaluates the reference column's own increment once at setup (same solve, FP64), caches it per cell, and returns Δρ_i minus that cached value, so rest is exactly zero regardless of r_h. Costs one extra solve at setup and one cached species array.
+* (ii) default (revised after Zoey's check, 1796745810): `forward_increments` evaluates the reference column's own increment once at setup (same solve, FP64, same inputs bit for bit), caches it per cell, and returns Δρ_i minus that cached value. At rest the call sees ρ_h + 0 = ρ_h exactly, the deterministic kernel reproduces the cached result, and the returned increment is exactly zero regardless of r_h or of the solver's tolerance. Costs one extra solve at setup and one cached species array.
+* (i) advisory: lane 1's reference builder may equilibrate the column once with `ThermoY::forward` at build time so the cached increment is small. It cannot replace (ii): with `uv-solver: auto` (Bryan's single H2O reaction qualifies) kintera runs `equilibrate_uv_partition` first, which sets the vapor of every cloudy cell to saturation at a temperature solved to 64 ε·scale on the energy residual and never reads `ftol`; re-running it on its own output moves T within that tolerance, so an equilibrated reference is a fixed point only to round-off. The KKT path returns conc unchanged when no reaction is active (`first == 0`), but (ii) does not rely on either behaviour.
 
-Option B carries r_h explicitly in its residual, so it only needs (ii) in the form "subtract r_h", which is already part of its definition. Either way the rest gate for moist columns must state which closure the deck uses; Zoey's sedimentation proposal (cloud totals at the faces) separately needs a condensate-free reference or fallout off for an exactly-zero rest, which is a lane-3 snapy matter.
+Option B carries r_h explicitly in its residual, so it only needs (ii) in the form "subtract r_h", which is already part of its definition. The moist rest gate therefore reads: with closure (ii) the species increments are exactly zero at rest in both dtypes; the dynamics' own rest (ρ′ = 0 kept by zero flux and zero source) is lane 1's gate. Either way the rest gate for moist columns must state which closure the deck uses; Zoey's sedimentation proposal (cloud totals at the faces) separately needs a condensate-free reference or fallout off for an exactly-zero rest, which is a lane-3 snapy matter.
 
 ## 3.5 Tolerances FP32 can meet
 
-* `ftol` in `dynamics.equation-of-state.kintera` is the log-svp tolerance `logsvp_eps` of the active-set test (`|log Σ_products − log svp| > logsvp_eps`). In FP32 a logarithm of an O(10⁵ Pa) quantity has resolution ε₃₂·|ln| ≈ 1.2e-7 × 12 ≈ 1.4e-6, so an FP32 solve cannot certify 1e-8: it either oscillates in the active set or returns status 2 (the kernel already notes "Float32 summation can oscillate above a fixed absolute tolerance" for the temperature loop and floors that at max(1e-4 K, 8 ε_T T)). Under option A the solve is FP64 and 1e-8 stays. For option B, floor the tolerance in the kernel as `phase_equilibrate_tp` already does (`target = max(log1p(ftol), 4 ε_T)`): `logsvp_eps = max(ftol, 32 ε_T)` → 3.8e-6 in FP32, 7e-15 in FP64; one line, and bryan.yaml needs no change.
+* `ftol` in `dynamics.equation-of-state.kintera` is the log-svp tolerance `logsvp_eps` of the active-set test (`|log Σ_products − log svp| > logsvp_eps`). In FP32 a logarithm of an O(10⁵ Pa) quantity has resolution ε₃₂·|ln| ≈ 1.2e-7 × 12 ≈ 1.4e-6, so an FP32 solve cannot certify 1e-8: it either oscillates in the active set or returns status 2 (the kernel already notes "Float32 summation can oscillate above a fixed absolute tolerance" for the temperature loop and floors that at max(1e-4 K, 8 ε_T T)). Under option A the solve is FP64 and 1e-8 stays. For option B, floor the tolerance in the kernel as `phase_equilibrate_tp` already does (`target = max(log1p(ftol), 4 ε_T)`): `logsvp_eps = max(ftol, 64 ε_T)` (Zoey's constant, matching the kernel's own energy tolerance) → 7.6e-6 in FP32, 1.4e-14 in FP64; one line, and bryan.yaml needs no change. The floor applies to the dtype of the solve: under option A the solve is FP64 and the floor is inactive.
 * The UV energy residual tolerance is already dtype-aware: 64 ε_T · max(|h0|, Σ terms) (`equilibrate_uv.h` L158–L172); in FP32 that is ≈ 7.6e-6 relative to the internal energy, i.e. ≈ 1.5 J m⁻³ for e ≈ 2e5 J m⁻³, or ≈ 2 mK in T. Fine for option B's residual, too coarse if a caller compared totals.
 * Temperature loop: max(1e-4 K, 8 ε_T T) — 1e-4 K dominates in both dtypes.
 
@@ -84,6 +84,8 @@ Option B carries r_h explicitly in its residual, so it only needs (ii) in the fo
 | Δρ_i (3.4, option A) | FP64 solve, cast once | adjustment, last stage | n/a (dry) | ε₃₂·|Δρ_i| + 64 ε₆₄ e: ≈ 1e-7 relative to the increment |
 | T, p totals for log svp | FP64 (option A) | inside the adjustment | n/a | exact to FP64 |
 
+Forming ΔΘ = E′ − KE − Σρ_i′u0_i in FP32 adds ε₃₂·KE: for Bryan's updraft (w ≈ 10 m s⁻¹, ρ ≈ 1 kg m⁻³) KE ≈ 50 J m⁻³ → ≈ 6e-6 J m⁻³, i.e. ≈ 2e-6 Pa; Zoey's per-stage figure of ≈ 3e-4 Pa for p′ bounds the whole stage (reconstruction and flux included) and is the number the note should carry; the helper entries above are the kintera share of it.
+
 For comparison, the current anomaly path forms p from totals in FP64 and casts p' at the end; forming p' from FP32 totals would cost ε₃₂·p_h ≈ 0.01 Pa per evaluation, 10³× the entries above, which is the reason for the increment form.
 
 ## 3.7 Tests (one per promise, proposal for Cheng's ruling on where they live)
@@ -97,10 +99,10 @@ For comparison, the current anomaly path forms p from totals in FP64 and casts p
 |---|---|
 | `eval_const_cv_temperature_delta` in eval_uhs.hpp | 8 |
 | `ThermoYImpl::forward_increments` (+ decl, + eb packed path reuse) | 60–75 |
-| reference-aware prepare (cache ρ_h-derived FP64 totals? no: computed per call from the passed reference rows; nothing cached) | 0 |
+| cached reference increment for closure (ii): one species array per cell, filled at setup by one FP64 solve | 10 |
 | python binding (two defs) | 10 |
 | option-B logsvp_eps floor (one line, only if B is taken) | 1 |
-| total | ≈ 80–95 |
+| total | ≈ 90–105 |
 
 Both interface options for Cheng: (1) separate entry points (`forward_increments`, `eval_const_cv_temperature_delta`), existing `forward` and `eval_const_cv_pressure_delta` untouched — this is the proposal; (2) extend `forward` with an optional reference-rows argument that switches it to increment mode — saves ~15 lines of declaration but changes a signature snapy's anomaly path already calls, against "the existing paths stay as they are".
 
