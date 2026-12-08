@@ -50,7 +50,7 @@ Measurement details (not new thresholds):
 * Window: 20 warm-up steps (captures and the first replays), then 100 timed steps bracketed by `torch.cuda.Event` records with a `synchronize` at the end; wall time recorded alongside. cell updates/s = nx1 · nx2 · 100 / elapsed. `execution_report()` deltas over the window must show replays = 100 × stages × blocks and eager = 0, else the run is void.
 * Pairs: three alternating pairs per grid (FP64, FP32, FP32, FP64, FP64, FP32), same process order on the same GPU with nothing else running; the median per arm; the ratio of medians is the gate number at 1024×4096 and reported at every grid. `check_redo` = 0 and finite state asserted after each window.
 * GPU: NVIDIA L40S (hft-dev-east, CUDA 12.8, torch 2.10.0+cu128); Tianhao's repeat on dungeon3 with the same script and SHAs.
-* Script: tests/bench_perturbation_straka.py (lane 2's test file carries the pairing; the denominator alone is aam/pert/straka_bench.py now).
+* Script: the bench is a measurement of gate 3, not a promise the code makes, so it stays out of `tests/` (Xi, 1796748130). `straka_bench.py` lives with the gate record outside the repo (the same script goes to Tianhao for the dungeon3 repeat so both machines use one window); if it ever ships, it goes under the existing benchmark/tools location. The PR body carries the gate-3 record: both arms' timing table at every grid, the exact command line, the candidate and baseline full SHAs, the package note, GPU/driver/torch versions and the capture evidence (replays asserted, eager 0).
 
 FP64 denominator measured today (pkg at main `2a731e3f` + #410's EB-only changes, L40S, 20 + 100 steps, three repeats, cuda-graph strict, eager 0, replays 300 per window):
 
@@ -81,7 +81,7 @@ With `dynamics.perturbation` absent the policy table, the combine path and `conf
 | stage dtype assertions (debug) | 15 |
 | total | ≈ 175 |
 
-Tests (not counted): the no-cast probe (2.4), the paired benchmark (2.7), the Straka accuracy gate runner (gate 2: θ' fields, front position, min θ', mass/energy drift at 300/600/900 s against the stock FP64 deck).
+Tests (not counted): exactly two, one per caller-facing promise — the no-cast capture probe (2.4) and key-off bitwise parity against today's path. The paired benchmark (2.7) and the Straka accuracy runner (gate 2: θ' fields, front position, min θ', mass/energy drift at 300/600/900 s against the stock FP64 deck) are measurements: scripts outside the suite, numbers in the PR body.
 
 ## 2.10 Dependencies and order
 
