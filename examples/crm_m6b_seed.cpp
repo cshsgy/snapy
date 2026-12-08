@@ -15,6 +15,7 @@
 #include <snap/mesh/meshblock.hpp>
 
 #include <cmath>
+#include <cstdlib>
 
 #include "command_line.hpp"
 
@@ -217,10 +218,57 @@ int main(int argc, char **argv) {
       block->forward(vars, dt, stage);
     }
 
+    // [m6b diag] the stepped state before the redo gate: U rows and W = U->W
+    if (std::getenv("M6B_DIAG")) {
+      auto interior = block->part({0, 0, 0}, PartOptions().exterior(false));
+      auto u = vars.at("hydro_u").index(interior);
+      auto wd = peos->compute("U->W", {vars.at("hydro_u").clone()}).index(interior);
+      for (int row = 0; row < u.size(0); ++row)
+        std::cout << "  pre-check U row " << row << " min=" << u[row].min().item<double>()
+                  << " max=" << u[row].max().item<double>() << " nan=" << u[row].isnan().sum().item<long>()
+                  << " | W min=" << wd[row].min().item<double>() << " max=" << wd[row].max().item<double>()
+                  << " nan=" << wd[row].isnan().sum().item<long>() << std::endl;
+      // what the limiter changes: forward (limiter on) vs the plain U->W
+      {
+        auto uc = vars.at("hydro_u").clone();
+        auto wl = torch::empty_like(vars.at("hydro_w"));
+        peos->forward(uc, wl);
+        auto dw = (wl.index(interior) - wd).abs();
+        auto du = (uc.index(interior) - u).abs();
+        for (int row = 0; row < dw.size(0); ++row) {
+          long nw = (dw[row] > 0.).sum().item<long>(), nu = (du[row] > 0.).sum().item<long>();
+          if (nw == 0 && nu == 0) continue;
+          auto flat = dw[row].reshape({-1}); auto idx = flat.argmax().item<long>(); auto sz = dw[row].sizes();
+          long nj = sz[1], ni = sz[2]; long k = idx / (nj * ni), j = (idx / ni) % nj, i = idx % ni;
+          std::cout << "  limiter changed row " << row << ": W cells " << nw << " U cells " << nu
+                    << " max dW " << flat[idx].item<double>() << " at k=" << k << " j=" << j << " i=" << i
+                    << " W plain=" << wd[row].reshape({-1})[idx].item<double>() << " W lim=" << wl.index(interior)[row].reshape({-1})[idx].item<double>()
+                    << " rho=" << wd[IDN].reshape({-1})[idx].item<double>() << " p=" << wd[IPR].reshape({-1})[idx].item<double>() << std::endl;
+        }
+      }
+      auto pr = wd[IPR]; auto flat = pr.reshape({-1});
+      auto idx = flat.argmin().item<long>(); auto sz = pr.sizes();
+      long nj = sz[1], ni = sz[2]; long k = idx / (nj * ni), j = (idx / ni) % nj, i = idx % ni;
+      std::cout << "  pre-check argmin p: k=" << k << " j=" << j << " i=" << i << " p=" << flat[idx].item<double>()
+                << " rho=" << wd[IDN].reshape({-1})[idx].item<double>() << std::endl;
+    }
     int err = block->check_redo(vars);
     if (err != 0) {  // no redo shrink at a fixed dt: a failed step stops the run
       std::cout << "FIXED-DT STEP FAILED at cycle " << block->cycle << " time "
                 << current_time << " (check_redo " << err << ")" << std::endl;
+      // [m6b diag] what the floor test saw: interior rows of W and U
+      {
+        auto interior = block->part({0, 0, 0}, PartOptions().exterior(false));
+        for (auto const& key : {std::string("hydro_w"), std::string("hydro_u")}) {
+          auto t = vars.at(key).index(interior);
+          for (int row = 0; row < t.size(0); ++row) {
+            auto r = t[row];
+            std::cout << "  diag " << key << " row " << row << " min=" << r.min().item<double>()
+                      << " max=" << r.max().item<double>() << " nan=" << r.isnan().sum().item<long>()
+                      << std::endl;
+          }
+        }
+      }
       block->finalize(vars, current_time);
       CommandLine::Destroy();
       return 3;
