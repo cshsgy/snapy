@@ -1,0 +1,9 @@
+control M=0.29 C0=1.085: amplitude 0.9992 over 34 steps
+B rho=3.0 C=3.256: exact-fast amplitude 0.9994 over 11 steps, ratio 1.0002
+B rho=3.0 C=3.256 FB n=6: amplitude 0.9998, ratio to control 1.0006
+B rho=3.0 C=3.256 FB n=11: amplitude 0.9996, ratio to control 1.0004
+B rho=3.0 C=3.256 FB n=12: amplitude 0.9995, ratio to control 1.0003
+B rho=3.3 C=3.581: exact-fast amplitude 0.9992 over 10 steps, ratio 1.0000
+B rho=3.3 C=3.581 FB n=6: amplitude 0.9999, ratio to control 1.0007
+B rho=3.3 C=3.581 FB n=11: amplitude 0.9994, ratio to control 1.0002
+B rho=3.3 C=3.581 FB n=12: amplitude 0.9994, ratio to control 1.0002
