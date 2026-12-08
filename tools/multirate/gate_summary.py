@@ -112,20 +112,30 @@ def main():
     sys.exit(1 if failed else 0)
 
 
-def arm_rule(ranks, control, baseline=10, factor=2.0, flat_tolerance=2.0):
-    """the (iv-b) growth rule as the arm comparison (Xi 1796710427): per row,
-    both readings are printed and the verdict uses the second:
-      literal   the multirate arm's growth_norm ratio (last step over the
-                baseline step) over the control's stage-increment ratio over
-                the same step indices (Xi 1796710166)
-      ruled     the stage-increment norm on both arms over the same simulated
-                time: the multirate ratio (last step over the baseline step)
-                over the control's ratio read at its step nearest the
-                multirate arm's end time (and nearest its baseline time)
-    A row is growing when the ruled ratio exceeds the factor. The control's
-    own ratio over the window is printed next to each row; when it is far
-    from flat (outside 1/flat_tolerance .. flat_tolerance) the summary says
-    so instead of reading the row as clean."""
+def dt_drift(records, lo, hi):
+    """(max dt - min dt) / dt at the window's first step, over records[lo..hi]"""
+    dts = [rec["dt"] for rec in records[lo:hi + 1]]
+    return (max(dts) - min(dts)) / dts[0] if dts and dts[0] > 0 else None
+
+
+def arm_rule(ranks, control, baseline=10, factor=2.0, band=(0.5, 2.0), readable=0.1, max_drift=0.01):
+    """the (iv-b) growth rule as the arm comparison, relative to the control
+    (Xi 1796751138): per row, over the same simulated time,
+      own       the multirate arm's stage-increment ratio, last step over the
+                baseline step; the absolute condition: own <= factor
+      control   the control's stage-increment ratio read at its steps nearest
+                the multirate arm's baseline and end times
+      ruled     own / control; the relative condition: band[0] <= ruled <= band[1]
+      literal   the multirate growth_norm ratio over the control's
+                stage-increment ratio over the same step indices (Xi
+                1796710166), printed only
+    A row is GROWING when own exceeds the factor or ruled exceeds the band, and
+    OVER-DAMPED when ruled falls below it. The increments are per step, so each
+    arm's dt may drift by at most max_drift over its window, (max dt - min dt)
+    / dt at the window's first step; more fails the run. The control is not required to be
+    flat: the common spin-down of both arms cancels in the ratio. A control row
+    whose ratio is below `readable` (or whose endpoint is zero with a nonzero
+    baseline) cannot be read and fails the summary instead of being skipped."""
     mr = ranks[0]["records"]
     cr = control[0]["records"]
     if len(mr) <= baseline or len(cr) <= baseline:
@@ -146,40 +156,60 @@ def arm_rule(ranks, control, baseline=10, factor=2.0, flat_tolerance=2.0):
         print(f"  arm rule caution: the control run ends at t {cr[ce_i]['t']:.6g} s, {100 * short:.0f}% of the window before "
               f"the multirate arm's end; the ruled reading is over a shorter simulated time than the rule asks for, "
               f"a control run reaching t {t_end:.6g} s is needed for the verdict")
-    print(f"  {'row':>6s} {'literal':>9s} {'ruled':>9s} {'control':>9s}  note")
-    growing, not_flat = [], []
+    drifted = False
+    for arm, recs, lo, hi in (("multirate", mr, baseline - 1, n - 1), ("control", cr, cb_i, ce_i)):
+        d = dt_drift(recs, lo, hi)
+        dts = [rec["dt"] for rec in recs[lo:hi + 1]]
+        over = d is not None and d > max_drift
+        drifted |= over
+        print(f"  dt drift, {arm} arm over its window: {100 * d:.3g}% (dt {min(dts):.6g} .. {max(dts):.6g} s)"
+              f"{'  REPORTED: above ' + f'{100 * max_drift:g}%' + ', the per-step increments are not comparable' if over else ''}")
+    print(f"  {'row':>6s} {'literal':>9s} {'own':>9s} {'ruled':>9s} {'control':>9s}  note")
+    growing, damped, unreadable = [], [], []
     for r, name in enumerate(rows):
         mg_b, mg_e = mr[baseline - 1]["growth_norm"][r], mr[n - 1]["growth_norm"][r]
         mi_b, mi_e = mr[baseline - 1]["stage_increment_norm"][r], mr[n - 1]["stage_increment_norm"][r]
         cs_b, cs_e = cr[baseline - 1]["stage_increment_norm"][r], cr[nc - 1]["stage_increment_norm"][r]
         ct_b, ct_e = cr[cb_i]["stage_increment_norm"][r], cr[ce_i]["stage_increment_norm"][r]
         literal = (mg_e / mg_b) / (cs_e / cs_b) if mg_b > 0 and cs_b > 0 and cs_e > 0 else None
+        own = mi_e / mi_b if mi_b > 0 else None
         control_ratio = ct_e / ct_b if ct_b > 0 else None
-        ruled = (mi_e / mi_b) / control_ratio if mi_b > 0 and control_ratio else None
-        note = ""
-        if ruled is None and (mi_b > 0 or ct_b > 0) and (ct_b == 0 or ct_e == 0):
+        ruled = own / control_ratio if own is not None and control_ratio else None
+        notes = []
+        if (mi_b > 0 or ct_b > 0) and (ct_b == 0 or ct_e == 0):
             # a baseline without an endpoint on the control (or the reverse):
             # the row cannot be read and the run is not clean
-            not_flat.append(name)
-            note = "control endpoint zero with a nonzero baseline: not readable"
+            unreadable.append(name)
+            notes.append("control endpoint zero with a nonzero baseline: not readable")
+        elif control_ratio is not None and control_ratio < readable:
+            unreadable.append(name)
+            notes.append(f"control ratio below {readable}: not readable")
         elif ruled is None:
-            note = "skipped (zero reference)"
+            notes.append("skipped (zero reference)")
         else:
-            if ruled > factor:
+            if own > factor:
                 growing.append(name)
-                note = "GROWING"
-            if control_ratio is not None and not (1. / flat_tolerance <= control_ratio <= flat_tolerance):
-                not_flat.append(name)
-                note += (", " if note else "") + "control not flat"
+                notes.append(f"GROWING (own ratio above {factor})")
+            if ruled > band[1]:
+                if name not in growing:
+                    growing.append(name)
+                notes.append(f"GROWING (above {band[1]} x the control)")
+            elif ruled < band[0]:
+                damped.append(name)
+                notes.append(f"OVER-DAMPED (below {band[0]} x the control)")
+            if not (1. / factor <= control_ratio <= factor):
+                notes.append("control not flat (common-mode, cancels in ruled)")
         fmt = lambda x: f"{x:9.3g}" if x is not None else f"{'-':>9s}"
-        print(f"  {name:>6s} {fmt(literal)} {fmt(ruled)} {fmt(control_ratio)}  {note}")
-    per_step = factor ** (1.0 / max(1, n - baseline))
-    print(f"  arm rule verdict (ruled reading): {'GROWING ' + str(growing) if growing else 'STABLE'} "
-          f"(factor {factor} over {n - baseline} steps = {per_step:.6f} per step)")
-    if not_flat:
-        print(f"  arm rule caution: the control's own stage-increment ratio over the window is not flat for "
-              f"{not_flat}; those rows are not read as clean, the state is still adjusting under the control")
-    return not growing and not truncated and not not_flat
+        print(f"  {name:>6s} {fmt(literal)} {fmt(own)} {fmt(ruled)} {fmt(control_ratio)}  {', '.join(notes)}")
+    per_step = band[1] ** (1.0 / max(1, n - baseline))
+    verdict = "STABLE" if not growing and not damped else \
+        " ".join(x for x in [("GROWING " + str(growing)) if growing else "", ("OVER-DAMPED " + str(damped)) if damped else ""] if x)
+    print(f"  arm rule verdict (relative to the control, band {band}, own <= {factor}): {verdict} "
+          f"(band top {band[1]} over {n - baseline} steps = {per_step:.6f} per step)")
+    if unreadable:
+        print(f"  arm rule caution: the control's own stage-increment ratio over the window is not readable for "
+              f"{unreadable}; those rows cannot be judged and the pair is not clean")
+    return not growing and not damped and not truncated and not unreadable and not drifted
 
 
 if __name__ == "__main__":
