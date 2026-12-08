@@ -357,7 +357,11 @@ void MeshBlockImpl::stage_combine(Variables& vars, StepDt dt, int stage) {
   // -------- (4) multi-stage averaging --------
   auto combine = [&](torch::Tensor const& initial, torch::Tensor& state,
                      torch::Tensor const& tendency) {
-    if (state.is_cuda() && state.scalar_type() == torch::kFloat64 &&
+    // the fused kernel rounds as pyharp does in FP64 and FP32 (rk_stage.cu);
+    // the FP32 state is the perturbation form's, the anomaly path keeps FP64
+    auto fused_dtype = state.scalar_type() == torch::kFloat64 ||
+                       state.scalar_type() == torch::kFloat32;
+    if (state.is_cuda() && fused_dtype &&
         initial.options().type_equal(state.options()) &&
         tendency.options().type_equal(state.options()) &&
         initial.device() == state.device() &&

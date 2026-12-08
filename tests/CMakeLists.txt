@@ -15,6 +15,8 @@ setup_test(test_eos_io_core)
 setup_test(test_aneos_metric)
 setup_test(test_split_reference)
 setup_test(test_precision_policy)
+# lane 2: the fused CUDA RK stage is pyharp bitwise in FP64 and FP32
+setup_test(test_rk_stage_dtypes)
 # moist-mixture W->T returns a tensor the next call does not overwrite
 setup_test(test_moist_mixture_temp_alias)
 setup_test(test_fp32_typed_constants)
@@ -630,6 +632,8 @@ snapy_add_python_test(test_fp32_compute_1000 SCRIPT test_fp32_compute.py
   ARGS --steps 1000 TIMEOUT 600 LABELS "python;hydro;fp32-acceptance")
 snapy_add_python_test(test_fp32_jupiter TIMEOUT 600 LABELS "python;hydro;fp32-acceptance")
 snapy_add_python_test(test_perturbation_flux_split TIMEOUT 300 LABELS "python;hydro;fp32-foundations;fp32-dynamics")
+# lane 2: an FP32 perturbation step performs no dtype conversion (CUDA probe)
+snapy_add_python_test(test_perturbation_no_cast TIMEOUT 300 LABELS "python;hydro;perturbation;cuda")
 snapy_add_python_test(test_perturbation_flux TIMEOUT 300 LABELS "python;hydro;fp32-foundations;fp32-dynamics")
 snapy_add_python_test(test_perturbation_flux_x1_mass_covariance SCRIPT test_perturbation_flux.py
   ARGS --x1-mass-covariance TIMEOUT 300 LABELS "python;hydro;fp32-foundations;fp32-dynamics")
