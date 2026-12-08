@@ -59,8 +59,12 @@ class MultirateImpl {
   //! the stage combine of the multirate step, in place of the RK combine
   //! Y <- w0 u0 + w1 Y + w2 dt du: hydro_u holds Y_{i-1} on entry and Y_i on
   //! exit, du is the stage tendency R(Y_{i-1})
+  //! With write = false (the operator-zero path, substeps 0) every call is
+  //! made and the bookkeeping runs, but hydro_u is left to the control's own
+  //! combine, so that path is main bitwise.
   void combine(torch::Tensor& hydro_u, torch::Tensor const& u0,
-               torch::Tensor const& du, StepDt dt, int stage);
+               torch::Tensor const& du, StepDt dt, int stage,
+               bool write = true);
 
   //! the last substep-averaged fast face fluxes of direction a (x2: a = 0,
   //! x3: a = 1), full face layout, covariant momentum rows; defined after a
@@ -92,7 +96,12 @@ class MultirateImpl {
   //! the frozen face coefficients and the metric source of direction a
   void freeze_direction_(int a);
   //! the normal velocity perturbation of the cells in their local frame
-  torch::Tensor normal_velocity_(torch::Tensor const& e, int a) const;
+  //! the contravariant normal component v^a of the perturbation velocity
+  //! dm / rho_bar at the cells (the raise with the cell cosine on the
+  //! sphere; the identity on a Cartesian grid): the face sine is applied at
+  //! the face, after the reconstruction (section 1; the control's
+  //! prim2local2_/3_)
+  torch::Tensor contra_normal_(torch::Tensor const& e, int a) const;
   //! the Godunov state dp*, du* on the computable faces of direction a
   void godunov_(torch::Tensor const& e, int a, torch::Tensor& dp_star,
                 torch::Tensor& du_star) const;
@@ -118,6 +127,7 @@ class MultirateImpl {
 
   MeshBlockImpl* _pmb;
   int _n;
+  int _ng = 3;             //!< ghost layers: the first computable face index
   std::vector<double> _c;  //!< stage abscissae
   bool _sphere = false;    //!< gnomonic-equiangle panel: face frames and metric
   std::array<Dir, 2> _dir{{{1, 0, 0}, {0, 0, 0}}};
@@ -130,12 +140,14 @@ class MultirateImpl {
   bool _reg_ready = false;
   // frozen per step
   torch::Tensor _rho, _rhoc, _gm1, _h;  //!< cell: rho, rho c, gamma - 1, h
-  torch::Tensor _cos, _sin;             //!< cell metric (sphere)
+  torch::Tensor _cos;                   //!< cell cosine (sphere)
+  std::array<torch::Tensor, 2> _sin_f;  //!< face sine of the direction
   std::array<torch::Tensor, 2> _rho_f, _inv2rhoc_f, _h_f;  //!< face means
   std::array<torch::Tensor, 2> _area, _vol;  //!< computable faces, interior
   std::array<torch::Tensor, 2> _S;           //!< metric source rows (2, cells)
   // fixed storage
   torch::Tensor _ybar, _e, _yrk;
+  torch::Tensor _cf;  //!< c_{i-1} dt F_{i-1}: the previous stage's forcing
   std::array<torch::Tensor, 2> _ff;   //!< face flux buffer, full layout
   std::array<torch::Tensor, 2> _avg;  //!< substep-averaged fast flux
   torch::Device _device = torch::kCPU;

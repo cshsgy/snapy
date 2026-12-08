@@ -190,15 +190,16 @@ void MeshBlockImpl::reset() {
   //// -------- (6) set up hydro model -------- ////
   pefs = std::make_shared<EfStatus>();
   phydro = HydroImpl::create(options->hydro(), this);
-  // the horizontal multirate step reads the integrator, the coordinate and
-  // the hydro's EOS, so it comes after them
-  if (options->multirate_substeps() >= 0)
-    _multirate =
-        std::make_shared<MultirateImpl>(this, options->multirate_substeps());
   _reset_policy(torch::TensorOptions().device());
 
   //// -------- (7) set up scalar model ------- ////
   pscalar = ScalarImpl::create(options->scalar(), this);
+  // the horizontal multirate step reads the integrator, the coordinate, the
+  // hydro's EOS and the scalar module (which it refuses), so it comes after
+  // them
+  if (options->multirate_substeps() >= 0)
+    _multirate =
+        std::make_shared<MultirateImpl>(this, options->multirate_substeps());
 
   // an s-point stencil reads s / 2 + 1 ghosts on each axis it runs on (S184)
   auto co = options->coord();

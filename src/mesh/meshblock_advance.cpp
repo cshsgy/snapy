@@ -378,10 +378,16 @@ void MeshBlockImpl::stage_combine(Variables& vars, StepDt dt, int stage) {
       pintg->forward(stage, initial, state, tendency, state);
     }
   };
-  if (_multirate)
-    _multirate->combine(hydro_u, _state.u0(), fut_hydro_du, dt, stage);
-  else
+  if (_multirate) {
+    // substeps 0: the bookkeeping runs on Y_{i-1} and the control's combine
+    // writes Y_i, so the operator-zero path is main bitwise
+    bool zero = _multirate->substeps() == 0;
+    _multirate->combine(hydro_u, _state.u0(), fut_hydro_du, dt, stage,
+                        /*write=*/!zero);
+    if (zero) combine(_state.u0(), hydro_u, fut_hydro_du);
+  } else {
     combine(_state.u0(), hydro_u, fut_hydro_du);
+  }
   if (stage + 1 == static_cast<int>(pintg->stages.size()))
     for (auto& s : phydro->sources.splits()) s->finish_split(hydro_u, dt, freg);
   // The RK combination and external sources never evolve covered storage.
