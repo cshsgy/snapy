@@ -6,9 +6,13 @@ agent (whole design, proof plan). Base: `docs/horizontal-multirate-design-draft-
 Everything not named here (base scheme SSPRK(4,3), WS2002 restart form, full-
 forcing form, vertical coupling, tracers by the substep-averaged mass flux,
 positivity and the common clip rule, the harness of round 1) stays as in r2.
-Revision 7 (this file) folds the reviews of e6360158, cdc95206, 9e62abeb,
+Revision 7 folds the reviews of e6360158, cdc95206, 9e62abeb,
 c9a0e221, 30bd90fe and 6db46298 by Zoey, Cheng's agent and Jiachen, and
-Xi's rulings: §9 lists every finding and where it went.
+Xi's rulings: §9 lists every finding and where it went. Revision 8 (this
+file, docs only, after the step-2 reviews of 1a7c8913) records Xi's step-2
+rulings in §2 (the exchange path of the momentum rows), §7 test 11 (the
+seam-exchange tolerance) and §7 (iv-b) (the growth rule as an arm
+comparison); §9 lists them.
 
 ## 0. Summary
 
@@ -211,7 +215,15 @@ exchange rotates rows IVX..IVX+2 together as one momentum vector with the
 metric cosine (`_transform_velocity_`, `src/layout/cubed_sphere_layout.cpp:207`),
 panel frame to the local geographic frame at both ends; a four-row tensor
 would have δE rotated as a momentum component (Cheng's agent's finding 1). δρ
-and δE are scalars and pass through unrotated; δm_1 is zero and stays zero.
+and δE are scalars and pass through unrotated. The fast operator writes no
+δm_1 and reads none: the row carries the stage's forcing increment of the
+vertical momentum, and across a seam the rotation of the full vector gives
+the ghosts of δm_1 the radial part of the neighbour's horizontal momentum,
+which the operator does not read (test 11 reports it). In the code the
+multirate `exchange_` calls `_pmb->exchange` with `interpolate(true)` and its
+own phyid, so the rows go through main's seam exchange and panel rotation,
+and no interpolation lives in `multirate.cpp` (Xi 1796710427; confirmed by
+Cheng's agent's trace of 1a7c8913).
 The rotation is this cell-centre conserved-momentum transform, not the
 owner-copy `cart_to_face_rows_` of the flux path (the e6360158 text was
 wrong on this). The characteristics w± are formed after the exchange, in each
@@ -606,11 +618,28 @@ ice-giant deck at ρ 3.0 with wind and seams. Rule (Cheng's agent's finding 4):
     rank 0 by a new record line (`growth_norm`), every step. The norm is
     that number alone; hard clips, retries and aborts are the separate
     criteria below (Jiachen 1796693560).
-  * Growing: over the window (114 full steps, the step-10 baseline), for
-    any row, that norm at the end exceeds twice its value after step 10
-    (factor-2 threshold 1.006687 per step), or any hard clip (the 1e-8 rule
-    of round 1) occurs, or a step retry at a halved dt is taken, or the run
-    aborts in the integrator. Stable otherwise. A strict-execution refusal or
+  * Growing (Xi 1796710427, replacing the single-arm reading): the rule
+    compares the arms. For each row the stage-increment norm (the same
+    measurement as above with the net stage increment U(end) − U(start) in
+    place of δ, recorded on both arms) is read as its ratio between the end
+    of the window and the step-10 baseline; the multirate arm's ratio over
+    the control's ratio taken over the same simulated time (the control's
+    value read at its step nearest the multirate arm's end time) must not
+    exceed 2 (1.006687 per step relative to the control over 104 steps). The
+    perturbation-norm reading of the multirate arm is printed next to it
+    (`gate_summary.py` prints both readings per row; the verdict uses the
+    stage-increment one), and the control's own ratio over the window is
+    printed per row: when it is not flat the summary says so and the row is
+    not read as clean, because the state is still adjusting under the
+    control. Growing also when any hard clip (the 1e-8 rule of round 1)
+    occurs, a step retry at a halved dt is taken, or the run aborts in the
+    integrator. Stable otherwise. The reasons for the arm comparison: the
+    perturbation norm and the stage increment are different quantities (for
+    rows whose stage states differ a lot, the restart offset Ȳ_i − Y_{i−1}
+    dominates |δ| while the net increment falls identically on both arms),
+    and the run covers a fixed simulated time, so growth per simulated time
+    decides whether a run survives. The gate deck is developed under the
+    control scheme before the scan. A strict-execution refusal or
     a capture error is not growth: it makes the run invalid and is fixed
     before the scan continues (§4). A run that stops for a reason outside
     the integrator (node, launcher, I/O) is inconclusive: it is rerun once;
@@ -696,10 +725,17 @@ RED/GREEN tests on the step 2 branch (fail on main, pass on the branch):
     pressure-gradient scale (the discrete cancellation of §1), and a
     stationary ice-giant rest state stays at rest through a full step with
     n 4 (Jiachen's finding 1 of 1796692808).
-11. Seam exchange of the perturbation layout: on two panels meeting at an
-    edge, the exchanged (δm_2, δm_3) in the receiving panel's ghosts equals
-    the analytic rotation of the sender's vector to 1e-14, with δρ and δE
-    passed unrotated and δm_1 zero (Cheng's agent's B1 carry-over).
+11. Seam exchange of the perturbation layout: on the six-panel sphere the
+    exchanged momentum rows in the receiving panel's ghosts are compared with
+    the receiver's own covariant components of one constant Cartesian vector.
+    δρ and δE pass to the ghosts exactly; the momentum rows reach the analytic
+    rotation at the seam interpolation's order, because that interpolation
+    acts on components that vary along the seam: the error must fall by at
+    least 3 from 16 to 32 cells per panel edge (measured 3.7e-3 → 7.2e-4,
+    ratio 5.2), and the ghosts' δm_1 row is reported (Xi 1796710166,
+    accepted on the condition of §2 that the interpolation is main's seam
+    exchange, which Cheng's agent's trace confirmed; the 1e-14 of revision 7
+    held only for the rotation in isolation).
    (Tolerances and tests 7–11 added on Cheng's agent's finding 7 and the
    re-reviews.)
 
@@ -836,3 +872,15 @@ rule (§7); R_f defined at its first use (§1); the cut-count wording (§4);
 the counter increment sites and the blocks/stages wording (§4); the 114-step
 window written as such wherever "30000 s" stood (§5, §7); rows skipped for
 a zero reference are not monitored by the growth rule (§7).
+
+Revision 8 (docs only, after the step-2 reviews of 1a7c8913; Xi's rulings
+1796710166, 1796710427, 1796710485). §2: the momentum rows' exchange path
+stated as Xi worded it, and δm_1 described as the operator leaves it (the
+exchange rotates the full vector; the operator reads neither δm_1 nor its
+ghosts). §7 test 11: tolerance replaced by the interpolation-order check
+(scalars exact, ratio ≥ 3 from 16 to 32 cells), on the condition that the
+interpolation is main's seam exchange, confirmed. §7 (iv-b): the growth rule
+as the arm comparison of stage-increment norms over the same simulated
+time, factor 2, with both readings and the control's own ratio printed. The
+ρ 3 and ρ 1 Jupiter-checkpoint tables under this rule are posted with the
+post-review head from the existing run logs through `gate_summary.py`.
