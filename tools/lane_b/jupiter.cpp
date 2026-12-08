@@ -464,6 +464,12 @@ int main(int argc, char** argv) {
                         lay->process_rank(), probe_timing);
     return 0;
   }
+  if (args.get("--substep-probe") == "true" && args.get("--fast-operator") == "B") {  // round 3 step 0 (b)
+    Timing probe_timing;
+    variant_b_probe(mesh, vars, args.number("--probe-samples", "30"), args.number("--probe-dt", "100"),
+                    device, case_dir, lay->process_rank(), probe_timing);
+    return 0;
+  }
   if (args.get("--substep-probe") == "true") {  // round 2 step 2: s on the live state
     Timing probe_timing;
     substep_probe(mesh, vars, args.number("--substeps", "4"), args.number("--probe-samples", "30"),

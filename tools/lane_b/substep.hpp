@@ -29,4 +29,12 @@ namespace snap::lane_b {
 void bare_exchange_probe(Mesh mesh, MeshVariables& vars, int samples, bool capture, bool split,
                          const torch::Device& device, const std::filesystem::path& output,
                          int rank, Timing& timing);
+// Round 3 step 0 (b): the substep with variant B's fast operator (upwind5 per
+// characteristic, Godunov flux) and the captured exchange rounds; per rank
+// T_stage, T_once, the compute, the exchange (eager and captured), T_sub with
+// two exchanges (gating) and one (non-gating), and the S = 1.5 bound at rho
+// 3.0 for n 11 and 12 from the same rank's T_stage and T_once.
+void variant_b_probe(Mesh mesh, MeshVariables& vars, int samples, double dt,
+                     const torch::Device& device, const std::filesystem::path& output,
+                     int rank, Timing& timing);
 }

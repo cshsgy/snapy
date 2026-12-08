@@ -11,6 +11,17 @@ n = int(sys.argv[4]) if len(sys.argv) > 4 else 11
 rows = [json.load(open(f)) for f in sorted(glob.glob(os.path.join(d, "rank-*.json")))]
 if not rows:
     sys.exit("no rank-*.json in " + d)
+if rows[0].get("probe") == "variant_b":  # round 3 step 0 (b)
+    ms = lambda v: f"{v*1e3:8.3f}" if v is not None and v >= 0 else "     n/a"
+    print(f"{len(rows)} ranks; variant B probe; nghost {rows[0].get('nghost')}; local blocks {rows[0].get('local_blocks')}; samples {rows[0].get('samples')}; times in ms")
+    print("rank  T_stage  T_once  compute  ex_eager  ex_capt  T_sub 2ex(gating)  T_sub 1ex  T_sub 2ex eager  mode      bound n11  bound n12  capture status")
+    for r in rows:
+        print(f"{r['rank']:4d} {ms(r['control_stage_seconds'])} {ms(r['b_build_seconds'])} {ms(r['b_compute_seconds'])}  {ms(r['exchange_eager_seconds'])} {ms(r['exchange_captured_seconds'])}  {ms(r['b_substep_2x_seconds'])}           {ms(r['b_substep_1x_seconds'])}  {ms(r['b_substep_2x_eager_seconds'])}         {r['substep_exchange_mode']:8s}  {ms(r['bound_n11_seconds'])}  {ms(r['bound_n12_seconds'])}  {r['capture_status']} (max|diff| {r['captured_max_diff']})")
+    slow = max(rows, key=lambda r: r["b_substep_2x_seconds"])
+    print(f"slowest rank {slow['rank']}: T_sub (2 exchanges, {slow['substep_exchange_mode']}) {slow['b_substep_2x_seconds']*1e3:.3f} ms vs bound 4(3.0 T_stage/1.5 - T_stage - T_once)/(3 n) from the same rank: "
+          f"n 11 {slow['bound_n11_seconds']*1e3:.3f} ms (T_once 0.4 ms: {slow['bound_n11_tonce_0p4ms_seconds']*1e3:.3f}), n 12 {slow['bound_n12_seconds']*1e3:.3f} ms -> "
+          f"{'PASS' if slow['b_substep_2x_seconds'] <= slow['bound_n11_seconds'] else 'FAIL'} at n 11; one-exchange variant {slow['b_substep_1x_seconds']*1e3:.3f} ms (non-gating)")
+    sys.exit()
 if rows[0].get("probe") == "bare_exchange":  # --bare-exchange: the halo exchange alone, eager and captured
     print(f"{len(rows)} ranks; bare exchange; nghost {rows[0].get('nghost')}; local blocks {rows[0].get('local_blocks')}; samples {rows[0].get('samples')}")
     print("rank        eager     captured  capture status")

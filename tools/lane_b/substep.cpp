@@ -537,4 +537,333 @@ void bare_exchange_probe(Mesh mesh, MeshVariables& vars, int samples, bool captu
               << cap_max_diff << ")" << std::endl;
 }
 
+
+// ---------------------------------------------------------------------------
+// Round 3 step 0 (b): variant B's fast operator in the substep. The fast
+// operator is the full upwind5/Godunov acoustic operator at rest, frozen at
+// the stage state: per horizontal direction the characteristics
+// w+- = dp +- rho c du_n are reconstructed at the faces with the five-point
+// upwind stencil biased by their own direction, the Godunov flux is
+// dp* = (w+_L + w-_R)/2, du* = (w+_L - w-_R)/(2 rho c), and F_m = dp*,
+// F_rho = rho du*, F_E = h F_rho. Forward momentum, then backward mass and
+// energy with the updated momentum (round 2's substep structure). Exchanges
+// go through the captured pack, the host transfer and the captured unpack
+// (one block per process); two per substep is the gating count, one per
+// substep is timed as a non-gating variant. Cost only, as in round 2.
+namespace {
+struct ExchangeRounds {
+  // the split exchange of bare_exchange_probe, held for repeated use
+  Mesh mesh;
+  std::vector<Variables> bvars;
+  std::vector<std::vector<CommWorkPtr>> works;
+  SyncOptions opts;
+  size_t n;
+  std::string capture_status = "not attempted";
+#ifdef USE_CUDA
+  std::unique_ptr<at::cuda::CUDAGraph> pack_graph, unpack_graph;
+  std::vector<std::vector<std::vector<torch::Tensor>>> sends, recvs;
+#endif
+  ExchangeRounds(Mesh m, Tensors& d)
+      : mesh(m), bvars(d.size()), works(d.size()),
+        opts(SyncOptions().type(kConserved).interpolate(true).phyid(kSubstepHaloTag)), n(d.size()) {
+    for (size_t b = 0; b < n; ++b) bvars[b]["hydro_u"] = d[b];
+  }
+  void for_blocks(std::function<void(size_t)> f) {
+    if (n == 1) f(0);
+    else mesh->run_block_jobs(std::move(f));
+  }
+  void pack() { for_blocks([&](size_t b) { mesh->blocks[b]->begin_exchange(bvars[b], opts); }); }
+  void transfer() {
+    for_blocks([&](size_t b) {
+      mesh->blocks[b]->launch_exchange(opts, works[b]);
+      for (auto& w : works[b])
+        if (w) w->wait();
+    });
+  }
+  void unpack() { for_blocks([&](size_t b) { mesh->blocks[b]->finalize_exchange(bvars[b], opts, works[b]); }); }
+  void eager() { pack(); transfer(); unpack(); }
+  bool captured_ok() const { return capture_status == "ok"; }
+  // the captured round: pack replay, buffers restored, host transfer, unpack replay
+  void captured() {
+#ifdef USE_CUDA
+    pack_graph->replay();
+    for (size_t b = 0; b < n; ++b) {
+      mesh->blocks[b]->send_bufs = sends[b];
+      mesh->blocks[b]->recv_bufs = recvs[b];
+    }
+    transfer();
+    unpack_graph->replay();
+#endif
+  }
+  // the exchange the substep uses: captured when valid, else eager
+  void round() { if (captured_ok()) captured(); else eager(); }
+  void capture(const torch::Device& device) {
+#ifdef USE_CUDA
+    if (n != 1) { capture_status = "unavailable: the captured split needs one block per process"; return; }
+    if (!device.is_cuda()) { capture_status = "unavailable: device is not cuda"; return; }
+    try {
+      device_wait(device);
+      c10::cuda::CUDAGuard device_guard(device);
+      auto side = c10::cuda::getStreamFromPool(false, device.index());
+      at::cuda::CUDAEvent ready;
+      ready.record(c10::cuda::getCurrentCUDAStream(device.index()));
+      ready.block(side);
+      auto capture_one = [&](auto body) {
+        auto graph = std::make_unique<at::cuda::CUDAGraph>();
+        c10::cuda::CUDAStreamGuard stream_guard(side);
+        graph->capture_begin();
+        try { body(); } catch (...) { try { graph->capture_end(); } catch (...) {} throw; }
+        graph->capture_end();
+        return graph;
+      };
+      { c10::cuda::CUDAStreamGuard stream_guard(side); pack(); }
+      device_wait(device);
+      pack_graph = capture_one([&] { pack(); });
+      sends.resize(n); recvs.resize(n);
+      for (size_t b = 0; b < n; ++b) { sends[b] = mesh->blocks[b]->send_bufs; recvs[b] = mesh->blocks[b]->recv_bufs; }
+      device_wait(device);
+      for (size_t b = 0; b < n; ++b) { mesh->blocks[b]->send_bufs = sends[b]; mesh->blocks[b]->recv_bufs = recvs[b]; }
+      transfer();
+      device_wait(device);
+      unpack_graph = capture_one([&] { unpack(); });
+      device_wait(device);
+      capture_status = "ok";
+    } catch (const c10::Error& e) {
+      capture_status = std::string("failed: ") + e.what_without_backtrace();
+    } catch (const std::exception& e) {
+      capture_status = std::string("failed: ") + e.what();
+    }
+#else
+    capture_status = "unavailable: built without CUDA";
+#endif
+  }
+};
+}  // namespace
+
+void variant_b_probe(Mesh mesh, MeshVariables& vars, int samples, double dt,
+                     const torch::Device& device, const std::filesystem::path& output,
+                     int rank, Timing& timing) {
+  const size_t n = vars.size();
+  timing.active = true;
+  const int nghost = mesh->blocks[0]->pcoord->options->nghost();
+  TORCH_CHECK(nghost >= 3, "variant B's upwind5 stencil needs three ghost cells, the deck has ", nghost);
+  for (int i = 0; i < 3; ++i) mesh->forward(vars, dt, 0);
+  for (int i = 0; i < samples; ++i)
+    timing.measure("control_native_stage", device, [&] { mesh->forward(vars, dt, i % 4); });
+
+  struct Coef { torch::Tensor rho_f, rhoc_f, inv_rhoc_f, h_f; };
+  struct Block {
+    int dims[2] = {1, 0};
+    int vel_row[2] = {IVY, IVZ};
+    torch::Tensor rho_cell, c2_cell, rhoc_cell, dx[2];
+    Coef coef[2];
+  };
+  std::vector<Block> blocks(n);
+  Tensors d(n), w(n);
+  for (size_t b = 0; b < n; ++b) {
+    w[b] = vars[b].at("hydro_w");
+    d[b] = torch::zeros_like(vars[b].at("hydro_u"));
+    auto c = mesh->blocks[b]->pcoord;
+    auto x1v = c->x1v.to(w[b].options());
+    auto dx2 = (c->x2f.slice(0, 1) - c->x2f.slice(0, 0, c->x2f.numel() - 1)).to(w[b].options());
+    auto dx3 = (c->x3f.slice(0, 1) - c->x3f.slice(0, 0, c->x3f.numel() - 1)).to(w[b].options());
+    TORCH_CHECK(dx2.numel() == w[b].size(2) && dx3.numel() == w[b].size(1) && x1v.numel() == w[b].size(3),
+                "probe spacing shapes do not match the block");
+    blocks[b].dx[0] = x1v.view({1, 1, -1}) * dx2.view({1, -1, 1});
+    blocks[b].dx[1] = x1v.view({1, 1, -1}) * dx3.view({-1, 1, 1});
+    TORCH_CHECK(w[b].size(1) >= 7 && w[b].size(2) >= 7, "block too small for the upwind5 stencil");
+  }
+  // faces f = 2 .. N-4 of a cell field with N cells along dim (the faces whose
+  // upwind5 stencils lie inside the three ghost layers); face f sits between
+  // cells f and f+1
+  auto at = [](const torch::Tensor& x, int dim, int off) {
+    auto N = x.size(dim);
+    return x.narrow(dim, 2 + off, N - 5);
+  };
+  auto face_mean = [&](const torch::Tensor& x, int dim) { return 0.5 * (at(x, dim, 0) + at(x, dim, 1)); };
+  auto upwind5_plus = [&](const torch::Tensor& x, int dim) {  // biased to the left (wave moving +)
+    return (2. * at(x, dim, -2) - 13. * at(x, dim, -1) + 47. * at(x, dim, 0) + 27. * at(x, dim, 1) - 3. * at(x, dim, 2)) / 60.;
+  };
+  auto upwind5_minus = [&](const torch::Tensor& x, int dim) {  // biased to the right (wave moving -)
+    return (-3. * at(x, dim, -1) + 27. * at(x, dim, 0) + 47. * at(x, dim, 1) - 13. * at(x, dim, 2) + 2. * at(x, dim, 3)) / 60.;
+  };
+  // flux difference into cells 3 .. N-4 (the interior at nghost 3), over the spacing
+  auto div_interior = [&](const torch::Tensor& f, int dim, const torch::Tensor& dx) {
+    auto m = f.size(dim) - 1;  // N-6 cells
+    return (f.narrow(dim, 1, m) - f.narrow(dim, 0, m)) / dx.narrow(dim, 3, m);
+  };
+  auto build = [&] {  // once per half step: frozen coefficients
+    for (size_t b = 0; b < n; ++b) {
+      auto& pb = blocks[b];
+      auto c = mesh->blocks[b]->phydro->peos->sound_speed(w[b]);
+      pb.rho_cell = w[b][IDN];
+      pb.c2_cell = c * c;
+      pb.rhoc_cell = pb.rho_cell * c;
+      auto h = 3.5 * pb.c2_cell;
+      for (int a = 0; a < 2; ++a) {
+        int dim = pb.dims[a];
+        pb.coef[a].rho_f = face_mean(pb.rho_cell, dim);
+        pb.coef[a].rhoc_f = face_mean(pb.rhoc_cell, dim);
+        pb.coef[a].inv_rhoc_f = 0.5 / pb.coef[a].rhoc_f;
+        pb.coef[a].h_f = face_mean(h, dim);
+      }
+    }
+  };
+  auto seed = [&] {
+    for (size_t b = 0; b < n; ++b) {
+      auto x = torch::arange(w[b][IPR].numel(), w[b].options()).view_as(w[b][IPR]);
+      auto dp = w[b][IPR] * (x * .731).sin() * 1e-6;
+      d[b].zero_();
+      d[b][IDN].copy_(dp / blocks[b].c2_cell);
+      d[b][IVY].copy_(blocks[b].rho_cell * (x * .219).cos() * 1e-3);
+      d[b][IVZ].copy_(blocks[b].rho_cell * (x * .331).cos() * 1e-3);
+      d[b][IPR].copy_(2.5 * dp);
+    }
+  };
+  const double tau = dt;  // the substep length (cost does not depend on it)
+  // Godunov state at the faces from the characteristics of direction a
+  auto godunov = [&](size_t b, int a, torch::Tensor& dp_star, torch::Tensor& du_star) {
+    auto& pb = blocks[b];
+    int dim = pb.dims[a];
+    auto dp = pb.c2_cell * d[b][IDN];
+    auto du = d[b][pb.vel_row[a]] / pb.rho_cell;
+    auto wp = dp + pb.rhoc_cell * du;
+    auto wm = dp - pb.rhoc_cell * du;
+    auto wp_f = upwind5_plus(wp, dim);
+    auto wm_f = upwind5_minus(wm, dim);
+    dp_star = 0.5 * (wp_f + wm_f);
+    du_star = pb.coef[a].inv_rhoc_f * (wp_f - wm_f);
+  };
+  auto forward_momentum = [&](size_t b, int a) {
+    auto& pb = blocks[b];
+    int dim = pb.dims[a];
+    torch::Tensor dp_star, du_star;
+    godunov(b, a, dp_star, du_star);
+    auto m = dp_star.size(dim) - 1;
+    d[b][pb.vel_row[a]].narrow(dim, 3, m).sub_(tau * div_interior(dp_star, dim, pb.dx[a]));
+  };
+  auto backward_mass_energy = [&](size_t b, int a) {
+    auto& pb = blocks[b];
+    int dim = pb.dims[a];
+    torch::Tensor dp_star, du_star;
+    godunov(b, a, dp_star, du_star);  // the updated momentum, the current pressure
+    auto frho = pb.coef[a].rho_f * du_star;
+    auto fe = pb.coef[a].h_f * frho;
+    auto m = frho.size(dim) - 1;
+    d[b][IDN].narrow(dim, 3, m).sub_(tau * div_interior(frho, dim, pb.dx[a]));
+    d[b][IPR].narrow(dim, 3, m).sub_(tau * div_interior(fe, dim, pb.dx[a]));
+  };
+  auto forward = [&] { for (size_t b = 0; b < n; ++b) for (int a = 0; a < 2; ++a) forward_momentum(b, a); };
+  auto backward = [&] { for (size_t b = 0; b < n; ++b) for (int a = 0; a < 2; ++a) backward_mass_energy(b, a); };
+
+  ExchangeRounds ex(mesh, d);
+  auto interior = [&](size_t b, int row) {
+    auto c = mesh->blocks[b]->pcoord;
+    return d[b][row].slice(-3, c->kl(), c->ku() + 1).slice(-2, c->jl(), c->ju() + 1).slice(-1, c->il(), c->iu() + 1);
+  };
+  auto report = [&](const std::string& phase) {
+    std::cout << "B probe rank=" << rank << ' ' << phase << " max|d| interior:";
+    for (int row : {IDN, IVY, IVZ, IPR}) {
+      double m = 0.;
+      for (size_t b = 0; b < n; ++b) m = std::max(m, interior(b, row).abs().max().item<double>());
+      std::cout << ' ' << row << ':' << m;
+    }
+    std::cout << std::endl;
+  };
+  auto check_finite = [&](const char* what) {
+    for (size_t b = 0; b < n; ++b)
+      TORCH_CHECK(interior(b, IDN).isfinite().all().item<bool>() && interior(b, IVY).isfinite().all().item<bool>() &&
+                  interior(b, IVZ).isfinite().all().item<bool>() && interior(b, IPR).isfinite().all().item<bool>(),
+                  "nonfinite B probe state (interior) ", what);
+  };
+
+  build();
+  seed();
+  report("seed");
+  // eager exchanges first (warm the buffers), then the capture and its bitwise check
+  for (int i = 0; i < 3; ++i) ex.eager();
+  Tensors reference(n);
+  seed();
+  ex.eager();
+  device_wait(device);
+  for (size_t b = 0; b < n; ++b) reference[b] = d[b].clone();
+  double exchange_effect = 0.;
+  seed();
+  for (size_t b = 0; b < n; ++b) exchange_effect = std::max(exchange_effect, (reference[b] - d[b]).abs().max().item<double>());
+  TORCH_CHECK(exchange_effect > 0., "the exchange left the seeded field unchanged");
+  ex.capture(device);
+  double captured_max_diff = -1.;
+  if (ex.captured_ok()) {
+    seed();
+    device_wait(device);
+    ex.captured();
+    device_wait(device);
+    captured_max_diff = 0.;
+    for (size_t b = 0; b < n; ++b) captured_max_diff = std::max(captured_max_diff, (d[b] - reference[b]).abs().max().item<double>());
+    if (captured_max_diff != 0.)
+      ex.capture_status = "failed: replay differs from the eager exchange by " + std::to_string(captured_max_diff);
+  }
+  const bool cap = ex.captured_ok();
+  // the substeps
+  auto substep_2x = [&] { forward(); ex.round(); backward(); ex.round(); };
+  auto substep_1x = [&] { forward(); backward(); ex.round(); };
+  auto substep_2x_eager = [&] { forward(); ex.eager(); backward(); ex.eager(); };
+  seed();
+  for (int i = 0; i < 3; ++i) substep_2x();
+  device_wait(device);
+  report("after 3 warm substeps (2 exchanges)");
+  check_finite("after the warm substeps");
+  for (int i = 0; i < samples; ++i) timing.measure("b_build", device, build);
+  for (int i = 0; i < samples; ++i) timing.measure("exchange_eager", device, [&] { ex.eager(); });
+  if (cap) for (int i = 0; i < samples; ++i) timing.measure("exchange_captured", device, [&] { ex.captured(); });
+  seed();
+  for (int i = 0; i < samples; ++i) timing.measure("b_compute", device, [&] { forward(); backward(); });
+  report("after timed compute");
+  seed();
+  for (int i = 0; i < samples; ++i) timing.measure("b_substep_2x", device, substep_2x);
+  report("after timed substeps (2 exchanges)");
+  check_finite("after the timed substeps");
+  seed();
+  for (int i = 0; i < samples; ++i) timing.measure("b_substep_1x", device, substep_1x);
+  seed();
+  for (int i = 0; i < samples; ++i) timing.measure("b_substep_2x_eager", device, substep_2x_eager);
+  report("after timed eager-exchange substeps");
+  check_finite("at the end");
+
+  auto mean = [&](const char* k) {
+    auto it = timing.samples.find(k);
+    return it == timing.samples.end() ? -1. : it->second.seconds / it->second.count;
+  };
+  const double stage = mean("control_native_stage"), once = mean("b_build"), compute = mean("b_compute"),
+               ex_eager = mean("exchange_eager"), ex_cap = mean("exchange_captured"),
+               sub2 = mean("b_substep_2x"), sub1 = mean("b_substep_1x"), sub2e = mean("b_substep_2x_eager");
+  // the bound: T_sub <= 4 (rho T_stage / S - T_stage - T_once) / (3 n), rho 3.0, S 1.5
+  auto bound = [&](double t_once, int nsub) { return 4. * (3.0 * stage / 1.5 - stage - t_once) / (3. * nsub); };
+  const double b11 = bound(once, 11), b11_04 = bound(0.4e-3, 11), b12 = bound(once, 12);
+  std::filesystem::create_directories(output);
+  std::ofstream f(output / ("rank-" + std::to_string(rank) + ".json"));
+  f << std::setprecision(17) << "{\"rank\":" << rank << ",\"device\":\"" << device.str()
+    << "\",\"probe\":\"variant_b\",\"local_blocks\":" << n << ",\"nghost\":" << nghost
+    << ",\"samples\":" << samples
+    << ",\"control_stage_seconds\":" << stage << ",\"b_build_seconds\":" << once
+    << ",\"b_compute_seconds\":" << compute
+    << ",\"exchange_eager_seconds\":" << ex_eager << ",\"exchange_captured_seconds\":" << ex_cap
+    << ",\"capture_status\":\"" << ex.capture_status << "\",\"captured_max_diff\":" << captured_max_diff
+    << ",\"exchange_effect_max\":" << exchange_effect
+    << ",\"substep_exchange_mode\":\"" << (cap ? "captured" : "eager") << "\""
+    << ",\"b_substep_2x_seconds\":" << sub2 << ",\"b_substep_1x_seconds\":" << sub1
+    << ",\"b_substep_2x_eager_seconds\":" << sub2e
+    << ",\"bound_n11_seconds\":" << b11 << ",\"bound_n11_tonce_0p4ms_seconds\":" << b11_04
+    << ",\"bound_n12_seconds\":" << b12 << "}\n";
+  f.close();
+  std::cout << std::setprecision(6) << "B probe rank=" << rank << " blocks=" << n << " nghost=" << nghost
+            << " T_stage=" << stage << " s T_once=" << once << " s compute=" << compute
+            << " s exchange eager=" << ex_eager << " s captured=" << (cap ? std::to_string(ex_cap) : std::string("n/a"))
+            << " s (" << ex.capture_status << ", max|diff| " << captured_max_diff << ")"
+            << " | T_sub 2 exchanges (gating, " << (cap ? "captured" : "eager") << ")=" << sub2
+            << " s, 1 exchange (non-gating)=" << sub1 << " s, 2 eager exchanges=" << sub2e
+            << " s | bound n 11: " << b11 << " s (T_once 0.4 ms: " << b11_04 << " s), n 12: " << b12 << " s -> "
+            << (sub2 <= b11 ? "PASS" : "FAIL") << " at n 11" << std::endl;
+}
+
 }  // namespace snap::lane_b
