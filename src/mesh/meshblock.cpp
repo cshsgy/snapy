@@ -323,7 +323,11 @@ void MeshBlockImpl::initialize_local(Variables &vars) {
 
   TORCH_CHECK(vars.count("hydro_w"),
               "initialize: hydro_w is required for hydro model.");
-  if (policy.fp32())
+  // The FP32 perturbation mode keeps the initial primitives in FP64 until
+  // the stored departures are formed (finalize_initialization): casting the
+  // totals first would round every cell's departure at the ulp of the total
+  // (8e-3 Pa, 4e-5 K at 1e5 Pa, 300 K), a seed the flow then amplifies.
+  if (policy.fp32() && !policy.fp32_perturbation())
     vars["hydro_w"] = policy.cast(Quantity::kPrimitive, vars.at("hydro_w"));
   hydro_w = vars.at("hydro_w");
 
@@ -507,6 +511,11 @@ void MeshBlockImpl::finalize_initialization(Variables &vars) {
     if (vars.count("scalar_s"))
       vars["scalar_s"] =
           policy.store(Quantity::kScalarState, vars.at("scalar_s"));
+    // the departures are stored; the primitives now take their dtype
+    if (policy.fp32_perturbation()) {
+      vars["hydro_w"] = policy.cast(Quantity::kPrimitive, vars.at("hydro_w"));
+      hydro_w = vars.at("hydro_w");
+    }
   }
 
   if (_eb) {
