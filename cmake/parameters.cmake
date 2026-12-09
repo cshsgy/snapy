@@ -24,6 +24,15 @@ else()
   find_package(NetCDF REQUIRED)
 endif()
 
+# adios2 options
+if(NOT ADIOS2 OR NOT DEFINED ADIOS2)
+  set(ADIOS2_OPTION "NO_ADIOS2OUTPUT")
+else()
+  set(ADIOS2_OPTION "ADIOS2OUTPUT")
+  find_package(ADIOS2 REQUIRED)
+  set(ADIOS2_LIBRARIES adios2::cxx11)
+endif()
+
 # pnetcdf options
 if(NOT PNETCDF OR NOT DEFINED PNETCDF)
   set(PNETCDF_OPTION "NO_PNETCDFOUTPUT")

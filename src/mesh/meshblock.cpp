@@ -174,6 +174,12 @@ void MeshBlockImpl::reset() {
 #else
       throw std::runtime_error("Output type 'pnetcdf' requires PNETCDF=ON.");
 #endif
+    } else if (out_op->file_type() == "adios2") {
+#ifdef ADIOS2OUTPUT
+      output_types.push_back(std::make_shared<GriddedWriter>(out_op));
+#else
+      throw std::runtime_error("Output type 'adios2' requires ADIOS2=ON.");
+#endif
     } else {
       throw std::runtime_error("Output type '" + out_op->file_type() +
                                "' is not implemented.");
