@@ -52,12 +52,13 @@ class CastProbe(TorchDispatchMode):
                if isinstance(a, torch.Tensor) and a.is_floating_point()]
         outs = [o for o in (out if isinstance(out, (tuple, list)) else (out,))
                 if isinstance(o, torch.Tensor) and o.is_floating_point()]
-        dts = {t.dtype for t in ins} | {t.dtype for t in outs}
+        # tensors with more than one element: the host dt scalar and other
+        # 0-d factors are read, not converted, and do not set the result dtype
+        big = [t for t in ins + outs if t.numel() > 1]
+        dts = {t.dtype for t in big}
         if len(dts) > 1:
-            big = max((t.numel() for t in ins + outs), default=0)
-            if big > 1:  # the host dt scalar is one element
-                self.casts.append((str(func), sorted(str(d) for d in dts),
-                                   [tuple(t.shape) for t in ins + outs][:4]))
+            self.casts.append((str(func), sorted(str(d) for d in dts),
+                               [tuple(t.shape) for t in big][:4]))
         return out
 
 
@@ -108,9 +109,13 @@ def make_case(device, key_on, execution="eager", strict=False):
     return block, state
 
 
-def step(block, state, dt):
+def stages(block, state, dt):
     for s in range(len(block.intg.stages)):
         block.forward(state, dt, s)
+
+
+def step(block, state, dt):
+    stages(block, state, dt)
     assert block.check_redo(state) == 0
 
 
@@ -125,6 +130,10 @@ def main():
     want = torch.float32 if key_on else torch.float64
     block, state = make_case(cuda, key_on)
     dt = 0.1
+    # the first step converts the FP64 masters (reference rows, column,
+    # geometry) into their FP32 copies once; the promise is for every step
+    # after that, so the probe watches the second
+    step(block, state, dt)
     probe = CastProbe()
     with probe:
         step(block, state, dt)
@@ -150,11 +159,14 @@ def main():
     graph, gstate = make_case(cuda, key_on, "cuda-graph", True)
     eager, estate = make_case(cuda, key_on)
     for n in range(3):
+        # the stages must not synchronize; check_redo is the step's one
+        # host read by design, so it runs outside the strict window
         torch.cuda.set_sync_debug_mode("error")
         try:
-            step(graph, gstate, dt)
+            stages(graph, gstate, dt)
         finally:
             torch.cuda.set_sync_debug_mode("default")
+        assert graph.check_redo(gstate) == 0
         step(eager, estate, dt)
         for k in KEYS:
             assert torch.equal(gstate[k], estate[k]), (n, k)
