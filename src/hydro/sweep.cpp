@@ -241,7 +241,7 @@ torch::Tensor reconstruct_faces(HydroImpl& hydro, FaceDir const& dir,
     auto wp = w.clone();
     wp[IDN] = perturb->density_delta, wp[IPR] = perturb->pressure_delta;
     auto lr = recon->forward(wp, dim, /*floor=*/false);
-    auto c = hydro.column_cells().to(w.options());
+    auto c = hydro.column_cells_as(w);
     lr.select(1, IDN) += c[0].view({1, 1, -1});
     background = c[1].view({1, 1, -1}).expand_as(w[IPR]).contiguous();
     return lr;
