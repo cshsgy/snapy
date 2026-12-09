@@ -246,8 +246,10 @@ void HydroImpl::reset() {
   // R-4's coordinate reset: replace and apply_prescribed (S step (4)) book
   // with the face areas A_f; kFlux is float32 under precision float32, else
   // float64, as before
-  freg.reset(pmb->pcoord.get(), PrecisionPolicy(options->precision()), nvar,
-             req);
+  freg.reset(pmb->pcoord.get(),
+             PrecisionPolicy(options->precision(), torch::kCPU, "auto",
+                             options->perturbation()),
+             nvar, req);
   _flux1 = register_buffer("F1", freg.totals()[0]);
   _flux2 = register_buffer("F2", freg.totals()[1]);
   _flux3 = register_buffer("F3", freg.totals()[2]);
@@ -261,7 +263,9 @@ void HydroImpl::reset() {
     register_buffer(name, part);
   }
   _face_pressure1 = register_buffer(
-      "P1", nc1 > 1 ? torch::zeros({nc3, nc2, nc1}, torch::kFloat64)
+      "P1", nc1 > 1 ? torch::zeros({nc3, nc2, nc1},
+                                   fp32_perturbation() ? torch::kFloat32
+                                                       : torch::kFloat64)
                     : torch::Tensor());
 
   _div = register_buffer("D",
@@ -625,7 +629,7 @@ void HydroImpl::store_reference_rows() {
 
 torch::Tensor HydroImpl::u_ref_like(torch::Tensor const& u) const {
   TORCH_CHECK(has_reference(), "Hydro: no anomaly reference");
-  auto r = u_ref();
+  auto r = fp32_perturbation() ? uref_cast_.get(u_ref(), u) : u_ref();
   TORCH_CHECK(u.dim() == 4 && u.size(0) > IPR && u.size(1) >= r.size(1) &&
                   (r.size(1) == 1 || u.size(1) == r.size(1)) &&
                   (r.size(2) == 1 || u.size(2) == r.size(2)) &&
@@ -657,8 +661,9 @@ torch::Tensor HydroImpl::total_u(torch::Tensor const& u) const {
   if (!has_reference()) return u;
   // Promote BEFORE adding the background: casting the rounded total back to
   // double cannot recover the small increment retained by anomaly storage.
-  auto t =
-      u.scalar_type() == torch::kFloat32 ? u.to(torch::kFloat64) : u.clone();
+  auto t = u.scalar_type() == torch::kFloat32 && !fp32_perturbation()
+               ? u.to(torch::kFloat64)
+               : u.clone();
   add_reference_(t);
   return t;
 }

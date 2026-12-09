@@ -80,14 +80,14 @@ IdealMoistPerturbations IdealMoistImpl::perturbations(
     torch::Tensor const& stored, bool defer_check) const {
   TORCH_CHECK(phydro->has_reference(),
               "ideal-moist perturbations require an anomaly background");
-  auto species0 = phydro->species_ref();
+  auto u = phydro->fp32_perturbation() ? stored : stored.to(torch::kFloat64);
+  auto species0 = phydro->species_ref_as(u);
   TORCH_CHECK(species0.defined(),
               "ideal-moist perturbations require the original species "
               "background; this legacy restart only supports anomaly storage");
   auto const& thermo = pthermo->options;
   TORCH_CHECK(!thermo->use_nasa9_cp() && !thermo->use_h2_cp(),
               "ideal-moist perturbations require constant heat capacities");
-  auto u = stored.to(torch::kFloat64);
   auto ref = phydro->u_ref_like(u);
   int ny = nvar() - ICY;
   TORCH_CHECK(stored.size(0) == nvar() && species0.size(0) == ny,
@@ -104,6 +104,7 @@ IdealMoistPerturbations IdealMoistImpl::perturbations(
   // Module::to(float32). Warmup populates device tensors before graph capture.
   int ngas = thermo->vapor_ids().size(), ncloud = thermo->cloud_ids().size();
   if (!split_cv_.defined() || split_cv_.device() != u.device() ||
+      split_cv_.scalar_type() != u.scalar_type() ||
       split_mu_ != thermo->mu() || split_cref_ != thermo->cref_R() ||
       split_uref_ != thermo->uref_R() || split_ngas_ != ngas ||
       split_ncloud_ != ncloud) {
@@ -132,7 +133,7 @@ IdealMoistPerturbations IdealMoistImpl::perturbations(
   auto density = density0 + density_delta;
   auto momentum = u.narrow(0, IVX, 3);
   auto raised = momentum.clone();
-  coord_vec_raise_(raised, phydro->pmb->pcoord->cosine_cell_kj);
+  coord_vec_raise_(raised, phydro->pmb->pcoord->cosine_cell_kj_as(raised));
   auto ke = 0.5 * (momentum * raised).sum(0) / density;
   auto thermal0 = ref[1] - dot(rho0, offset);
   auto dthermal = u[IPR] - ke - dot(drho, offset);
@@ -179,9 +180,10 @@ torch::Tensor IdealMoistImpl::compute(std::string ab,
     auto w =
         args.size() > 1
             ? args[1]
-            : torch::empty(u.sizes(), phydro->fp32()
-                                          ? u.options().dtype(torch::kFloat64)
-                                          : u.options());
+            : torch::empty(u.sizes(),
+                           phydro->fp32() && !phydro->fp32_perturbation()
+                               ? u.options().dtype(torch::kFloat64)
+                               : u.options());
     if (!phydro->has_reference()) {
       _cons2prim(u, w);
       return w;
@@ -307,7 +309,7 @@ torch::Tensor IdealMoistImpl::species_enthalpy(torch::Tensor prim) {
   c.narrow(0, 0, nvapor) += (inv_mu_ratio_m1.narrow(0, 0, nvapor) + 1.) * Rd;
 
   auto vel = prim.narrow(0, IVX, 3).clone();
-  coord_vec_lower_(vel, pcoord->cosine_cell_kj);
+  coord_vec_lower_(vel, pcoord->cosine_cell_kj_as(vel));
   auto ke = kinetic_energy_(prim, vel);
 
   std::vector<int64_t> vec(prim.dim(), 1);
