@@ -195,9 +195,17 @@ void Adios2Sink::write(MeshBlockImpl* pmb, Frame const& fr,
                size_t(k == '3' ? nc[2] + 1 : nc[2]),
                size_t(k == '2' ? nc[1] + 1 : nc[1])};
     adios2::Dims shape, start, cnt(count.begin(), count.end());
-    if (k == 'c') {
-      shape = {size_t(nc[0] * nb[0]), size_t(nc[2] * nb[2]),
-               size_t(nc[1] * nb[1])};
+    // cells and (off the sphere) face grids are one global array: a face
+    // axis holds nc*nb + 1 points, each block writes its nc + 1 faces from
+    // nc*loc, so neighbours overlap on the one shared face and write the
+    // same value twice, as the netcdf combine does; columns, planes and
+    // scalars stay block-local for now (the panel fold of a face axis
+    // concatenates whole panels and is not done here)
+    bool global = k == 'c' || (!cs && (k == '1' || k == '2' || k == '3'));
+    if (global) {
+      shape = {size_t(nc[0] * nb[0] + (k == '1')),
+               size_t(nc[2] * nb[2] + (k == '3')),
+               size_t(nc[1] * nb[1] + (k == '2'))};
       start = {size_t(nc[0] * loc[0]), size_t(nc[2] * loc[2]),
                size_t(nc[1] * loc[1])};
     }
@@ -208,13 +216,13 @@ void Adios2Sink::write(MeshBlockImpl* pmb, Frame const& fr,
       if (double_) {
         auto var = io_.InquireVariable<double>(name);
         if (!var) var = io_.DefineVariable<double>(name, shape, start, cnt);
-        else if (k == 'c') var.SetSelection({start, cnt});
+        else if (global) var.SetSelection({start, cnt});
         keep.push_back(t.to(torch::kFloat64).contiguous());
         put(var, keep.back());
       } else {
         auto var = io_.InquireVariable<float>(name);
         if (!var) var = io_.DefineVariable<float>(name, shape, start, cnt);
-        else if (k == 'c') var.SetSelection({start, cnt});
+        else if (global) var.SetSelection({start, cnt});
         keep.push_back(t.to(torch::kFloat32).contiguous());
         put(var, keep.back());
       }
