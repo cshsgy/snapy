@@ -124,7 +124,9 @@ torch::Tensor HydroImpl::_flux_covariance(
   }
   auto un = wbar[dim == 2 ? IVY : IVZ];
 
-  auto x1v = pcoord->x1v_as(p);
+  // the FP64 master unless the state is FP32 perturbation storage: the fused
+  // kernel below reads FP64 x1v, and key off the rounding stays as it was
+  auto x1v = pmb->policy.fp32_perturbation() ? pcoord->x1v_as(p) : pcoord->x1v;
   // face_moment2_x1() is grid-only; cache it per block, keyed on the x1f
   // tensor it is built from, its version, the device and the dtype
   auto const& x1f_ = pcoord->x1f;
@@ -313,7 +315,8 @@ torch::Tensor HydroImpl::scalar_flux_covariance(torch::Tensor const& rl,
     pcoord->prim2local3_(wbar);
   }
   auto un = wbar[dim == 2 ? IVY : IVZ];
-  auto x1v = pcoord->x1v_as(un);
+  auto x1v =
+      pmb->policy.fp32_perturbation() ? pcoord->x1v_as(un) : pcoord->x1v;
   auto s2 = pcoord->face_moment2_x1_as(un).unsqueeze(0).unsqueeze(1);
   auto ds = centroid_shift_x1(*pcoord, un);
   bool centroid = ds.defined();
@@ -1273,11 +1276,13 @@ torch::Tensor HydroImpl::forward_into(StepDt dt, torch::Tensor u,
 
     int is = pmb->pcoord->il();
     int ie = pmb->pcoord->iu() + 1;
-    // the grid in the flux's dtype (the master itself in FP64)
-    auto area1 = pmb->pcoord->face_area1_as(vertical_mass_flux1);
-    auto volume = pmb->pcoord->cell_volume_as(vertical_mass_flux1);
-    auto x1f = pmb->pcoord->x1f_as(vertical_mass_flux1);
-    auto x1v = pmb->pcoord->x1v_as(vertical_mass_flux1);
+    // the grid in the state's dtype: the FP64 masters themselves when the
+    // state is FP64 (an FP32 flux register then promotes, as before), the
+    // once-converted FP32 copies under the FP32 perturbation mode
+    auto area1 = pmb->pcoord->face_area1_as(w);
+    auto volume = pmb->pcoord->cell_volume_as(w);
+    auto x1f = pmb->pcoord->x1f_as(w);
+    auto x1v = pmb->pcoord->x1v_as(w);
     auto phi_cell = -grav1 * x1v;
     auto vertical_mass_div =
         pmb->pcoord->x1_face_difference(vertical_mass_flux1, area1) /
