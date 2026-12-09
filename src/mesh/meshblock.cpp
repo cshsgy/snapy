@@ -40,7 +40,8 @@ namespace snap {
 void MeshBlockImpl::_reset_policy(torch::Device device) {
   auto const &icorr = phydro->options->icorr();
   policy = PrecisionPolicy(phydro->options->precision(), device,
-                           icorr ? icorr->precision() : "auto");
+                           icorr ? icorr->precision() : "auto",
+                           phydro->options->perturbation());
 }
 
 void MeshBlockImpl::to(torch::Device device, torch::Dtype dtype,
@@ -639,7 +640,8 @@ void MeshBlockImpl::prepare_thermo(torch::Device device, torch::Dtype dtype,
   // table is the adjustment's (prepare), so no call inside a capture swaps
   // it (alloc_epoch(m) stays put, K.rst 3.3); the state's table only has to
   // exist in kintera's store before the capture (tables_for)
-  auto totals = dtype == torch::kFloat32 && phydro->has_reference()
+  auto totals = dtype == torch::kFloat32 && phydro->has_reference() &&
+                        !phydro->options->perturbation()
                     ? torch::kFloat64
                     : dtype;
   if (totals != dtype)

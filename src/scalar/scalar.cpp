@@ -73,7 +73,8 @@ void ScalarImpl::reset() {
   _flux2 = register_buffer("F2", freg.totals()[1]);
   _flux3 = register_buffer("F3", freg.totals()[2]);
   _div = register_buffer(
-      "D", torch::zeros({nvar(), nc3, nc2, nc1}, torch::kFloat64));
+      "D", torch::zeros({nvar(), nc3, nc2, nc1},
+                        pmb->policy.storage(Quantity::kScalarState)));
   // the census is a slot of the block's EfStatus, registered as this buffer
   register_buffer("positivity_hits",
                   pmb->pefs->bind(EfStatus::kScalarPosHits,
