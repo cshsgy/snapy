@@ -236,7 +236,7 @@ void RegisterMonitor::begin_stage(int stage) {
 }
 
 void RegisterMonitor::place_amounts(torch::Device device) {
-  auto wide = PrecisionPolicy::wide(device);
+  auto wide = _wide ? PrecisionPolicy::wide(device) : torch::kFloat32;
   auto placed = [&](torch::Tensor const& t) {
     return t.device() == device && t.scalar_type() == wide;
   };
@@ -470,6 +470,12 @@ void FluxRegister::reset(CoordinateImpl const* coord,
   reset(nvar, {nc3, nc2, nc1}, {nc1 > 1, nc2 > 1, nc3 > 1},
         policy.storage(Quantity::kFlux), req);
   _coord = coord;
+  _book_wide = !policy.fp32_perturbation();
+  _monitor.set_wide(_book_wide);
+}
+
+torch::Dtype FluxRegister::book_dtype(torch::Tensor const& t) const {
+  return _book_wide ? PrecisionPolicy::wide(t.device()) : t.scalar_type();
 }
 
 void FluxRegister::request_step_field(int dim) {
@@ -483,7 +489,7 @@ void FluxRegister::begin_attempt_() {
   for (int d = 0; d < 3; ++d) {
     if (!_want_step[d]) continue;
     auto const& t = _total[d];
-    auto wide = PrecisionPolicy::wide(t.device());
+    auto wide = book_dtype(t);
     if (!_step[d].defined() || _step[d].device() != t.device() ||
         _step[d].scalar_type() != wide)
       _step[d] = torch::zeros(t.sizes(), t.options().dtype(wide));
@@ -591,7 +597,7 @@ void FluxRegister::overwrite_(int dim, std::string const& name,
   int d = dim - 1, ax = 4 - dim;  // the face axis of [nvar, nc3, nc2, nc1]
   auto t = _total[d];
   _written[d] = true;  // apply_prescribed clears it after
-  auto wide = PrecisionPolicy::wide(t.device());
+  auto wide = book_dtype(t);
   // A_f of face index i of T_d is face_area_d() at i (CoordinateImpl's
   // divergence pairs flux index i with area index i): the weights, laid out
   // like the written faces, built once per set of faces (and per device)
@@ -748,7 +754,7 @@ void FluxRegister::keep(int dim, std::string const& part,
 void FluxRegister::cell_amount(std::string const& name,
                                torch::Tensor const& vol_du, double stage_weight,
                                AmountKind kind) {
-  auto wide = PrecisionPolicy::wide(vol_du.device());
+  auto wide = book_dtype(vol_du);
   auto a = vol_du.to(wide);
   if (a.dim() > 1) {
     std::vector<int64_t> dims(a.dim() - 1);
@@ -818,7 +824,7 @@ void FluxRegister::post_wall_pressure(int dim, torch::Tensor const& rate) {
   if (!_wall_rate.defined() || _wall_rate.device() != rate.device()) {
     _wall_rate = torch::zeros(
         {_total[dim - 1].size(0)},
-        rate.options().dtype(PrecisionPolicy::wide(rate.device())));
+        rate.options().dtype(book_dtype(rate)));
     _wall_impulse = torch::zeros_like(_wall_rate);
   }
   if (rate.dim() == 1)

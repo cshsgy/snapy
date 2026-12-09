@@ -148,6 +148,7 @@ class RegisterMonitor {
   //! fold of the stages ended so far, written by amounts()
   torch::Tensor _rate, _post;
   mutable torch::Tensor _step_amount;
+  bool _wide = true;
   //! the stage's reduced counts in fixed device storage: one int64 buffer
   //! behind a leading zero element, one segment per post in the stage's order.
   //! CUDA face masks use a subtotal per thread block in that segment
@@ -170,6 +171,9 @@ class RegisterMonitor {
   std::vector<double> _w1;     // per stage, recorded at end_stage
   std::vector<StepDt> _w2dt;   // per stage, recorded at end_stage
   void place_amounts(torch::Device device);
+  //! amounts in the wide dtype (default) or in float32 (the register books
+  //! in its own dtype under the FP32 perturbation mode)
+  void set_wide(bool wide) { _wide = wide; }
   void grow_slots_(int nstage);
   void zero_attempt_();  // the device slots and pending masks, not the stages
   torch::Tensor fold_() const;
@@ -390,6 +394,10 @@ class FluxRegister {
   //! device, laid out like the written faces and flattened: the wall planes'
   //! and the whole field's, each built once
   std::array<torch::Tensor, 3> _pwtflat, _oarea;
+  //! the booking dtype: wide, or the register's own under the FP32
+  //! perturbation mode (lane 2: no conversion inside a stage)
+  bool _book_wide = true;
+  torch::Dtype book_dtype(torch::Tensor const& t) const;
   std::shared_ptr<WallBatch> _wall_batch;
   std::array<bool, 3> _pwall_set = {false, false, false};
   std::array<bool, 3> _written = {false, false, false};
