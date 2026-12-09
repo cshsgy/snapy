@@ -75,6 +75,15 @@ void Frame::to_host() {
   }
 }
 
+void Frame::to_frame() {
+  for (auto& f : fields) {
+    auto t = f.data.contiguous();
+    std::vector<int64_t> d4(4, 1);  // [nx4, nx3, nx2, nx1], left-padded
+    for (int i = 0; i < t.dim(); ++i) d4[4 - t.dim() + i] = t.size(i);
+    f.data = t.view(d4);
+  }
+}
+
 bool Frame::transform(MeshBlockImpl const* pmb, OutputOptionsImpl const& op) {
   auto pc = pmb->pcoord;
   auto co = pc->options;
@@ -121,7 +130,7 @@ bool Frame::transform(MeshBlockImpl const* pmb, OutputOptionsImpl const& op) {
           f.data.size(ax) > 1
               ? torch::tensor(std::vector<int64_t>(sel.begin(), sel.end()))
               : torch::zeros({count}, torch::kInt64);
-      f.data = f.data.index_select(ax, idx);
+      f.data = f.data.index_select(ax, idx.to(f.data.device()));
     }
     *lo[dim - 1] = 0;
     *hi[dim - 1] = count - 1;
@@ -204,7 +213,10 @@ void GriddedWriter::write_output_file(MeshBlockImpl* pmb, Variables const& vars,
   auto fr = LoadOutputData(pmb, vars);
   std::tie(fr->is, fr->ie, fr->js, fr->je, fr->ks, fr->ke) =
       output_range(pmb, options->include_ghost_zones());
-  fr->to_host();
+  if (sink_->device_direct())
+    fr->to_frame();
+  else
+    fr->to_host();
   if (fr->transform(pmb, *options))
     sink_->write(pmb, *fr, *options, file_number, time);
   frame_.reset();

@@ -37,6 +37,7 @@ options:
     doc: "Writer: netcdf, pnetcdf, restart or budget (the budget time series)."
   - {name: variables, key: variables, type: "list[string]", read: if_present, doc: "Variables to write."}
   - {name: engine, key: engine, type: string, default: "BP5", doc: "ADIOS2 engine for type adios2: BP5 (file) or SST (stream). Ignored by the other writers."}
+  - {name: device_direct, key: device_direct, type: bool, default: false, doc: "ADIOS2: Put every field from the device it lives on (GPU) without a host copy; only with the output queue off. Ignored by the other writers."}
   - {name: combine, key: combine, type: bool, default: true, doc: "Combine the per-block files after writing."}
 check_sets:
   domain:

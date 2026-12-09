@@ -27,6 +27,9 @@
 
 #ifdef ADIOS2OUTPUT
 #include <adios2.h>
+#ifdef ADIOS2_HAVE_GPU_SUPPORT
+#include <torch/cuda.h>
+#endif
 #endif
 
 namespace snap {
@@ -41,6 +44,7 @@ class Adios2Sink : public Sink {
       throw std::runtime_error(
           "Output type 'adios2' does not accept include_ghost_zones: the "
           "ghost rows of neighbouring blocks overlap in the global array");
+    device_direct_ = op.device_direct();
     engine_name_ = op.engine().empty() ? "BP5" : op.engine();
     if (engine_name_ != "BP5" && engine_name_ != "SST")
       throw std::runtime_error("Output type 'adios2': engine must be BP5 or "
@@ -51,12 +55,17 @@ class Adios2Sink : public Sink {
     if (engine_) engine_.Close();
   }
 
+  bool device_direct() const override { return device_direct_; }
   void write(MeshBlockImpl* pmb, Frame const& fr, OutputOptionsImpl const& op,
              int file_number, double time) override;
 
  private:
   void open(MeshBlockImpl* pmb, OutputOptionsImpl const& op);
+  //! Put t (host, or device memory when ADIOS2 has GPU support) deferred
+  template <typename T>
+  void put(adios2::Variable<T> var, torch::Tensor const& t);
 
+  bool device_direct_ = false;
   std::string engine_name_;
   std::unique_ptr<adios2::ADIOS> adios_;
   adios2::IO io_;
@@ -64,6 +73,30 @@ class Adios2Sink : public Sink {
   bool double_ = false;
   bool coords_written_ = false;
 };
+
+template <typename T>
+void Adios2Sink::put(adios2::Variable<T> var, torch::Tensor const& t) {
+#ifdef ADIOS2_HAVE_GPU_SUPPORT
+  if (t.is_cuda()) {
+    // the kernels that produced t run on torch's current stream; ADIOS2
+    // copies on the default stream, so finish them first
+    torch::cuda::synchronize(t.device().index());
+    // ADIOS2 (2.10) takes a GPU buffer for column-major and reverses the
+    // dims of a variable whose layout is still Auto; a contiguous torch
+    // tensor is row-major, so pin the layout before the memory space
+    var.SetArrayLayout(adios2::ArrayOrdering::RowMajor);
+    var.SetMemorySpace(adios2::MemorySpace::GPU);
+    engine_.Put(var, t.data_ptr<T>());
+    return;
+  }
+#else
+  if (t.is_cuda())
+    throw std::runtime_error(
+        "Output type 'adios2': device_direct needs ADIOS2 built with CUDA");
+#endif
+  var.SetMemorySpace(adios2::MemorySpace::Host);
+  engine_.Put(var, t.data_ptr<T>());
+}
 
 void Adios2Sink::open(MeshBlockImpl* pmb, OutputOptionsImpl const& op) {
   int rank = pmb->options->layout()->rank();
@@ -177,13 +210,13 @@ void Adios2Sink::write(MeshBlockImpl* pmb, Frame const& fr,
         if (!var) var = io_.DefineVariable<double>(name, shape, start, cnt);
         else if (k == 'c') var.SetSelection({start, cnt});
         keep.push_back(t.to(torch::kFloat64).contiguous());
-        engine_.Put(var, keep.back().data_ptr<double>());
+        put(var, keep.back());
       } else {
         auto var = io_.InquireVariable<float>(name);
         if (!var) var = io_.DefineVariable<float>(name, shape, start, cnt);
         else if (k == 'c') var.SetSelection({start, cnt});
         keep.push_back(t.to(torch::kFloat32).contiguous());
-        engine_.Put(var, keep.back().data_ptr<float>());
+        put(var, keep.back());
       }
     }
   }
