@@ -84,6 +84,9 @@ void combine_netcdf_blocks(MeshBlockImpl* pmb, OutputOptionsImpl const& op,
                            int file_number);
 std::shared_ptr<Sink> make_pnetcdf_sink(OutputOptionsImpl const& op);
 
+//! the adios2 sink (BP5 or SST), or a throw when the build has ADIOS2=OFF
+std::shared_ptr<Sink> make_adios2_sink(OutputOptionsImpl const& op);
+
 //! a netcdf-legal name: [A-Za-z_][A-Za-z0-9_]*
 std::string sanitize_netcdf_name(std::string name);
 

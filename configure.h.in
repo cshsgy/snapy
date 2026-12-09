@@ -15,6 +15,9 @@
 // PNetCDF output (PNETCDFOUTPUT or NO_PNETCDFOUTPUT)
 #define @PNETCDF_OPTION@
 
+// ADIOS2 output (ADIOS2OUTPUT or NO_ADIOS2OUTPUT)
+#define @ADIOS2_OPTION@
+
 // If NMASS > 0, use Athena++ indexing scheme
 #define NMASS @NMASS@
 
