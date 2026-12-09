@@ -124,7 +124,7 @@ torch::Tensor HydroImpl::_flux_covariance(
   }
   auto un = wbar[dim == 2 ? IVY : IVZ];
 
-  auto const& x1v = pcoord->x1v;
+  auto x1v = pcoord->x1v_as(p);
   // face_moment2_x1() is grid-only; cache it per block, keyed on the x1f
   // tensor it is built from, its version, the device and the dtype
   auto const& x1f_ = pcoord->x1f;
@@ -313,11 +313,8 @@ torch::Tensor HydroImpl::scalar_flux_covariance(torch::Tensor const& rl,
     pcoord->prim2local3_(wbar);
   }
   auto un = wbar[dim == 2 ? IVY : IVZ];
-  auto const& x1v = pcoord->x1v;
-  auto s2 = pcoord->face_moment2_x1()
-                .to(un.device(), un.scalar_type())
-                .unsqueeze(0)
-                .unsqueeze(1);
+  auto x1v = pcoord->x1v_as(un);
+  auto s2 = pcoord->face_moment2_x1_as(un).unsqueeze(0).unsqueeze(1);
   auto ds = centroid_shift_x1(*pcoord, un);
   bool centroid = ds.defined();
   auto rho = wbar[IDN];
@@ -405,7 +402,7 @@ torch::Tensor HydroImpl::forward_into(StepDt dt, torch::Tensor u,
   if (split_flux) {
     TORCH_CHECK(!eb, "perturbation-flux does not support immersed solids");
     TORCH_CHECK(
-        w.scalar_type() == torch::kFloat64,
+        w.scalar_type() == torch::kFloat64 || options->perturbation(),
         "perturbation-flux currently requires FP64 compute (M4 enables FP32)");
     if (auto* moist = dynamic_cast<IdealMoistImpl*>(peos.get())) {
       perturb = moist->perturbations(u, /*defer_check=*/true);
@@ -491,9 +488,9 @@ torch::Tensor HydroImpl::forward_into(StepDt dt, torch::Tensor u,
   auto face_gradient = [&](torch::Tensor const& p, int dim) {
     auto out = torch::zeros_like(w[IDN]);
     int axis = dim - 1, n = p.size(axis) - 1;
-    auto dx = dim == DIM1   ? pmb->pcoord->dx1f
-              : dim == DIM2 ? pmb->pcoord->dx2f
-                            : pmb->pcoord->dx3f;
+    auto dx = dim == DIM1   ? pmb->pcoord->dx1f_as(w)
+              : dim == DIM2 ? pmb->pcoord->dx2f_as(w)
+                            : pmb->pcoord->dx3f_as(w);
     std::vector<int64_t> shape(3, 1);
     shape[axis] = n;
     out.narrow(axis, 0, n)
@@ -609,13 +606,12 @@ torch::Tensor HydroImpl::forward_into(StepDt dt, torch::Tensor u,
       }
       wtmp = precon1->forward(wp, DIM1, /*floor=*/false);
       // face totals for c and h: rho_h at a face is the mean of its cells
-      auto rc = column_cells()[0].to(wtmp.options());
+      auto rc = column_cells_as(wtmp)[0];
       auto below =
           torch::cat({rc.narrow(0, 0, 1), rc.narrow(0, 0, rc.size(0) - 1)});
       wtmp.select(1, IDN) += (0.5 * (rc + below)).view({1, 1, -1});
-      pressure_base1 = column_faces()
+      pressure_base1 = column_faces_as(w)
                            .narrow(0, 0, rc.size(0))
-                           .to(w.options())
                            .view({1, 1, -1})
                            .expand_as(w[IPR])
                            .contiguous();
@@ -690,7 +686,7 @@ torch::Tensor HydroImpl::forward_into(StepDt dt, torch::Tensor u,
       int ie = pmb->pcoord->iu() + 1;
       rho_grav.slice(2, is, ie) = (wlr1[ILT][IPR].slice(2, is + 1, ie + 1) -
                                    wlr1[IRT][IPR].slice(2, is, ie)) /
-                                  pmb->pcoord->dx1f.slice(0, is, ie);
+                                  pmb->pcoord->dx1f_as(w).slice(0, is, ie);
     }
 
     if (pressure_base1.defined() && options->grav() &&
@@ -814,8 +810,8 @@ torch::Tensor HydroImpl::forward_into(StepDt dt, torch::Tensor u,
                                         above < 0, w.options()));
       }
       if (x1src_->usable) {
-        auto area1 = pmb->pcoord->face_area1();
-        auto volume = pmb->pcoord->cell_volume();
+        auto area1 = pmb->pcoord->face_area1_as(w);
+        auto volume = pmb->pcoord->cell_volume_as(w);
         rho_grav.slice(2, is, ie) =
             (area1.slice(-1, is + 1, ie + 1) *
                  wlr1[ILT][IPR].slice(2, is + 1, ie + 1) -
@@ -1119,7 +1115,7 @@ torch::Tensor HydroImpl::forward_into(StepDt dt, torch::Tensor u,
     auto dsh = pmb->pcoord->face_centroid_shift_x1()
                    .to(w.device(), w.scalar_type())
                    .narrow(0, 1, n1 - 2);
-    auto x1v = pmb->pcoord->x1v.to(w.device(), w.scalar_type());
+    auto x1v = pmb->pcoord->x1v_as(w);
     auto wsrc = w.clone();
     wsrc[IPR].narrow(-1, 1, n1 - 2) -=
         dsh * d1_pressure(w[IPR], x1v, pmb->pcoord->il(), pmb->pcoord->iu());
@@ -1191,7 +1187,7 @@ torch::Tensor HydroImpl::forward_into(StepDt dt, torch::Tensor u,
     auto traction = wall_flux[IVX] * area;
     if (sphere_eb && w.size(-1) == 1)
       traction += sphere_radial_wall_traction(*this, w);
-    auto volume = pmb->pcoord->cell_volume().to(du.options());
+    auto volume = pmb->pcoord->cell_volume_as(du);
     auto force = sphere_eb ? sphere_cart_to_momentum(*pmb, traction) : traction;
     auto wall_du = -dt * force / torch::where(volume > 0., volume, 1.);
     du.narrow(0, IVX, 3).index(interior).add_(wall_du.index(interior));
@@ -1277,9 +1273,12 @@ torch::Tensor HydroImpl::forward_into(StepDt dt, torch::Tensor u,
 
     int is = pmb->pcoord->il();
     int ie = pmb->pcoord->iu() + 1;
-    auto area1 = pmb->pcoord->face_area1();
-    auto volume = pmb->pcoord->cell_volume();
-    auto phi_cell = -grav1 * pmb->pcoord->x1v;
+    // the grid in the flux's dtype (the master itself in FP64)
+    auto area1 = pmb->pcoord->face_area1_as(vertical_mass_flux1);
+    auto volume = pmb->pcoord->cell_volume_as(vertical_mass_flux1);
+    auto x1f = pmb->pcoord->x1f_as(vertical_mass_flux1);
+    auto x1v = pmb->pcoord->x1v_as(vertical_mass_flux1);
+    auto phi_cell = -grav1 * x1v;
     auto vertical_mass_div =
         pmb->pcoord->x1_face_difference(vertical_mass_flux1, area1) /
         volume.slice(-1, is, ie);
@@ -1288,10 +1287,9 @@ torch::Tensor HydroImpl::forward_into(StepDt dt, torch::Tensor u,
       auto face_mass = area1.narrow(-1, 0, vertical_mass_flux1.size(-1)) *
                        vertical_mass_flux1;
       face_gravity_work = dt * gravity_work_from_face_mass(
-                                   face_mass, pmb->pcoord->x1f,
-                                   pmb->pcoord->x1v, volume, is, ie, grav1);
+                                   face_mass, x1f, x1v, volume, is, ie, grav1);
     } else {
-      auto phi_face = -grav1 * pmb->pcoord->x1f;
+      auto phi_face = -grav1 * x1f;
       auto potential_flux1 =
           vertical_mass_flux1 *
           phi_face.narrow(0, 0, vertical_mass_flux1.size(-1));
@@ -1315,9 +1313,8 @@ torch::Tensor HydroImpl::forward_into(StepDt dt, torch::Tensor u,
       // face), so the corrected PE is not defined there in any case
       auto [below, above] = x1_neighbors();
       if (below < 0 && above < 0) {
-        face_gravity_work +=
-            corrected_pe_work(drho, pmb->pcoord->x1f, pmb->pcoord->x1v, is, ie,
-                              grav1, measure, &_pe_work);
+        face_gravity_work += corrected_pe_work(drho, x1f, x1v, is, ie, grav1,
+                                               measure, &_pe_work);
       } else {
         // x1 seam: the neighbour's drho one cell past it, so a seam cell
         // takes the centred slope of one block (#303)
@@ -1326,9 +1323,9 @@ torch::Tensor HydroImpl::forward_into(StepDt dt, torch::Tensor u,
         auto full = torch::zeros(shape, drho.options());
         full.slice(-1, is, ie).copy_(drho);
         Exchange(pmb).x1_rows({full}, 1, false, kTagGravityWork);
-        face_gravity_work += corrected_pe_work_seam(
-            full, pmb->pcoord->x1f, pmb->pcoord->x1v, is, ie, grav1, measure,
-            below >= 0, above >= 0, &_pe_work);
+        face_gravity_work +=
+            corrected_pe_work_seam(full, x1f, x1v, is, ie, grav1, measure,
+                                   below >= 0, above >= 0, &_pe_work);
       }
     }
 

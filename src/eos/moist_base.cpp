@@ -118,7 +118,7 @@ torch::Tensor MoistEOSImpl::_cons2prim_layout(torch::Tensor cons,
   out = prim.narrow(0, IVX, 3);
   torch::div_out(out, cons.narrow(0, IVX, 3), prim[IDN]);
 
-  coord_vec_raise_(out, pcoord->cosine_cell_kj);
+  coord_vec_raise_(out, pcoord->cosine_cell_kj_as(out));
 
   auto ke = kinetic_energy_(prim, cons.narrow(0, IVX, 3));
   return cons[IPR] - ke;
