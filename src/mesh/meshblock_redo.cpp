@@ -169,8 +169,12 @@ torch::Tensor MeshBlockImpl::local_redo_flag_tensor(Variables const &vars) {
 }
 
 std::array<bool, 6> MeshBlockImpl::read_redo_flags(torch::Tensor const &flags) {
-  auto c = flags.cpu().to(torch::kFloat64);  // the one device-to-host read
-  auto a = c.accessor<double, 1>();
+  auto c = flags.cpu();  // the one device-to-host read, in its own dtype
+  std::array<double, 8> a{};
+  AT_DISPATCH_FLOATING_TYPES(c.scalar_type(), "read_redo_flags", [&] {
+    auto acc = c.accessor<scalar_t, 1>();
+    for (int64_t i = 0; i < c.size(0) && i < 8; ++i) a[i] = acc[i];
+  });
   std::array<bool, 6> out{};
   for (size_t i = 0; i < 6; ++i) out[i] = a[i] > 0.;
   // a vapor column the limiter could not repair: redo at a smaller dt (#317)

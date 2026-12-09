@@ -32,8 +32,9 @@ class PrecisionPolicy {
  public:
   explicit PrecisionPolicy(std::string const& precision = "float64",
                            torch::Device device = torch::kCPU,
-                           std::string const& implicit = "auto")
-      : _fp32(precision == "float32") {
+                           std::string const& implicit = "auto",
+                           bool perturbation = false)
+      : _fp32(precision == "float32"), _perturbation(perturbation) {
     auto const w = wide(device);
     auto narrow = _fp32 ? torch::kFloat32 : w;
     _rows.fill({w, w});
@@ -45,6 +46,13 @@ class PrecisionPolicy {
     if (implicit != "auto")  // float32 or float64 overrides the block
       _rows[static_cast<int>(Quantity::kImplicit)].compute =
           implicit == "float32" ? torch::kFloat32 : w;
+    // dynamics.perturbation with float32 (lane 2): the stored state is the
+    // perturbation in FP32, as are its backups, primitives and fluxes; the
+    // reference stays FP64 and is cast once at its readers (TensorCastCache)
+    if (_fp32 && perturbation)
+      for (auto q : {Quantity::kHydroState, Quantity::kBackup,
+                     Quantity::kScalarState, Quantity::kPrimitive})
+        _rows[static_cast<int>(q)] = {narrow, narrow};
   }
 
   //! the widest dtype a device holds: FP64, except FP32 on MPS (no FP64)
@@ -53,6 +61,9 @@ class PrecisionPolicy {
   }
 
   bool fp32() const { return _fp32; }
+  //! the FP32 perturbation mode: state, backups, primitives, fluxes and the
+  //! register's booking all in FP32 (the reference and grid masters FP64)
+  bool fp32_perturbation() const { return _fp32 && _perturbation; }
   DtypeRow const& row(Quantity q) const { return _rows[static_cast<int>(q)]; }
   torch::Dtype storage(Quantity q) const { return row(q).storage; }
   torch::Dtype compute(Quantity q) const { return row(q).compute; }
@@ -65,7 +76,7 @@ class PrecisionPolicy {
   }
 
  private:
-  bool _fp32;
+  bool _fp32, _perturbation = false;
   std::array<DtypeRow, static_cast<int>(Quantity::kCount)> _rows;
 };
 
