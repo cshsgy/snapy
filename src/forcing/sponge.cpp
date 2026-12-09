@@ -57,7 +57,7 @@ void SpongeImpl::add(torch::Tensor du, StageState const& s) {
   // momenta, or the drag rotates the wind (#168); the identity on an
   // orthogonal grid, with the operand order kept bit-identical
   auto force = s.w[IDN] * s.w.narrow(0, IVX, 3) / options->tau() * scale * s.dt;
-  coord_vec_lower_(force, pcoord->cosine_cell_kj);
+  coord_vec_lower_(force, pcoord->cosine_cell_kj_as(force));
   du.narrow(0, IVX, 3) -= force;
 }
 

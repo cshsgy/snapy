@@ -56,9 +56,10 @@ torch::Tensor flux_positivity_theta(torch::Tensor const& u,
     int dim = 3 - d;
     auto [lo, hi] = faces(pcoord, dim);
     int nf = hi - lo + 2;  // faces lo..hi+1
-    auto area = d == 0   ? pcoord->face_area1(lo, lo + nf)
-                : d == 1 ? pcoord->face_area2(lo, lo + nf)
-                         : pcoord->face_area3(lo, lo + nf);
+    // the areas in u's dtype (the FP64 masters themselves on an FP64 state)
+    auto area = d == 0   ? pcoord->face_area1_as(u).slice(2, lo, lo + nf)
+                : d == 1 ? pcoord->face_area2_as(u).slice(1, lo, lo + nf)
+                         : pcoord->face_area3_as(u).slice(0, lo, lo + nf);
     auto af = area * flux[d]->slice(dim, lo, lo + nf);
     out.slice(dim, lo, hi + 1) +=
         af.slice(dim, 1, nf).relu() + af.slice(dim, 0, nf - 1).neg().relu();
@@ -66,7 +67,7 @@ torch::Tensor flux_positivity_theta(torch::Tensor const& u,
 
   // 1 where nothing drains, ghosts included; stop 4096 ulp short of zero
   double margin = kPositivityRoundoffUlp * machine_epsilon(u.scalar_type());
-  auto avail = u.relu() * pcoord->cell_volume() * (1. - margin);
+  auto avail = u.relu() * pcoord->cell_volume_as(u) * (1. - margin);
   auto drain = dt.mul_into(out);
   if (drain_out) *drain_out = drain;
   // finfo(dtype).tiny: 1e-300 was 0 in float32 (only where() discards it)

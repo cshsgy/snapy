@@ -255,7 +255,7 @@ torch::Tensor EquationOfStateImpl::cons_kinetic_energy_(
   auto rho = dry;
   if (ny > 0) rho = rho + species_total(cons.narrow(0, ICY, ny));
   auto mom = cons.narrow(0, IVX, 3).clone();
-  coord_vec_raise_(mom, phydro->pmb->pcoord->cosine_cell_kj);
+  coord_vec_raise_(mom, phydro->pmb->pcoord->cosine_cell_kj_as(mom));
   return 0.5 * (mom * cons.narrow(0, IVX, 3)).sum(0) / rho;
 }
 
@@ -298,7 +298,7 @@ void EquationOfStateImpl::_mom_from_vel_(torch::Tensor const& prim,
                                          torch::Tensor& cons) const {
   auto out = cons.narrow(0, IVX, 3);
   torch::mul_out(out, prim.narrow(0, IVX, 3), prim[IDN]);
-  coord_vec_lower_(out, phydro->pmb->pcoord->cosine_cell_kj);
+  coord_vec_lower_(out, phydro->pmb->pcoord->cosine_cell_kj_as(out));
 }
 
 torch::Tensor EquationOfStateImpl::forward(torch::Tensor cons,
