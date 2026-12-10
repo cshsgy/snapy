@@ -10,7 +10,9 @@
 // (the ghost rows of neighbouring blocks would overlap in the global array).
 
 // C/C++
+#include <algorithm>
 #include <array>
+#include <cmath>
 #include <fstream>
 #include <map>
 #include <memory>
@@ -60,7 +62,9 @@ class Adios2Sink : public Sink {
              int file_number, double time) override;
 
  private:
-  void open(MeshBlockImpl* pmb, OutputOptionsImpl const& op);
+  //! open at the first write; `time` is that write's time, which on a
+  //! restart selects the stored steps to keep (see AppendAfterSteps)
+  void open(MeshBlockImpl* pmb, OutputOptionsImpl const& op, double time);
   //! Put t (host, or device memory when ADIOS2 has GPU support) deferred
   template <typename T>
   void put(adios2::Variable<T> var, torch::Tensor const& t);
@@ -98,7 +102,8 @@ void Adios2Sink::put(adios2::Variable<T> var, torch::Tensor const& t) {
   engine_.Put(var, t.data_ptr<T>());
 }
 
-void Adios2Sink::open(MeshBlockImpl* pmb, OutputOptionsImpl const& op) {
+void Adios2Sink::open(MeshBlockImpl* pmb, OutputOptionsImpl const& op,
+                      double time) {
   int rank = pmb->options->layout()->rank();
   int nproc = pmb->options->layout()->process_world_size();
   make_output_dir(pmb);
@@ -118,11 +123,38 @@ void Adios2Sink::open(MeshBlockImpl* pmb, OutputOptionsImpl const& op) {
                        {"MarshalMethod", "BP5"}});
   }
   double_ = op.double_precision();
-  // BP5 appends on a restart; SST is a live stream and always starts fresh
+  // BP5 appends on a restart; SST is a live stream and always starts fresh.
+  // A resumed run repeats the output times beyond the restart point (the
+  // writer schedule restores next_time), so the stored steps from that point
+  // on are overwritten rather than kept: AppendAfterSteps keeps only the
+  // steps whose time precedes this (first) write and the engine appends
+  // after them. Readers then see one record per time and need no
+  // de-duplication, as with the netcdf file-number overwrite.
   auto mode = adios2::Mode::Write;
   if (engine_name_ == "BP5") {
     std::ifstream probe(fname + "/md.idx");
-    if (probe.good()) mode = adios2::Mode::Append;
+    if (probe.good()) {
+      size_t keep = 0;
+      {
+        adios2::ADIOS reader;
+        auto rio = reader.DeclareIO("snapy.probe." + op.file_id());
+        rio.SetEngine("BP5");
+        auto reng = rio.Open(fname, adios2::Mode::ReadRandomAccess);
+        auto tv = rio.InquireVariable<double>("time");
+        if (tv) {
+          size_t nsteps = tv.Steps();
+          tv.SetStepSelection({0, nsteps});
+          std::vector<double> stored(nsteps);
+          reng.Get(tv, stored, adios2::Mode::Sync);
+          double eps = 1e-9 * std::max(1.0, std::abs(time));
+          for (double s : stored)
+            if (s < time - eps) ++keep;
+        }
+        reng.Close();
+      }
+      io_.SetParameter("AppendAfterSteps", std::to_string(keep));
+      mode = adios2::Mode::Append;
+    }
   }
   engine_ = io_.Open(fname, mode);
 }
@@ -130,7 +162,7 @@ void Adios2Sink::open(MeshBlockImpl* pmb, OutputOptionsImpl const& op) {
 void Adios2Sink::write(MeshBlockImpl* pmb, Frame const& fr,
                        OutputOptionsImpl const& op, int file_number,
                        double time) {
-  if (!engine_) open(pmb, op);
+  if (!engine_) open(pmb, op, time);
   int rank = pmb->options->layout()->rank();
   auto layout = pmb->get_layout();
   auto [level, lx1, lx2, lx3, nb1, nb2, nb3, face, pcol, prow] =
@@ -158,7 +190,8 @@ void Adios2Sink::write(MeshBlockImpl* pmb, Frame const& fr,
   engine_.Put(io_.InquireVariable<int>("file_number"), file_number);
 
   // coordinates once per stream: the block's cell centres along each axis,
-  // at their global offsets (faces follow in the full implementation)
+  // at their global offsets (faces follow in the full implementation); their
+  // type follows the stream precision, as the netcdf coordinates do
   std::vector<torch::Tensor> keep;  // deferred Put: alive until EndStep
   if (!coords_written_) {
     auto pc = pmb->pcoord;
@@ -172,13 +205,19 @@ void Adios2Sink::write(MeshBlockImpl* pmb, Frame const& fr,
       auto const* xp = x.data_ptr<double>();
       for (int i = lo[d]; i < lo[d] + nc[d]; ++i)
         v.push_back(xp[sl[d] ? fr.slice[d][i] : i] + (cs ? shift[d] : 0.));
-      auto var = io_.InquireVariable<double>(name);
-      if (!var)
-        var = io_.DefineVariable<double>(
-            name, {size_t(nc[d] * nb[d])}, {size_t(nc[d] * loc[d])},
-            {size_t(nc[d])});
-      keep.push_back(torch::tensor(v, torch::kFloat64));
-      engine_.Put(var, keep.back().data_ptr<double>());
+      adios2::Dims cshape{size_t(nc[d] * nb[d])}, cstart{size_t(nc[d] * loc[d])},
+          ccount{size_t(nc[d])};
+      if (double_) {
+        auto var = io_.InquireVariable<double>(name);
+        if (!var) var = io_.DefineVariable<double>(name, cshape, cstart, ccount);
+        keep.push_back(torch::tensor(v, torch::kFloat64));
+        engine_.Put(var, keep.back().data_ptr<double>());
+      } else {
+        auto var = io_.InquireVariable<float>(name);
+        if (!var) var = io_.DefineVariable<float>(name, cshape, cstart, ccount);
+        keep.push_back(torch::tensor(v, torch::kFloat64).to(torch::kFloat32));
+        engine_.Put(var, keep.back().data_ptr<float>());
+      }
     }
     coords_written_ = true;
   }
