@@ -159,6 +159,90 @@ def isothermal_state(blk, w, panel, smooth=False):
         w[5:] = 0.
 
 
+def clamp_hits(blocks, mv, starts, stage):
+    """after a stage, per block: the VIC dry-gas clamp's cells of that stage
+    (mass_corr[IPR] > 0, zeroed per solve), the dry density the stage left
+    there and the stage increment per row at those cells (for --redo-diag;
+    the state is rolled back by check_redo, so this is read here)"""
+    from snapy import kIDN, kIPR, kICY
+    out = []
+    for blk, v, u0 in zip(blocks, mv, starts):
+        bufs = dict(blk.named_buffers())
+        mc = bufs.get("hydro.icorr.mass_corr")
+        rec = {"stage": stage, "n": 0}
+        if mc is not None and mc.numel() and mc.shape[0] > kIPR:
+            m = mc.double()
+            if tuple(m.shape[1:]) == tuple(v["hydro_u"].shape[1:]):
+                m = interior(blk, m)
+            u = interior(blk, v["hydro_u"]).double()
+            if tuple(m.shape[1:]) == tuple(u.shape[1:]):
+                hit = m[kIPR] > 0.
+                n = int(hit.sum())
+                rec["n"] = n
+                if n:
+                    u0i = interior(blk, u0).double()
+                    ref = u0i.abs().flatten(1).max(dim=1).values.clamp_min(1e-300)
+                    dry = u[kIDN] - (u[kICY:].sum(0) if u.shape[0] > kICY else 0.)
+                    dry0 = u0i[kIDN] - (u0i[kICY:].sum(0) if u0i.shape[0] > kICY else 0.)
+                    rec.update({"columns": int(hit.any(dim=-1).sum()),
+                                "levels": [int(x) for x in torch.nonzero(hit.flatten(0, 1).any(dim=0)).flatten().tolist()],
+                                "dry_min_after": float(dry[hit].min()), "dry_min_before": float(dry0[hit].min()),
+                                "corr_max": float(m[kIDN][hit].abs().max()),
+                                "inc": [float((u - u0i)[r][hit].abs().max() / ref[r]) for r in range(u.shape[0])]})
+            else:
+                rec["shape"] = tuple(mc.shape)
+        out.append(rec)
+    return out
+
+
+def redo_diag(blocks, mv, saved, stage_hits, k, attempt, dt, nrow, rank, limit_rows=6):
+    """one line per block on a failed attempt (--redo-diag): the causes this
+    block raised, and for the VIC dry-gas clamp the cells it emptied per
+    stage (count, columns, levels, the dry density before/after, the
+    increment per row there); the state itself is already rolled back"""
+    from snapy import kIDN, kIPR
+    for i, (blk, v) in enumerate(zip(blocks, mv)):
+        bufs = dict(blk.named_buffers())
+        eos = eos_of(blk)
+        w = interior(blk, v["hydro_w"]).double()
+        causes = []
+        try:
+            dfl, pfl = float(eos.options.density_floor()), float(eos.options.pressure_floor())
+            nfd, nfp = int((w[kIDN] <= 1.001 * dfl).sum()), int((w[kIPR] <= 1.001 * pfl).sum())
+        except Exception:
+            nfd = nfp = -1
+        if nfd > 0 or nfp > 0:
+            causes.append(f"floor(rho {nfd}, p {nfp})")
+        dcs = bufs.get("hydro.icorr.dry_clamp_step")
+        if dcs is not None and dcs.numel() and float(dcs.flatten()[0]) > 0.:
+            causes.append("clamp")
+        if hasattr(eos, "limiter_marks"):
+            mk = eos.limiter_marks()
+            if mk is not None and mk.numel() >= 2:
+                if int(mk[0]):
+                    causes.append("limiter-patch")
+                if int(mk[1]):
+                    causes.append("limiter-nan")
+        nnan = int((~torch.isfinite(v["hydro_u"])).sum())
+        if nnan:
+            causes.append(f"nan({nnan})")
+        pos = [bufs.get(f"hydro.positivity_{n}") for n in ("hits", "severe", "min")]
+        pos_txt = "pos hits/severe/min " + "/".join(f"{float(p.flatten()[0]):.3g}" if p is not None and p.numel() else "-" for p in pos)
+        parts = []
+        for hits in stage_hits:
+            h = hits[i] if i < len(hits) else {"n": 0}
+            if h.get("n"):
+                inc = " ".join(f"{x:.2e}" for x in h["inc"][:limit_rows])
+                parts.append(f"stage {h['stage']}: {h['n']} cells in {h['columns']} columns, levels {h['levels']}, "
+                             f"dry rho min before/after {h['dry_min_before']:.3e}/{h['dry_min_after']:.3e}, "
+                             f"max |dry mass corr| {h['corr_max']:.3e}, stage |du|/ref per row [{inc}]")
+            elif "shape" in h:
+                parts.append(f"stage {h['stage']}: mass_corr shape {h['shape']} not matched")
+        clamp_txt = ("; clamp cells " + " | ".join(parts)) if parts else ""
+        print(f"redo-diag rank {rank} block {i} panel {panel_of(blk, i)} step {k} attempt {attempt} dt {dt:.6g}: "
+              f"causes [{', '.join(causes) or 'none local'}]{clamp_txt}; {pos_txt}", flush=True)
+
+
 def row_max(blocks, mv, key, rows):
     """per row, the max over this rank's blocks of the interior max |.|"""
     out = torch.zeros(rows, dtype=torch.float64)
@@ -193,6 +277,9 @@ def main():
     ap.add_argument("--device", default="cuda")
     ap.add_argument("--max-attempts", type=int, default=8, help="attempts per step, each at half the dt of the last")
     ap.add_argument("--no-retry", action="store_true", help="stop at the first redo flag instead of retrying")
+    ap.add_argument("--redo-diag", type=int, default=0, metavar="N",
+                    help="on the first N failed attempts print, per block, the retry causes and the VIC dry-gas "
+                         "clamp's cells (count, columns, levels, state, increments)")
     ap.add_argument("--save-checkpoint", metavar="DIR",
                     help="write the end state as a lane-b panel checkpoint (panel-N.pt, ghosts included)")
     ap.add_argument("--host-segments", type=int, default=0,
@@ -282,6 +369,7 @@ def main():
             torch.cuda.synchronize(device)
 
     records = []
+    diag_left = args.redo_diag
     prev = None
     prev_recaptures = 0
     baseline = None
@@ -315,6 +403,7 @@ def main():
         while True:
           attempts += 1
           attempt_forward = 0.
+          stage_hits = []
           norm = [0.] * nrow
           inc = [0.] * nrow
           for s in range(4):
@@ -338,6 +427,8 @@ def main():
                       inc[r] = max(inc[r], float(di[r]) / float(ref[r]))
                       if not args.control:
                           norm[r] = max(norm[r], float(dl[r]) / float(ref[r]))
+              if diag_left > 0:
+                  stage_hits.append(clamp_hits(blocks, mv, starts, s))
               del starts
           flag = int(mesh.check_redo(mv))
           marks = [0, 0]
@@ -351,6 +442,9 @@ def main():
           glob = allmax(torch.tensor([float(flag != 0), float(marks[0]), float(marks[1]), float(not finite)],
                                      dtype=torch.float64))
           forward_wall += attempt_forward  # every attempt is part of the arm's cost (Xi 1796713662)
+          if glob[0] > 0 and diag_left > 0:
+              diag_left -= 1
+              redo_diag(blocks, mv, saved, stage_hits, k, attempts, dt, nrow, rank)
           if glob[0] > 0 and attempts < args.max_attempts and not args.no_retry:
               # a redo: the step is retried at a halved dt from the saved state,
               # as the driver does; the time of the redone attempt is kept apart
