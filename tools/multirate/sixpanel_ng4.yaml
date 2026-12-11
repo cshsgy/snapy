@@ -1,0 +1,75 @@
+# The multirate gate deck (aam/himplicit/r3/step2/gate/sixpanel.yaml, the pinned sixpanel.yaml of the
+# step-0b probe) with cells.nghost 4 and nothing else changed: the fb fast operator's one exchange per two
+# substeps needs the 4-row halo. Timing arms, one panel per process on the six-GPU set-up:
+#   tools/multirate/gate.py --deck tools/multirate/sixpanel_ng4.yaml --init smooth --steps 140 --warmup 5 --control --out <ctl>
+#   tools/multirate/gate.py --deck tools/multirate/sixpanel_ng4.yaml --init smooth --steps 46 --warmup 5 --substeps 6 --rho 3.0 --fast-operator fb --out <fb3>
+#   (--substeps 4 --rho 2.0 for the rho 2 arm; drop --fast-operator for variant B)
+#   tools/multirate/gate_summary.py <arm> --control <ctl>
+boundary-condition:
+  external:
+    x1-inner: reflecting
+    x1-outer: reflecting
+    x2-inner: custom
+    x2-outer: custom
+    x3-inner: custom
+    x3-outer: custom
+distribute:
+  blocks_per_process: 6
+  layout: cubed-sphere
+  nb2: 1
+  nb3: 1
+  verbose: false
+dynamics:
+  equation-of-state:
+    density-floor: 1.0e-10
+    limiter: false
+    pressure-floor: 1.0e-10
+    type: ideal-moist
+  flux-covariance: false
+  precision: float64
+  reconstruct:
+    horizontal:
+      scale: false
+      shock: false
+      type: weno5
+    vertical:
+      scale: false
+      shock: false
+      type: weno5
+  riemann-solver:
+    type: hllc
+forcing:
+  const-gravity:
+    grav1: -9.8
+geometry:
+  bounds:
+    x1max: 6381000.0
+    x1min: 6371000.0
+    x2max_pi: 0.25
+    x2min_pi: -0.25
+    x3max_pi: 0.25
+    x3min_pi: -0.25
+  cells:
+    nghost: 4
+    nx1: 8
+    nx2: 16
+    nx3: 16
+  type: gnomonic-equiangle
+integration:
+  cfl: 0.5
+  execution: cuda-graph
+  execution-strict: true
+  implicit-scheme: 1
+  ncycle_out: 0
+  nlim: 1
+  type: rk3s4
+reference-state:
+  Pref: 100000.0
+  Tref: 0.0
+species:
+- composition:
+    Ar: 0.01
+    N: 1.560014790041652
+    O: 0.4200039819342909
+  cv_R: 2.5
+  name: dry
