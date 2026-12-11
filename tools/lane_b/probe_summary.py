@@ -17,6 +17,16 @@ if rows[0].get("probe") in ("variant_b", "fb"):  # round 3 step 0 (b); fb = the 
     print("rank  T_stage  T_once  compute  ex_eager  ex_capt  T_sub 2ex(gating)  T_sub 1ex  T_sub 2ex eager  mode      bound n11  bound n12  capture status")
     for r in rows:
         print(f"{r['rank']:4d} {ms(r['control_stage_seconds'])} {ms(r['b_build_seconds'])} {ms(r['b_compute_seconds'])}  {ms(r['exchange_eager_seconds'])} {ms(r['exchange_captured_seconds'])}  {ms(r['b_substep_2x_seconds'])}           {ms(r['b_substep_1x_seconds'])}  {ms(r['b_substep_2x_eager_seconds'])}         {r['substep_exchange_mode']:8s}  {ms(r['bound_n11_seconds'])}  {ms(r['bound_n12_seconds'])}  {r['capture_status']} (max|diff| {r['captured_max_diff']})")
+    if rows[0].get("probe") == "fb":
+        print("FB rows (ms; the captured arithmetic is what the gate runs): rank  compute_capt  1ex/substep capt  1ex/substep eager  1ex/2substeps capt (per substep)  1ex/2substeps eager (per substep)  arith capture  half valid")
+        for r in rows:
+            h = r.get("half_valid", False)
+            print(f"{r['rank']:4d}  {ms(r.get('fb_compute_captured_seconds', -1))}  {ms(r.get('fb_substep_1x_captured_seconds', -1))}  {ms(r['b_substep_1x_seconds'])}  "
+                  f"{ms(r.get('fb_two_substeps_1x_captured_seconds', -1) / 2 if h else -1)}  {ms(r.get('fb_two_substeps_1x_seconds', -1) / 2 if h else -1)}  "
+                  f"{r.get('arith_capture_status')} (max|diff| {r.get('arith_max_diff')})  {h}")
+        slowfb = max(rows, key=lambda r: r.get("fb_substep_1x_captured_seconds", -1))
+        print(f"slowest rank {slowfb['rank']}: FB 1 exchange per substep, captured arithmetic + captured exchange: {slowfb.get('fb_substep_1x_captured_seconds', -1)*1e3:.3f} ms"
+              + (f"; 1 exchange per 2 substeps: {slowfb.get('fb_two_substeps_1x_captured_seconds', -1)*1e3/2:.3f} ms per substep" if slowfb.get("half_valid") else "; two substeps per exchange needs nghost >= 4 (n/a on this deck)"))
     slow = max(rows, key=lambda r: r["b_substep_2x_seconds"])
     print(f"slowest rank {slow['rank']}: T_sub (2 exchanges, {slow['substep_exchange_mode']}) {slow['b_substep_2x_seconds']*1e3:.3f} ms vs bound 4(3.0 T_stage/1.5 - T_stage - T_once)/(3 n) from the same rank: "
           f"n 11 {slow['bound_n11_seconds']*1e3:.3f} ms (T_once 0.4 ms: {slow['bound_n11_tonce_0p4ms_seconds']*1e3:.3f}), n 12 {slow['bound_n12_seconds']*1e3:.3f} ms -> "

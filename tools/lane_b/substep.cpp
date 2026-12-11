@@ -765,31 +765,38 @@ void variant_b_probe(Mesh mesh, MeshVariables& vars, int samples, double dt,
   auto face_mean_from = [&](const torch::Tensor& x, int dim, int f0, int64_t m) {
     return 0.5 * (x.narrow(dim, f0, m) + x.narrow(dim, f0 + 1, m));
   };
-  auto fb_pressure = [&](size_t b, int a) {  // forward: mass + energy rows over cells 1..N-2
+  // FB substep k after one exchange (k = 0 with 3 ghost rows; k = 0, 1 with 4): the
+  // forward update covers cells 1+2k..N-2-2k, the backward one cells 2+2k..N-3-2k,
+  // so the interior (nghost..N-1-nghost) is exact as long as 2+2k <= nghost.
+  auto fb_pressure = [&](size_t b, int a, int k) {  // forward: mass + energy rows
     auto& pb = blocks[b];
     int dim = pb.dims[a];
     auto N = d[b][IDN].size(dim);
-    auto frho = face_mean_from(d[b][pb.vel_row[a]], dim, 0, N - 1);          // faces 0..N-2
-    auto fe = face_mean_from(3.5 * pb.c2_cell, dim, 0, N - 1) * frho;
-    auto m = N - 2;
-    auto dx = pb.dx[a].narrow(dim, 1, m);
-    d[b][IDN].narrow(dim, 1, m).sub_(tau * (frho.narrow(dim, 1, m) - frho.narrow(dim, 0, m)) / dx);
-    d[b][IPR].narrow(dim, 1, m).sub_(tau * (fe.narrow(dim, 1, m) - fe.narrow(dim, 0, m)) / dx);
+    auto frho = face_mean_from(d[b][pb.vel_row[a]], dim, 2 * k, N - 1 - 4 * k);  // faces 2k..N-2-2k
+    auto fe = face_mean_from(3.5 * pb.c2_cell, dim, 2 * k, N - 1 - 4 * k) * frho;
+    auto m = N - 2 - 4 * k;
+    auto dx = pb.dx[a].narrow(dim, 1 + 2 * k, m);
+    d[b][IDN].narrow(dim, 1 + 2 * k, m).sub_(tau * (frho.narrow(dim, 1, m) - frho.narrow(dim, 0, m)) / dx);
+    d[b][IPR].narrow(dim, 1 + 2 * k, m).sub_(tau * (fe.narrow(dim, 1, m) - fe.narrow(dim, 0, m)) / dx);
   };
-  auto fb_momentum = [&](size_t b, int a) {  // backward: momentum over cells 2..N-3 from the updated pressure
+  auto fb_momentum = [&](size_t b, int a, int k) {  // backward: momentum from the updated pressure
     auto& pb = blocks[b];
     int dim = pb.dims[a];
     auto N = d[b][IDN].size(dim);
-    auto pf = face_mean_from(pb.c2_cell * d[b][IDN], dim, 1, N - 3);          // faces 1..N-3
-    auto m = N - 4;
-    d[b][pb.vel_row[a]].narrow(dim, 2, m).sub_(tau * (pf.narrow(dim, 1, m) - pf.narrow(dim, 0, m)) / pb.dx[a].narrow(dim, 2, m));
+    auto pf = face_mean_from(pb.c2_cell * d[b][IDN], dim, 1 + 2 * k, N - 3 - 4 * k);  // faces 1+2k..N-3-2k
+    auto m = N - 4 - 4 * k;
+    d[b][pb.vel_row[a]].narrow(dim, 2 + 2 * k, m).sub_(tau * (pf.narrow(dim, 1, m) - pf.narrow(dim, 0, m)) / pb.dx[a].narrow(dim, 2 + 2 * k, m));
   };
-  auto forward = [&] {
-    for (size_t b = 0; b < n; ++b) for (int a = 0; a < 2; ++a) fb ? fb_pressure(b, a) : forward_momentum(b, a);
+  auto forward_k = [&](int k) {
+    for (size_t b = 0; b < n; ++b) for (int a = 0; a < 2; ++a) fb ? fb_pressure(b, a, k) : forward_momentum(b, a);
   };
-  auto backward = [&] {
-    for (size_t b = 0; b < n; ++b) for (int a = 0; a < 2; ++a) fb ? fb_momentum(b, a) : backward_mass_energy(b, a);
+  auto backward_k = [&](int k) {
+    for (size_t b = 0; b < n; ++b) for (int a = 0; a < 2; ++a) fb ? fb_momentum(b, a, k) : backward_mass_energy(b, a);
   };
+  auto forward = [&] { forward_k(0); };
+  auto backward = [&] { backward_k(0); };
+  const bool half_valid = fb && nghost >= 4;  // two FB substeps per exchange round
+  auto two_substeps = [&] { forward_k(0); backward_k(0); forward_k(1); backward_k(1); };
 
   ExchangeRounds ex(mesh, d);
   auto interior = [&](size_t b, int row) {
@@ -839,6 +846,58 @@ void variant_b_probe(Mesh mesh, MeshVariables& vars, int samples, double dt,
       ex.capture_status = "failed: replay differs from the eager exchange by " + std::to_string(captured_max_diff);
   }
   const bool cap = ex.captured_ok();
+  // FB: the arithmetic captured in a CUDA graph (the gate runs captured), with a
+  // bitwise check against the eager arithmetic; one graph for one substep, one for two
+  std::string arith_status = fb ? "not attempted" : "n/a";
+  double arith_max_diff = -1.;
+#ifdef USE_CUDA
+  std::unique_ptr<at::cuda::CUDAGraph> arith_graph, half_graph;
+  auto capture_arith = [&](auto body) {
+    device_wait(device);
+    c10::cuda::CUDAGuard device_guard(device);
+    auto side = c10::cuda::getStreamFromPool(false, device.index());
+    at::cuda::CUDAEvent ready;
+    ready.record(c10::cuda::getCurrentCUDAStream(device.index()));
+    ready.block(side);
+    { c10::cuda::CUDAStreamGuard stream_guard(side); body(); }
+    device_wait(device);
+    auto graph = std::make_unique<at::cuda::CUDAGraph>();
+    c10::cuda::CUDAStreamGuard stream_guard(side);
+    graph->capture_begin();
+    try { body(); } catch (...) { try { graph->capture_end(); } catch (...) {} throw; }
+    graph->capture_end();
+    device_wait(device);
+    return graph;
+  };
+  if (fb && device.is_cuda()) {
+    try {
+      arith_graph = capture_arith([&] { forward(); backward(); });
+      if (half_valid) half_graph = capture_arith(two_substeps);
+      seed();
+      device_wait(device);
+      forward(); backward();
+      device_wait(device);
+      Tensors ref(n);
+      for (size_t b = 0; b < n; ++b) ref[b] = d[b].clone();
+      seed();
+      device_wait(device);
+      arith_graph->replay();
+      device_wait(device);
+      arith_max_diff = 0.;
+      for (size_t b = 0; b < n; ++b) arith_max_diff = std::max(arith_max_diff, (d[b] - ref[b]).abs().max().item<double>());
+      arith_status = arith_max_diff == 0. ? "ok" : "failed: replay differs from the eager arithmetic by " + std::to_string(arith_max_diff);
+    } catch (const c10::Error& e) {
+      arith_status = std::string("failed: ") + e.what_without_backtrace();
+    } catch (const std::exception& e) {
+      arith_status = std::string("failed: ") + e.what();
+    }
+  } else if (fb) {
+    arith_status = "unavailable: device is not cuda";
+  }
+#else
+  if (fb) arith_status = "unavailable: built without CUDA";
+#endif
+  const bool arith_cap = arith_status == "ok";
   // the substeps
   auto substep_2x = [&] { forward(); ex.round(); backward(); ex.round(); };
   auto substep_1x = [&] { forward(); backward(); ex.round(); };
@@ -863,6 +922,28 @@ void variant_b_probe(Mesh mesh, MeshVariables& vars, int samples, double dt,
   seed();
   for (int i = 0; i < samples; ++i) timing.measure("b_substep_2x_eager", device, substep_2x_eager);
   report("after timed eager-exchange substeps");
+  if (fb) {
+#ifdef USE_CUDA
+    if (arith_cap) {
+      seed();
+      for (int i = 0; i < samples; ++i) timing.measure("fb_compute_captured", device, [&] { arith_graph->replay(); });
+      seed();
+      for (int i = 0; i < samples; ++i) timing.measure("fb_substep_1x_captured", device, [&] { arith_graph->replay(); ex.round(); });
+      report("after timed captured-arithmetic substeps (1 exchange)");
+      check_finite("after the captured-arithmetic substeps");
+    }
+    if (half_valid) {
+      seed();
+      for (int i = 0; i < samples; ++i) timing.measure("fb_two_substeps_1x", device, [&] { two_substeps(); ex.round(); });
+      if (arith_cap) {
+        seed();
+        for (int i = 0; i < samples; ++i) timing.measure("fb_two_substeps_1x_captured", device, [&] { half_graph->replay(); ex.round(); });
+      }
+      report("after timed two-substeps-per-exchange rounds");
+      check_finite("after the two-substep rounds");
+    }
+#endif
+  }
   check_finite("at the end");
 
   auto mean = [&](const char* k) {
@@ -889,7 +970,13 @@ void variant_b_probe(Mesh mesh, MeshVariables& vars, int samples, double dt,
     << ",\"b_substep_2x_seconds\":" << sub2 << ",\"b_substep_1x_seconds\":" << sub1
     << ",\"b_substep_2x_eager_seconds\":" << sub2e
     << ",\"bound_n11_seconds\":" << b11 << ",\"bound_n11_tonce_0p4ms_seconds\":" << b11_04
-    << ",\"bound_n12_seconds\":" << b12 << "}\n";
+    << ",\"bound_n12_seconds\":" << b12
+    << ",\"arith_capture_status\":\"" << arith_status << "\",\"arith_max_diff\":" << arith_max_diff
+    << ",\"half_valid\":" << (half_valid ? "true" : "false")
+    << ",\"fb_compute_captured_seconds\":" << mean("fb_compute_captured")
+    << ",\"fb_substep_1x_captured_seconds\":" << mean("fb_substep_1x_captured")
+    << ",\"fb_two_substeps_1x_seconds\":" << mean("fb_two_substeps_1x")
+    << ",\"fb_two_substeps_1x_captured_seconds\":" << mean("fb_two_substeps_1x_captured") << "}\n";
   f.close();
   std::cout << std::setprecision(6) << tag << " rank=" << rank << " blocks=" << n << " nghost=" << nghost
             << " T_stage=" << stage << " s T_once=" << once << " s compute=" << compute
@@ -899,6 +986,12 @@ void variant_b_probe(Mesh mesh, MeshVariables& vars, int samples, double dt,
             << " s, 1 exchange (non-gating)=" << sub1 << " s, 2 eager exchanges=" << sub2e
             << " s | bound n 11: " << b11 << " s (T_once 0.4 ms: " << b11_04 << " s), n 12: " << b12 << " s -> "
             << (sub2 <= b11 ? "PASS" : "FAIL") << " at n 11" << std::endl;
+  if (fb)
+    std::cout << std::setprecision(6) << "FB probe rank=" << rank << " captured arithmetic: " << arith_status
+              << " (max|diff| " << arith_max_diff << ") compute=" << mean("fb_compute_captured")
+              << " s | 1 exchange per substep: captured=" << mean("fb_substep_1x_captured") << " s, eager=" << sub1
+              << " s | 1 exchange per 2 substeps (nghost>=4: " << (half_valid ? "valid" : "n/a") << "): captured="
+              << mean("fb_two_substeps_1x_captured") << " s per 2, eager=" << mean("fb_two_substeps_1x") << " s per 2" << std::endl;
 }
 
 }  // namespace snap::lane_b
