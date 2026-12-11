@@ -627,11 +627,13 @@ void MultirateImpl::tracer_correction_(torch::Tensor& e, StepDt cdt) {
       // cloud edge goes negative inside a stage at C_big >~ 1.2, the EOS
       // limiter repairs it and marks the step (a redo under the library's
       // gate, a failed step at a fixed dt)
-      auto amount = _area[a] * F;
+      // the frozen face arrays cover faces _fo .. N-_fo (1 .. N-1 for fb),
+      // the correction the computable faces _ng .. N-_ng
+      auto amount = _area[a].narrow(d.dim, _ng - _fo, nf) * F;
       auto outflow = dt *
                      (amount.narrow(d.dim, 1, nf - 1).clamp_min(0.) -
                       amount.narrow(d.dim, 0, nf - 1).clamp_max(0.)) /
-                     _vol[a];
+                     _vol[a].narrow(d.dim, _ng - _fo, nf - 1);
       auto content = (_ybar[ICY + s] + e[ICY + s])
                          .narrow(-1, c.il(), ni)
                          .narrow(d.dim, _ng, nf - 1)
