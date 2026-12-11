@@ -238,8 +238,12 @@ void Adios2Sink::write(MeshBlockImpl* pmb, Frame const& fr,
     // axis holds nc*nb + 1 points, each block writes its nc + 1 faces from
     // nc*loc, so neighbours overlap on the one shared face and write the
     // same value twice, as the netcdf combine does; columns, planes and
-    // scalars stay block-local for now (the panel fold of a face axis
-    // concatenates whole panels and is not done here)
+    // scalars stay block-local for now, and so do face grids on the cubed
+    // sphere: there the face axis would span the whole 3 x 2 mosaic with
+    // one shared point at each panel boundary (nc*nb_mosaic + 1, as the
+    // netcdf combine lays it out), and the two panels meeting at that
+    // index hold different values, so exactly one of them may write it;
+    // that single-writer rule is left to the follow-up
     bool global = k == 'c' || (!cs && (k == '1' || k == '2' || k == '3'));
     if (global) {
       shape = {size_t(nc[0] * nb[0] + (k == '1')),
