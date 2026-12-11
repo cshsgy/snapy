@@ -62,9 +62,9 @@ class Adios2Sink : public Sink {
              int file_number, double time) override;
 
  private:
-  //! open at the first write; `time` is that write's time, which on a
-  //! restart selects the stored steps to keep (see AppendAfterSteps), and
-  //! `file_number` is the restored counter the kept steps must agree with
+  //! open at the first write; on a restart `file_number` (the restored
+  //! counter) selects the stored steps to keep (see AppendAfterSteps) and
+  //! `time` is that write's time, checked against the last kept step
   void open(MeshBlockImpl* pmb, OutputOptionsImpl const& op, int file_number,
             double time);
   //! Put t (host, or device memory when ADIOS2 has GPU support) deferred
@@ -126,12 +126,14 @@ void Adios2Sink::open(MeshBlockImpl* pmb, OutputOptionsImpl const& op,
   }
   double_ = op.double_precision();
   // BP5 appends on a restart; SST is a live stream and always starts fresh.
-  // A resumed run repeats the output times beyond the restart point (the
-  // writer schedule restores next_time), so the stored steps from that point
-  // on are overwritten rather than kept: AppendAfterSteps keeps only the
-  // steps whose time precedes this (first) write and the engine appends
-  // after them. Readers then see one record per time and need no
-  // de-duplication, as with the netcdf file-number overwrite.
+  // The writer numbers every record it emits (file_number), and the restart
+  // file restores that counter, so the store keeps exactly the first
+  // file_number records (AppendAfterSteps) and the engine appends after
+  // them: records beyond the counter were written by the run that died and
+  // are overwritten by the replay, as the netcdf file-number overwrite does.
+  // Step i of the store therefore always carries file_number i; if the
+  // schedule fires again at the resume point the duplicate time appears in
+  // BP5 exactly as it appears in the netcdf numbering.
   auto mode = adios2::Mode::Write;
   if (engine_name_ == "BP5") {
     std::ifstream probe(fname + "/md.idx");
@@ -143,32 +145,38 @@ void Adios2Sink::open(MeshBlockImpl* pmb, OutputOptionsImpl const& op,
         rio.SetEngine("BP5");
         auto reng = rio.Open(fname, adios2::Mode::ReadRandomAccess);
         auto tv = rio.InquireVariable<double>("time");
-        if (tv) {
-          size_t nsteps = tv.Steps();
-          tv.SetStepSelection({0, nsteps});
-          std::vector<double> stored(nsteps);
-          reng.Get(tv, stored, adios2::Mode::Sync);
-          double eps = 1e-9 * std::max(1.0, std::abs(time));
-          for (double s : stored)
-            if (s < time - eps) ++keep;
-        }
-        // the kept steps must be exactly the records the restored counter
-        // accounts for: the last kept step carries file_number - 1 (every
-        // step stores the counter it was written with), otherwise the store
-        // and the restart file disagree and appending would hide it
         auto fv = rio.InquireVariable<int>("file_number");
-        if (keep > 0 && fv) {
-          fv.SetStepSelection({keep - 1, 1});
-          int last = -1;
-          reng.Get(fv, &last, adios2::Mode::Sync);
-          if (last != file_number - 1) {
+        size_t nsteps = tv ? tv.Steps() : 0;
+        if (file_number < 0 || size_t(file_number) > nsteps) {
+          reng.Close();
+          throw std::runtime_error(
+              "Output type 'adios2': the restart counter is " +
+              std::to_string(file_number) + " but " + fname + " holds " +
+              std::to_string(nsteps) + " steps; the store is short of the "
+              "restart file");
+        }
+        keep = size_t(file_number);
+        if (keep > 0) {
+          // consistency: the last kept record precedes or coincides with
+          // this (first resumed) write and carries counter keep - 1
+          double tlast = 0.0;
+          int flast = -1;
+          tv.SetStepSelection({keep - 1, 1});
+          reng.Get(tv, &tlast, adios2::Mode::Sync);
+          if (fv) {
+            fv.SetStepSelection({keep - 1, 1});
+            reng.Get(fv, &flast, adios2::Mode::Sync);
+          }
+          double eps = 1e-9 * std::max(1.0, std::abs(time));
+          if (tlast > time + eps || (fv && flast != file_number - 1)) {
             reng.Close();
             throw std::runtime_error(
                 "Output type 'adios2': restart keeps " + std::to_string(keep) +
-                " stored steps of " + fname + " but the last kept step was "
-                "written with file_number " + std::to_string(last) +
-                ", not " + std::to_string(file_number - 1) +
-                " (restored counter - 1)");
+                " stored steps of " + fname + " but the last kept step has "
+                "time " + std::to_string(tlast) + " (this write: " +
+                std::to_string(time) + ") and file_number " +
+                std::to_string(flast) + " (expected " +
+                std::to_string(file_number - 1) + ")");
           }
         }
         reng.Close();
