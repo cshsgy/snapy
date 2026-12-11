@@ -61,6 +61,9 @@ import yaml
 ROWS = ("rho", "m1", "m2", "m3", "E")
 
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+
+
 def rank_env():
     rank = int(os.environ.get("RANK", "0"))
     world = int(os.environ.get("WORLD_SIZE", "1"))
@@ -190,6 +193,8 @@ def main():
     ap.add_argument("--device", default="cuda")
     ap.add_argument("--max-attempts", type=int, default=8, help="attempts per step, each at half the dt of the last")
     ap.add_argument("--no-retry", action="store_true", help="stop at the first redo flag instead of retrying")
+    ap.add_argument("--save-checkpoint", metavar="DIR",
+                    help="write the end state as a lane-b panel checkpoint (panel-N.pt, ghosts included)")
     ap.add_argument("--host-segments", type=int, default=0,
                     help="scheduled host segments per step on this deck (expected d_host)")
     args = ap.parse_args()
@@ -462,6 +467,12 @@ def main():
            "t0": t0, "cycle0": cycle0, "rows": rows, "records": records, "summary": summary}
     with open(os.path.join(args.out, f"rank-{rank}.json"), "w") as f:
         json.dump(out, f, indent=1)
+    if args.save_checkpoint:
+        from regrid_checkpoint import save_panel
+        os.makedirs(args.save_checkpoint, exist_ok=True)
+        for i, blk in enumerate(blocks):
+            save_panel(os.path.join(args.save_checkpoint, f"panel-{panel_of(blk, i)}.pt"), mv[i]["hydro_u"],
+                       torch.tensor([t, float(cycle)], dtype=torch.float64))
     if rank == 0:
         print(f"gate: {'STABLE' if stable else 'GROWING'}{(' (' + reason + ')') if reason else ''}; "
               f"{len(records)} steps; forward-only wall per simulated second {summary['forward_per_simulated_second']} "
