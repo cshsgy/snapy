@@ -15,10 +15,14 @@ Deck: a periodic Cartesian moist slab (ideal-moist, the m6b species set, no
 reactions), at rest in the vertical, a horizontal wind, saturated-vapour
 background and a condensate blob with cells outside it at exactly zero, the
 EOS limiter on. One step of four stages at dt = mult * max_time_step on the
-control, on substeps 0 (the operator-zero path, bitwise the control) and on
-substeps 4. check_redo must read the same on all three at every mult, and
-the control must be clean. With the species rows outside the combination
-(the parent of the fix) substeps 4 reports a redo at every multiplier.
+control, on substeps 0 (the operator-zero path, bitwise the control), on
+substeps 4 (fast operator B) and on substeps 4 with the fb fast operator.
+check_redo must read the same on all four at every mult, and the control
+must be clean. With the species rows outside the combination (the parent of
+the fix) substeps 4 reports a redo at every multiplier; with the tracer
+correction's frozen face arrays narrowed for the B layout only, the fb arm
+fails with a shape mismatch (its frozen faces are 1..N-1, the correction's
+computable faces nghost..N-nghost).
 
   python test_multirate_species_rows.py [cpu|cuda]
 """
@@ -48,6 +52,8 @@ SPECIES = [
 
 
 def deck(substeps):
+    """substeps None: the control; an int: multirate with that many substeps;
+    a dict: the multirate block as given"""
     d = {
         "reference-state": {"Tref": 0.0, "Pref": 1.e5},
         "species": SPECIES,
@@ -68,7 +74,9 @@ def deck(substeps):
         "integration": {"type": "rk3s4", "cfl": 0.4, "implicit-scheme": 0, "nlim": -1,
                         "tlim": 1.e9},
     }
-    if substeps is not None:
+    if isinstance(substeps, dict):
+        d["integration"]["multirate"] = dict(substeps)
+    elif substeps is not None:
         d["integration"]["multirate"] = {"substeps": substeps}
     return d
 
@@ -151,7 +159,8 @@ def main():
     ok = True
     for mult in MULTS:
         got = {}
-        for name, substeps in (("control", None), ("substeps 0", 0), ("substeps 4", 4)):
+        for name, substeps in (("control", None), ("substeps 0", 0), ("substeps 4", 4),
+                               ("substeps 4 fb", {"substeps": 4, "fast-operator": "fb"})):
             redo, neg, dt = one_step(substeps, dev, mult)
             got[name] = redo
             print(f"species rows: dt = {mult:.1f} x max_time_step = {dt:.4f} s, {name}: "
@@ -160,7 +169,8 @@ def main():
         this = c == 0 and all(r == c for r in got.values())
         if not this:
             print(f"  -> at {mult:.1f} x: control {c}, substeps 0 {got['substeps 0']}, "
-                  f"substeps 4 {got['substeps 4']}", flush=True)
+                  f"substeps 4 {got['substeps 4']}, substeps 4 fb {got['substeps 4 fb']}",
+                  flush=True)
         ok = ok and this
     print("PASSED" if ok else
           "FAILED (the multirate arm's species rows request a retry the control does not)")
