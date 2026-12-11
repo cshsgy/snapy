@@ -77,8 +77,14 @@ MultirateImpl::MultirateImpl(MeshBlockImpl* pmb, int substeps)
   // substep at nghost 3, one per two substeps at nghost 4 (the cadence that
   // passed the six-GPU cost gate, ADI thread 1797011073). Variant B keeps
   // its interior face range and two exchanges per substep
+  // On the cubed sphere the first substep of a longer round advances the
+  // ghost cells too, and the sweep across a ghost column reads the halo's
+  // corner blocks, which the panel exchange does not make valid; the next
+  // substep carries them into the first interior ring (the D1b clamp cells
+  // of ADI thread 1797028167). There every substep ends with an exchange, so
+  // the interior only ever reads the exchanged edge rows, as variant B does
   _fo = _fb ? 1 : _ng;
-  _per_round = _fb ? (_ng - 2) / 2 + 1 : 1;
+  _per_round = _fb && !_sphere ? (_ng - 2) / 2 + 1 : 1;
 }
 
 int MultirateImpl::stage_substeps(int stage) const {
