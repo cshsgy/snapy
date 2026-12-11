@@ -266,6 +266,64 @@ def redo_diag(blocks, mv, saved, stage_hits, k, attempt, dt, nrow, rank, limit_r
               f"causes [{', '.join(causes) or 'none local'}]{clamp_txt}; {pos_txt}", flush=True)
 
 
+def cells_report(blocks, mv, starts, stage, masks, rank, label):
+    """--diag-cells: at the given interior cells, per row: max |x| over the cells with the
+    cell index (k, j, i, interior) for the stage increment, du0 (the explicit tendency into
+    the implicit solve), corr (its correction) and the solve's net du0 + corr; signed values
+    at the cell of max |corr| for rho and m1; fast e where the arm has it"""
+    from snapy import kIDN, kIV1
+    for i, (blk, v, u0) in enumerate(zip(blocks, mv, starts)):
+        mask = masks.get(i)
+        if mask is None:
+            continue
+        mask = mask.get(stage, None) if isinstance(mask, dict) else mask
+        if mask is None or not bool(mask.any()):
+            continue
+        mask = mask.to(v["hydro_u"].device)
+        bufs = dict(blk.named_buffers())
+        u = interior(blk, v["hydro_u"]).double()
+        u0i = interior(blk, u0).double()
+        ref = u0i.abs().flatten(1).max(dim=1).values.clamp_min(1e-300)
+        parts = {"inc": u - u0i}
+        for key, name in (("hydro.icorr.du0", "du0"), ("hydro.icorr.corr", "corr")):
+            t = bufs.get(key)
+            if t is not None and t.numel() and t.shape[0] == u.shape[0]:
+                t = t.double()
+                if tuple(t.shape[1:]) == tuple(v["hydro_u"].shape[1:]):
+                    t = interior(blk, t)
+                if tuple(t.shape[1:]) == tuple(u.shape[1:]):
+                    parts[name] = t
+        if "du0" in parts and "corr" in parts:
+            parts["net"] = parts["du0"] + parts["corr"]
+        try:
+            e = blk.state_storage("multirate.e")
+            if e is not None and e.numel() and e.shape[0] == u.shape[0]:
+                e = interior(blk, e.double())
+                if tuple(e.shape[1:]) == tuple(u.shape[1:]):
+                    parts["fast_e"] = e
+        except Exception:
+            pass
+        idx = torch.nonzero(mask)  # (n, 3): k, j, i interior
+        out = []
+        for r, rname in ((kIDN, "rho"), (kIV1, "m1")):
+            cols = []
+            for name in ("inc", "du0", "corr", "net", "fast_e"):
+                if name not in parts:
+                    continue
+                vals = parts[name][r][mask]
+                a = int(vals.abs().argmax())
+                cols.append(f"{name} {float(vals[a]) / float(ref[r]):+.2e}@{tuple(int(x) for x in idx[a])}")
+            if "corr" in parts:
+                a = int(parts["corr"][r][mask].abs().argmax())
+                at = tuple(int(x) for x in idx[a])
+                signed = " ".join(f"{name} {float(parts[name][r][mask][a]) / float(ref[r]):+.2e}"
+                                  for name in ("inc", "du0", "corr", "net") if name in parts)
+                cols.append(f"at max|corr| {at}: {signed}")
+            out.append(f"{rname}: " + "; ".join(cols))
+        print(f"diag-cells {label} rank {rank} block {i} panel {panel_of(blk, i)} stage {stage}: {int(mask.sum())} cells; "
+              + " | ".join(out), flush=True)
+
+
 def row_max(blocks, mv, key, rows):
     """per row, the max over this rank's blocks of the interior max |.|"""
     out = torch.zeros(rows, dtype=torch.float64)
@@ -303,6 +361,13 @@ def main():
     ap.add_argument("--redo-diag", type=int, default=0, metavar="N",
                     help="on the first N failed attempts print, per block, the retry causes and the VIC dry-gas "
                          "clamp's cells (count, columns, levels, state, increments)")
+    ap.add_argument("--diag-cells-dump", metavar="DIR",
+                    help="write the clamp cells of the first failed attempt (per block and stage, interior masks) "
+                         "to DIR/panel-N.pt, for --diag-cells on a reference run")
+    ap.add_argument("--diag-cells", metavar="DIR",
+                    help="at step 1, attempt 1, print the stage parts (stage increment, du0, corr, fast e) at the "
+                         "cells of DIR/panel-N.pt (a --diag-cells-dump of another run) for every stage, with the "
+                         "cell of each maximum and the signed values at the cell of max |corr|")
     ap.add_argument("--save-checkpoint", metavar="DIR",
                     help="write the end state as a lane-b panel checkpoint (panel-N.pt, ghosts included)")
     ap.add_argument("--host-segments", type=int, default=0,
@@ -393,6 +458,14 @@ def main():
 
     records = []
     diag_left = args.redo_diag
+    dump_masks = {}
+    cells_masks = None
+    if args.diag_cells:
+        cells_masks = {}
+        for bi, blk in enumerate(blocks):
+            f = os.path.join(args.diag_cells, f"panel-{panel_of(blk, bi)}.pt")
+            if os.path.exists(f):
+                cells_masks[bi] = torch.load(f)
     prev = None
     prev_recaptures = 0
     baseline = None
@@ -450,8 +523,19 @@ def main():
                       inc[r] = max(inc[r], float(di[r]) / float(ref[r]))
                       if not args.control:
                           norm[r] = max(norm[r], float(dl[r]) / float(ref[r]))
-              if diag_left > 0:
+              if diag_left > 0 or args.diag_cells_dump:
                   stage_hits.append(clamp_hits(blocks, mv, starts, s))
+              if cells_masks is not None and k == 1 and attempts == 1:
+                  cells_report(blocks, mv, starts, s, cells_masks, rank, arm.split()[0])
+              if args.diag_cells_dump and k == 1 and attempts == 1:
+                  for bi, blk in enumerate(blocks):
+                      mc = dict(blk.named_buffers()).get("hydro.icorr.mass_corr")
+                      if mc is not None and mc.numel():
+                          from snapy import kIPR as _kIPR
+                          m = mc.double()
+                          if tuple(m.shape[1:]) == tuple(mv[bi]["hydro_u"].shape[1:]):
+                              m = interior(blk, m)
+                          dump_masks.setdefault(bi, {})[s] = (m[_kIPR] > 0.).cpu()
               del starts
           flag = int(mesh.check_redo(mv))
           marks = [0, 0]
@@ -478,6 +562,14 @@ def main():
               dt *= 0.5
               continue
           break
+        if args.diag_cells_dump and k == 1 and dump_masks:
+            os.makedirs(args.diag_cells_dump, exist_ok=True)
+            for bi, blk in enumerate(blocks):
+                if bi in dump_masks:
+                    torch.save(dump_masks[bi], os.path.join(args.diag_cells_dump, f"panel-{panel_of(blk, bi)}.pt"))
+            if rank == 0:
+                print(f"diag-cells: clamp masks of step 1 attempt 1 written to {args.diag_cells_dump} "
+                      f"({sum(int(m.sum()) for d in dump_masks.values() for m in d.values())} cells over stages)", flush=True)
         attempts_total += attempts
         retries_total += attempts - 1
         redone_wall_total += redone_wall
