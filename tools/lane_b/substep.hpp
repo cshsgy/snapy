@@ -36,5 +36,5 @@ void bare_exchange_probe(Mesh mesh, MeshVariables& vars, int samples, bool captu
 // 3.0 for n 11 and 12 from the same rank's T_stage and T_once.
 void variant_b_probe(Mesh mesh, MeshVariables& vars, int samples, double dt,
                      const torch::Device& device, const std::filesystem::path& output,
-                     int rank, Timing& timing);
+                     int rank, Timing& timing, bool fb = false);
 }

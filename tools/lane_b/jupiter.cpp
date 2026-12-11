@@ -464,10 +464,12 @@ int main(int argc, char** argv) {
                         lay->process_rank(), probe_timing);
     return 0;
   }
-  if (args.get("--substep-probe") == "true" && args.get("--fast-operator") == "B") {  // round 3 step 0 (b)
+  if (args.get("--substep-probe") == "true" &&
+      (args.get("--fast-operator") == "B" || args.get("--fast-operator") == "FB")) {
+    // round 3 step 0 (b): variant B; FB = the split-explicit forward-backward substep (item 3)
     Timing probe_timing;
     variant_b_probe(mesh, vars, args.number("--probe-samples", "30"), args.number("--probe-dt", "100"),
-                    device, case_dir, lay->process_rank(), probe_timing);
+                    device, case_dir, lay->process_rank(), probe_timing, args.get("--fast-operator") == "FB");
     return 0;
   }
   if (args.get("--substep-probe") == "true") {  // round 2 step 2: s on the live state

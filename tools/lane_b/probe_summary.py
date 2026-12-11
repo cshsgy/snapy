@@ -11,9 +11,9 @@ n = int(sys.argv[4]) if len(sys.argv) > 4 else 11
 rows = [json.load(open(f)) for f in sorted(glob.glob(os.path.join(d, "rank-*.json")))]
 if not rows:
     sys.exit("no rank-*.json in " + d)
-if rows[0].get("probe") == "variant_b":  # round 3 step 0 (b)
+if rows[0].get("probe") in ("variant_b", "fb"):  # round 3 step 0 (b); fb = the split-explicit FB substep (item 3)
     ms = lambda v: f"{v*1e3:8.3f}" if v is not None and v >= 0 else "     n/a"
-    print(f"{len(rows)} ranks; variant B probe; nghost {rows[0].get('nghost')}; local blocks {rows[0].get('local_blocks')}; samples {rows[0].get('samples')}; times in ms")
+    print(f"{len(rows)} ranks; {'FB' if rows[0].get('probe') == 'fb' else 'variant B'} probe; nghost {rows[0].get('nghost')}; local blocks {rows[0].get('local_blocks')}; samples {rows[0].get('samples')}; times in ms")
     print("rank  T_stage  T_once  compute  ex_eager  ex_capt  T_sub 2ex(gating)  T_sub 1ex  T_sub 2ex eager  mode      bound n11  bound n12  capture status")
     for r in rows:
         print(f"{r['rank']:4d} {ms(r['control_stage_seconds'])} {ms(r['b_build_seconds'])} {ms(r['b_compute_seconds'])}  {ms(r['exchange_eager_seconds'])} {ms(r['exchange_captured_seconds'])}  {ms(r['b_substep_2x_seconds'])}           {ms(r['b_substep_1x_seconds'])}  {ms(r['b_substep_2x_eager_seconds'])}         {r['substep_exchange_mode']:8s}  {ms(r['bound_n11_seconds'])}  {ms(r['bound_n12_seconds'])}  {r['capture_status']} (max|diff| {r['captured_max_diff']})")

@@ -642,7 +642,15 @@ struct ExchangeRounds {
 
 void variant_b_probe(Mesh mesh, MeshVariables& vars, int samples, double dt,
                      const torch::Device& device, const std::filesystem::path& output,
-                     int rank, Timing& timing) {
+                     int rank, Timing& timing, bool fb) {
+  // fb: the centred forward-backward substep on (p', u_h, v_h) of the split-explicit
+  // design (ADI thread 1797009349) in place of variant B's upwind5 characteristics:
+  // pressure (mass + energy rows) first from the centred divergence of the momentum,
+  // then the momentum from the centred gradient of the updated pressure. The
+  // forward update covers cells 1..N-2 and the backward one cells 2..N-3, so one
+  // exchange round per substep leaves the interior (3..N-4) exact: the 1x mode is
+  // the gating one for FB (two substeps per round would need a 4-row halo).
+  const char* tag = fb ? "FB probe" : "B probe";
   const size_t n = vars.size();
   timing.active = true;
   const int nghost = mesh->blocks[0]->pcoord->options->nghost();
@@ -753,8 +761,35 @@ void variant_b_probe(Mesh mesh, MeshVariables& vars, int samples, double dt,
     d[b][IDN].narrow(dim, 3, m).sub_(tau * div_interior(frho, dim, pb.dx[a]));
     d[b][IPR].narrow(dim, 3, m).sub_(tau * div_interior(fe, dim, pb.dx[a]));
   };
-  auto forward = [&] { for (size_t b = 0; b < n; ++b) for (int a = 0; a < 2; ++a) forward_momentum(b, a); };
-  auto backward = [&] { for (size_t b = 0; b < n; ++b) for (int a = 0; a < 2; ++a) backward_mass_energy(b, a); };
+  // FB: centred face means over faces f0 .. f0+m-1 (face f between cells f and f+1)
+  auto face_mean_from = [&](const torch::Tensor& x, int dim, int f0, int64_t m) {
+    return 0.5 * (x.narrow(dim, f0, m) + x.narrow(dim, f0 + 1, m));
+  };
+  auto fb_pressure = [&](size_t b, int a) {  // forward: mass + energy rows over cells 1..N-2
+    auto& pb = blocks[b];
+    int dim = pb.dims[a];
+    auto N = d[b][IDN].size(dim);
+    auto frho = face_mean_from(d[b][pb.vel_row[a]], dim, 0, N - 1);          // faces 0..N-2
+    auto fe = face_mean_from(3.5 * pb.c2_cell, dim, 0, N - 1) * frho;
+    auto m = N - 2;
+    auto dx = pb.dx[a].narrow(dim, 1, m);
+    d[b][IDN].narrow(dim, 1, m).sub_(tau * (frho.narrow(dim, 1, m) - frho.narrow(dim, 0, m)) / dx);
+    d[b][IPR].narrow(dim, 1, m).sub_(tau * (fe.narrow(dim, 1, m) - fe.narrow(dim, 0, m)) / dx);
+  };
+  auto fb_momentum = [&](size_t b, int a) {  // backward: momentum over cells 2..N-3 from the updated pressure
+    auto& pb = blocks[b];
+    int dim = pb.dims[a];
+    auto N = d[b][IDN].size(dim);
+    auto pf = face_mean_from(pb.c2_cell * d[b][IDN], dim, 1, N - 3);          // faces 1..N-3
+    auto m = N - 4;
+    d[b][pb.vel_row[a]].narrow(dim, 2, m).sub_(tau * (pf.narrow(dim, 1, m) - pf.narrow(dim, 0, m)) / pb.dx[a].narrow(dim, 2, m));
+  };
+  auto forward = [&] {
+    for (size_t b = 0; b < n; ++b) for (int a = 0; a < 2; ++a) fb ? fb_pressure(b, a) : forward_momentum(b, a);
+  };
+  auto backward = [&] {
+    for (size_t b = 0; b < n; ++b) for (int a = 0; a < 2; ++a) fb ? fb_momentum(b, a) : backward_mass_energy(b, a);
+  };
 
   ExchangeRounds ex(mesh, d);
   auto interior = [&](size_t b, int row) {
@@ -762,7 +797,7 @@ void variant_b_probe(Mesh mesh, MeshVariables& vars, int samples, double dt,
     return d[b][row].slice(-3, c->kl(), c->ku() + 1).slice(-2, c->jl(), c->ju() + 1).slice(-1, c->il(), c->iu() + 1);
   };
   auto report = [&](const std::string& phase) {
-    std::cout << "B probe rank=" << rank << ' ' << phase << " max|d| interior:";
+    std::cout << tag << " rank=" << rank << ' ' << phase << " max|d| interior:";
     for (int row : {IDN, IVY, IVZ, IPR}) {
       double m = 0.;
       for (size_t b = 0; b < n; ++b) m = std::max(m, interior(b, row).abs().max().item<double>());
@@ -774,7 +809,7 @@ void variant_b_probe(Mesh mesh, MeshVariables& vars, int samples, double dt,
     for (size_t b = 0; b < n; ++b)
       TORCH_CHECK(interior(b, IDN).isfinite().all().item<bool>() && interior(b, IVY).isfinite().all().item<bool>() &&
                   interior(b, IVZ).isfinite().all().item<bool>() && interior(b, IPR).isfinite().all().item<bool>(),
-                  "nonfinite B probe state (interior) ", what);
+                  "nonfinite ", tag, " state (interior) ", what);
   };
 
   build();
@@ -843,7 +878,7 @@ void variant_b_probe(Mesh mesh, MeshVariables& vars, int samples, double dt,
   std::filesystem::create_directories(output);
   std::ofstream f(output / ("rank-" + std::to_string(rank) + ".json"));
   f << std::setprecision(17) << "{\"rank\":" << rank << ",\"device\":\"" << device.str()
-    << "\",\"probe\":\"variant_b\",\"local_blocks\":" << n << ",\"nghost\":" << nghost
+    << "\",\"probe\":\"" << (fb ? "fb" : "variant_b") << "\",\"local_blocks\":" << n << ",\"nghost\":" << nghost
     << ",\"samples\":" << samples
     << ",\"control_stage_seconds\":" << stage << ",\"b_build_seconds\":" << once
     << ",\"b_compute_seconds\":" << compute
@@ -856,7 +891,7 @@ void variant_b_probe(Mesh mesh, MeshVariables& vars, int samples, double dt,
     << ",\"bound_n11_seconds\":" << b11 << ",\"bound_n11_tonce_0p4ms_seconds\":" << b11_04
     << ",\"bound_n12_seconds\":" << b12 << "}\n";
   f.close();
-  std::cout << std::setprecision(6) << "B probe rank=" << rank << " blocks=" << n << " nghost=" << nghost
+  std::cout << std::setprecision(6) << tag << " rank=" << rank << " blocks=" << n << " nghost=" << nghost
             << " T_stage=" << stage << " s T_once=" << once << " s compute=" << compute
             << " s exchange eager=" << ex_eager << " s captured=" << (cap ? std::to_string(ex_cap) : std::string("n/a"))
             << " s (" << ex.capture_status << ", max|diff| " << captured_max_diff << ")"
