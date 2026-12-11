@@ -411,7 +411,10 @@ class MeshBlockImpl : public torch::nn::Cloneable<MeshBlockImpl> {
   std::shared_ptr<EBGeometry> _eb_regular;
   torch::Tensor _eb_fluid_indices, _eb_neutral_w, _eb_neutral_u;
   mutable std::shared_ptr<EmbeddedBoundaryUpdate> _eb_update;
-  torch::Tensor redistribute(torch::Tensor hydro, torch::Tensor scalar);
+  //! stage: the stage-input hydro state; the moist redistribution reference
+  //! takes its vapor mass fractions (default: hydro itself)
+  torch::Tensor redistribute(torch::Tensor hydro, torch::Tensor scalar,
+                             torch::Tensor stage = {});
   void _reinstall_embedded_boundary();
 
   void _reset_policy(torch::Device device);

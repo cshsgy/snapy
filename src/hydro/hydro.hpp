@@ -285,14 +285,21 @@ class HydroImpl : public torch::nn::Cloneable<HydroImpl> {
    * \param[in] wl,wr  reconstructed states at the face, BEFORE the Riemann
    *                   solver projects them into the face-local frame
    * \param[in] dim    the solver's direction tag: 2 for x2, 1 for x3
+   * \param[in] density_scale  undefined, or the factor that restores the
+   *                   density and pressure of wl/wr at each face (embedded
+   *                   gravity's face_sigma, #405): wl/wr are then the
+   *                   normalized face states, which set the enthalpy and
+   *                   velocity differences, and only the density weight is
+   *                   restored. Cartesian only.
    * \return           the flux increment, shaped like the flux; in Cartesian
    *                   only its nonzero rows on the x1-interior cells, stacked
    *                   (IPR, ICY.., IDN); undefined when the x1 axis is too
    *                   thin to difference
    */
-  torch::Tensor _flux_covariance(torch::Tensor const& wl,
-                                 torch::Tensor const& wr, int dim,
-                                 torch::Tensor const& mean_pressure) const;
+  torch::Tensor _flux_covariance(
+      torch::Tensor const& wl, torch::Tensor const& wr, int dim,
+      torch::Tensor const& mean_pressure,
+      torch::Tensor const& density_scale = torch::Tensor()) const;
 
   // Per-column hydrostatic references for the well-balanced x1
   // reconstruction (X1Reference over this block's x1 column), rebuilt from

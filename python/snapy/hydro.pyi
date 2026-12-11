@@ -87,8 +87,10 @@ class HydroOptions:
         """The O(dx1^2) x1 covariance term of the x2/x3 face fluxes (#289). A
         scheme choice: every block of a run must make the same one, or the
         shared faces stop being single-valued; blocks built from one deck
-        do. Off restores the plain face product. Deck key `dynamics/flux-
-        covariance`."""
+        do. Off restores the plain face product. With embedded gravity
+        (explicit x1 only) it also books the corrected-PE gravity work, its
+        O(dx1^2) partner (#405); off, embedded gravity books neither. Deck
+        key `dynamics/flux-covariance`."""
         ...
 
     @overload

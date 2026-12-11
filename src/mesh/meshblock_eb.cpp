@@ -2,6 +2,7 @@
 // consumed by weighted state redistribution.
 #include <kintera/constants.h>
 
+#include <algorithm>
 #include <atomic>
 #include <kintera/thermo/thermo.hpp>
 #include <snap/bc/bc_func.hpp>
@@ -11,6 +12,7 @@
 #include <snap/eb/sphere_transport.hpp>
 #include <snap/eos/equation_of_state.hpp>
 #include <snap/mesh/meshblock.hpp>
+#include <vector>
 
 namespace snap {
 namespace {
@@ -189,6 +191,11 @@ class EmbeddedBoundaryUpdate {
     }
     auto eos = block.phydro->peos;
     hydro_rows_ = eos->nvar();
+    // Species rows ICY.. list the vapors (thermo gas species after the dry
+    // one) before the condensates.
+    if (gravity && hydro_rows_ > ICY)
+      vapors_ =
+          static_cast<int>(eos->options->thermo()->vapor_ids().size()) - 1;
     const int constituents = 1 + hydro_rows_ - ICY;
     auto basis =
         torch::zeros({hydro_rows_, 1, 1, constituents}, c->x1f.options());
@@ -334,6 +341,7 @@ class EmbeddedBoundaryUpdate {
     }
     op_ = std::make_unique<WeightedStateRedistribution>(
         g, data[1], periodic, periods_, inner_lo_, inner_hi_);
+    if (gravity) book_corrected_pe(block, periodic);
     if (gravity) {
       // Static reference on the redistribution stencil: rows IDN and IPR
       // hold rho0 and energy0, and the last row the potential phi.
@@ -347,7 +355,8 @@ class EmbeddedBoundaryUpdate {
       reference_ = extend(block, box(ref, lo_, hi_), blocks_, false, periods_);
     }
   }
-  Tensor apply(MeshBlockImpl const& block, Tensor state) const {
+  Tensor apply(MeshBlockImpl const& block, Tensor state,
+               Tensor stage = {}) const {
     auto owned = box(state, lo_, hi_);
     if (sphere_) {
       if (sphere_cut_) warn_sphere_cut_cell_cfl(block.pintg->options->cfl());
@@ -371,19 +380,32 @@ class EmbeddedBoundaryUpdate {
     }
     if (gravity) {
       // Redistribute departures in conservative (rho, m, E + rho*phi)
-      // variables. A static reference remains a fixed point even in a sliver.
-      // rho*phi uses the total density; species rows depart from zero. The
-      // joint limiter tests the absolute states rebuilt from reference_.
+      // variables. A reference fixed during the call remains a fixed point
+      // even in a sliver, and redistribution stays conservative. rho*phi uses
+      // the total density; condensate rows depart from zero. The joint
+      // limiter tests the absolute states rebuilt from the reference.
       const auto& ref = *gravity;
       auto departure = owned.clone();
       auto phi = box(ref.phi, lo_, hi_);
-      departure[IDN].sub_(box(ref.rho0, lo_, hi_));
-      departure[IPR].add_(ref.total_mass(departure) * phi -
-                          box(ref.energy0, lo_, hi_));
+      Tensor reference = reference_;
+      if (vapors_ > 0) {
+        // A dry reference would mix the vapor and energy of a moist column
+        // across heights (#407). Take the moist reference with the vapor of
+        // the stage input instead; halo members use their owner's reference.
+        auto r = moist_reference(
+            block, ref, box(stage.defined() ? stage : state, lo_, hi_));
+        departure.narrow(0, 0, hydro_rows_).sub_(r.narrow(0, 0, hydro_rows_));
+        departure[IPR].add_(ref.total_mass(departure) * phi);
+        reference = extend(block, r, blocks_, false, periods_);
+      } else {
+        departure[IDN].sub_(box(ref.rho0, lo_, hi_));
+        departure[IPR].add_(ref.total_mass(departure) * phi -
+                            box(ref.energy0, lo_, hi_));
+      }
       auto full = extend(block, departure, blocks_, false, periods_);
       Tensor bad;
       auto change =
-          box(op_->apply(full, hydro_rows_, &bad, min_energy_, reference_),
+          box(op_->apply(full, hydro_rows_, &bad, min_energy_, reference),
               inner_lo_, inner_hi_) -
           departure;
       change[IPR].sub_(ref.total_mass(change) * phi);
@@ -411,9 +433,99 @@ class EmbeddedBoundaryUpdate {
   }
 
  private:
+  // #405: the cells state redistribution can write are those within one
+  // cell, diagonals included, of a cut or covered cell it sees: the owned
+  // box extended across seams by the same exchange as its geometry, wrapped
+  // on a single-block periodic axis. Taken there, the reach does not depend
+  // on the ghost depth (one column past a seam needs the neighbour's
+  // geometry two columns deep). It is mapped back to the block's cells; a
+  // ghost beside a physical boundary takes its mirror image, as the
+  // installed geometry does. The booking mask is built from it.
+  void book_corrected_pe(MeshBlockImpl const& block,
+                         std::array<bool, 3> const& periodic) const {
+    auto const& eb = *block.eb_geometry();
+    auto irregular =
+        box(eb.flags.ne(0).to(eb.volume_fraction.options()), lo_, hi_);
+    auto reach = extend(block, irregular, blocks_, false, periods_).gt(0.);
+    for (int d = 0; d < 3; ++d) {
+      int ax = reach.dim() - 1 - d;
+      auto n = reach.size(ax);
+      if (n == 1) continue;
+      auto grown = reach.clone();
+      if (periodic[d]) {
+        for (int k : {-1, 1}) grown.logical_or_(reach.roll(k, ax));
+      } else {
+        grown.narrow(ax, 1, n - 1).logical_or_(reach.narrow(ax, 0, n - 1));
+        grown.narrow(ax, 0, n - 1).logical_or_(reach.narrow(ax, 1, n - 1));
+      }
+      reach = grown;
+    }
+    auto layout = block.get_layout();
+    auto [l2, l3, l1] = layout->loc_of(layout->options->rank());
+    std::array<int, 3> loc{l1, l2, l3};
+    auto writable = reach;
+    for (int d = 0; d < 3; ++d) {
+      int ax = writable.dim() - 1 - d;
+      int n = eb.volume_fraction.size(-1 - d);
+      if (n == 1) continue;
+      int owned = hi_[d] - lo_[d];
+      bool split = blocks_[d] > 1;
+      bool below = split ? loc[d] > 0 || periods_[d] > 0 : periodic[d];
+      bool above =
+          split ? loc[d] < blocks_[d] - 1 || periods_[d] > 0 : periodic[d];
+      std::vector<int64_t> index(n);
+      for (int i = 0; i < n; ++i) {
+        int k = i - lo_[d];  // offset from the first owned cell
+        if (k < 0 && !below)
+          k = std::min(-1 - k, owned - 1);  // mirror
+        else if (k >= owned && !above)
+          k = std::max(2 * owned - 1 - k, 0);
+        else if (!split)
+          k = (k % owned + owned) % owned;  // single-block periodic wrap
+        // The booking reads one cell past the owned box; a ghost layer
+        // deeper than the exchanged halo is never read and takes the
+        // outermost exchanged layer.
+        index[i] = std::clamp<int64_t>(k + inner_lo_[d], 0, reach.size(ax) - 1);
+      }
+      writable = writable.index_select(
+          ax, torch::tensor(index, torch::kInt64).to(writable.device()));
+    }
+    gravity->book_corrected_pe(block, writable);
+  }
+
+  // Owned-box reference rows of a moist EOS for the conserved state u: the
+  // dry reference rho0 split by the vapor mass fractions Y of u (dry row
+  // rho0 (1 - sum Y), vapor rows rho0 Y, condensates 0), the EOS energy at
+  // (rho0, pref * sigma, Y) and the potential phi. A column at rest whose
+  // total density and pressure are the dry reference's has zero departure.
+  Tensor moist_reference(MeshBlockImpl const& block, EBGravity const& ref,
+                         Tensor u) const {
+    auto rho0 = box(ref.rho0, lo_, hi_);
+    auto mass = ref.total_mass(u);
+    auto positive = mass > 0.;
+    auto vapor = torch::where(
+        positive, u.narrow(0, ICY, vapors_) / torch::where(positive, mass, 1.),
+        0.);
+    auto w =
+        torch::zeros({hydro_rows_, rho0.size(0), rho0.size(1), rho0.size(2)},
+                     rho0.options());
+    w[IDN].copy_(rho0);
+    w[IPR].copy_(rho0 * ref.rt);  // pref * sigma
+    w.narrow(0, ICY, vapors_).copy_(vapor);
+    auto r = torch::zeros(
+        {hydro_rows_ + 1, rho0.size(0), rho0.size(1), rho0.size(2)},
+        rho0.options());
+    r[IDN].copy_(rho0 * (1. - vapor.sum(0)));
+    r.narrow(0, ICY, vapors_).copy_(rho0 * vapor);
+    r[IPR].copy_(block.phydro->peos->compute("W->I", {w}));
+    r[hydro_rows_].copy_(box(ref.phi, lo_, hi_));
+    return r;
+  }
+
   std::unique_ptr<SphereExchange> sphere_;
   bool sphere_cut_ = false;
   int hydro_rows_;
+  int vapors_ = 0;  // vapor rows of a moist EOS with embedded gravity
   Tensor min_energy_, reference_;
   Bounds lo_, hi_, inner_lo_, inner_hi_;
   std::array<int, 3> blocks_;
@@ -486,15 +598,37 @@ void MeshBlockImpl::set_embedded_boundary(EBGeometry const& g) {
         !sphere && gravity->grav2() == 0. && gravity->grav3() == 0. &&
             gravity->non_hydrostatic() == 1. && !pscalar->nvar() &&
             !phydro->fp32() && phydro->options->conversion_order() == 2 &&
-            !phydro->flux_covariance() && !phydro->x1_mass_covariance() &&
             options->coord()->nx1() > 1 && !disabled[0] &&
             (!disabled[1] || options->coord()->global_nx2() == 1) &&
             (!disabled[2] || options->coord()->global_nx3() == 1) &&
             !options->layout()->periodic_z() &&
             Exchange(this).kind(0) != FaceKind::periodic,
         "experimental embedded gravity requires Cartesian FP64 dynamics, "
-        "vertical gravity, nonperiodic x1, second-order conversion and no flux "
-        "covariance or passive scalars");
+        "vertical gravity, nonperiodic x1, second-order conversion and no "
+        "passive scalars");
+    // #405: flux-covariance is paired with the corrected-PE gravity work.
+    // x1-mass-covariance corrects the well-balanced x1 reconstruction, which
+    // the embedded path replaces with the normalized one.
+    TORCH_CHECK(!phydro->x1_mass_covariance(),
+                "experimental embedded gravity does not support "
+                "x1-mass-covariance: true (its x1 reconstruction is the "
+                "normalized one, which the correction does not reach); "
+                "flux-covariance is supported with explicit x1 dynamics");
+    TORCH_CHECK(options->layout()->pz() == 1 || options->coord()->nghost() >= 2,
+                "experimental embedded gravity on a mesh split along x1 needs "
+                "at least two ghost layers: with one, cut cells on the seam "
+                "make the blocks differ from one block (#421)");
+    TORCH_CHECK(!phydro->flux_covariance() || !phydro->options->icorr(),
+                "experimental embedded gravity with flux-covariance: true "
+                "requires explicit x1 dynamics (implicit-scheme 0): the "
+                "vertical implicit solve books no corrected-PE gravity work "
+                "to pair with the covariance");
+    TORCH_CHECK(
+        (options->layout()->px() == 1 && options->layout()->py() == 1) ||
+            options->coord()->nghost() >= 2,
+        "experimental embedded gravity on a mesh split along x2 or x3 "
+        "needs at least two ghost layers: with one, cut cells on a "
+        "seam lose mass there (#422)");
     TORCH_CHECK(
         e->thermo() && eb_background_temperature(*this) > 0. &&
             e->thermo()->Pref() > 0.,
@@ -614,13 +748,13 @@ const EBGravity* MeshBlockImpl::eb_gravity() const {
   return _eb_update ? _eb_update->gravity.get() : nullptr;
 }
 
-Tensor MeshBlockImpl::redistribute(Tensor hydro, Tensor scalar) {
+Tensor MeshBlockImpl::redistribute(Tensor hydro, Tensor scalar, Tensor stage) {
   prepare_embedded_boundary();
   if (!scalar.defined()) {
-    return _eb_update->apply(*this, hydro);
+    return _eb_update->apply(*this, hydro, stage);
   }
   auto state = torch::cat({hydro, scalar}, 0);
-  auto bad = _eb_update->apply(*this, state);
+  auto bad = _eb_update->apply(*this, state, stage);
   hydro.copy_(state.narrow(0, 0, hydro.size(0)));
   scalar.copy_(state.narrow(0, hydro.size(0), scalar.size(0)));
   return bad;

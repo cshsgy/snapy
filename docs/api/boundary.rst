@@ -104,9 +104,14 @@ require explicit transport. Both use total-state dynamics with the
 ideal-gas, ideal-moist, or moist-mixture EOS. Explicit transport and vertical
 implicit schemes 1 and 9 support experimental vertical gravity for Cartesian
 FP64 dynamics with any of these three EOS types and any number of vapor and
-condensate species, second-order conversion, and both flux covariance options
-disabled. Gravity requires a resolved, nonperiodic vertical direction and
-zero passive scalars. The well-balanced reference is a dry isothermal
+condensate species, second-order conversion, and ``x1-mass-covariance``
+disabled. ``flux-covariance`` is supported with explicit transport: it adds
+the x2/x3 covariance, built from the normalized face states, together with
+its O(dx1^2) partner, the corrected-PE gravity work, the pair the regular
+path books (#405). Both are dropped where the x1 stencil reaches a cut or
+covered cell; with the key off, embedded gravity books neither. Gravity requires a resolved, nonperiodic vertical direction and
+zero passive scalars, and a mesh split along x2 or x3 needs at least two
+ghost layers (#422). The well-balanced reference is a dry isothermal
 hydrostatic state with reference-state ``Pref`` at the bottom of the domain
 and the temperature ``eb-background-temperature`` under ``dynamics``. When
 that key is 0 (the default), ``reference-state`` ``Tref`` is used, so it must
@@ -114,11 +119,16 @@ be set for moist decks whose ``Tref`` is the thermodynamic reference 0.
 Vapor and condensates are departures from this reference: the potential
 energy, the gravitational work and the redistribution limiter use the total
 density (dry plus species), and a moist column at rest is balanced to
-truncation error. Sedimentation runs on cut cells: the settling flux is
-sealed at closed faces, so the terrain surface keeps what settles in the
-lowest fluid cell of each column like the flat floor, covered cells never
-donate, and the settling mass flux enters the gravitational work with the
-other species mass fluxes.
+truncation error. Cut-cell redistribution measures a moist state against the
+reference split by the stage-input vapor mass fractions, with the equation of
+state's energy of that moist state at the reference pressure. A vapor column
+at rest whose total density and pressure equal the reference's therefore
+stays at rest to round-off on cut cells. Condensates depart from zero, as
+before, so a column carrying condensate is not covered. Sedimentation runs on
+cut cells: the settling flux is sealed at closed faces, so the terrain surface
+keeps what settles in the lowest fluid cell of each column like the flat
+floor, covered cells never donate, and the settling mass flux enters the
+gravitational work with the other species mass fluxes.
 Embedded diffusive fluxes remain unsupported. Assign geometry to every block
 of a decomposed mesh, including blocks containing
 only fluid. Restarts store geometry and resume the accepted state. Input

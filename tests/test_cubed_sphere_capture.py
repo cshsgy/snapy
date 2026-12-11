@@ -69,7 +69,7 @@ def deck(execution, strict, scalar, co4):
 
 
 def make(execution, strict, scalar, co4, forcing=None, stretched=False, vapor=False,
-         eos=None):
+         eos=None, edit=None):
     import snapy
     from snapy import Mesh, MeshOptions, kIDN, kIPR, kIV1, kIV2, kIV3, kICY
 
@@ -95,6 +95,8 @@ def make(execution, strict, scalar, co4, forcing=None, stretched=False, vapor=Fa
             if forcing.get("diffusion", {}).get("implicit_radial"):
                 cfg["dynamics"]["equation-of-state"] = {
                     "type": "ideal-gas", "gammad": 1.4, "weight": 0.029}
+        if edit:  # the caller's last word on the deck
+            edit(cfg)
         yaml.safe_dump(cfg, f)
     try:
         opts = MeshOptions.from_yaml(f.name)

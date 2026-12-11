@@ -65,7 +65,8 @@ static torch::Tensor centroid_shift_x1(CoordinateImpl const& coord,
 
 torch::Tensor HydroImpl::_flux_covariance(
     torch::Tensor const& wl, torch::Tensor const& wr, int dim,
-    torch::Tensor const& mean_pressure) const {
+    torch::Tensor const& mean_pressure,
+    torch::Tensor const& density_scale) const {
   // #289: the finite-volume flux through an x2/x3 face is the FACE AVERAGE of
   // the point flux, but the solver evaluates the flux FROM the cell values.
   // Expanding about the face's AREA centroid, with r_v the centroid of the
@@ -173,6 +174,8 @@ torch::Tensor HydroImpl::_flux_covariance(
   }
   auto ds = centroid_shift_x1(*pcoord, p);
   bool centroid = ds.defined();
+  TORCH_CHECK(!density_scale.defined() || !centroid,
+              "the normalized face-flux covariance is Cartesian only");
   auto rho = wbar[IDN];
   auto dx1 =
       (x1v.narrow(0, 2, n1 - 2) - x1v.narrow(0, 0, n1 - 2)).to(p.options());
@@ -200,7 +203,15 @@ torch::Tensor HydroImpl::_flux_covariance(
   };
   // sigma1^2 rho a_1 b_1 : the covariance of a density-weighted product;
   // sigma1^2 rho and D1[u_n] are shared by every row, so formed once
-  auto s2rho = cell(s2) * cell(rho);
+  // #405, embedded gravity: wl/wr are normalized by the isothermal
+  // reference, the state the embedded reconstruction works on. h, u_n and the
+  // mass fractions are ratios, unchanged by the normalization, so they are
+  // differenced as normalized; only the density weight takes the face's
+  // restoring factor. An isothermal state then keeps D1[h] = 0 as it does
+  // without gravity, and rest keeps D1[u_n] = 0.
+  auto s2rho = cell(s2) * cell(density_scale.defined()
+                                   ? rho * density_scale.to(rho.options())
+                                   : rho);
   auto dun = d1(un);
   // -delta d_1(F) : the centroid part, the same rule for every row
   auto ctr = [&](torch::Tensor const& f) { return -cell(ds) * d1(f); };
@@ -389,22 +400,15 @@ torch::Tensor HydroImpl::face_gravity_work_(
     // column has no single-valued potential (-g1 x1 jumps at the periodic
     // face), so the corrected PE is not defined there in any case
     auto [below, above] = x1_neighbors();
-    if (below < 0 && above < 0) {
-      face_gravity_work +=
-          corrected_pe_work(drho, pmb->pcoord->x1f, pmb->pcoord->x1v, is, ie,
-                            grav1, measure, &_pe_work);
-    } else {
-      // x1 seam: the neighbour's drho one cell past it, so a seam cell
-      // takes the centred slope of one block (#303)
-      auto shape = drho.sizes().vec();
-      shape.back() = pmb->pcoord->x1v.size(0);
-      auto full = torch::zeros(shape, drho.options());
-      full.slice(-1, is, ie).copy_(drho);
-      Exchange(pmb).x1_rows({full}, 1, false, kTagGravityWork);
-      face_gravity_work += corrected_pe_work_seam(
-          full, pmb->pcoord->x1f, pmb->pcoord->x1v, is, ie, grav1, measure,
-          below >= 0, above >= 0, &_pe_work);
-    }
+    // x1 seam: the neighbour's drho one cell past it, so a seam cell
+    // takes the centred slope of one block (#303)
+    face_gravity_work += corrected_pe_works(
+        {drho}, pmb->pcoord->x1f, pmb->pcoord->x1v, is, ie, grav1, measure,
+        below >= 0, above >= 0,
+        [&](std::vector<torch::Tensor>& f) {
+          Exchange(pmb).x1_rows(f, 1, false, kTagGravityWork);
+        },
+        &_pe_work)[0];
   }
   return face_gravity_work;
 }
@@ -688,8 +692,9 @@ torch::Tensor HydroImpl::forward_into(StepDt dt, torch::Tensor u,
     // (x1_centroid.hpp, docs/derivations/x1-centroid-spherical.md); the
     // primitives themselves are not changed.
     torch::Tensor wx1 = recon_w;
-    if (x1_centroid_exact_enabled() &&
-        pmb->pcoord->options->type() == "spherical-polar") {
+    bool const plain_x1 = x1_centroid_exact_enabled() &&
+                          pmb->pcoord->options->type() == "spherical-polar";
+    if (plain_x1) {
       if (!x1pm_ || x1pm_->stale(w)) {
         x1pm_ = std::make_shared<X1PlainMeanStencils>(x1_plain_mean_stencils(
             pmb->pcoord->x1f, pmb->pcoord->il(), pmb->pcoord->iu(),
@@ -871,9 +876,11 @@ torch::Tensor HydroImpl::forward_into(StepDt dt, torch::Tensor u,
     if (!options->disable_flux_x1()) freg.apply_prescribed(1);
 
     // SNAP_X1_CENTROID_EXACT: the pressure source's six-face window reaches
-    // two faces past a seam; they are the neighbour's
-    if (wx1.data_ptr() != w.data_ptr() && _face_pressure1.defined() &&
-        _face_pressure1.numel() > 0 &&
+    // two faces past a seam; they are the neighbour's. Its readers (the
+    // spherical-polar coordinate source and the one below) run only on that
+    // path; embedded gravity's normalized states also make wx1 != w, but it
+    // is Cartesian and reads no face pressure there (#421).
+    if (plain_x1 && _face_pressure1.defined() && _face_pressure1.numel() > 0 &&
         options->eos()->type() != "shallow-water") {
       Exchange(pmb).x1_rows({_face_pressure1}, std::min(2, pmb->pcoord->il()),
                             true, kTagFacePressure);
@@ -1028,11 +1035,16 @@ torch::Tensor HydroImpl::forward_into(StepDt dt, torch::Tensor u,
     }
     torch::Tensor dcov;
     FaceHook covariance;
+    // #405, embedded gravity: the face states as the embedded reconstruction
+    // made them, normalized by the isothermal reference, before restore()
+    torch::Tensor normalized;
     if (flux_covariance()) {
       covariance = [&](torch::Tensor const& wlr, int dim) {
-        auto [cwl, cwr] = x1_seam_rows(wlr[ILT], wlr[IRT], dir.seam_tag);
+        auto const& src = normalized.defined() ? normalized : wlr;
+        auto [cwl, cwr] = x1_seam_rows(src[ILT], src[IRT], dir.seam_tag);
         dcov = _flux_covariance(
-            cwl, cwr, dim, pressure.defined() ? background : torch::Tensor());
+            cwl, cwr, dim, pressure.defined() ? background : torch::Tensor(),
+            normalized.defined() ? eg->face_sigma[3 - dim] : torch::Tensor());
         if (cut && dcov.defined()) {
           auto near =
               cut->irregular_faces(dim, precon23->pinterp1->stencils() / 2 + 1);
@@ -1055,6 +1067,7 @@ torch::Tensor HydroImpl::forward_into(StepDt dt, torch::Tensor u,
             ? cut->faces(faces, dir.dim, precon23->pinterp1->stencils() / 2 + 1)
             : faces;
     if (terrain && dir.dim == DIM2) terrain->side_faces(lr, terrain_coeff);
+    if (eg && covariance && !dir.disabled) normalized = lr.clone();
     if (eg) eg->restore(lr, 3 - dir.dim);
     solve_faces(*this, dir, lr, split, background, c2, covariance);
     if (dir.disabled) return false;
@@ -1289,6 +1302,71 @@ torch::Tensor HydroImpl::forward_into(StepDt dt, torch::Tensor u,
     if (eg) {
       auto balanced = torch::zeros_like(du);
       eg->add(balanced, w[IDN], {_flux1, _flux2, _flux3}, dt.value());
+      // #405: the corrected-PE gravity work, the O(dx1^2) partner of the
+      // x2/x3 covariance (the regular path books it below as part of its
+      // face gravity work). Booked with flux-covariance only, so without it
+      // embedded gravity books neither term, and only on cpe_cells, where
+      // the x1 slope reads regular fluid. P = sum V (-grav1 dx1^2/12
+      // drho/dx1) over those cells is then the corrected PE of E + PE + P.
+      if (flux_covariance() && _flux1.defined() &&
+          !options->disable_flux_x1()) {
+        int is = pmb->pcoord->il();
+        int ie = pmb->pcoord->iu() + 1;
+        auto area1 = pmb->pcoord->face_area1();
+        auto volume1 = pmb->pcoord->cell_volume();
+        auto drho =
+            -dt.value() *
+            pmb->pcoord->x1_face_difference(eg->total_mass(_flux1), area1) /
+            volume1.slice(-1, is, ie);
+        auto [below, above] = x1_neighbors();
+        bool seam_lo = below >= 0, seam_hi = above >= 0;
+        // corrected_pe_work, block-local or with the seam rows of tag
+        auto cpe = [&](std::vector<torch::Tensor> const& d, int tag) {
+          return corrected_pe_works(
+              d, pmb->pcoord->x1f, pmb->pcoord->x1v, is, ie, eg->g,
+              X1Measure::plain, seam_lo, seam_hi,
+              [&](std::vector<torch::Tensor>& f) {
+                Exchange(pmb).x1_rows(f, 1, false, tag);
+              },
+              &_pe_work);
+        };
+        auto work = cpe({drho}, kTagGravityWork)[0];
+        auto mask = eg->cpe_cells.to(work.device());
+        auto keep = mask.slice(-1, is, ie);
+        // the edge work (docs/derivations/405-embedded-corrected-pe-edge-
+        // work.md): on x2/x3 faces where the mask switches, the corrected-PE
+        // change of the face's mass flux does not cancel between neighbours.
+        // corrected_pe_work of q = dt A G / V through such a face books it
+        // in the booked cell on its side; the mask is read one column into
+        // the halo, so a seam books it once with the shared face flux.
+        auto volume =
+            pmb->pcoord->cell_volume().reshape_as(mask).to(work.options());
+        std::array<torch::Tensor, 2> lateral{_flux2, _flux3};
+        std::array<torch::Tensor, 2> areas{pmb->pcoord->face_area2(),
+                                           pmb->pcoord->face_area3()};
+        for (int k = 0; k < 2; ++k) {
+          int ax = 1 - k;  // x2: axis 1, x3: axis 0 of (nc3, nc2, nc1)
+          int n = mask.size(ax);
+          if (n == 1 || !lateral[k].defined() ||
+              (k == 0 ? options->disable_flux_x2()
+                      : options->disable_flux_x3()))
+            continue;
+          auto g_lo = eg->total_mass(lateral[k]).to(work.options());
+          auto g_hi = g_lo.roll(-1, ax);
+          auto a = areas[k].to(work.options());
+          auto q_lo = dt.value() * a.narrow(ax, 0, n) * g_lo / volume;
+          auto q_hi = dt.value() * a.narrow(ax, 1, n) * g_hi / volume;
+          // across an x1 seam the slope is the seam-centred one, as above
+          auto w = cpe({q_lo.slice(-1, is, ie), q_hi.slice(-1, is, ie)},
+                       kTagGravityEdge + k);
+          auto off_lo = mask.roll(1, ax).logical_not().slice(-1, is, ie);
+          auto off_hi = mask.roll(-1, ax).logical_not().slice(-1, is, ie);
+          work = work - torch::where(off_hi, w[1], 0.) +
+                 torch::where(off_lo, w[0], 0.);
+        }
+        balanced[IPR].slice(-1, is, ie) +=
+            torch::where(keep, work.to(balanced.dtype()), 0.);
+      }
       du.index(interior).add_(balanced.index(interior));
     }
     _eb_transport = du.clone();

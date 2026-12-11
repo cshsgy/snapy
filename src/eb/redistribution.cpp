@@ -652,7 +652,18 @@ torch::Tensor WeightedStateRedistribution::apply(
   // Limit predictions at the neighboring weighted centroids. A single factor
   // per neighborhood preserves linear relationships among conserved species.
   double tol = q_weight_.scalar_type() == torch::kFloat64 ? 1e-12 : 1e-6;
-  auto nonzero = fitted.abs() > tol * (delta.abs() + center.abs());
+  auto scale = delta.abs() + center.abs();
+  if (ref_flat.defined()) {
+    // A species departure carries the rounding of its reference r: a fit
+    // below tol * |r| is round-off and must not limit the other rows.
+    auto rows =
+        ref_flat.narrow(0, ICY, hydro_rows - ICY).to(q_weight_.scalar_type());
+    auto r = (gather(rows, q_cells_) * q_weight_)
+                 .sum(-1)
+                 .index_select(1, owner_rows_);
+    scale.narrow(0, ICY, hydro_rows - ICY).add_(r.abs().unsqueeze(-1));
+  }
+  auto nonzero = fitted.abs() > tol * scale;
   auto safe = torch::where(nonzero, fitted, torch::ones_like(fitted));
   auto factor = torch::where(nonzero, (delta / safe).clamp(0, 1), 1.);
   auto increment = factor.amin({0, 2}, true) * reconstructed;

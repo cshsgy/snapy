@@ -726,13 +726,14 @@ std::vector<std::string> StageExecutor::config_reasons(int block) const {
   // OR'd on the device (tests/test_graph_eos_limiter_dry.py). Its host read
   // (the vapor repair's failure count), its collective (gather_x1 on an x1
   // split) and the species and scalar positivity paths sit behind species
-  // rows or scalars, which stay refused
+  // rows or scalars; scalars stay refused, species rows unless ideal-moist
   if (hydro->eos()->limiter()) {
     int ny = pmb->phydro->peos->nvar() - ICY;
-    if (ny > 0)
+    // ideal-moist species rows: the vapor failure count stays on the device
+    if (ny > 0 && hydro->eos()->type() != "ideal-moist")
       why.push_back("the EOS limiter is on with species rows (" +
                     std::to_string(ny) +
-                    "); capture allows it on a dry state only");
+                    "); capture allows it on a dry state or ideal-moist");
     if (pmb->pscalar && pmb->pscalar->nvar() > 0)
       why.push_back(
           "the EOS limiter is on with passive scalars; capture allows it on a "
@@ -778,6 +779,11 @@ std::vector<std::string> StageExecutor::config_reasons(int block) const {
         "an x1 split (pz > 1): its relays inside the stage are not cut into "
         "segments yet (P2, P3)");
   if (pmb->eb_geometry()) why.push_back("embedded boundary geometry is set");
+  // #420: under capture the closure on drifts as the closure off
+  if (pmb->phydro->paam->closes())
+    why.push_back(
+        "the conserve-axial-momentum closure is on (exact); capture does not "
+        "close the axial momentum (#420)");
   auto source_reasons = pmb->phydro->sources.capture_reasons();
   why.insert(why.end(), source_reasons.begin(), source_reasons.end());
   // an outflow (radiating) ghost fill checks its inputs on the host (#314):

@@ -1,4 +1,5 @@
-"""The EOS limiter on a dry state captures as a CUDA graph, bitwise to eager.
+"""The EOS limiter captures as a CUDA graph, bitwise to eager: on a dry state
+and on ideal-moist species rows.
 
 With equation-of-state.limiter on, the conserved and primitive limiters
 (EquationOfStateImpl::apply_conserved_limiter_, apply_primitive_limiter_) run
@@ -7,8 +8,11 @@ dry species, or ideal-gas) and no passive scalars they are device-only: NaN
 and floor clamps, energy floor from the temperature floor, and the redo marks
 OR'd on the device. Their host sync (the vapor repair's failure count), their
 collective (the x1 split's gather_x1) and the species/scalar positivity paths
-all sit behind species rows or scalars. So the limiter is admitted on a dry
-state and refused, named, with species rows or passive scalars.
+all sit behind species rows or scalars. With ideal-moist species rows the
+cloud borrow and the vapor column repair are device kernels, and the repair
+counts its failures in a device slot that check_redo reads. So the limiter is
+admitted on a dry state and on ideal-moist species rows, and refused, named,
+with passive scalars.
 
 Deck: tests/test_cubed_sphere_capture.py's six-panel cubed sphere (ideal-moist,
 dry, hllc, weno5, rk3, radial gravity), the limiter on. Strict cuda-graph
@@ -22,9 +26,16 @@ step:
   dry_limiter_co4    the limiter on with conversion-order 4 (its admissibility
                      test reads the floors)
 
+  vapor_limiter      the limiter on with vapor and cloud rows, under rk3 and
+                     rk3s4; check_redo after every step, bitwise after every
+                     stage and check_redo. Planted between stages 0 and 1: a
+                     cloud its vapor covers (step 2), a vapor its column
+                     covers (step 4), a vapor column that sums negative (step
+                     6, a failed repair). Each is redone at dt/2; one graph
+                     per block and stage, none eager.
+
 Refused, named, before any capture (strict throws the reason):
 
-  vapor_limiter      the limiter on with vapor and cloud rows
   scalar_limiter     the limiter on with a passive scalar
 
   python test_graph_eos_limiter_dry.py [case ...]
@@ -36,6 +47,7 @@ import torch
 
 from cuda_build import build_has_cuda, skip
 from test_cubed_sphere_capture import KEYS, make
+from test_graph_mesh_chemistry import assert_equal
 
 NSTEPS = 10
 WATCHDOG_S = 840
@@ -47,7 +59,6 @@ CASES = {
     "dry_limiter_co4": {"co4": True, "eos": LIMITER},
 }
 REFUSED = {
-    "vapor_limiter": ({"vapor": True}, "the EOS limiter is on with species rows"),
     "scalar_limiter": ({"scalar": True}, "the EOS limiter is on with passive scalars"),
 }
 
@@ -94,6 +105,61 @@ def check(name):
           {k: r[k] for k in ("captures", "replays", "cuts", "eager")}, flush=True)
 
 
+def inject(u, step):
+    # block 0's interior cell (k, j, i), or its column, below zero
+    from snapy import kICY
+    k, j, i = u.size(1) // 2, u.size(2) // 2, u.size(3) // 2
+    if step == 2:  # the cloud, covered by its parent vapor
+        u[kICY + 1, k, j, i] = -0.1 * u[kICY, k, j, i]
+    elif step == 4:  # the vapor, covered along its column
+        u[kICY, k, j, i] *= -0.1
+    else:  # the whole vapor column: no donor
+        u[kICY, k, j, :] = -1.0e-6
+
+
+def check_moist(name):
+    for intg in ("rk3", "rk3s4"):
+        kw = dict(vapor=True, eos=LIMITER,
+                  edit=lambda cfg: cfg["integration"].update(type=intg))
+        graph, gb, gv = make("cuda-graph", True, False, False, **kw)
+        for i, b in enumerate(gb):
+            why = b.execution_capability(gv[i])["eager_reasons"]
+            assert not why, (name, intg, "block", i, "still refused:", why)
+        eager, _, ev = make("eager", False, False, False, **kw)
+        ns = len(gb[0].module("intg").stages)
+        attempts, redone = 0, []
+        for n, dt in enumerate(dts(eager.max_time_step(ev))):
+            while True:
+                plant = n in (2, 4, 6) and n not in redone
+                for s in range(ns):
+                    if s == 2 and plant and n == 6:  # one failing stage only
+                        k, j = kept.size(1) // 2, kept.size(2) // 2
+                        for v in (gv, ev):
+                            v[0]["hydro_u"][:, k, j, :] = kept[:, k, j, :]
+                    graph.forward(gv, dt, s)
+                    eager.forward(ev, dt, s)
+                    assert_equal(gv, ev, (name, intg, "step", n, "stage", s))
+                    if s == 0 and plant:
+                        kept = ev[0]["hydro_u"].clone()
+                        for v in (gv, ev):
+                            inject(v[0]["hydro_u"], n)
+                attempts += 1
+                rg, re = graph.check_redo(gv), eager.check_redo(ev)
+                assert_equal(gv, ev, (name, intg, "step", n, "check_redo"))
+                assert rg == re and rg == plant, (name, intg, "step", n, rg, re)
+                if not rg:
+                    break
+                redone.append(n)
+                dt *= 0.5
+        r = graph.execution_report()
+        # one graph per block and stage, kept across dt changes and redos
+        assert r["captures"] == r["graphs"] == ns * len(gb), (name, intg, r)
+        assert r["replays"] == ns * len(gb) * attempts and r["eager"] == 0, (name, r)
+        print(name, intg, ": graph equals eager over", attempts, "attempts, redone",
+              redone, {k: r[k] for k in ("captures", "graphs", "replays", "eager")},
+              flush=True)
+
+
 def check_refused(name):
     kw, reason = REFUSED[name]
     graph, gb, gv = make("cuda-graph", True, kw.get("scalar", False), False,
@@ -124,6 +190,8 @@ def main():
     for name in CASES:
         if not only or name in only:
             check(name)
+    if not only or "vapor_limiter" in only:
+        check_moist("vapor_limiter")
     faulthandler.cancel_dump_traceback_later()
     print("PASSED")
     return 0

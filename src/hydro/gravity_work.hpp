@@ -241,6 +241,41 @@ inline torch::Tensor corrected_pe_work_seam(
   return corrected_pe_factors(key)(ql);
 }
 
+//! corrected_pe_work of each density change in drho, given on the interior
+//! cells [is, ie) (shape (..., ie - is)), for a block with or without x1
+//! neighbours (seam_lo / seam_hi). Without one it is corrected_pe_work;
+//! with one, each change is placed in a whole x1 array (nc1 = x1v.size(0)),
+//! exchange_rows(arrays) fills the neighbour's row past each seam (one
+//! message for all of them), and corrected_pe_work_seam gives a seam cell the
+//! centred slope of a single block (#303). Used by the regular gravity work
+//! and by embedded gravity's x1 booking and edge work (#405).
+template <class ExchangeRows>
+std::vector<torch::Tensor> corrected_pe_works(
+    std::vector<torch::Tensor> const& drho, torch::Tensor const& x1f,
+    torch::Tensor const& x1v, int is, int ie, double grav1, X1Measure measure,
+    bool seam_lo, bool seam_hi, ExchangeRows&& exchange_rows,
+    CorrectedPEFactors* cache) {
+  std::vector<torch::Tensor> work;
+  if (!seam_lo && !seam_hi) {
+    for (auto const& d : drho)
+      work.push_back(
+          corrected_pe_work(d, x1f, x1v, is, ie, grav1, measure, cache));
+    return work;
+  }
+  std::vector<torch::Tensor> full;
+  for (auto const& d : drho) {
+    auto shape = d.sizes().vec();
+    shape.back() = x1v.size(0);
+    full.push_back(torch::zeros(shape, d.options()));
+    full.back().slice(-1, is, ie).copy_(d);
+  }
+  exchange_rows(full);
+  for (auto const& f : full)
+    work.push_back(corrected_pe_work_seam(f, x1f, x1v, is, ie, grav1, measure,
+                                          seam_lo, seam_hi, cache));
+  return work;
+}
+
 //! The x1 gravity work of lane I (V3 I-3): G[M] = W[M] + K[drho] (I.rst
 //! section 4). One object per vertical implicit solve holds every grid-only
 //! coefficient the solve uses, built once per grid:

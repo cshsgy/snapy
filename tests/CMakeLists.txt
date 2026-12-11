@@ -427,6 +427,9 @@ snapy_add_python_test(test_eb_gravity TIMEOUT 120 LABELS "python;weighted-srd")
 snapy_add_python_test(test_eb_moist_gravity TIMEOUT 300 LABELS "python;weighted-srd")
 snapy_add_python_test(test_eb_sedimentation TIMEOUT 300 LABELS "python;weighted-srd")
 snapy_add_python_test(test_eb_distributed TIMEOUT 120 LABELS "python;weighted-srd")
+# #405: flux-covariance with embedded gravity, paired with the corrected-PE
+# gravity work (install, pairing, conservation, seams)
+snapy_add_python_test(test_eb_flux_covariance TIMEOUT 600 LABELS "python;weighted-srd")
 snapy_add_python_test(test_mesh_exchange LABELS "python;exchange")
 snapy_add_python_test(test_cubed_sphere_vertical_velocity_exchange
                       LABELS "python;exchange;cubed-sphere;diagnostic")
@@ -578,7 +581,7 @@ snapy_add_python_test(test_graph_builtin_forcing TIMEOUT 900 LABELS "python;hydr
 snapy_add_python_test(test_graph_radial_dt TIMEOUT 300 LABELS "python;hydro;forcing")
 # the shipped dry Straka (ideal-gas, lmars; 1 and 2 blocks; no forcing) captures
 snapy_add_python_test(test_graph_capture_lifts TIMEOUT 600 LABELS "python;hydro")
-# the EOS limiter on a dry state (no species rows, no scalars) captures
+# the EOS limiter on a dry state and on ideal-moist species rows captures
 snapy_add_python_test(test_graph_eos_limiter_dry TIMEOUT 900 LABELS "python;hydro;eos")
 # integration.execution defaults to cuda-graph on a CUDA device, eager on CPU
 snapy_add_python_test(test_default_execution TIMEOUT 600 LABELS "python;hydro")

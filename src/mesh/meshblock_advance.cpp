@@ -250,7 +250,7 @@ void MeshBlockImpl::stage_advance(Variables& vars, StepDt dt, int stage) {
       tracer_before = scalar_s + substep * fut_scalar_ds;
       tracer = tracer_before.clone();
     }
-    auto bad = redistribute(after, tracer);
+    auto bad = redistribute(after, tracer, hydro_u);
     freg.monitor().flag_retry("eb.inadmissible", bad);
     // A rejected candidate must not reach a thermodynamic solve before
     // the global decision. Keep its transport state at the stage input.

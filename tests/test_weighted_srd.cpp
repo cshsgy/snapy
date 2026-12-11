@@ -196,4 +196,28 @@ TEST(WeightedStateRedistribution, reference_limiter_acts_on_absolute_states) {
   srd.apply(d, 6, &bad, {}, ref);
   EXPECT_TRUE(bad.item<bool>());
 }
+// A species row at rest on a moist reference departs only by the rounding
+// of its reference. That noise carries no slope and must not lower the
+// shared slope factor, so an affine row is still reconstructed exactly.
+TEST(WeightedStateRedistribution, roundoff_species_departure_keeps_slopes) {
+  auto f = torch::arange(9, torch::kFloat64);
+  auto z = torch::tensor({0., 1.}, torch::kFloat64);
+  auto phi = f.view({1, 1, -1}) + 0.35 * f.view({1, -1, 1}) - 3.76;
+  auto g = EBGeometry::from_level_set(phi.expand({2, 9, 9}), f, f, z);
+  WeightedStateRedistribution srd(g, torch::ones_like(g.volume_fraction));
+  auto c = g.cell_centroid;
+  auto ref = torch::zeros({8, 1, 8, 8}, torch::kFloat64);
+  ref[0].fill_(1.);    // dry density
+  ref[4].fill_(1e5);   // energy
+  ref[5].fill_(0.01);  // vapor
+  auto d = torch::zeros({7, 1, 8, 8}, torch::kFloat64);
+  d[6].copy_(1e-3 * (20. + 2. * c[0] - 1.3 * c[1]));  // cloud, affine
+  auto checker = (c[0].floor() + c[1].floor()).remainder(2.) * 2. - 1.;
+  auto out = srd.apply(d, 7, nullptr, {}, ref);
+  EXPECT_TRUE(torch::allclose(out[6], d[6], 1e-12, 1e-15));
+  d[5].copy_(4e-18 * checker);  // a few ulps of the vapor reference
+  out = srd.apply(d, 7, nullptr, {}, ref);
+  EXPECT_TRUE(torch::allclose(out[6], d[6], 1e-12, 1e-15))
+      << (out[6] - d[6]).abs().max().item<double>();
+}
 }  // namespace

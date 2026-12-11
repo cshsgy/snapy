@@ -123,6 +123,7 @@ def check(scheme):
     assert report["captures"] == NSTAGES, (where, report)
     assert report["graphs"] == NSTAGES, (where, report)
     assert report["replays"] == NSTAGES * len(DTS), (where, report)
+    assert report["cuts"] == 0, (where, "a one-block Cartesian case has no host step inside its graphs", report)
 
     # a forced retry restores the step; other dt values replay the same graphs
     before = {k: state[k].clone() for k in ("hydro_u", "scalar_s")}
@@ -141,6 +142,7 @@ def check(scheme):
     assert report["captures"] == NSTAGES, (where, report)
     assert report["replays"] == NSTAGES * (len(DTS) + 3), (where, report)
     assert report["eager"] == 0, (where, report)
+    assert report["cuts"] == 0, (where, report)
     print(f"rk3s4 implicit-scheme {scheme}: one capture per stage ({NSTAGES}), "
           f"{len(set(DTS)) + 1} dt values bitwise:", report, flush=True)
 

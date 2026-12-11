@@ -37,6 +37,7 @@ enum ExchangeTag : int {
   kTagFacePressure = 0x7722,    // hydro: x1 face-pressure ghost faces
   kTagPlainMeans = 0x7724,      // hydro: x1 plain-mean ghost rows
   kTagGravityWork = 0x7726,     // hydro: x1 gravity-work density rows
+  kTagGravityEdge = 0x7728,     // hydro: corrected-PE edge-work rows, + k
   kTagPrimGhosts = 0x772a,      // hydro: x1 primitive ghost layers
   kTagFaceX2 = 0x7730,          // hydro: x2 face states (x1_seam_rows)
   kTagFaceX3 = 0x7734,          // hydro: x3 face states (x1_seam_rows)

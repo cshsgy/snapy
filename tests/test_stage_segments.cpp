@@ -222,4 +222,4 @@ TEST_P(StageSegmentsRK, graph_equals_eager_and_a_new_dt_replays) {
 }
 
 INSTANTIATE_TEST_SUITE_P(Integrators, StageSegmentsRK,
-                         ::testing::Values("rk2", "rk3"));
+                         ::testing::Values("rk2", "rk3", "rk3s4"));

@@ -1,6 +1,8 @@
 #include "gravity.hpp"
 
 #include <kintera/thermo/thermo.hpp>
+#include <snap/hydro/gravity_work.hpp>
+#include <snap/layout/exchange.hpp>
 #include <snap/mesh/meshblock.hpp>
 
 namespace snap {
@@ -67,6 +69,32 @@ EBGravity::EBGravity(MeshBlockImpl const& b) {
     work_high[d] = inv * hi * (phi - pf.narrow(ax, 1, n));
   }
   force0.mul_(inv);
+  // The booking mask is set by book_corrected_pe once the reach of state
+  // redistribution is known; until then no cell books the work.
+  cpe_cells = torch::zeros_like(phi, torch::kBool);
+}
+
+void EBGravity::book_corrected_pe(MeshBlockImpl const& b, Tensor writable) {
+  // #405: a cell books the corrected-PE work only if no input of its own x1
+  // slope can be written by state redistribution (writable, on the block's
+  // cells, ghosts included). The inputs are read from the stencil
+  // corrected_pe_works uses (centred, one-sided at a physical x1 end,
+  // centred across an x1 seam with the neighbour's row).
+  auto c = b.pcoord;
+  cpe_cells = torch::zeros_like(writable);
+  int is = c->il(), ie = c->iu() + 1;
+  auto [below, above] = Exchange(&b).x1_neighbors();
+  int lo = below >= 0 ? is - 1 : is, hi = above >= 0 ? ie + 1 : ie;
+  auto slope = centroid_slope_stencil(c->x1v.slice(0, lo, hi));
+  if (slope.idx[0].defined()) {
+    auto touched = torch::zeros_like(writable.slice(-1, is, ie));
+    for (int k = 0; k < 3; ++k) {
+      auto rows =
+          slope.idx[k].narrow(0, is - lo, ie - is).to(writable.device()) + lo;
+      touched.logical_or_(writable.index_select(-1, rows));
+    }
+    cpe_cells.slice(-1, is, ie).copy_(touched.logical_not());
+  }
 }
 
 Tensor EBGravity::normalized(Tensor const& w, MeshBlockImpl const& b) const {
