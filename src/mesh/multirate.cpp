@@ -69,6 +69,7 @@ MultirateImpl::MultirateImpl(MeshBlockImpl* pmb, int substeps)
   _opts =
       SyncOptions().type(kConserved).interpolate(true).phyid(kMultiratePhyid);
   _seam = pmb->options->multirate_seam_correction();
+  _fb = pmb->options->multirate_fast_operator() == "fb";
 }
 
 int MultirateImpl::stage_substeps(int stage) const {
@@ -307,6 +308,21 @@ void MultirateImpl::godunov_(torch::Tensor const& e, int a,
             13. * cell(x, 1) + 2. * cell(x, 2)) /
            60.;
   };
+  if (_fb) {
+    // fast-operator fb (ADI speed item 3, aam/himplicit/speed/design.md):
+    // the centred forward-backward operator. The face state is the mean of
+    // the two cells, no characteristic reconstruction: dp* = <dp>_f, du* =
+    // sin theta_f <v^a>_f (the normal velocity in the face frame), so the
+    // momentum rows see the centred pressure gradient and the mass and
+    // energy rows the centred divergence. Same flux bookkeeping (_avg, the
+    // seam and tracer corrections) as variant B
+    auto mean = [&](torch::Tensor const& x) {
+      return 0.5 * (cell(x, -1) + cell(x, 0));
+    };
+    dp_star = mean(dp);
+    du_star = _sin_f[a] * mean(q) * (2. * _inv2rhoc_f[a]);
+    return;
+  }
   auto wp_f = plus(dp) + _sin_f[a] * plus(q);
   auto wm_f = minus(dp) - _sin_f[a] * minus(q);
   dp_star = 0.5 * (wp_f + wm_f);

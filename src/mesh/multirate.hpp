@@ -134,6 +134,7 @@ class MultirateImpl {
   std::array<bool, 2> _active{{false, false}};  //!< resolved directions
   SyncOptions _opts;
   bool _seam = true;  //!< the seam-cell correction (option)
+  bool _fb = false;   //!< fast-operator fb: centred face means (item 3)
   //! the fast flux's own register: the stage's averaged fast flux per
   //! direction, reconciled across panel seams by reconcile_panel_seams
   FluxRegister _reg;

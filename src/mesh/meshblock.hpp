@@ -104,6 +104,11 @@ struct MeshBlockOptionsImpl {
   //! correction of the fast flux on the cubed sphere (default on; off is for
   //! the conservation test only)
   ADD_ARG(bool, multirate_seam_correction) = true;
+  //! integration.multirate.fast-operator: "B" (variant B, upwind5
+  //! characteristics) or "fb" (ADI speed item 3: the centred
+  //! forward-backward operator, face means in place of the characteristic
+  //! reconstruction)
+  ADD_ARG(std::string, multirate_fast_operator) = "B";
   //! chemistry/dt_max [s] (m6, opt-in): the largest substep of the
   //! registered chemistry step. 0 (the default) runs it once per step at the
   //! step's dt, as before. With dt_max > 0 it runs n = ceil(dt/dt_max -
