@@ -24,9 +24,11 @@ if rows[0].get("probe") in ("variant_b", "fb"):  # round 3 step 0 (b); fb = the 
             print(f"{r['rank']:4d}  {ms(r.get('fb_compute_captured_seconds', -1))}  {ms(r.get('fb_substep_1x_captured_seconds', -1))}  {ms(r['b_substep_1x_seconds'])}  "
                   f"{ms(r.get('fb_two_substeps_1x_captured_seconds', -1) / 2 if h else -1)}  {ms(r.get('fb_two_substeps_1x_seconds', -1) / 2 if h else -1)}  "
                   f"{r.get('arith_capture_status')} (max|diff| {r.get('arith_max_diff')})  {h}")
-        slowfb = max(rows, key=lambda r: r.get("fb_substep_1x_captured_seconds", -1))
-        print(f"slowest rank {slowfb['rank']}: FB 1 exchange per substep, captured arithmetic + captured exchange: {slowfb.get('fb_substep_1x_captured_seconds', -1)*1e3:.3f} ms"
-              + (f"; 1 exchange per 2 substeps: {slowfb.get('fb_two_substeps_1x_captured_seconds', -1)*1e3/2:.3f} ms per substep" if slowfb.get("half_valid") else "; two substeps per exchange needs nghost >= 4 (n/a on this deck)"))
+        # the slowest rank is picked per row (the two rows can peak on different ranks)
+        slow1 = max(rows, key=lambda r: r.get("fb_substep_1x_captured_seconds", -1))
+        slow2 = max(rows, key=lambda r: r.get("fb_two_substeps_1x_captured_seconds", -1))
+        print(f"slowest rank {slow1['rank']}: FB 1 exchange per substep, captured arithmetic + captured exchange: {slow1.get('fb_substep_1x_captured_seconds', -1)*1e3:.3f} ms"
+              + (f"; slowest rank {slow2['rank']}: 1 exchange per 2 substeps: {slow2.get('fb_two_substeps_1x_captured_seconds', -1)*1e3/2:.3f} ms per substep" if slow2.get("half_valid") else "; two substeps per exchange needs nghost >= 4 (n/a on this deck)"))
     slow = max(rows, key=lambda r: r["b_substep_2x_seconds"])
     print(f"slowest rank {slow['rank']}: T_sub (2 exchanges, {slow['substep_exchange_mode']}) {slow['b_substep_2x_seconds']*1e3:.3f} ms vs bound 4(3.0 T_stage/1.5 - T_stage - T_once)/(3 n) from the same rank: "
           f"n 11 {slow['bound_n11_seconds']*1e3:.3f} ms (T_once 0.4 ms: {slow['bound_n11_tonce_0p4ms_seconds']*1e3:.3f}), n 12 {slow['bound_n12_seconds']*1e3:.3f} ms -> "
