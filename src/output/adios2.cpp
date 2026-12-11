@@ -63,8 +63,10 @@ class Adios2Sink : public Sink {
 
  private:
   //! open at the first write; `time` is that write's time, which on a
-  //! restart selects the stored steps to keep (see AppendAfterSteps)
-  void open(MeshBlockImpl* pmb, OutputOptionsImpl const& op, double time);
+  //! restart selects the stored steps to keep (see AppendAfterSteps), and
+  //! `file_number` is the restored counter the kept steps must agree with
+  void open(MeshBlockImpl* pmb, OutputOptionsImpl const& op, int file_number,
+            double time);
   //! Put t (host, or device memory when ADIOS2 has GPU support) deferred
   template <typename T>
   void put(adios2::Variable<T> var, torch::Tensor const& t);
@@ -103,7 +105,7 @@ void Adios2Sink::put(adios2::Variable<T> var, torch::Tensor const& t) {
 }
 
 void Adios2Sink::open(MeshBlockImpl* pmb, OutputOptionsImpl const& op,
-                      double time) {
+                      int file_number, double time) {
   int rank = pmb->options->layout()->rank();
   int nproc = pmb->options->layout()->process_world_size();
   make_output_dir(pmb);
@@ -150,6 +152,25 @@ void Adios2Sink::open(MeshBlockImpl* pmb, OutputOptionsImpl const& op,
           for (double s : stored)
             if (s < time - eps) ++keep;
         }
+        // the kept steps must be exactly the records the restored counter
+        // accounts for: the last kept step carries file_number - 1 (every
+        // step stores the counter it was written with), otherwise the store
+        // and the restart file disagree and appending would hide it
+        auto fv = rio.InquireVariable<int>("file_number");
+        if (keep > 0 && fv) {
+          fv.SetStepSelection({keep - 1, 1});
+          int last = -1;
+          reng.Get(fv, &last, adios2::Mode::Sync);
+          if (last != file_number - 1) {
+            reng.Close();
+            throw std::runtime_error(
+                "Output type 'adios2': restart keeps " + std::to_string(keep) +
+                " stored steps of " + fname + " but the last kept step was "
+                "written with file_number " + std::to_string(last) +
+                ", not " + std::to_string(file_number - 1) +
+                " (restored counter - 1)");
+          }
+        }
         reng.Close();
       }
       io_.SetParameter("AppendAfterSteps", std::to_string(keep));
@@ -162,7 +183,7 @@ void Adios2Sink::open(MeshBlockImpl* pmb, OutputOptionsImpl const& op,
 void Adios2Sink::write(MeshBlockImpl* pmb, Frame const& fr,
                        OutputOptionsImpl const& op, int file_number,
                        double time) {
-  if (!engine_) open(pmb, op, time);
+  if (!engine_) open(pmb, op, file_number, time);
   int rank = pmb->options->layout()->rank();
   auto layout = pmb->get_layout();
   auto [level, lx1, lx2, lx3, nb1, nb2, nb3, face, pcol, prow] =
@@ -226,6 +247,17 @@ void Adios2Sink::write(MeshBlockImpl* pmb, Frame const& fr,
   // (face grids, columns, planes, scalars) as a block-local array for now
   for (auto const& f : fr.fields) {
     char k = fr.kind(f);
+    // horizontal face grids on the cubed sphere: a mosaic-wide face axis
+    // would join edges that are not neighbours on the sphere at four of the
+    // seven internal seams of the 3 x 2 mosaic, and a per-panel axis would
+    // be a new layout; both wait for the Q2 ruling (no registered field
+    // uses them today: *_flux grids are CCF, kind '1')
+    if (cs && (k == '2' || k == '3'))
+      throw std::runtime_error(
+          "Output type 'adios2': field '" + f.names().front() +
+          "' lives on an x" + std::string(1, k) +
+          " face grid, which is not written on the cubed sphere until the "
+          "face-axis layout is ruled (lane 5, Q2)");
     std::array<size_t, 3> count;
     if (k == 'p')
       count = {1, size_t(nc[2]), size_t(nc[1])};
@@ -238,13 +270,10 @@ void Adios2Sink::write(MeshBlockImpl* pmb, Frame const& fr,
     // axis holds nc*nb + 1 points, each block writes its nc + 1 faces from
     // nc*loc, so neighbours overlap on the one shared face and write the
     // same value twice, as the netcdf combine does; columns, planes and
-    // scalars stay block-local for now, and so do face grids on the cubed
-    // sphere: there the face axis would span the whole 3 x 2 mosaic with
-    // one shared point at each panel boundary (nc*nb_mosaic + 1, as the
-    // netcdf combine lays it out), and the two panels meeting at that
-    // index hold different values, so exactly one of them may write it;
-    // that single-writer rule is left to the follow-up
-    bool global = k == 'c' || (!cs && (k == '1' || k == '2' || k == '3'));
+    // scalars stay block-local for now; on the cubed sphere the x1 face
+    // grid is still one global array (the fold touches x2/x3 only) and the
+    // x2/x3 face grids are refused above
+    bool global = k == 'c' || k == '1' || (!cs && (k == '2' || k == '3'));
     if (global) {
       shape = {size_t(nc[0] * nb[0] + (k == '1')),
                size_t(nc[2] * nb[2] + (k == '3')),
