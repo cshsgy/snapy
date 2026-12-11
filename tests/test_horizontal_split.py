@@ -1,20 +1,21 @@
 #!/usr/bin/env python3
-"""Split-explicit horizontal acoustics (integration/horizontal-split): a
-horizontal pressure pulse at rest travels at the sound speed when the stage
-runs its horizontal acoustic part in n forward-backward substeps at a big step
-above the acoustic limit, and the state matches the control's.
+"""Split-explicit horizontal acoustics (integration/multirate with
+fast-operator fb): a horizontal pressure pulse at rest travels at the sound
+speed when the multirate step integrates the horizontal acoustics with the
+centred forward-backward operator in n substeps at a big step above the
+acoustic limit, and the state matches the control's.
 
 Deck: Cartesian slab at rest (ideal-moist dry air, HLLC, WENO5, rk3s4,
 vertical implicit with zero gravity, 4 ghost rows), uniform rho and p with a
 Gaussian pressure pulse along x2. Three runs to the same time T:
   control  dt = the deck's acoustic step, no key;
   default  the key with substeps 0: must be bitwise the control;
-  split    dt = 3 x the acoustic step, substeps 6 (dtau = half the acoustic
-           step), damping 0.1.
+  split    dt = 3 x the acoustic step, multirate substeps 6 (dtau = half the
+           acoustic step), fast-operator fb.
 Checks: the right-moving pulse's centroid moves at c within 1 % of c T on the
-split run; the split p' matches the control's to a relative L2 of SPLIT_TOL;
-the default run equals the control bitwise. Without the operator the key is
-unknown and the deck is refused (RED).
+split run; the split p' matches the control's to a relative L2 of SPLIT_TOL (0.05; measured 0.027);
+the default run equals the control bitwise. Without the operator the key
+fast-operator is unknown and the deck is refused (RED).
 
   python test_horizontal_split.py [cpu|cuda]
 """
@@ -32,8 +33,8 @@ N1, N2, N3 = 4, 128, 4
 L1, L2, L3 = 2.e3, 3.2e4, 1.e3
 RHO0, P0, DP, SIGMA = 1.2, 1.e5, 1.e3, 1.e3
 N_CONTROL = 54          # control steps; the split run takes N_CONTROL / RATIO
-RATIO, SUBSTEPS, DAMPING = 3, 6, 0.1
-SPEED_TOL, SPLIT_TOL = 0.01, 0.10
+RATIO, SUBSTEPS = 3, 6
+SPEED_TOL, SPLIT_TOL = 0.01, 0.05
 
 
 def deck(split):
@@ -59,7 +60,7 @@ def deck(split):
                         "tlim": 1.e9},
     }
     if split is not None:
-        d["integration"]["horizontal-split"] = {"substeps": split, "damping": DAMPING}
+        d["integration"]["multirate"] = {"substeps": split, "fast-operator": "fb"}
     return d
 
 
@@ -143,7 +144,7 @@ def main():
         if l2 > SPLIT_TOL:
             failures.append(f"split p' differs from the control by {l2:.4f} (> {SPLIT_TOL})")
     except RuntimeError as e:
-        failures.append("the horizontal-split key is refused: " + str(e).splitlines()[0][:160])
+        failures.append("the multirate fast-operator key is refused: " + str(e).splitlines()[0][:160])
     print("PASSED" if not failures else "FAILED: " + "; ".join(failures))
     faulthandler.cancel_dump_traceback_later()
     return 0 if not failures else 1
