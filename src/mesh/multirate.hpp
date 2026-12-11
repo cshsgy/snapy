@@ -103,13 +103,17 @@ class MultirateImpl {
   //! prim2local2_/3_)
   torch::Tensor contra_normal_(torch::Tensor const& e, int a) const;
   //! the Godunov state dp*, du* on the computable faces of direction a
+  //! o: the face offset of the call (faces o .. N-o; _ng for variant B, the
+  //! shrinking offsets 1 + 2k, 2 + 2k of the fb cadence)
   void godunov_(torch::Tensor const& e, int a, torch::Tensor& dp_star,
-                torch::Tensor& du_star) const;
+                torch::Tensor& du_star, int o) const;
   //! the area-weighted divergence of a face field f (computable faces) into
   //! the interior cells of direction a, divided by the cell volume
-  torch::Tensor divergence_(torch::Tensor const& f, int a) const;
-  void forward_(torch::Tensor& e, StepDt tau);
-  void backward_(torch::Tensor& e, StepDt tau);
+  torch::Tensor divergence_(torch::Tensor const& f, int a, int o) const;
+  void forward_(torch::Tensor& e, StepDt tau, int o);
+  void backward_(torch::Tensor& e, StepDt tau, int o);
+  //! the region [o, N - o) of the active horizontal directions, x1 interior
+  torch::Tensor region_(torch::Tensor const& t, int o) const;
   void exchange_(torch::Tensor& e);
   //! the per-stage seam-cell correction (design section 2): the substep-
   //! averaged fast flux of the stage is reconciled across the panel seams as
@@ -135,6 +139,8 @@ class MultirateImpl {
   SyncOptions _opts;
   bool _seam = true;  //!< the seam-cell correction (option)
   bool _fb = false;   //!< fast-operator fb: centred face means (item 3)
+  int _fo = 3;        //!< face offset of the frozen face arrays (1 for fb)
+  int _per_round = 1; //!< fb: substeps per ghost exchange, (nghost-2)/2+1
   //! the fast flux's own register: the stage's averaged fast flux per
   //! direction, reconciled across panel seams by reconcile_panel_seams
   FluxRegister _reg;

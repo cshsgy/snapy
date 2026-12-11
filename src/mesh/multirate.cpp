@@ -70,6 +70,15 @@ MultirateImpl::MultirateImpl(MeshBlockImpl* pmb, int substeps)
       SyncOptions().type(kConserved).interpolate(true).phyid(kMultiratePhyid);
   _seam = pmb->options->multirate_seam_correction();
   _fb = pmb->options->multirate_fast_operator() == "fb";
+  // fb: the frozen face arrays cover faces 1 .. N-1 and the substeps of an
+  // exchange round shrink their face range by two per substep (forward over
+  // faces 1+2k .. N-1-2k, backward over 2+2k .. N-2-2k), so the interior is
+  // exact with one ghost exchange per (nghost - 2) / 2 + 1 substeps: one per
+  // substep at nghost 3, one per two substeps at nghost 4 (the cadence that
+  // passed the six-GPU cost gate, ADI thread 1797011073). Variant B keeps
+  // its interior face range and two exchanges per substep
+  _fo = _fb ? 1 : _ng;
+  _per_round = _fb ? (_ng - 2) / 2 + 1 : 1;
 }
 
 int MultirateImpl::stage_substeps(int stage) const {
@@ -196,9 +205,9 @@ void MultirateImpl::freeze_direction_(int a) {
   auto const& c = *_pmb->pcoord;
   auto const& d = _dir[a];
   int N = _rho.size(d.dim);
-  int nf = N - 2 * _ng + 1;                           // faces ng .. N-ng
+  int nf = N - 2 * _fo + 1;                           // faces fo .. N-fo
   auto cell = [&](torch::Tensor const& x, int off) {  // cell j + off
-    return x.narrow(d.dim, _ng + off, nf);
+    return x.narrow(d.dim, _fo + off, nf);
   };
   auto face_mean = [&](torch::Tensor const& x) {
     return 0.5 * (cell(x, -1) + cell(x, 0));
@@ -221,8 +230,8 @@ void MultirateImpl::freeze_direction_(int a) {
   if (_sphere) {
     // the face sine buffers are [nc3, nc2 + 1] and [nc3 + 1, nc2] with
     // trailing singleton dims; one value per face, expanded over x1
-    auto sf = a == 0 ? c.sine_face2_kj.narrow(1, _ng, nf)
-                     : c.sine_face3_kj.narrow(0, _ng, nf);
+    auto sf = a == 0 ? c.sine_face2_kj.narrow(1, _fo, nf)
+                     : c.sine_face3_kj.narrow(0, _fo, nf);
     sf = sf.reshape({sf.size(0), sf.size(1), 1});
     _sin_f[a] = sf.expand({sf.size(0), sf.size(1), ni}).to(opt).contiguous();
   } else {
@@ -231,11 +240,11 @@ void MultirateImpl::freeze_direction_(int a) {
   // the face areas of the computable faces and the volumes of the interior
   // cells of the direction, x1 interior only
   auto area = (a == 0 ? c.face_area2() : c.face_area3())
-                  .narrow(d.dim, _ng, nf)
+                  .narrow(d.dim, _fo, nf)
                   .narrow(-1, c.il(), ni)
                   .to(opt);
   auto vol =
-      c.cell_volume().narrow(d.dim, _ng, nf - 1).narrow(-1, c.il(), ni).to(opt);
+      c.cell_volume().narrow(d.dim, _fo, nf - 1).narrow(-1, c.il(), ni).to(opt);
   _area[a] = area.contiguous();
   _vol[a] = vol.contiguous();
   // the metric source S_n = D_n(R_f^{-1}(1, 0)): the divergence of the unit
@@ -243,27 +252,42 @@ void MultirateImpl::freeze_direction_(int a) {
   // (design section 1); zero on a uniform Cartesian grid
   auto& ff = _ff[a];
   ff.zero_();
-  ff[d.nrow].narrow(d.dim, _ng, nf).narrow(-1, c.il(), ni).fill_(1.);
+  ff[d.nrow].narrow(d.dim, _fo, nf).narrow(-1, c.il(), ni).fill_(1.);
   if (_sphere) {
     if (a == 0)
       c.flux2global2_(ff);
     else
       c.flux2global3_(ff);
   }
-  auto S = torch::stack({divergence_(ff[IVY], a), divergence_(ff[IVZ], a)});
+  auto S = torch::stack(
+      {divergence_(ff[IVY], a, _fo), divergence_(ff[IVZ], a, _fo)});
   _S[a] = S.contiguous();
   ff.zero_();
 }
 
-torch::Tensor MultirateImpl::divergence_(torch::Tensor const& f, int a) const {
+torch::Tensor MultirateImpl::region_(torch::Tensor const& t, int o) const {
+  auto const& c = *_pmb->pcoord;
+  int ni = c.iu() - c.il() + 1;
+  auto r = t.narrow(-1, c.il(), ni);
+  for (int a = 0; a < 2; ++a) {
+    if (!_active[a]) continue;
+    int dim = _dir[a].dim + (t.dim() == 4 ? 1 : 0);
+    r = r.narrow(dim, o, r.size(dim) - 2 * o);
+  }
+  return r;
+}
+
+torch::Tensor MultirateImpl::divergence_(torch::Tensor const& f, int a,
+                                         int o) const {
   auto const& c = *_pmb->pcoord;
   auto const& d = _dir[a];
   int N = f.size(d.dim);
-  int nf = N - 2 * _ng + 1;
+  int nf = N - 2 * o + 1;  // faces o .. N-o
   int ni = c.iu() - c.il() + 1;
-  auto amount = _area[a] * f.narrow(d.dim, _ng, nf).narrow(-1, c.il(), ni);
+  auto amount = _area[a].narrow(d.dim, o - _fo, nf) *
+                f.narrow(d.dim, o, nf).narrow(-1, c.il(), ni);
   return (amount.narrow(d.dim, 1, nf - 1) - amount.narrow(d.dim, 0, nf - 1)) /
-         _vol[a];
+         _vol[a].narrow(d.dim, o - _fo, nf - 1);
 }
 
 torch::Tensor MultirateImpl::contra_normal_(torch::Tensor const& e,
@@ -281,8 +305,8 @@ torch::Tensor MultirateImpl::contra_normal_(torch::Tensor const& e,
 }
 
 void MultirateImpl::godunov_(torch::Tensor const& e, int a,
-                             torch::Tensor& dp_star,
-                             torch::Tensor& du_star) const {
+                             torch::Tensor& dp_star, torch::Tensor& du_star,
+                             int o) const {
   auto const& c = *_pmb->pcoord;
   auto const& d = _dir[a];
   int ni = c.iu() - c.il() + 1;
@@ -291,10 +315,12 @@ void MultirateImpl::godunov_(torch::Tensor const& e, int a,
   // in at the face, after the reconstruction, as in the control's face frame
   auto q = _rhoc * contra_normal_(e, a);
   int N = e.size(d.dim + 1);
-  int nf = N - 2 * _ng + 1;
+  int nf = N - 2 * o + 1;  // faces o .. N-o
   auto cell = [&](torch::Tensor const& x, int off) {
-    return x.narrow(d.dim, _ng + off, nf);
+    return x.narrow(d.dim, o + off, nf);
   };
+  auto sin_f = _sin_f[a].narrow(d.dim, o - _fo, nf);
+  auto inv2rhoc_f = _inv2rhoc_f[a].narrow(d.dim, o - _fo, nf);
   // the linear fifth-order upwind reconstruction (the optimal weights of
   // weno5, no nonlinear weights) of each characteristic, biased by its own
   // direction: w+ moves +, w- moves -; w+- = dp +- sin theta_f (rho c v^a)
@@ -320,18 +346,19 @@ void MultirateImpl::godunov_(torch::Tensor const& e, int a,
       return 0.5 * (cell(x, -1) + cell(x, 0));
     };
     dp_star = mean(dp);
-    du_star = _sin_f[a] * mean(q) * (2. * _inv2rhoc_f[a]);
+    du_star = sin_f * mean(q) * (2. * inv2rhoc_f);
     return;
   }
-  auto wp_f = plus(dp) + _sin_f[a] * plus(q);
-  auto wm_f = minus(dp) - _sin_f[a] * minus(q);
+  auto wp_f = plus(dp) + sin_f * plus(q);
+  auto wm_f = minus(dp) - sin_f * minus(q);
   dp_star = 0.5 * (wp_f + wm_f);
-  du_star = (wp_f - wm_f) * _inv2rhoc_f[a];
+  du_star = (wp_f - wm_f) * inv2rhoc_f;
 }
 
-void MultirateImpl::forward_(torch::Tensor& e, StepDt tau) {
+void MultirateImpl::forward_(torch::Tensor& e, StepDt tau, int o) {
   // momentum rows: dm_h <- dm_h - tau sum_n [ D_n(R_f^{-1}(dp*, 0)) - dp S_n ]
-  // from the state at the substep's start, both directions at once
+  // from the state at the substep's start, both directions at once, over
+  // the cells o .. N-o-1 of each direction
   auto const& c = *_pmb->pcoord;
   int ni = c.iu() - c.il() + 1;
   std::array<torch::Tensor, 2> tend;
@@ -339,22 +366,24 @@ void MultirateImpl::forward_(torch::Tensor& e, StepDt tau) {
     if (!_active[a]) continue;
     auto const& d = _dir[a];
     int N = e.size(d.dim + 1);
-    int nf = N - 2 * _ng + 1;
+    int nf = N - 2 * o + 1;
     torch::Tensor dp_star, du_star;
-    godunov_(e, a, dp_star, du_star);
+    godunov_(e, a, dp_star, du_star, o);
     auto& ff = _ff[a];
     // the face frame rotation writes both momentum rows: start from zero
     ff.narrow(0, IVY, 2).zero_();
-    ff[d.nrow].narrow(d.dim, _ng, nf).narrow(-1, c.il(), ni).copy_(dp_star);
+    ff[d.nrow].narrow(d.dim, o, nf).narrow(-1, c.il(), ni).copy_(dp_star);
     if (_sphere) {
       if (a == 0)
         c.flux2global2_(ff);
       else
         c.flux2global3_(ff);
     }
-    auto dp = (_gm1 * e[IPR].narrow(-1, c.il(), ni)).narrow(d.dim, _ng, nf - 1);
-    tend[a] = torch::stack({divergence_(ff[IVY], a) - dp * _S[a][0],
-                            divergence_(ff[IVZ], a) - dp * _S[a][1]});
+    auto dp = (_gm1 * e[IPR].narrow(-1, c.il(), ni)).narrow(d.dim, o, nf - 1);
+    auto S0 = _S[a][0].narrow(d.dim, o - _fo, nf - 1);
+    auto S1 = _S[a][1].narrow(d.dim, o - _fo, nf - 1);
+    tend[a] = torch::stack({divergence_(ff[IVY], a, o) - dp * S0,
+                            divergence_(ff[IVZ], a, o) - dp * S1});
     // the substep-averaged fast momentum flux of the direction, covariant;
     // the operator-zero path keeps every call but accumulates nothing, so
     // the seam and tracer corrections see a zero flux
@@ -365,19 +394,19 @@ void MultirateImpl::forward_(torch::Tensor& e, StepDt tau) {
     if (!_active[a]) continue;
     auto const& d = _dir[a];
     int N = e.size(d.dim + 1);
-    int nf = N - 2 * _ng + 1;
+    int nf = N - 2 * o + 1;
     for (int r = 0; r < 2; ++r)
       e[IVY + r]
           .narrow(-1, c.il(), ni)
-          .narrow(d.dim, _ng, nf - 1)
+          .narrow(d.dim, o, nf - 1)
           .sub_(tau * tend[a][r]);
   }
 }
 
-void MultirateImpl::backward_(torch::Tensor& e, StepDt tau) {
+void MultirateImpl::backward_(torch::Tensor& e, StepDt tau, int o) {
   // mass and energy rows from the updated momentum and the substep-start
   // pressure: drho <- drho - tau sum_n D_n(rho_f du*), dE <- dE - tau sum_n
-  // D_n(h_f rho_f du*)
+  // D_n(h_f rho_f du*), over the cells o .. N-o-1 of each direction
   auto const& c = *_pmb->pcoord;
   int ni = c.iu() - c.il() + 1;
   std::array<torch::Tensor, 2> drho, de;
@@ -385,16 +414,16 @@ void MultirateImpl::backward_(torch::Tensor& e, StepDt tau) {
     if (!_active[a]) continue;
     auto const& d = _dir[a];
     int N = e.size(d.dim + 1);
-    int nf = N - 2 * _ng + 1;
+    int nf = N - 2 * o + 1;
     torch::Tensor dp_star, du_star;
-    godunov_(e, a, dp_star, du_star);
-    auto frho = _rho_f[a] * du_star;
-    auto fe = _h_f[a] * frho;
+    godunov_(e, a, dp_star, du_star, o);
+    auto frho = _rho_f[a].narrow(d.dim, o - _fo, nf) * du_star;
+    auto fe = _h_f[a].narrow(d.dim, o - _fo, nf) * frho;
     auto& ff = _ff[a];
-    ff[IDN].narrow(d.dim, _ng, nf).narrow(-1, c.il(), ni).copy_(frho);
-    ff[IPR].narrow(d.dim, _ng, nf).narrow(-1, c.il(), ni).copy_(fe);
-    drho[a] = divergence_(ff[IDN], a);
-    de[a] = divergence_(ff[IPR], a);
+    ff[IDN].narrow(d.dim, o, nf).narrow(-1, c.il(), ni).copy_(frho);
+    ff[IPR].narrow(d.dim, o, nf).narrow(-1, c.il(), ni).copy_(fe);
+    drho[a] = divergence_(ff[IDN], a, o);
+    de[a] = divergence_(ff[IPR], a, o);
     if (_n > 0) {
       _avg[a][IDN].add_(ff[IDN]);
       _avg[a][IPR].add_(ff[IPR]);
@@ -405,12 +434,12 @@ void MultirateImpl::backward_(torch::Tensor& e, StepDt tau) {
     if (!_active[a]) continue;
     auto const& d = _dir[a];
     int N = e.size(d.dim + 1);
-    int nf = N - 2 * _ng + 1;
+    int nf = N - 2 * o + 1;
     e[IDN]
         .narrow(-1, c.il(), ni)
-        .narrow(d.dim, _ng, nf - 1)
+        .narrow(d.dim, o, nf - 1)
         .sub_(tau * drho[a]);
-    e[IPR].narrow(-1, c.il(), ni).narrow(d.dim, _ng, nf - 1).sub_(tau * de[a]);
+    e[IPR].narrow(-1, c.il(), ni).narrow(d.dim, o, nf - 1).sub_(tau * de[a]);
   }
 }
 
@@ -478,19 +507,39 @@ void MultirateImpl::combine(torch::Tensor& hydro_u, torch::Tensor const& u0,
   // the forcing increment of a substep: the momentum and other rows after the
   // forward update, the mass and energy rows after the backward one, so the
   // backward flux reads the pressure of the substep's start (section 1)
-  auto force = [&](bool mass_energy) {
+  // fb: the forcing is added over the substep's own region (the cells the
+  // fast update wrote, ghosts included), so its ghost rows are exchanged
+  // once per stage here: the forcing is constant over the stage's substeps
+  if (_fb) exchange_(_yrk);
+  auto force = [&](bool mass_energy, int o) {
     for (int r = 0; r < _e.size(0); ++r) {
       bool me = r == IDN || r == IPR;
-      if (me == mass_energy) interior_(_e[r]).add_(interior_(_yrk[r]));
+      if (me != mass_energy) continue;
+      if (_fb)
+        region_(_e[r], o).add_(region_(_yrk[r], o));
+      else
+        interior_(_e[r]).add_(interior_(_yrk[r]));
     }
   };
   for (int m = 0; m < ni; ++m) {
-    forward_(_e, tau);
-    force(false);
-    exchange_(_e);
-    backward_(_e, tau);
-    force(true);
-    exchange_(_e);
+    if (!_fb) {
+      forward_(_e, tau, _ng);
+      force(false, _ng);
+      exchange_(_e);
+      backward_(_e, tau, _ng);
+      force(true, _ng);
+      exchange_(_e);
+      continue;
+    }
+    // fb cadence: substep k of an exchange round runs the forward update
+    // over faces 1+2k .. N-1-2k and the backward one over 2+2k .. N-2-2k;
+    // the round's last substep (or the stage's) is followed by the exchange
+    int k = m % _per_round;
+    forward_(_e, tau, 1 + 2 * k);
+    force(false, 1 + 2 * k);
+    backward_(_e, tau, 2 + 2 * k);
+    force(true, 2 + 2 * k);
+    if (k == _per_round - 1 || m == ni - 1) exchange_(_e);
   }
   for (int a = 0; a < 2; ++a) _avg[a].div_(static_cast<double>(ni));
   StepDt cdt = dt / (1.0 / ci);  // c_i dt
@@ -508,9 +557,9 @@ void MultirateImpl::substep(torch::Tensor& e, double tau) {
   TORCH_CHECK(_n > 0,
               "multirate substep: substeps is 0 (the operator-zero path)");
   for (int a = 0; a < 2; ++a) _avg[a].zero_();
-  forward_(e, StepDt(tau));
+  forward_(e, StepDt(tau), _ng);
   exchange_(e);
-  backward_(e, StepDt(tau));
+  backward_(e, StepDt(tau), _ng);
   exchange_(e);
 }
 
@@ -540,7 +589,7 @@ void MultirateImpl::seam_correction_(torch::Tensor& e, StepDt cdt) {
     for (int r : {IDN, IVY, IVZ, IPR})
       e[r].narrow(-1, c.il(), ni)
           .narrow(d.dim, _ng, nf - 1)
-          .sub_(cdt * divergence_(dA[r], a));
+          .sub_(cdt * divergence_(dA[r], a, _ng));
   }
 }
 
@@ -599,7 +648,7 @@ void MultirateImpl::tracer_correction_(torch::Tensor& e, StepDt cdt) {
       e[ICY + s]
           .narrow(-1, c.il(), ni)
           .narrow(d.dim, _ng, nf - 1)
-          .sub_(cdt * divergence_(ff[ICY + s], a));
+          .sub_(cdt * divergence_(ff[ICY + s], a, _ng));
     }
   }
 }
