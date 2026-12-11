@@ -82,6 +82,8 @@ def patched_deck(path, args):
     else:
         intg["multirate"] = {"substeps": args.substeps,
                              "seam-correction": not args.no_seam_correction}
+        if args.fast_operator:  # fb: the split-explicit centred operator (item 3)
+            intg["multirate"]["fast-operator"] = args.fast_operator
     if args.implicit_scheme is not None:
         intg["implicit-scheme"] = args.implicit_scheme
     if args.blocks_per_process is not None:
@@ -172,6 +174,8 @@ def main():
     ap.add_argument("--substeps", type=int, default=13)
     ap.add_argument("--control", action="store_true", help="the control arm: no multirate, the deck's step")
     ap.add_argument("--no-seam-correction", action="store_true")
+    ap.add_argument("--fast-operator", choices=("B", "fb"),
+                    help="integration/multirate/fast-operator of the arm (absent: the deck's, B)")
     ap.add_argument("--rho", type=float, default=3.0, help="big step = rho x the deck's acoustic step")
     ap.add_argument("--courant", type=float,
                     help="big step by its acoustic Courant number C_big = rho x cfl (overrides --rho)")
@@ -261,7 +265,7 @@ def main():
         dt_big = args.rho * dt_acoustic
     rho = dt_big / dt_acoustic
     courant = rho * cfl  # the big step's acoustic Courant number (the control's step is cfl x the unit-Courant step)
-    arm = "control (its own step)" if args.control else f"multirate n={args.substeps}"
+    arm = "control (its own step)" if args.control else f"multirate n={args.substeps}" + (f" {args.fast_operator}" if args.fast_operator else "")
     if rank == 0:
         print(f"gate: arm {arm}, execution {args.execution}{'' if args.no_strict else ' strict'}, "
               f"acoustic step {dt_acoustic:.6g} s at cfl {cfl}, big step {dt_big:.6g} s "
@@ -450,7 +454,8 @@ def main():
                "recaptures_total": prev_recaptures}
     out = {"rank": rank, "world": world, "device": str(device), "arm": arm, "control": args.control,
            "substeps": None if args.control else args.substeps,
-           "seam_correction": not args.no_seam_correction, "rho": rho, "courant": courant, "cfl": cfl,
+           "seam_correction": not args.no_seam_correction, "fast_operator": args.fast_operator,
+           "rho": rho, "courant": courant, "cfl": cfl,
            "dt_acoustic": dt_acoustic,
            "dt_big": dt_big, "execution": args.execution, "strict": not args.no_strict,
            "deck": os.path.abspath(args.deck), "checkpoint": args.checkpoint, "init": args.init,
