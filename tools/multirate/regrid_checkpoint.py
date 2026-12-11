@@ -43,8 +43,10 @@ def cells_of(deck):
     return int(c["nx1"]), int(c["nx2"]), int(c["nx3"]), int(c.get("nghost", 3))
 
 
-def regrid(u, nx, ng_in, ng_out):
-    """u: (rows, x3, x2, x1) with ng_in ghost rows on the padded dims"""
+def regrid(u, nx, ng_in, ng_out, pad="copy"):
+    """u: (rows, x3, x2, x1) with ng_in ghost rows on the padded dims; pad "copy"
+    fills a wider target's new outer rows with their inner neighbour, "nan" with
+    NaN (a check that every ghost row is refilled before it is read)"""
     out = u
     for dim, n in ((1, nx[2]), (2, nx[1]), (3, nx[0])):
         if u.size(dim) != n + 2 * ng_in:
@@ -53,6 +55,8 @@ def regrid(u, nx, ng_in, ng_out):
             extra = ng_out - ng_in
             first = out.narrow(dim, 0, 1).expand(*[extra if d == dim else out.size(d) for d in range(out.dim())])
             last = out.narrow(dim, out.size(dim) - 1, 1).expand(*[extra if d == dim else out.size(d) for d in range(out.dim())])
+            if pad == "nan":
+                first, last = torch.full_like(first, float("nan")), torch.full_like(last, float("nan"))
             out = torch.cat([first, out, last], dim) if extra else out
         else:
             out = out.narrow(dim, ng_in - ng_out, n + 2 * ng_out)
@@ -77,6 +81,8 @@ def main():
     ap.add_argument("--out")
     ap.add_argument("--nghost-in", type=int, help="ghost rows of the input (default: the deck's)")
     ap.add_argument("--nghost-out", type=int, default=4)
+    ap.add_argument("--pad", choices=("copy", "nan"), default="copy",
+                    help="fill of the new outer ghost rows: the inner neighbour, or NaN as a refill check")
     ap.add_argument("--compare", nargs=2, metavar=("CK_A", "CK_B"))
     ap.add_argument("--nghost-b", type=int, default=4, help="ghost rows of CK_B in --compare")
     a = ap.parse_args()
@@ -101,7 +107,7 @@ def main():
     os.makedirs(a.out, exist_ok=True)
     for p in panels(a.inp):
         u, meta = load_panel(p)
-        v = regrid(u, nx, ng_in, a.nghost_out)
+        v = regrid(u, nx, ng_in, a.nghost_out, a.pad)
         assert torch.equal(interior(u, nx, ng_in), interior(v, nx, a.nghost_out))
         save_panel(os.path.join(a.out, os.path.basename(p)), v, meta)
         print(f"{os.path.basename(p)}: {tuple(u.shape)} -> {tuple(v.shape)} (nghost {ng_in} -> {a.nghost_out}), "
