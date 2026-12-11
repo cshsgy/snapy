@@ -189,6 +189,27 @@ def clamp_hits(blocks, mv, starts, stage):
                                 "dry_min_after": float(dry[hit].min()), "dry_min_before": float(dry0[hit].min()),
                                 "corr_max": float(m[kIDN][hit].abs().max()),
                                 "inc": [float((u - u0i)[r][hit].abs().max() / ref[r]) for r in range(u.shape[0])]})
+                    # the parts of the stage at those cells, per row, on the same scale: the
+                    # explicit tendency before the implicit solve (icorr.du0), the implicit
+                    # correction it added (icorr.corr), and the multirate fast state e
+                    parts = {}
+                    for key, name in (("hydro.icorr.du0", "du0"), ("hydro.icorr.corr", "corr")):
+                        t = bufs.get(key)
+                        if t is not None and t.numel() and t.shape[0] == u.shape[0]:
+                            t = t.double()
+                            if tuple(t.shape[1:]) == tuple(v["hydro_u"].shape[1:]):
+                                t = interior(blk, t)
+                            if tuple(t.shape[1:]) == tuple(u.shape[1:]):
+                                parts[name] = [float(t[r][hit].abs().max() / ref[r]) for r in range(u.shape[0])]
+                    try:
+                        e = blk.state_storage("multirate.e")
+                        if e is not None and e.numel() and e.shape[0] == u.shape[0]:
+                            e = interior(blk, e.double())
+                            if tuple(e.shape[1:]) == tuple(u.shape[1:]):
+                                parts["fast_e"] = [float(e[r][hit].abs().max() / ref[r]) for r in range(u.shape[0])]
+                    except Exception:
+                        pass
+                    rec["parts"] = parts
             else:
                 rec["shape"] = tuple(mc.shape)
         out.append(rec)
@@ -233,9 +254,11 @@ def redo_diag(blocks, mv, saved, stage_hits, k, attempt, dt, nrow, rank, limit_r
             h = hits[i] if i < len(hits) else {"n": 0}
             if h.get("n"):
                 inc = " ".join(f"{x:.2e}" for x in h["inc"][:limit_rows])
+                extra = "".join(f", {name} [{' '.join(f'{x:.2e}' for x in vals[:limit_rows])}]"
+                                for name, vals in h.get("parts", {}).items())
                 parts.append(f"stage {h['stage']}: {h['n']} cells in {h['columns']} columns, levels {h['levels']}, "
                              f"dry rho min before/after {h['dry_min_before']:.3e}/{h['dry_min_after']:.3e}, "
-                             f"max |dry mass corr| {h['corr_max']:.3e}, stage |du|/ref per row [{inc}]")
+                             f"max |dry mass corr| {h['corr_max']:.3e}, stage |du|/ref per row [{inc}]{extra}")
             elif "shape" in h:
                 parts.append(f"stage {h['stage']}: mass_corr shape {h['shape']} not matched")
         clamp_txt = ("; clamp cells " + " | ".join(parts)) if parts else ""
