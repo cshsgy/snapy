@@ -331,6 +331,8 @@ class MeshBlockImpl : public torch::nn::Cloneable<MeshBlockImpl> {
   //! operator on e, the perturbation exchange, the last face flux
   void multirate_begin(Variables const& vars);
   void multirate_substep(torch::Tensor& e, double tau);
+  //! the vertical column solve alone (integration/multirate/vertical)
+  void multirate_vertical(torch::Tensor& q, double tau);
   void multirate_exchange(torch::Tensor& e);
   torch::Tensor multirate_flux(int a) const;
   //! this block's row of the capability matrix for vars (V3 X7)

@@ -450,6 +450,11 @@ void MeshBlockImpl::multirate_substep(torch::Tensor &e, double tau) {
   _multirate->substep(e, tau);
 }
 
+void MeshBlockImpl::multirate_vertical(torch::Tensor &q, double tau) {
+  TORCH_CHECK(_multirate, "integration.multirate is not set on this block");
+  _multirate->vertical_solve(q, tau);
+}
+
 void MeshBlockImpl::multirate_exchange(torch::Tensor &e) {
   TORCH_CHECK(_multirate, "integration.multirate is not set on this block");
   _multirate->exchange(e);

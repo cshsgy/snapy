@@ -81,6 +81,12 @@ class MultirateImpl {
   //! (x2: a = 0, x3: a = 1; momentum rows after the forward half, mass and
   //! energy rows after the backward half)
   void substep(torch::Tensor& e, double tau);
+  //! integration/multirate/vertical, test entry point: the vertical column
+  //! solve alone on a deviation q (full hydro_u layout; rows rho', m1, E'
+  //! read and written on the x1 interior), after begin_step
+  void vertical_solve(torch::Tensor& q, double tau) {
+    vertical_solve_(q, StepDt(tau));
+  }
   void exchange(torch::Tensor& e) { exchange_(e); }
   torch::Tensor const& flux(int a) const { return _ff[a]; }
 
@@ -128,10 +134,19 @@ class MultirateImpl {
   //! integration/multirate/vertical (ADI thread 1797051161): the frozen x1
   //! face coefficients and geometry of the column update
   void freeze_vertical_();
-  //! the vertically implicit (m1, p') column update of one substep on the
-  //! x1 interior of every column (multirate_vertical.hpp), its face fluxes
-  //! accumulated into _avg1
+  //! the vertical column solve (multirate_vertical.hpp) on q in place, its
+  //! face fluxes left in _vflux
+  void vertical_solve_(torch::Tensor& q, StepDt tau);
+  //! the vertical update of one substep: the loop's own deviation _q (what
+  //! the horizontal halves built this stage plus the vertical responses so
+  //! far; the restart deviation u0 - Ybar_i and the forcing increments are
+  //! the hydro's, balanced by its own discretisation, and are left alone)
+  //! is solved, the response added to e, the face fluxes into _avg1
   void vertical_(torch::Tensor& e, StepDt tau);
+  //! _q += the rows the horizontal backward half changed, from the snapshot
+  //! taken in _qs before it
+  void vertical_snapshot_(torch::Tensor const& e);
+  void vertical_accumulate_(torch::Tensor const& e);
   //! the species rows' vertical fast mass flux over c_i dt (the x1 twin of
   //! tracer_correction_: upwind mixing ratio of Ybar, Zalesak outflow limiter)
   void tracer_correction_x1_(torch::Tensor& e, StepDt cdt);
@@ -157,6 +172,7 @@ class MultirateImpl {
   //! ni + 1], the block Thomas scratch and the substep-averaged vertical
   //! fast flux in the full row layout (face i = the lower face of cell i)
   torch::Tensor _cf1, _hf1, _area1, _vol1, _vflux, _vscratch, _avg1;
+  torch::Tensor _q, _qs;  //!< the loop's own deviation and its scratch
   bool _fb = false;   //!< fast-operator fb: centred face means (item 3)
   int _fo = 3;        //!< face offset of the frozen face arrays (1 for fb)
   int _per_round = 1; //!< fb: substeps per ghost exchange, (nghost-2)/2+1

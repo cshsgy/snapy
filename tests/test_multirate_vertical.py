@@ -7,17 +7,19 @@ column update of integration/multirate/vertical adds one).
 On the gate deck (sixpanel ng4, the noisy isothermal state of
 test_multirate_fb_corners), after multirate_begin:
 
-1. one substep on a perturbation whose only nonzero row is a p'(x1) bump
-   proportional to the base pressure: the horizontal halves move the horizontal
-   rows only, so without the vertical update m1 stays exactly zero; with it
-   the m1 row must match the
+1. the vertical column solve alone (MeshBlock.multirate_vertical) on a
+   deviation whose only nonzero row is a p'(x1) bump proportional to the base
+   pressure: the m1 row must match the
    linear response -tau x (the x1 face difference of the face-mean p', area
    weighted over the cell volume, the form of gate.py's Gp') to REL_TOL (the
    backward-Euler correction is O(acoustic Courant^2) at the tau used), and
    the column sums of rho' and E' (volume weighted) are unchanged to CONS_TOL
    up to the work of gravity on the solved m1 (the walls carry no fast flux);
 2. one full fb rho 3 n 6 step with the update on is finite and differs from
-   the step with it off in the m1 row (the update is live in the stage loop).
+   the step with it off in the m1 row (the update is live in the stage loop;
+   there it acts on the loop's own deviation, what the horizontal halves built
+   in the stage plus its vertical responses, not on the restart deviation
+   u0 - Ybar_i or the forcing increments, which the hydro balanced itself).
 
   python test_multirate_vertical.py [cpu|cuda]
 """
@@ -94,7 +96,7 @@ def substep_response(device, states):
         befores.append([(e[r][..., il:iu + 1] * V[..., il:iu + 1]).sum(-1) for r in (kIDN, kIPR)])
         es.append(e)
         pps.append(pp)
-    es = mesh.multirate_substep(es, tau)
+    es = [blk.multirate_vertical(e, tau) for blk, e in zip(blocks, es)]
     for blk, v, e, pp, before in zip(blocks, mv, es, pps, befores):
         coord = blk.module("coord")
         il, iu = coord.il(), coord.iu()

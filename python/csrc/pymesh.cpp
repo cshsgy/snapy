@@ -302,6 +302,13 @@ without its closure (the flux-form Coriolis torque only).)doc")
           },
           py::arg("e"), py::arg("tau"))
       .def(
+          "multirate_vertical",
+          [](snap::MeshBlockImpl& self, torch::Tensor q, double tau) {
+            self.multirate_vertical(q, tau);
+            return q;
+          },
+          py::arg("q"), py::arg("tau"))
+      .def(
           "multirate_exchange",
           [](snap::MeshBlockImpl& self, torch::Tensor e) {
             self.multirate_exchange(e);

@@ -216,6 +216,8 @@ void MultirateImpl::begin_step(Variables const& vars) {
     if (_active[a]) freeze_direction_(a);
   if (_vertical) {
     fixed_("avg1", _avg1, u, u.scalar_type());
+    fixed_("q", _q, u, u.scalar_type());
+    fixed_("qs", _qs, u, u.scalar_type());
     freeze_vertical_();
   }
 }
@@ -248,10 +250,10 @@ void MultirateImpl::freeze_vertical_() {
   _vol1.copy_(c.cell_volume().narrow(-1, c.il(), ni).to(opt));
 }
 
-void MultirateImpl::vertical_(torch::Tensor& e, StepDt tau) {
-  if (_n == 0) return;  // the operator-zero path moves nothing
+void MultirateImpl::vertical_solve_(torch::Tensor& e, StepDt tau) {
   auto const& c = *_pmb->pcoord;
   int ni = c.iu() - c.il() + 1;
+  TORCH_CHECK(_vol1.defined(), "multirate vertical: before begin_step");
   TORCH_CHECK(e.scalar_type() == torch::kFloat64 && e.stride(3) == 1 &&
                   e.size(1) == _vol1.size(0) && e.size(2) == _vol1.size(1),
               "multirate vertical_: e must be an FP64 [nvar, nc3, nc2, nc1] "
@@ -276,6 +278,29 @@ void MultirateImpl::vertical_(torch::Tensor& e, StepDt tau) {
   auto const& hopt = _pmb->phydro->options;
   a.grav = hopt->grav() ? hopt->grav()->grav1() : 0.;
   at::native::call_fast_vertical(e.device().type(), e.device(), a);
+}
+
+void MultirateImpl::vertical_snapshot_(torch::Tensor const& e) {
+  if (!_vertical || _n == 0) return;
+  for (int row : {IDN, IPR}) _qs[row].copy_(e[row]);
+}
+
+void MultirateImpl::vertical_accumulate_(torch::Tensor const& e) {
+  if (!_vertical || _n == 0) return;
+  for (int row : {IDN, IPR}) _q[row].add_(e[row]).sub_(_qs[row]);
+}
+
+void MultirateImpl::vertical_(torch::Tensor& e, StepDt tau) {
+  if (_n == 0) return;  // the operator-zero path moves nothing
+  auto const& c = *_pmb->pcoord;
+  int ni = c.iu() - c.il() + 1;
+  for (int row : {IDN, IVX, IPR}) _qs[row].copy_(_q[row]);
+  vertical_solve_(_qs, tau);
+  // the vertical response of the loop's own deviation goes into e and q
+  for (int row : {IDN, IVX, IPR}) {
+    e[row].add_(_qs[row]).sub_(_q[row]);
+    _q[row].copy_(_qs[row]);
+  }
   int r = 0;
   for (int row : {IDN, IVX, IPR})
     _avg1[row].narrow(-1, c.il(), ni + 1).add_(_vflux[r++]);
@@ -617,7 +642,10 @@ void MultirateImpl::combine(torch::Tensor& hydro_u, torch::Tensor const& u0,
   // of the stage states that formed Ybar_i (the exchange is linear)
   _e.copy_(u0).sub_(_ybar);
   for (int a = 0; a < 2; ++a) _avg[a].zero_();
-  if (_vertical) _avg1.zero_();
+  if (_vertical) {
+    _avg1.zero_();
+    _q.zero_();
+  }
   // tau = c_i dt / n_i from the device dt (V3 D), n_i fixed per stage
   StepDt tau = dt / (static_cast<double>(ni) / ci);
   // the forcing increment of a substep: the momentum and other rows after the
@@ -643,7 +671,9 @@ void MultirateImpl::combine(torch::Tensor& hydro_u, torch::Tensor const& u0,
       forward_(_e, tau, _ng);
       force(false, _ng);
       exchange_(_e);
+      vertical_snapshot_(_e);
       backward_(_e, tau, _ng);
+      vertical_accumulate_(_e);
       force(true, _ng);
       if (_vertical) vertical_(_e, tau);
       exchange_(_e);
@@ -655,7 +685,9 @@ void MultirateImpl::combine(torch::Tensor& hydro_u, torch::Tensor const& u0,
     int k = m % _per_round;
     forward_(_e, tau, 1 + 2 * k);
     force(false, 1 + 2 * k);
+    vertical_snapshot_(_e);
     backward_(_e, tau, 2 + 2 * k);
+    vertical_accumulate_(_e);
     force(true, 2 + 2 * k);
     // the vertical outlet of the substep's horizontal convergence (ADI
     // thread 1797051161): the column update after the horizontal halves,
@@ -684,11 +716,14 @@ void MultirateImpl::substep(torch::Tensor& e, double tau) {
   for (int a = 0; a < 2; ++a) _avg[a].zero_();
   forward_(e, StepDt(tau), _ng);
   exchange_(e);
-  backward_(e, StepDt(tau), _ng);
   if (_vertical) {
     _avg1.zero_();
-    vertical_(e, StepDt(tau));
+    _q.zero_();
   }
+  vertical_snapshot_(e);
+  backward_(e, StepDt(tau), _ng);
+  vertical_accumulate_(e);
+  if (_vertical) vertical_(e, StepDt(tau));
   exchange_(e);
 }
 
