@@ -612,6 +612,15 @@ def main():
     ap.add_argument("--fast-vertical", action="store_true",
                     help="multirate arms: integration/multirate/vertical, the vertically implicit (m1, p') "
                          "column update inside every fast substep (ADI thread 1797051161)")
+    ap.add_argument("--fast-vertical-courant", type=float, metavar="K",
+                    help="with --fast-vertical: the relief time of one column update, K acoustic crossings of "
+                         "the thinnest layer (SNAPY_MULTIRATE_VERTICAL_COURANT, default 2); 0 = the whole "
+                         "substep (the 99bbdfb1 strength)")
+    ap.add_argument("--fast-vertical-corner-skip", type=int, metavar="W",
+                    help="with --fast-vertical: the corner null test of ADI thread 1797064501, the column update "
+                         "leaves out the four (nghost + W)^2 corner squares of every block (the halo's corner "
+                         "block, its edge strips and the W x W interior corner; W 0 = the halo corner block "
+                         "only); SNAPY_MULTIRATE_VERTICAL_CORNER_SKIP")
     ap.add_argument("--budget", action="store_true",
                     help="print the global totals of mass and total energy (interior cells) after every step and "
                          "their relative change from the start (the lid-leak check of ADI thread 1797061234)")
@@ -638,6 +647,10 @@ def main():
 
     if args.fast_substep_cap is not None:
         os.environ["SNAPY_MULTIRATE_SUBSTEP_CAP"] = str(int(args.fast_substep_cap))  # read by the multirate constructor
+    if args.fast_vertical_courant is not None:
+        os.environ["SNAPY_MULTIRATE_VERTICAL_COURANT"] = repr(float(args.fast_vertical_courant))
+    if args.fast_vertical_corner_skip is not None:
+        os.environ["SNAPY_MULTIRATE_VERTICAL_CORNER_SKIP"] = str(int(args.fast_vertical_corner_skip))
     from snapy import Mesh, MeshOptions
     deck = patched_deck(args.deck, args)
     with tempfile.NamedTemporaryFile("w", suffix=".yaml", delete=False) as f:
@@ -709,6 +722,9 @@ def main():
     rho = dt_big / dt_acoustic
     courant = rho * cfl  # the big step's acoustic Courant number (the control's step is cfl x the unit-Courant step)
     arm = "control (its own step)" if args.control else f"multirate n={args.substeps}" + (f" {args.fast_operator}" if args.fast_operator else "")
+    if not args.control and args.fast_vertical:
+        arm += (f" vertical kappa {os.environ.get('SNAPY_MULTIRATE_VERTICAL_COURANT', '2')}"
+                f" corner-skip {os.environ.get('SNAPY_MULTIRATE_VERTICAL_CORNER_SKIP', 'off')}")
     if rank == 0:
         print(f"gate: arm {arm}, execution {args.execution}{'' if args.no_strict else ' strict'}, "
               f"acoustic step {dt_acoustic:.6g} s at cfl {cfl}, big step {dt_big:.6g} s "
