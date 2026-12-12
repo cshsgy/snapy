@@ -29,13 +29,13 @@ namespace {
 //! normals are opposite and whether this block owns the seam
 struct PanelSide {
   Exchange::SeamSide ex;
-  bool opposite, owner;
+  bool opposite, send, recv;
 };
 
 }  // namespace
 
 void reconcile_panel_seams(FluxRegister& reg, MeshBlockImpl const* pmb,
-                           int tag, bool lower_owns) {
+                           int tag, int mode) {
   auto layout = pmb->get_layout();
   if (!layout ||
       dynamic_cast<CubedSphereLayoutImpl const*>(layout.get()) == nullptr)
@@ -55,10 +55,29 @@ void reconcile_panel_seams(FluxRegister& reg, MeshBlockImpl const* pmb,
     Exchange::SeamSide side{dim, s};
     if (!ex.resolve_seam(side, false) || layout->panel_of(side.peer) == panel)
       continue;
-    // the lower rank owns the seam (or the higher one: the second pass of
-    // the multirate's symmetric substep reconcile)
-    side.take = lower_owns ? rank > side.peer : rank < side.peer;
-    sides.push_back({side, (s % 2) == (side.peer_side % 2), !side.take});
+    bool local = layout->is_local_block(side.peer);
+    bool lower = rank < side.peer;  // this block is the lower rank of the pair
+    bool do_send, do_recv;
+    switch (mode) {
+      case kSeamHigherOwns:
+        do_send = !lower;
+        do_recv = lower;
+        break;
+      case kSeamBothRemote:
+        do_send = local ? lower : true;
+        do_recv = local ? !lower : true;
+        break;
+      case kSeamHigherLocal:
+        if (!local) continue;
+        do_send = !lower;
+        do_recv = lower;
+        break;
+      default:  // kSeamLowerOwns
+        do_send = lower;
+        do_recv = !lower;
+    }
+    side.take = do_recv;
+    sides.push_back({side, (s % 2) == (side.peer_side % 2), do_send, do_recv});
   }
   if (sides.empty()) return;
 
@@ -150,7 +169,7 @@ void reconcile_panel_seams(FluxRegister& reg, MeshBlockImpl const* pmb,
   auto seams = std::make_shared<std::vector<Exchange::SeamSide>>();
   for (auto const& sd : sides) {
     auto s = sd.ex;
-    if (sd.owner) {
+    if (sd.send) {
       std::vector<torch::Tensor> rows;
       for (auto const& t : rows_of(s.dim)) rows.push_back(slab(t, s.side));
       auto payload = torch::cat(rows, 0);
@@ -158,7 +177,8 @@ void reconcile_panel_seams(FluxRegister& reg, MeshBlockImpl const* pmb,
       rot.face_rows_to_cart_(momentum_rows(payload), panel, grouped(op));
       s.send = pmb->board_buffer({tag, s.side, 0}, payload);
       s.send.copy_(payload);
-    } else if (!layout->is_local_block(s.peer)) {
+    }
+    if (sd.recv && !layout->is_local_block(s.peer)) {
       auto shape = std::vector<int64_t>{
           nvar * (1 + static_cast<int64_t>(reg.kept_parts(s.dim).size())),
           along(s.side), ni};
@@ -181,7 +201,7 @@ void reconcile_panel_seams(FluxRegister& reg, MeshBlockImpl const* pmb,
     for (size_t k = 0; k < sides.size(); ++k) {
       auto const& sd = sides[k];
       auto const& s = (*seams)[k];
-      if (sd.owner || layout->is_local_block(s.peer)) continue;
+      if (!sd.recv || layout->is_local_block(s.peer)) continue;
       std::vector<torch::Tensor> rows;
       for (auto const& t : rows_of(s.dim)) rows.push_back(slab(t, s.side));
       auto own = torch::cat(rows, 0);
@@ -197,7 +217,7 @@ void reconcile_panel_seams(FluxRegister& reg, MeshBlockImpl const* pmb,
   // dim
   for (size_t k = 0; k < sides.size(); ++k) {
     auto const& sd = sides[k];
-    if (sd.owner) continue;
+    if (!sd.recv) continue;
     auto const& s = (*seams)[k];
     auto g = s.recv;
     if (s.reversed) g = g.flip(1);

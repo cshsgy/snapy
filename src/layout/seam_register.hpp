@@ -30,12 +30,24 @@ class MeshBlockImpl;
 //! face basis and replaces the received strip in the flux register. Intra-panel
 //! edges are left alone (SeamOwner::self). A no-op off the cubed sphere.
 //! Messages carry tag + the receiver's side.
-//! lower_owns: the block with the smaller global rank owns a seam face
-//! (SeamOwner::lower_rank, the default); false: the larger rank owns, the
-//! second pass of the multirate's symmetric substep reconcile, which gives
-//! every block its peer's strip on every seam side
+//! mode: kSeamLowerOwns (the default, SeamOwner::lower_rank: the block with
+//! the smaller global rank owns a seam face and the other takes its strip);
+//! kSeamHigherOwns (the larger rank owns); kSeamBothRemote (the multirate's
+//! symmetric substep reconcile: on a seam with a remote peer every side both
+//! sends its strip and takes the peer's in the same seam_exchange, one
+//! latency round; a same-process peer takes the lower-owns direction only,
+//! because a block's take runs before a later block has posted); and
+//! kSeamHigherLocal (the higher rank owns, same-process peers only: the
+//! second pass that completes kSeamBothRemote, a no-op with one block per
+//! rank). A taker's strip is replaced by the mapped peer strip.
+enum SeamReconcileMode : int {
+  kSeamLowerOwns = 0,
+  kSeamHigherOwns = 1,
+  kSeamBothRemote = 2,
+  kSeamHigherLocal = 3,
+};
 void reconcile_panel_seams(FluxRegister& reg, MeshBlockImpl const* pmb,
-                           int tag, bool lower_owns = true);
+                           int tag, int mode = kSeamLowerOwns);
 
 //! the rotation operands of a block's panel-seam sides (metric at the face
 //! points and face cosine), a function of the grid alone: reconcile_panel_seams

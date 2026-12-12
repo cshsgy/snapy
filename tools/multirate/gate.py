@@ -42,6 +42,11 @@ separately and a violation invalidates the run rather than counting as growth.
 Multi-rank: run under torchrun with the deck's blocks_per_process 1 and
 WORLD_SIZE 6 (one panel per rank); the harness opens its own gloo group on
 MASTER_PORT + 1 for the two allreduces. Single process: blocks_per_process 6.
+On a one-GPU host launch the ranks as plain python processes with RANK,
+LOCAL_RANK, WORLD_SIZE, MASTER_ADDR and a free MASTER_PORT set by hand (the
+layout's process group rendezvous reads MASTER_PORT, which torchrun's agent
+store already holds) and --cuda-device 0, or --device cpu --execution eager
+--no-strict for a bitwise check against the single process.
 
   python gate.py --deck deck.yaml --out DIR [--checkpoint DIR | --init isothermal]
                  [--substeps N --rho 3.0 | --control] [--steps 1136]
@@ -618,6 +623,9 @@ def main():
     ap.add_argument("--implicit-scheme", type=int)
     ap.add_argument("--blocks-per-process", type=int)
     ap.add_argument("--device", default="cuda")
+    ap.add_argument("--cuda-device", type=int,
+                    help="pin every rank to this CUDA device (default: LOCAL_RANK); "
+                         "a multi-rank run on a one-GPU host")
     ap.add_argument("--max-attempts", type=int, default=8, help="attempts per step, each at half the dt of the last")
     ap.add_argument("--no-retry", action="store_true", help="stop at the first redo flag instead of retrying")
     ap.add_argument("--redo-diag", type=int, default=0, metavar="N",
@@ -675,6 +683,8 @@ def main():
                     help="scheduled host segments per step on this deck (expected d_host)")
     args = ap.parse_args()
     rank, world, local = rank_env()
+    if args.cuda_device is not None:
+        local = args.cuda_device
     os.environ["DEVICE"] = args.device
     os.environ["DEVICE_ID"] = str(local)
     device = torch.device(args.device, local) if args.device == "cuda" else torch.device("cpu")

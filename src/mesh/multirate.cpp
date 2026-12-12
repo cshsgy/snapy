@@ -787,11 +787,10 @@ void MultirateImpl::substep(torch::Tensor& e, double tau) {
 
 void MultirateImpl::reconcile_ff_(int tag) {
   // both directions' face flux buffers through the flux register's totals,
-  // mass and energy rows: two passes of reconcile_panel_seams, the lower
-  // rank owning and then the higher, so every block receives its peer's
-  // strip on every seam side exactly once; the seam faces of both sides then
-  // take the mean of the two panels' fluxes (the mapping is linear, so the
-  // means agree across the seam and the flux is conservative). An owner copy
+  // mass and energy rows: every block receives its peer's strip on every
+  // seam side exactly once, and the seam faces of both sides then take the
+  // mean of the two panels' fluxes (the mapping is linear, so the means
+  // agree across the seam and the flux is conservative). An owner copy
   // cured the receiving side only: on D1b the stage-2 clamp columns per
   // panel followed the number of seams each panel owned (ADI thread
   // 1797071492), and flipping the owner rule moved them
@@ -804,11 +803,14 @@ void MultirateImpl::reconcile_ff_(int tag) {
   };
   std::array<torch::Tensor, 2> peer;
   load();
-  reconcile_panel_seams(_reg, _pmb, tag, true);
+  // one round: on a seam with a remote peer both sides send and take; a
+  // same-process peer takes the lower-owns direction here and the other in
+  // the completion pass below (a no-op with one block per rank)
+  reconcile_panel_seams(_reg, _pmb, tag, kSeamBothRemote);
   for (int a = 0; a < 2; ++a)
     if (_active[a]) peer[a] = _reg.total(a + 2) - _ff[a];  // the received difference, pass 1
   load();
-  reconcile_panel_seams(_reg, _pmb, tag + 2, false);
+  reconcile_panel_seams(_reg, _pmb, tag + 2, kSeamHigherLocal);
   for (int a = 0; a < 2; ++a) {
     if (!_active[a]) continue;
     peer[a].add_(_reg.total(a + 2)).sub_(_ff[a]);  // plus pass 2: one of the two is nonzero per seam face
@@ -829,7 +831,7 @@ void MultirateImpl::seam_correction_(torch::Tensor& e, StepDt cdt) {
   // Cartesian frame, mapped by the panel edge (order, sign, basis) and
   // written over the non-owner's strip: one flux per seam face. Inside a
   // captured stage the transfer is a cut (exchange_cut), as the slow flux's
-  reconcile_panel_seams(_reg, _pmb, kTagMultirateSeams);
+  reconcile_panel_seams(_reg, _pmb, kTagMultirateSeams, kSeamLowerOwns);
   // the non-owner's seam cells: U += -c_i dt D(A_owner' - A_nonowner), the
   // divergence of the strip difference, nonzero on the seam faces only (the
   // face's area over the cell volume, signed by the face's side of the cell)
