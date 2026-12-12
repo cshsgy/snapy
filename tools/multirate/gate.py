@@ -87,6 +87,8 @@ def patched_deck(path, args):
                              "seam-correction": not args.no_seam_correction}
         if args.fast_operator:  # fb: the split-explicit centred operator (item 3)
             intg["multirate"]["fast-operator"] = args.fast_operator
+        if args.fast_vertical:  # the vertical (m1, p') column update inside every substep
+            intg["multirate"]["vertical"] = True
     if args.implicit_scheme is not None:
         intg["implicit-scheme"] = args.implicit_scheme
     if args.blocks_per_process is not None:
@@ -324,6 +326,76 @@ def cells_report(blocks, mv, starts, stage, masks, rank, label):
               + " | ".join(out), flush=True)
 
 
+def fast_pp_report(blocks, mv, step_starts, w_ins, stage, masks, rank, label):
+    """the fast deviation's pressure at the loop entry and at the loop end of this stage
+    (ADI thread 1797051161, the reference-state check): after the stage forward,
+    multirate.ybar is Ybar_s, the loop's forcing state; the loop started from e =
+    u0 - Ybar_s (u0 the step start) and ended at e = Y_s - Ybar_s (Y_s the stage
+    output). For each, p'/p under the operator's own law p' = gm1 E' (gm1 =
+    multirate.gm1, the frozen step value) and under the eint law p' = gm1 (eint(Y) -
+    eint(Ybar)) of the du0-split records, max |.| over the interior with its cell,
+    p the stage input's pressure; the clamp cell = the cell of max dry mass
+    correction (mass_corr[IPR]) in the stage's mask, or of the whole interior."""
+    from snapy import kIDN, kIV1, kIV2, kIV3, kIPR
+
+    def has(t):
+        return t is not None and t.numel() > 0
+
+    for i, (blk, v, u0) in enumerate(zip(blocks, mv, step_starts)):
+        try:
+            yb = blk.state_storage("multirate.ybar").double()
+            gm1 = blk.state_storage("multirate.gm1").double()
+        except Exception:
+            continue
+        coord = blk.module("coord")
+        il, iu = coord.il(), coord.iu()
+        Y = v["hydro_u"].double()
+        if gm1.shape[-1] != Y.shape[-1]:
+            g = torch.zeros(Y.shape[1:], dtype=torch.float64, device=Y.device)
+            g[..., il:iu + 1] = gm1
+            g[..., :il] = g[..., il:il + 1]
+            g[..., iu + 1:] = g[..., iu:iu + 1]
+            gm1 = g
+        p = interior(blk, w_ins[i].double()[kIPR]).abs().clamp_min(1e-300)
+
+        def eint(u):
+            return u[kIPR] - 0.5 * (u[kIV1] ** 2 + u[kIV2] ** 2 + u[kIV3] ** 2) / u[kIDN]
+
+        def laws(u):
+            e = u.double() - yb
+            a = interior(blk, gm1 * e[kIPR]) / p
+            b = interior(blk, gm1 * (eint(u.double()) - eint(yb))) / p
+            out = []
+            for t in (a, b):
+                k = int(t.abs().argmax())
+                at = tuple(int(x) for x in torch.nonzero(t.abs() == t.abs().flatten()[k])[0])
+                out.append(f"{float(t.flatten()[k]):+.2e}@{at}")
+            return out
+
+        clamp = "none"
+        bufs = dict(blk.named_buffers())
+        mc = bufs.get("hydro.icorr.mass_corr")
+        if has(mc) and mc.shape[0] > kIPR:
+            m = mc.double()
+            if tuple(m.shape[1:]) == tuple(Y.shape[1:]):
+                m = interior(blk, m)
+            m = m[kIPR]
+            mask = None
+            if masks is not None and masks.get(i) is not None:
+                mm = masks[i]
+                mask = mm.get(stage, None) if isinstance(mm, dict) else mm
+            if mask is not None:
+                m = torch.where(mask.to(m.device), m, torch.zeros_like(m))
+            if float(m.max()) > 0.:
+                k = int(m.argmax())
+                clamp = str(tuple(int(x) for x in torch.nonzero(m == m.flatten()[k])[0]))
+        en = laws(u0)
+        ex = laws(Y)
+        print(f"fast-pp {label} rank {rank} block {i} panel {panel_of(blk, i)} stage {stage}: "
+              f"entry p'/p gm1E' {en[0]} eint {en[1]} | end p'/p gm1E' {ex[0]} eint {ex[1]} | "
+              f"clamp cell {clamp}", flush=True)
+
+
 def du0_split(blocks, mv, starts, w_ins, ybar_prevs, stage, masks, dt, rank, label):
     """--du0-split: at the given interior cells (the stage's mask of a --diag-cells DIR, else
     this stage's own VIC dry-gas clamp cells) split du0, the explicit stage tendency that
@@ -519,6 +591,9 @@ def main():
                          "(>= 1) on Ybar_{S-1} alone (the previous stage's fast deviation e dropped from the "
                          "stage input, the EOS re-run); its du0-split line is labelled -ybar and gives Fv + Sx "
                          "on the slow state; the run is no longer the arm after that stage")
+    ap.add_argument("--fast-vertical", action="store_true",
+                    help="multirate arms: integration/multirate/vertical, the vertically implicit (m1, p') "
+                         "column update inside every fast substep (ADI thread 1797051161)")
     ap.add_argument("--fast-substep-cap", type=int, metavar="N",
                     help="multirate arms: run only the first N substeps of every stage's fast loop (tau and "
                          "the forcing per substep unchanged; SNAPY_MULTIRATE_SUBSTEP_CAP), so the next "
@@ -670,6 +745,8 @@ def main():
           for s in range(4):
               ref = allmax(row_max(blocks, mv, "hydro_u", nrow))
               starts = [v["hydro_u"].clone() for v in mv]
+              if s == 0:
+                  step_starts = [u.clone() for u in starts]  # u0, the step start the fast loops restart from
               ybar_here = False
               if args.ybar_stage is not None and s == args.ybar_stage and k == 1 and attempts == 1 and not args.control:
                   # the stage forward on Ybar_{s-1} alone: the previous stage's fast deviation e is
@@ -720,6 +797,8 @@ def main():
                       du0_split(blocks, mv, starts, w_ins, ybar_prev, s, cells_masks, dt, rank,
                                 arm.split()[0] + ("-ybar" if ybar_here else ""))
                   if not args.control:
+                      if args.du0_split:
+                          fast_pp_report(blocks, mv, step_starts, w_ins, s, cells_masks, rank, arm.split()[0])
                       ybar_prev = [blk.state_storage("multirate.ybar").clone() for blk in blocks]
               del starts
           flag = int(mesh.check_redo(mv))
