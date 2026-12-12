@@ -133,13 +133,16 @@ def load_checkpoint(path, blk, index=0):
     return u, float(meta[0]), int(meta[1])
 
 
-def isothermal_state(blk, w, panel, smooth=False):
+def isothermal_state(blk, w, panel, smooth=False, rd=287.0, t0=280.0, p0=1.0e5, grav=9.8, wind=0.0):
     """a hydrostatic isothermal column at rest; "isothermal": a 1e-3 random
     density perturbation keyed by the panel (cell-wise noise); "smooth": a
     smooth warm anomaly (1 K Gaussian in longitude and latitude, panel 0
-    only). Smoke-test states, not the gate's developed checkpoint"""
+    only). Smoke-test states, not the gate's developed checkpoint. rd, t0,
+    p0 and the gravity (positive, downward) default to the gate deck's
+    air-like column; --init-rd/--init-t0/--init-p0 and the deck's grav1
+    give a deep ice-giant-like column (the tall-column test of ADI thread
+    1797060383)"""
     from snapy import kIDN, kIPR, kIV1, kIV2, kIV3
-    rd, t0, p0 = 287.0, 280.0, 1.0e5
     bufs = dict(blk.named_buffers())
     x1v = bufs["coord.x1v"].double()
     z = (x1v - float(x1v[blk.module("coord").il()])).view(1, 1, -1)
@@ -151,12 +154,22 @@ def isothermal_state(blk, w, panel, smooth=False):
     else:
         g = torch.Generator().manual_seed(1234 + panel)
         pert = 1.0e-3 * (torch.rand(w.shape[1:], generator=g, dtype=torch.float64) - 0.5)
-    p = p0 * torch.exp(-9.8 * z / (rd * t0))
+    p = p0 * torch.exp(-grav * z / (rd * t0))
     w[kIPR] = p.expand_as(w[kIPR])
     w[kIDN] = (p / (rd * t0)).expand_as(w[kIDN]) * (1. + pert.to(w.device))
     w[kIV1] = 0.
     w[kIV2] = 0.
     w[kIV3] = 0.
+    if wind:
+        # a solid-body zonal wind u = wind x cos(lat) (contravariant panel components, as
+        # examples/jw06.py): the D1b-like jet of the tall-column test (ADI thread 1797060383)
+        import snapy
+        beta, alpha = torch.meshgrid(bufs["coord.x3v"].double(), bufs["coord.x2v"].double(), indexing="ij")
+        lon, lat = snapy.coord.cs_ab_to_lonlat(snapy.coord.get_cs_face_name(panel), alpha, beta)
+        east = torch.zeros((3, *alpha.shape), dtype=alpha.dtype, device=alpha.device)
+        east[2].fill_(1.)
+        snapy.coord.cs_sph_to_contra_(east, alpha, beta, panel)
+        w[kIV1:kIV3 + 1] = (east * (wind * torch.cos(lat)))[..., None].to(w.device)
     if w.shape[0] > 5:
         w[5:] = 0.
 
@@ -557,6 +570,11 @@ def main():
     ap.add_argument("--out", required=True)
     ap.add_argument("--checkpoint", help="lane-b panel checkpoint directory (panel-N.pt)")
     ap.add_argument("--init", default="checkpoint", choices=("checkpoint", "isothermal", "smooth"))
+    ap.add_argument("--init-rd", type=float, default=287.0, help="gas constant of the isothermal/smooth init column [J/kg/K]")
+    ap.add_argument("--init-t0", type=float, default=280.0, help="temperature of the isothermal/smooth init column [K]")
+    ap.add_argument("--init-p0", type=float, default=1.0e5, help="bottom pressure of the isothermal/smooth init column [Pa]")
+    ap.add_argument("--init-wind", type=float, default=0.0,
+                    help="solid-body zonal wind of the init column [m/s] (u = wind x cos lat; 0: at rest)")
     ap.add_argument("--substeps", type=int, default=13)
     ap.add_argument("--control", action="store_true", help="the control arm: no multirate, the deck's step")
     ap.add_argument("--no-seam-correction", action="store_true")
@@ -594,6 +612,9 @@ def main():
     ap.add_argument("--fast-vertical", action="store_true",
                     help="multirate arms: integration/multirate/vertical, the vertically implicit (m1, p') "
                          "column update inside every fast substep (ADI thread 1797051161)")
+    ap.add_argument("--budget", action="store_true",
+                    help="print the global totals of mass and total energy (interior cells) after every step and "
+                         "their relative change from the start (the lid-leak check of ADI thread 1797061234)")
     ap.add_argument("--fast-substep-cap", type=int, metavar="N",
                     help="multirate arms: run only the first N substeps of every stage's fast loop (tau and "
                          "the forcing per substep unchanged; SNAPY_MULTIRATE_SUBSTEP_CAP), so the next "
@@ -629,6 +650,8 @@ def main():
     mv = []
     t0, cycle0 = 0., 0
     ckpt = []
+    # the init column's gravity (positive, downward) from the deck's const-gravity
+    init_grav = -float(((deck.get("forcing") or {}).get("const-gravity") or {}).get("grav1", -9.8))
     os.environ.setdefault("SNAPY_BLOCKS_PER_PROCESS", str(len(blocks)))
     for i, blk in enumerate(blocks):
         blk.to(device, torch.float64)
@@ -641,7 +664,9 @@ def main():
             eos_of(blk).compute("U->W", [u, w])
             ckpt.append(u)
         else:
-            isothermal_state(blk, w, panel_of(blk, i), smooth=args.init == "smooth")
+            isothermal_state(blk, w, panel_of(blk, i), smooth=args.init == "smooth",
+                             rd=args.init_rd, t0=args.init_t0, p0=args.init_p0, grav=init_grav,
+                             wind=args.init_wind)
         mv.append({"hydro_w": w})
     mv, _ = mesh.initialize(mv)
     for i, u in enumerate(ckpt):  # the checkpoint state bitwise, ghosts included
@@ -720,6 +745,26 @@ def main():
     attempts_total = 0
     retries_total = 0
     redone_wall_total = 0.
+
+    def budget():
+        """the global totals of mass and total energy over the interior cells (ADI
+        thread 1797061234: a lid that lets the fast m1 through must show up here)"""
+        from snapy import kIDN, kIPR
+        tot = torch.zeros(2, dtype=torch.float64)
+        for blk, v in zip(blocks, mv):
+            V = interior(blk, blk.module("coord").cell_volume().to(v["hydro_u"]).double())
+            u = interior(blk, v["hydro_u"]).double()
+            tot[0] += float((u[kIDN] * V).sum())
+            tot[1] += float((u[kIPR] * V).sum())
+        if group is not None:
+            tot = tot.to(device)
+            group.all_reduce(tot, op=group.ReduceOp.SUM)
+            tot = tot.cpu()
+        return float(tot[0]), float(tot[1])
+
+    budget0 = budget() if args.budget else None
+    if args.budget and rank == 0:
+        print(f"budget step 0 mass {budget0[0]:.15e} energy {budget0[1]:.15e}", flush=True)
     for k in range(1, args.steps + 1):
         sync()
         start = time.perf_counter()
@@ -887,6 +932,12 @@ def main():
             timed_steps += 1
         if k == args.baseline_step:
             baseline = list(norm)
+        if args.budget:
+            bm, be = budget()
+            if rank == 0:
+                print(f"budget step {k} mass {bm:.15e} energy {be:.15e} "
+                      f"dmass/mass0 {(bm - budget0[0]) / budget0[0]:+.3e} denergy/energy0 {(be - budget0[1]) / budget0[1]:+.3e}",
+                      flush=True)
         if rank == 0:
             print(f"step {k} wall={wall:.4f} forward={forward_wall:.4f} attempts={attempts} dt={dt:.6g} "
                   f"growth_norm={['%.3e' % x for x in norm]} "
