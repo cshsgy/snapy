@@ -1,4 +1,8 @@
+// C/C++
+#include <optional>
+
 // torch
+#include <pybind11/stl.h>
 #include <torch/extension.h>
 
 // snap
@@ -76,7 +80,46 @@ void bind_coord(py::module &m) {
            py::overload_cast<>(&snap::CoordinateImpl::face_area2, py::const_))
       .def("face_area3",
            py::overload_cast<>(&snap::CoordinateImpl::face_area3, py::const_))
-      .def("cell_volume", &snap::CoordinateImpl::cell_volume);
+      .def("cell_volume", &snap::CoordinateImpl::cell_volume)
+      .def(
+          "forward",
+          [](snap::CoordinateImpl &self, torch::Tensor prim,
+             std::optional<torch::Tensor> flux1,
+             std::optional<torch::Tensor> flux2,
+             std::optional<torch::Tensor> flux3,
+             std::optional<torch::Tensor> face_pressure1) {
+            auto t = [](std::optional<torch::Tensor> const &o) {
+              return o ? *o : torch::Tensor();
+            };
+            return self.forward(prim, t(flux1), t(flux2), t(flux3),
+                                t(face_pressure1));
+          },
+          py::arg("prim"), py::arg("flux1") = py::none(),
+          py::arg("flux2") = py::none(), py::arg("flux3") = py::none(),
+          py::arg("face_pressure1") = py::none(),
+          R"(The flux divergence the hydro forward assembles its stage tendency
+from: -dt x this is the explicit du before the forcings. `prim` is the stage's
+primitive state (ghosts included), `flux1/2/3` the face-flux totals of the
+directions (hydro buffers F1/F2/F3; an omitted direction is skipped) and
+`face_pressure1` the x1 face pressure (buffer P1). On the gnomonic panels the
+metric sources read `prim` and the x1 face-pressure source reads
+`face_pressure1`, so the call is affine in the four flux arguments: the terms
+of one direction follow from a call with the others zeroed (tools/multirate
+gate.py --du0-split).)")
+      .def(
+          "divergence",
+          [](snap::CoordinateImpl &self, std::optional<torch::Tensor> flux1,
+             std::optional<torch::Tensor> flux2,
+             std::optional<torch::Tensor> flux3) {
+            auto t = [](std::optional<torch::Tensor> const &o) {
+              return o ? *o : torch::Tensor();
+            };
+            return self.divergence(t(flux1), t(flux2), t(flux3));
+          },
+          py::arg("flux1") = py::none(), py::arg("flux2") = py::none(),
+          py::arg("flux3") = py::none(),
+          R"(The plain flux divergence of the given face-flux totals (no
+metric sources); at least one direction must be given.)");
 
   auto pyCartesian =
       py::class_<snap::CartesianImpl, snap::CoordinateImpl, torch::nn::Module,
