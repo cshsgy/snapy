@@ -514,6 +514,15 @@ def main():
                     help="at step 1, attempt 1, print the stage parts (stage increment, du0, corr, fast e) at the "
                          "cells of DIR/panel-N.pt (a --diag-cells-dump of another run) for every stage, with the "
                          "cell of each maximum and the signed values at the cell of max |corr|")
+    ap.add_argument("--ybar-stage", type=int, metavar="S",
+                    help="with --du0-split, multirate arms: at step 1, attempt 1, run the forward of stage S "
+                         "(>= 1) on Ybar_{S-1} alone (the previous stage's fast deviation e dropped from the "
+                         "stage input, the EOS re-run); its du0-split line is labelled -ybar and gives Fv + Sx "
+                         "on the slow state; the run is no longer the arm after that stage")
+    ap.add_argument("--fast-substep-cap", type=int, metavar="N",
+                    help="multirate arms: run only the first N substeps of every stage's fast loop (tau and "
+                         "the forcing per substep unchanged; SNAPY_MULTIRATE_SUBSTEP_CAP), so the next "
+                         "stage's du0-split fast part is the deviation after N substeps")
     ap.add_argument("--du0-split", action="store_true",
                     help="at step 1, attempt 1, every stage: split du0 (the explicit tendency into the implicit "
                          "solve) at the --diag-cells cells (else this stage's own clamp cells) into -dt x the x1 "
@@ -531,6 +540,8 @@ def main():
     device = torch.device(args.device, local) if args.device == "cuda" else torch.device("cpu")
     os.makedirs(args.out, exist_ok=True)
 
+    if args.fast_substep_cap is not None:
+        os.environ["SNAPY_MULTIRATE_SUBSTEP_CAP"] = str(int(args.fast_substep_cap))  # read by the multirate constructor
     from snapy import Mesh, MeshOptions
     deck = patched_deck(args.deck, args)
     with tempfile.NamedTemporaryFile("w", suffix=".yaml", delete=False) as f:
@@ -659,7 +670,19 @@ def main():
           for s in range(4):
               ref = allmax(row_max(blocks, mv, "hydro_u", nrow))
               starts = [v["hydro_u"].clone() for v in mv]
-              if args.du0_split and k == 1 and attempts == 1:
+              ybar_here = False
+              if args.ybar_stage is not None and s == args.ybar_stage and k == 1 and attempts == 1 and not args.control:
+                  # the stage forward on Ybar_{s-1} alone: the previous stage's fast deviation e is
+                  # dropped from the stage input (Ybar's ghosts are the exchanged ones); the run is
+                  # no longer the arm after this stage
+                  if ybar_prev is None:
+                      sys.exit("--ybar-stage needs a stage >= 1 of a multirate arm")
+                  for blk, v, yb in zip(blocks, mv, ybar_prev):
+                      v["hydro_u"].copy_(yb)
+                      eos_of(blk).compute("U->W", [v["hydro_u"], v["hydro_w"]])
+                  starts = [v["hydro_u"].clone() for v in mv]
+                  ybar_here = True
+              if (args.du0_split or args.ybar_stage is not None) and k == 1 and attempts == 1:
                   w_ins = [v["hydro_w"].clone() for v in mv]  # the stage input the forward reads
               sync()
               f0 = time.perf_counter()
@@ -692,8 +715,10 @@ def main():
                           if tuple(m.shape[1:]) == tuple(mv[bi]["hydro_u"].shape[1:]):
                               m = interior(blk, m)
                           dump_masks.setdefault(bi, {})[s] = (m[_kIPR] > 0.).cpu()
-              if args.du0_split and k == 1 and attempts == 1:
-                  du0_split(blocks, mv, starts, w_ins, ybar_prev, s, cells_masks, dt, rank, arm.split()[0])
+              if (args.du0_split or args.ybar_stage is not None) and k == 1 and attempts == 1:
+                  if args.du0_split:
+                      du0_split(blocks, mv, starts, w_ins, ybar_prev, s, cells_masks, dt, rank,
+                                arm.split()[0] + ("-ybar" if ybar_here else ""))
                   if not args.control:
                       ybar_prev = [blk.state_storage("multirate.ybar").clone() for blk in blocks]
               del starts
