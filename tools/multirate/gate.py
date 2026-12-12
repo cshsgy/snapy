@@ -324,6 +324,152 @@ def cells_report(blocks, mv, starts, stage, masks, rank, label):
               + " | ".join(out), flush=True)
 
 
+def du0_split(blocks, mv, starts, w_ins, ybar_prevs, stage, masks, dt, rank, label):
+    """--du0-split: at the given interior cells (the stage's mask of a --diag-cells DIR, else
+    this stage's own VIC dry-gas clamp cells) split du0, the explicit stage tendency that
+    enters the implicit solve, into the terms the hydro forward built it from, all on the
+    row's scale max |u| of the stage input: Fv = -dt x the divergence of the x1 (vertical)
+    face fluxes F1 (the register total minus the implicit solve's posted parts, the flux D was
+    taken from), Fh = the same of the horizontal face fluxes F2 + F3, Pm = the x1
+    face-pressure source P1 (on the sphere the metric part of the vertical pressure
+    gradient; the gradient itself rides in F1's m1 row as the face p*), Mg = the metric
+    sources with no flux (the coordinate forward on zero fluxes) and Sx = du0 + dt D, the
+    rest (the forcings outside the divergence buffer D: gravity, Coriolis, ...), so
+    du0 = Fv + Fh + Pm + Mg + Sx at every cell. recon is the reconstruction check
+    max |D0 + Dv + Dh + Dp - D| / max |D| per row: the coordinate forward is affine in its
+    flux arguments and the hydro used this divergence. For a multirate arm at stage >= 1
+    the stage input is Y_{i-1} = Ybar_{i-1} + e: e_in is that fast deviation per row, p'
+    its pressure linearised with the step's frozen gamma - 1 (multirate.gm1, the fast
+    operator's own pressure law) over the input pressure, Gp' = -dt x the area-weighted x1
+    face difference of the face-mean p' over the cell volume (the vertical pressure gradient
+    of p' in the m1 row, the same form as the scheme's A P1 difference, which is printed as
+    Gp for scale). Values: the signed term at the cell of max |du0| of the row (so the five
+    terms add up to du0 there) and max |.| over the cells."""
+    from snapy import kIDN, kIV1, kIV2, kIV3, kIPR
+
+    def has(t):
+        return t is not None and t.numel() > 0
+
+    for i, (blk, v, u0) in enumerate(zip(blocks, mv, starts)):
+        bufs = dict(blk.named_buffers())
+        du0, D, F1, F2, F3, P1 = (bufs.get(k) for k in ("hydro.icorr.du0", "hydro.D", "hydro.F1",
+                                                         "hydro.F2", "hydro.F3", "hydro.P1"))
+        if not (has(du0) and has(D) and has(F1)):
+            continue
+        # F1 as registered is the stage's total after the implicit column solve posted its
+        # own x1 mass (and momentum) flux into it; D was taken before that solve, so the
+        # posted parts (register parts K_vic_*_1) are removed to get the flux D saw
+        F1 = F1.clone()
+        for key in ("hydro.K_vic_mass_total_1", "hydro.K_vic_momentum_t_1"):
+            t = bufs.get(key)
+            if has(t) and tuple(t.shape) == tuple(F1.shape):
+                F1 = F1 - t
+        u0i = interior(blk, u0).double()
+        ref = u0i.abs().flatten(1).max(dim=1).values.clamp_min(1e-300)
+        mask = None
+        if masks is not None:
+            m = masks.get(i)
+            mask = m.get(stage, None) if isinstance(m, dict) else m
+        if mask is None:
+            mc = bufs.get("hydro.icorr.mass_corr")
+            if has(mc) and mc.shape[0] > kIPR:
+                m = mc.double()
+                if tuple(m.shape[1:]) == tuple(v["hydro_u"].shape[1:]):
+                    m = interior(blk, m)
+                mask = m[kIPR] > 0.
+        if mask is None or not bool(mask.any()):
+            continue
+        mask = mask.to(u0i.device)
+        coord = blk.module("coord")
+        w_in = w_ins[i]
+        zero1 = torch.zeros_like(F1)
+        P1z = torch.zeros_like(P1) if has(P1) else None
+        f2 = F2 if has(F2) else None
+        f3 = F3 if has(F3) else None
+
+        def fwd(a, b, c, p):
+            return coord.forward(w_in, a, b, c, p).double()
+
+        D0 = fwd(zero1, None, None, P1z)
+        Dv = fwd(F1, None, None, P1z) - D0
+        Dh = (fwd(zero1, f2, f3, P1z) - D0) if (f2 is not None or f3 is not None) else torch.zeros_like(D0)
+        Dp = (fwd(zero1, None, None, P1) - D0) if has(P1) else torch.zeros_like(D0)
+        Di = interior(blk, D.double())
+        dscale = Di.abs().flatten(1).max(dim=1).values.clamp_min(1e-300)
+        rec = (interior(blk, D0 + Dv + Dh + Dp) - Di).abs().flatten(1).max(dim=1).values / dscale
+        d0 = du0.double()
+        if tuple(d0.shape[1:]) == tuple(v["hydro_u"].shape[1:]):
+            d0 = interior(blk, d0)
+        if tuple(d0.shape[1:]) != tuple(u0i.shape[1:]):
+            continue
+        parts = {"du0": d0, "Fv": -dt * interior(blk, Dv), "Fh": -dt * interior(blk, Dh),
+                 "Pm": -dt * interior(blk, Dp), "Mg": -dt * interior(blk, D0)}
+        parts["Sx"] = parts["du0"] + dt * Di
+        fast = {}
+        if ybar_prevs is not None and ybar_prevs[i] is not None:
+            yb = ybar_prevs[i].double()
+            uf = u0.double()
+            fast["e_in"] = interior(blk, uf - yb)
+            try:
+                gm1 = blk.state_storage("multirate.gm1")
+            except Exception:
+                gm1 = None
+            il, iu = coord.il(), coord.iu()
+            if has(gm1) and tuple(gm1.shape[:-1]) == tuple(uf.shape[1:-1]) and gm1.shape[-1] in (uf.shape[-1], iu - il + 1):
+                g = torch.zeros(uf.shape[1:], dtype=torch.float64, device=uf.device)
+                if gm1.shape[-1] == uf.shape[-1]:
+                    g.copy_(gm1.double())
+                else:  # the step's frozen gamma - 1 lives on the x1 interior; the ghost rows take the nearest cell
+                    g[..., il:iu + 1] = gm1.double()
+                    g[..., :il] = g[..., il:il + 1]
+                    g[..., iu + 1:] = g[..., iu:iu + 1]
+                gm1 = g
+
+                def eint(u):
+                    return u[kIPR] - 0.5 * (u[kIV1] ** 2 + u[kIV2] ** 2 + u[kIV3] ** 2) / u[kIDN]
+
+                pp = gm1 * (eint(uf) - eint(yb))  # the cell p' of the fast deviation, full array
+                pp[..., :il] = pp[..., il:il + 1]   # x1 ghost rows: the nearest interior cell, so the
+                pp[..., iu + 1:] = pp[..., iu:iu + 1]  # boundary face means see no ghost garbage
+                pf = torch.zeros_like(pp)       # face i = the lower face of cell i (the P1 layout)
+                pf[..., 1:] = 0.5 * (pp[..., :-1] + pp[..., 1:])
+                A1 = coord.face_area1().to(pp)
+                V = coord.cell_volume().to(pp)
+
+                def grad(pface):
+                    g = torch.zeros_like(pp)
+                    g[..., il:iu + 1] = (A1[..., il + 1:iu + 2] * pface[..., il + 1:iu + 2]
+                                         - A1[..., il:iu + 1] * pface[..., il:iu + 1]) / V[..., il:iu + 1]
+                    return -dt * g
+
+                fast["p'/p"] = interior(blk, pp) / interior(blk, w_in.double()[kIPR]).abs().clamp_min(1e-300)
+                fast["Gp'"] = interior(blk, grad(pf))
+                if has(P1):
+                    fast["Gp"] = interior(blk, grad(P1.double()))
+        idx = torch.nonzero(mask)
+        out = []
+        for r, rname in ((kIDN, "rho"), (kIV1, "m1"), (kIPR, "E")):
+            vals = parts["du0"][r][mask]
+            a = int(vals.abs().argmax())
+            at = tuple(int(x) for x in idx[a])
+            sc = float(ref[r])
+            eq = " + ".join(f"{n} {float(parts[n][r][mask][a]) / sc:+.2e}" for n in ("Fv", "Fh", "Pm", "Mg", "Sx"))
+            mx = " ".join(f"{n} {float(parts[n][r][mask].abs().max()) / sc:.2e}" for n in ("Fv", "Fh", "Pm", "Mg", "Sx"))
+            line = f"{rname}: du0 {float(vals[a]) / sc:+.2e}@{at} = {eq} (max|.| {mx})"
+            if fast:
+                fl = [f"e_in {float(fast['e_in'][r][mask].abs().max()) / sc:.2e}"]
+                if r == kIV1 and "Gp'" in fast:
+                    fl.append(f"p'/p {float(fast[chr(112) + chr(39) + '/p'][mask].abs().max()):.2e}")
+                    for n in ("Gp'", "Gp"):
+                        if n in fast:
+                            fl.append(f"{n} {float(fast[n][mask][a]) / sc:+.2e}/{float(fast[n][mask].abs().max()) / sc:.2e}")
+                line += "; fast: " + " ".join(fl)
+            out.append(line)
+        rec_txt = " ".join(f"{float(rec[r]):.1e}" for r in (kIDN, kIV1, kIPR))
+        print(f"du0-split {label} rank {rank} block {i} panel {panel_of(blk, i)} stage {stage}: {int(mask.sum())} cells; "
+              f"dt {dt:.6g}; recon rho/m1/E {rec_txt} | " + " | ".join(out), flush=True)
+
+
 def row_max(blocks, mv, key, rows):
     """per row, the max over this rank's blocks of the interior max |.|"""
     out = torch.zeros(rows, dtype=torch.float64)
@@ -368,6 +514,12 @@ def main():
                     help="at step 1, attempt 1, print the stage parts (stage increment, du0, corr, fast e) at the "
                          "cells of DIR/panel-N.pt (a --diag-cells-dump of another run) for every stage, with the "
                          "cell of each maximum and the signed values at the cell of max |corr|")
+    ap.add_argument("--du0-split", action="store_true",
+                    help="at step 1, attempt 1, every stage: split du0 (the explicit tendency into the implicit "
+                         "solve) at the --diag-cells cells (else this stage's own clamp cells) into -dt x the x1 "
+                         "flux divergence, the horizontal one, the x1 face-pressure source, the metric sources "
+                         "and the rest (forcings); multirate arms add the fast deviation of the stage input and "
+                         "the x1 pressure-gradient term of its p'")
     ap.add_argument("--save-checkpoint", metavar="DIR",
                     help="write the end state as a lane-b panel checkpoint (panel-N.pt, ghosts included)")
     ap.add_argument("--host-segments", type=int, default=0,
@@ -466,6 +618,8 @@ def main():
             f = os.path.join(args.diag_cells, f"panel-{panel_of(blk, bi)}.pt")
             if os.path.exists(f):
                 cells_masks[bi] = torch.load(f)
+    w_ins = None
+    ybar_prev = None
     prev = None
     prev_recaptures = 0
     baseline = None
@@ -505,6 +659,8 @@ def main():
           for s in range(4):
               ref = allmax(row_max(blocks, mv, "hydro_u", nrow))
               starts = [v["hydro_u"].clone() for v in mv]
+              if args.du0_split and k == 1 and attempts == 1:
+                  w_ins = [v["hydro_w"].clone() for v in mv]  # the stage input the forward reads
               sync()
               f0 = time.perf_counter()
               mesh.forward(mv, dt, s)
@@ -536,6 +692,10 @@ def main():
                           if tuple(m.shape[1:]) == tuple(mv[bi]["hydro_u"].shape[1:]):
                               m = interior(blk, m)
                           dump_masks.setdefault(bi, {})[s] = (m[_kIPR] > 0.).cpu()
+              if args.du0_split and k == 1 and attempts == 1:
+                  du0_split(blocks, mv, starts, w_ins, ybar_prev, s, cells_masks, dt, rank, arm.split()[0])
+                  if not args.control:
+                      ybar_prev = [blk.state_storage("multirate.ybar").clone() for blk in blocks]
               del starts
           flag = int(mesh.check_redo(mv))
           marks = [0, 0]
