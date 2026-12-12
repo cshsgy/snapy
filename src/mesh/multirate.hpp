@@ -141,6 +141,10 @@ class MultirateImpl {
   bool _fb = false;   //!< fast-operator fb: centred face means (item 3)
   int _fo = 3;        //!< face offset of the frozen face arrays (1 for fb)
   int _per_round = 1; //!< fb: substeps per ghost exchange, (nghost-2)/2+1
+  //! diagnostic (SNAPY_MULTIRATE_SUBSTEP_CAP): run only the first _cap
+  //! substeps of every stage, tau and the forcing per substep unchanged, so
+  //! the next stage's input carries the fast deviation after _cap substeps
+  int _cap = 0;
   //! the fast flux's own register: the stage's averaged fast flux per
   //! direction, reconciled across panel seams by reconcile_panel_seams
   FluxRegister _reg;

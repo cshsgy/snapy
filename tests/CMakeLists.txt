@@ -623,6 +623,7 @@ snapy_add_python_test(test_multirate_species_rows TIMEOUT 900 LABELS "python;hyd
 snapy_add_python_test(test_horizontal_split TIMEOUT 900 LABELS "python;hydro;split")
 snapy_add_python_test(test_multirate_fb_corners TIMEOUT 900 LABELS "python;hydro;split")
 snapy_add_python_test(test_du0_split TIMEOUT 900 LABELS "python;hydro;split")
+snapy_add_python_test(test_multirate_substep_cap TIMEOUT 900 LABELS "python;hydro;split")
 # the gate summary's exit status on synthetic runs (no Mesh): a retried
 # multirate run and a control row with a zero endpoint must fail
 snapy_add_python_test(test_gate_summary TIMEOUT 120 LABELS "python;multirate")

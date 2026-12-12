@@ -1,5 +1,7 @@
 // C/C++
+#include <algorithm>
 #include <cmath>
+#include <cstdlib>
 
 // snap
 #include <snap/snap.h>
@@ -85,6 +87,11 @@ MultirateImpl::MultirateImpl(MeshBlockImpl* pmb, int substeps)
   // the interior only ever reads the exchanged edge rows, as variant B does
   _fo = _fb ? 1 : _ng;
   _per_round = _fb && !_sphere ? (_ng - 2) / 2 + 1 : 1;
+  // diagnostic knob (ADI thread 1797049914, the p' after one substep check):
+  // SNAPY_MULTIRATE_SUBSTEP_CAP=N runs only the first N substeps of every
+  // stage; tau and the forcing per substep stay those of the full loop
+  if (char const* cap = std::getenv("SNAPY_MULTIRATE_SUBSTEP_CAP"))
+    _cap = std::max(0, std::atoi(cap));
 }
 
 int MultirateImpl::stage_substeps(int stage) const {
@@ -527,7 +534,8 @@ void MultirateImpl::combine(torch::Tensor& hydro_u, torch::Tensor const& u0,
         interior_(_e[r]).add_(interior_(_yrk[r]));
     }
   };
-  for (int m = 0; m < ni; ++m) {
+  int nrun = (_cap > 0 && _cap < ni) ? _cap : ni;  // the diagnostic cap
+  for (int m = 0; m < nrun; ++m) {
     if (!_fb) {
       forward_(_e, tau, _ng);
       force(false, _ng);
@@ -545,9 +553,9 @@ void MultirateImpl::combine(torch::Tensor& hydro_u, torch::Tensor const& u0,
     force(false, 1 + 2 * k);
     backward_(_e, tau, 2 + 2 * k);
     force(true, 2 + 2 * k);
-    if (k == _per_round - 1 || m == ni - 1) exchange_(_e);
+    if (k == _per_round - 1 || m == nrun - 1) exchange_(_e);
   }
-  for (int a = 0; a < 2; ++a) _avg[a].div_(static_cast<double>(ni));
+  for (int a = 0; a < 2; ++a) _avg[a].div_(static_cast<double>(nrun));
   StepDt cdt = dt / (1.0 / ci);  // c_i dt
   seam_correction_(_e, cdt);
   // Ybar_i + e = the Shu-Osher species state before the tracer correction
