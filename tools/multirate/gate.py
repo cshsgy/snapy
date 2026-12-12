@@ -651,6 +651,11 @@ def main():
                          "leaves out the four (nghost + W)^2 corner squares of every block (the halo's corner "
                          "block, its edge strips and the W x W interior corner; W 0 = the halo corner block "
                          "only); SNAPY_MULTIRATE_VERTICAL_CORNER_SKIP")
+    ap.add_argument("--fast-seam-reconcile", choices=("stage", "substep"), default=None,
+                    help="multirate arms on the sphere: where the fast flux's panel-seam faces are reconciled: "
+                         "stage (default) = the per-stage seam-cell correction; substep = the owner's flux inside "
+                         "every substep's halves, as the hydro's slow flux (SNAPY_MULTIRATE_SEAM_RECONCILE; "
+                         "ADI thread 1797067064)")
     ap.add_argument("--budget", action="store_true",
                     help="print the global totals of mass and total energy (interior cells) after every step and "
                          "their relative change from the start (the lid-leak check of ADI thread 1797061234)")
@@ -681,6 +686,8 @@ def main():
         os.environ["SNAPY_MULTIRATE_VERTICAL_COURANT"] = repr(float(args.fast_vertical_courant))
     if args.fast_vertical_corner_skip is not None:
         os.environ["SNAPY_MULTIRATE_VERTICAL_CORNER_SKIP"] = str(int(args.fast_vertical_corner_skip))
+    if args.fast_seam_reconcile is not None:
+        os.environ["SNAPY_MULTIRATE_SEAM_RECONCILE"] = args.fast_seam_reconcile
     from snapy import Mesh, MeshOptions
     deck = patched_deck(args.deck, args)
     with tempfile.NamedTemporaryFile("w", suffix=".yaml", delete=False) as f:
@@ -755,6 +762,8 @@ def main():
     if not args.control and args.fast_vertical:
         arm += (f" vertical kappa {os.environ.get('SNAPY_MULTIRATE_VERTICAL_COURANT', '2')}"
                 f" corner-skip {os.environ.get('SNAPY_MULTIRATE_VERTICAL_CORNER_SKIP', 'off')}")
+    if not args.control and args.fast_seam_reconcile:
+        arm += f" seam-reconcile {args.fast_seam_reconcile}"
     if rank == 0:
         print(f"gate: arm {arm}, execution {args.execution}{'' if args.no_strict else ' strict'}, "
               f"acoustic step {dt_acoustic:.6g} s at cfl {cfl}, big step {dt_big:.6g} s "
