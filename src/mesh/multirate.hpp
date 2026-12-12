@@ -185,13 +185,13 @@ class MultirateImpl {
   //! 1797064501): the vertical update leaves out the columns of the four
   //! (nghost + w)^2 corner squares of the block; -1 (default) updates all
   int _corner_skip = -1;
-  //! SNAPY_MULTIRATE_SEAM_RECONCILE=substep (ADI thread 1797067064): the
-  //! fast flux's panel-seam faces take the owner's flux inside every
-  //! substep, in each half, before its divergence is applied, as the hydro
-  //! does for the slow flux; both panels then advance with one flux and the
-  //! per-stage seam correction has nothing left to add. "stage" (default):
-  //! the stage-end correction alone, whose one-sided lump at a corner cell
-  //! fed back into the next stage's flux mismatch at the same faces
+  //! SNAPY_MULTIRATE_SEAM_RECONCILE=substep (ADI threads 1797067064,
+  //! 1797071492): the fast flux's panel-seam faces take the mean of the two
+  //! panels' mass and energy fluxes inside every substep, before the
+  //! backward half's divergence is applied, so both panels advance with
+  //! one flux and the per-stage seam correction has nothing left to add.
+  //! "stage" (default): the stage-end correction alone, whose one-sided lump
+  //! at a corner cell fed back into the next stage's flux mismatch
   bool _seam_substep = false;
   //! the seam reconcile of both directions' face flux buffers (substep mode)
   void reconcile_ff_(int tag);

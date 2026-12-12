@@ -30,8 +30,12 @@ class MeshBlockImpl;
 //! face basis and replaces the received strip in the flux register. Intra-panel
 //! edges are left alone (SeamOwner::self). A no-op off the cubed sphere.
 //! Messages carry tag + the receiver's side.
+//! lower_owns: the block with the smaller global rank owns a seam face
+//! (SeamOwner::lower_rank, the default); false: the larger rank owns, the
+//! second pass of the multirate's symmetric substep reconcile, which gives
+//! every block its peer's strip on every seam side
 void reconcile_panel_seams(FluxRegister& reg, MeshBlockImpl const* pmb,
-                           int tag);
+                           int tag, bool lower_owns = true);
 
 //! the rotation operands of a block's panel-seam sides (metric at the face
 //! points and face cosine), a function of the grid alone: reconcile_panel_seams

@@ -35,7 +35,7 @@ struct PanelSide {
 }  // namespace
 
 void reconcile_panel_seams(FluxRegister& reg, MeshBlockImpl const* pmb,
-                           int tag) {
+                           int tag, bool lower_owns) {
   auto layout = pmb->get_layout();
   if (!layout ||
       dynamic_cast<CubedSphereLayoutImpl const*>(layout.get()) == nullptr)
@@ -55,7 +55,9 @@ void reconcile_panel_seams(FluxRegister& reg, MeshBlockImpl const* pmb,
     Exchange::SeamSide side{dim, s};
     if (!ex.resolve_seam(side, false) || layout->panel_of(side.peer) == panel)
       continue;
-    side.take = rank > side.peer;  // the lower rank owns the seam
+    // the lower rank owns the seam (or the higher one: the second pass of
+    // the multirate's symmetric substep reconcile)
+    side.take = lower_owns ? rank > side.peer : rank < side.peer;
     sides.push_back({side, (s % 2) == (side.peer_side % 2), !side.take});
   }
   if (sides.empty()) return;

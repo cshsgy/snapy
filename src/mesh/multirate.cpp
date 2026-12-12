@@ -786,19 +786,33 @@ void MultirateImpl::substep(torch::Tensor& e, double tau) {
 }
 
 void MultirateImpl::reconcile_ff_(int tag) {
-  // both directions' face flux buffers through the flux register's totals:
-  // the owner's seam strip replaces the non-owner's (reconcile_panel_seams,
-  // one call for both directions), then back into the buffers
+  // both directions' face flux buffers through the flux register's totals,
+  // mass and energy rows: two passes of reconcile_panel_seams, the lower
+  // rank owning and then the higher, so every block receives its peer's
+  // strip on every seam side exactly once; the seam faces of both sides then
+  // take the mean of the two panels' fluxes (the mapping is linear, so the
+  // means agree across the seam and the flux is conservative). An owner copy
+  // cured the receiving side only: on D1b the stage-2 clamp columns per
+  // panel followed the number of seams each panel owned (ADI thread
+  // 1797071492), and flipping the owner rule moved them
+  auto load = [&]() {
+    for (int a = 0; a < 2; ++a) {
+      if (!_active[a]) continue;
+      _reg.total(a + 2).copy_(_ff[a]);
+      _reg.total(a + 2).narrow(0, IVX, 3).zero_();
+    }
+  };
+  std::array<torch::Tensor, 2> peer;
+  load();
+  reconcile_panel_seams(_reg, _pmb, tag, true);
+  for (int a = 0; a < 2; ++a)
+    if (_active[a]) peer[a] = _reg.total(a + 2) - _ff[a];  // the received difference, pass 1
+  load();
+  reconcile_panel_seams(_reg, _pmb, tag + 2, false);
   for (int a = 0; a < 2; ++a) {
     if (!_active[a]) continue;
-    _reg.total(a + 2).copy_(_ff[a]);
-    _reg.total(a + 2).narrow(0, IVX, 3).zero_();
-  }
-  reconcile_panel_seams(_reg, _pmb, tag);
-  for (int a = 0; a < 2; ++a) {
-    if (!_active[a]) continue;
-    _ff[a][IDN].copy_(_reg.total(a + 2)[IDN]);
-    _ff[a][IPR].copy_(_reg.total(a + 2)[IPR]);
+    peer[a].add_(_reg.total(a + 2)).sub_(_ff[a]);  // plus pass 2: one of the two is nonzero per seam face
+    for (int r : {IDN, IPR}) _ff[a][r].add_(peer[a][r], 0.5);
   }
 }
 
