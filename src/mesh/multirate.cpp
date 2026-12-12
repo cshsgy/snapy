@@ -94,6 +94,10 @@ MultirateImpl::MultirateImpl(MeshBlockImpl* pmb, int substeps)
   // stage; tau and the forcing per substep stay those of the full loop
   if (char const* cap = std::getenv("SNAPY_MULTIRATE_SUBSTEP_CAP"))
     _cap = std::max(0, std::atoi(cap));
+  // the corner null test of ADI thread 1797064501: the vertical update
+  // skips the four (nghost + w)^2 corner squares of the block
+  if (char const* w = std::getenv("SNAPY_MULTIRATE_VERTICAL_CORNER_SKIP"))
+    _corner_skip = std::max(-1, std::atoi(w));
 }
 
 int MultirateImpl::stage_substeps(int stage) const {
@@ -284,6 +288,8 @@ void MultirateImpl::vertical_solve_(torch::Tensor& e, StepDt tau) {
   a.ni = ni;
   a.tau = tau.on_device() ? 0. : tau.value();
   a.tau_device = tau.on_device() ? tau.tensor().data_ptr<double>() : nullptr;
+  a.ng = _ng;
+  a.corner_skip = _corner_skip;
   auto const& hopt = _pmb->phydro->options;
   a.grav = hopt->grav() ? hopt->grav()->grav1() : 0.;
   at::native::call_fast_vertical(e.device().type(), e.device(), a);
@@ -306,9 +312,12 @@ void MultirateImpl::vertical_(torch::Tensor& e, StepDt tau) {
   for (int row : {IDN, IVX, IPR}) _qs[row].copy_(_q[row]);
   // the relief runs over the acoustic time _tau_v, not the substep: a
   // local relief of the loop's p', the hydrostatic equilibration of the
-  // column stays with the slow stage's implicit solve
-  (void)tau;
-  vertical_solve_(_qs, StepDt::device(_tau_v));
+  // column stays with the slow stage's implicit solve; kappa <= 0 restores
+  // the whole-substep solve of 99bbdfb1 (the corner null test's strength)
+  if (_kappa_v > 0.)
+    vertical_solve_(_qs, StepDt::device(_tau_v));
+  else
+    vertical_solve_(_qs, tau);
   // the vertical response of the loop's own deviation goes into e and q
   for (int row : {IDN, IVX, IPR}) {
     e[row].add_(_qs[row]).sub_(_q[row]);

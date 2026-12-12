@@ -41,6 +41,12 @@ struct FastVerticalArgs {
   int nc3, nc2, ni;
   double tau, grav;
   double const* tau_device;  //!< a captured stage's device dt (null: tau)
+  //! diagnostic (ADI thread 1797064501, the corner null test): with
+  //! corner_skip >= 0 the columns of the four (ng + corner_skip)^2 corner
+  //! squares of the block (the halo's corner block, its edge strips and the
+  //! corner_skip x corner_skip interior corner) are left out of the update:
+  //! e unchanged, their face fluxes zero; -1 updates every column
+  int ng, corner_skip;
 };
 
 }  // namespace snap

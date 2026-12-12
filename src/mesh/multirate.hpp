@@ -180,7 +180,11 @@ class MultirateImpl {
   //! the whole-column equilibration spreads the deep absolute p' up to the
   //! top, where it is O(1) of the local p on a deep column)
   torch::Tensor _tau_v;  //!< a 0-dim FP64 device scalar (no host read: a captured stage)
-  double _kappa_v = 2.;
+  double _kappa_v = 2.;  //!< <= 0: the whole substep tau (the 99bbdfb1 strength)
+  //! diagnostic (SNAPY_MULTIRATE_VERTICAL_CORNER_SKIP, ADI thread
+  //! 1797064501): the vertical update leaves out the columns of the four
+  //! (nghost + w)^2 corner squares of the block; -1 (default) updates all
+  int _corner_skip = -1;
   bool _fb = false;   //!< fast-operator fb: centred face means (item 3)
   int _fo = 3;        //!< face offset of the frozen face arrays (1 for fb)
   int _per_round = 1; //!< fb: substeps per ghost exchange, (nghost-2)/2+1

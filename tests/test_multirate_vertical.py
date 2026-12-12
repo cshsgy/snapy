@@ -198,6 +198,67 @@ def tall_column(device):
     assert redo == 0, "the tall-column step asked for a retry"
 
 
+CORNER_SKIP = 1  # the interior cells each way of the corner squares in the knobs test
+
+
+def knobs(device, states):
+    """the corner null test's knobs (ADI thread 1797064501): with
+    SNAPY_MULTIRATE_VERTICAL_CORNER_SKIP=W the column update leaves the four (nghost + W)^2
+    corner squares of every block untouched (m1 response exactly zero there, nonzero at the
+    neighbouring columns), and SNAPY_MULTIRATE_VERTICAL_COURANT=0 (the whole-substep solve of
+    99bbdfb1) takes a step that differs from the default relief"""
+    from snapy import kIV1, kIPR
+    ng = 4
+    os.environ["SNAPY_MULTIRATE_VERTICAL_CORNER_SKIP"] = str(CORNER_SKIP)
+    try:
+        mesh, blocks, mv = C.build(ng, fb(True), device, states)
+    finally:
+        del os.environ["SNAPY_MULTIRATE_VERTICAL_CORNER_SKIP"]
+    mesh.multirate_begin(mv)
+    w = ng + CORNER_SKIP
+    for blk, v in zip(blocks, mv):
+        coord = blk.module("coord")
+        il, iu = coord.il(), coord.iu()
+        gm1 = blk.state_storage("multirate.gm1").double()
+        p = v["hydro_w"][kIPR].double()
+        e = torch.zeros_like(v["hydro_u"]).double()
+        e[kIPR][..., il:iu + 1] = EPS * p[..., il:iu + 1] / gm1
+        e = blk.multirate_vertical(e, 1.0)
+        m1 = e[kIV1][..., il:iu + 1].abs().amax(-1)   # (nc3, nc2)
+        nc3, nc2 = m1.shape
+        corner = torch.zeros(nc3, nc2, dtype=torch.bool, device=m1.device)
+        for ks in (slice(0, w), slice(nc3 - w, nc3)):
+            for js in (slice(0, w), slice(nc2 - w, nc2)):
+                corner[ks, js] = True
+        assert float(m1[corner].max()) == 0., f"corner-skip {CORNER_SKIP}: a corner column moved, {float(m1[corner].max()):.2e}"
+        ring = torch.zeros_like(corner)   # the columns just outside the squares, along both edges
+        for k in (w, nc3 - 1 - w):
+            ring[k, :w] = True
+            ring[k, nc2 - w:] = True
+        for j in (w, nc2 - 1 - w):
+            ring[:w, j] = True
+            ring[nc3 - w:, j] = True
+        assert float(m1[ring].min()) > 0., "corner-skip: a column outside the squares did not move"
+    out = {}
+    for kappa in ("2", "0"):
+        # kappa is read when the step freezes its coefficients (begin_step), so the
+        # variable stays set over the step
+        os.environ["SNAPY_MULTIRATE_VERTICAL_COURANT"] = kappa
+        try:
+            mesh, blocks, mv = C.build(ng, fb(True), device, states)
+            dt = RHO * float(mesh.max_time_step(mv))
+            for s in range(4):
+                mesh.forward(mv, dt, s)
+        finally:
+            del os.environ["SNAPY_MULTIRATE_VERTICAL_COURANT"]
+        out[kappa] = [C.interior(blk, v["hydro_u"]).detach().double().cpu() for blk, v in zip(blocks, mv)]
+        for u in out[kappa]:
+            assert torch.isfinite(u).all(), f"kappa {kappa}: nonfinite step"
+    d = max(float((a[kIV1] - b[kIV1]).abs().max()) for a, b in zip(out["0"], out["2"]))
+    print(f"knobs: corner-skip {CORNER_SKIP} squares still; max |m1 kappa 0 - kappa 2| {d:.3e}")
+    assert d > 0., "SNAPY_MULTIRATE_VERTICAL_COURANT=0 left the step unchanged"
+
+
 def main():
     faulthandler.dump_traceback_later(WATCHDOG_S, exit=True)
     device = sys.argv[1] if len(sys.argv) > 1 else "cpu"
@@ -208,6 +269,7 @@ def main():
     states = C.start_states(device)
     substep_response(device, states)
     full_step(device, states)
+    knobs(device, states)
     tall_column(device)
     print("PASSED")
 

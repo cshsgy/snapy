@@ -15,14 +15,26 @@ DISPATCH_MACRO inline void fast_vertical_column(FastVerticalArgs const& a,
                                                 int col) {
   int k = col / a.nc2, j = col % a.nc2;
   int n = a.ni, nf = n + 1;
+  int64_t fs0 = (int64_t)a.nc3 * a.nc2 * nf;
+  double* fl = a.flux + (int64_t)col * nf;
+  if (a.corner_skip >= 0) {
+    // the corner null test: a column inside one of the four corner squares
+    // (the halo's corner block plus corner_skip interior cells each way)
+    // keeps its e and posts no flux
+    int w = a.ng + a.corner_skip;
+    bool cj = j < w || j >= a.nc2 - w, ck = k < w || k >= a.nc3 - w;
+    if (cj && ck) {
+      for (int f = 0; f < nf; ++f)
+        fl[f] = fl[fs0 + f] = fl[2 * fs0 + f] = 0.;
+      return;
+    }
+  }
   double* e = a.e + k * a.es1 + j * a.es2;
   double const* g = a.gm1 + (int64_t)col * n;
   double const* cf = a.cf + (int64_t)col * nf;
   double const* hf = a.hf + (int64_t)col * nf;
   double const* A = a.area + (int64_t)col * nf;
   double const* V = a.vol + (int64_t)col * n;
-  int64_t fs0 = (int64_t)a.nc3 * a.nc2 * nf;
-  double* fl = a.flux + (int64_t)col * nf;
   double* sc = a.scratch + (int64_t)col * n * 6;
   double tau = a.tau_device ? *a.tau_device : a.tau;
   double grav = a.grav;
