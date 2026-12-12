@@ -225,17 +225,42 @@ def clamp_hits(blocks, mv, starts, stage):
                     except Exception:
                         pass
                     rec["parts"] = parts
+                    rec["hit"] = hit.cpu()  # the interior (k, j, i) mask, for the per-column print
             else:
                 rec["shape"] = tuple(mc.shape)
         out.append(rec)
     return out
 
 
-def redo_diag(blocks, mv, saved, stage_hits, k, attempt, dt, nrow, rank, limit_rows=6):
+def clamp_columns(hit, ncols, margin=2):
+    """the clamp cells of a stage by column (ADI thread 1797066326): per column (k, j)
+    of the interior mask the count and the level range, the columns classed as corner
+    (within margin cells of a panel corner in both directions), edge (one direction)
+    or interior, and the ncols largest columns by count (0 = all)"""
+    nc3, nc2 = hit.shape[0], hit.shape[1]
+    cols = torch.nonzero(hit.any(dim=-1))
+    rows = []
+    for kk, jj in cols.tolist():
+        lv = torch.nonzero(hit[kk, jj]).flatten()
+        rows.append((int(hit[kk, jj].sum()), kk, jj, int(lv.min()), int(lv.max())))
+    rows.sort(key=lambda r: (-r[0], r[1], r[2]))
+    cls = {"corner": 0, "edge": 0, "interior": 0}
+    for _, kk, jj, _, _ in rows:
+        ek = kk < margin or kk >= nc3 - margin
+        ej = jj < margin or jj >= nc2 - margin
+        cls["corner" if ek and ej else "edge" if ek or ej else "interior"] += 1
+    shown = rows if ncols <= 0 else rows[:ncols]
+    txt = " ".join(f"({kk},{jj}):{n} i[{lo}-{hi}]" for n, kk, jj, lo, hi in shown)
+    more = f" +{len(rows) - len(shown)} more" if len(rows) > len(shown) else ""
+    return f"columns corner {cls['corner']} edge {cls['edge']} interior {cls['interior']} (margin {margin}); (k,j):cells i[lo-hi] {txt}{more}"
+
+
+def redo_diag(blocks, mv, saved, stage_hits, k, attempt, dt, nrow, rank, limit_rows=6, ncols=8):
     """one line per block on a failed attempt (--redo-diag): the causes this
     block raised, and for the VIC dry-gas clamp the cells it emptied per
     stage (count, columns, levels, the dry density before/after, the
-    increment per row there); the state itself is already rolled back"""
+    increment per row there, and the per-column table of clamp_columns);
+    the state itself is already rolled back"""
     from snapy import kIDN, kIPR
     for i, (blk, v) in enumerate(zip(blocks, mv)):
         bufs = dict(blk.named_buffers())
@@ -271,9 +296,10 @@ def redo_diag(blocks, mv, saved, stage_hits, k, attempt, dt, nrow, rank, limit_r
                 inc = " ".join(f"{x:.2e}" for x in h["inc"][:limit_rows])
                 extra = "".join(f", {name} [{' '.join(f'{x:.2e}' for x in vals[:limit_rows])}]"
                                 for name, vals in h.get("parts", {}).items())
+                coltxt = ("; " + clamp_columns(h["hit"], ncols)) if "hit" in h else ""
                 parts.append(f"stage {h['stage']}: {h['n']} cells in {h['columns']} columns, levels {h['levels']}, "
                              f"dry rho min before/after {h['dry_min_before']:.3e}/{h['dry_min_after']:.3e}, "
-                             f"max |dry mass corr| {h['corr_max']:.3e}, stage |du|/ref per row [{inc}]{extra}")
+                             f"max |dry mass corr| {h['corr_max']:.3e}, stage |du|/ref per row [{inc}]{extra}{coltxt}")
             elif "shape" in h:
                 parts.append(f"stage {h['stage']}: mass_corr shape {h['shape']} not matched")
         clamp_txt = ("; clamp cells " + " | ".join(parts)) if parts else ""
@@ -597,6 +623,10 @@ def main():
     ap.add_argument("--redo-diag", type=int, default=0, metavar="N",
                     help="on the first N failed attempts print, per block, the retry causes and the VIC dry-gas "
                          "clamp's cells (count, columns, levels, state, increments)")
+    ap.add_argument("--redo-diag-columns", type=int, default=8, metavar="N",
+                    help="with --redo-diag: per stage the clamp cells by column (k, j) with count and level "
+                         "range, the columns classed corner/edge/interior, and the N largest columns by count "
+                         "(0 = every column); ADI thread 1797066326")
     ap.add_argument("--diag-cells-dump", metavar="DIR",
                     help="write the clamp cells of the first failed attempt (per block and stage, interior masks) "
                          "to DIR/panel-N.pt, for --diag-cells on a reference run")
@@ -876,7 +906,7 @@ def main():
           forward_wall += attempt_forward  # every attempt is part of the arm's cost (Xi 1796713662)
           if glob[0] > 0 and diag_left > 0:
               diag_left -= 1
-              redo_diag(blocks, mv, saved, stage_hits, k, attempts, dt, nrow, rank)
+              redo_diag(blocks, mv, saved, stage_hits, k, attempts, dt, nrow, rank, ncols=args.redo_diag_columns)
           if glob[0] > 0 and attempts < args.max_attempts and not args.no_retry:
               # a redo: the step is retried at a halved dt from the saved state,
               # as the driver does; the time of the redone attempt is kept apart
