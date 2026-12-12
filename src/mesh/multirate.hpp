@@ -173,6 +173,14 @@ class MultirateImpl {
   //! fast flux in the full row layout (face i = the lower face of cell i)
   torch::Tensor _cf1, _hf1, _area1, _vol1, _vflux, _vscratch, _avg1;
   torch::Tensor _q, _qs;  //!< the loop's own deviation and its scratch
+  //! the relief time of one vertical update, kappa x min dz / max c of the
+  //! block (SNAPY_MULTIRATE_VERTICAL_COURANT, default 2): the column solve
+  //! relieves the loop's p' locally, over an acoustic time, instead of
+  //! equilibrating the whole column every substep (ADI thread 1797061234:
+  //! the whole-column equilibration spreads the deep absolute p' up to the
+  //! top, where it is O(1) of the local p on a deep column)
+  torch::Tensor _tau_v;  //!< a 0-dim FP64 device scalar (no host read: a captured stage)
+  double _kappa_v = 2.;
   bool _fb = false;   //!< fast-operator fb: centred face means (item 3)
   int _fo = 3;        //!< face offset of the frozen face arrays (1 for fb)
   int _per_round = 1; //!< fb: substeps per ghost exchange, (nghost-2)/2+1

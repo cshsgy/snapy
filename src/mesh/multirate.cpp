@@ -243,6 +243,15 @@ void MultirateImpl::freeze_vertical_() {
   fixed_("vscratch", _vscratch, {nc3, nc2, ni, 6}, opt);
   _cf1.copy_(face_mean1(_rhoc / _rho));
   _hf1.copy_(face_mean1(_h));
+  // the relief time of one update: kappa acoustic crossings of the thinnest
+  // layer (a host constant: the fast loop's substep may be a device dt)
+  if (char const* k = std::getenv("SNAPY_MULTIRATE_VERTICAL_COURANT"))
+    _kappa_v = std::atof(k);
+  auto dz = c.cell_volume().narrow(-1, c.il(), ni).to(opt) /
+            c.face_area1().narrow(-1, c.il(), ni).to(opt);
+  // on the device: begin_step may run inside a captured stage (no .item())
+  fixed_("tauv", _tau_v, {}, opt.dtype(torch::kFloat64));
+  _tau_v.copy_(_kappa_v * dz.min() / (_rhoc / _rho).max());
   auto area = c.face_area1();
   TORCH_CHECK(area.dim() == 3 && area.size(-1) >= c.il() + ni + 1,
               "integration/multirate/vertical: face_area1 has no x1 faces");
@@ -295,7 +304,11 @@ void MultirateImpl::vertical_(torch::Tensor& e, StepDt tau) {
   auto const& c = *_pmb->pcoord;
   int ni = c.iu() - c.il() + 1;
   for (int row : {IDN, IVX, IPR}) _qs[row].copy_(_q[row]);
-  vertical_solve_(_qs, tau);
+  // the relief runs over the acoustic time _tau_v, not the substep: a
+  // local relief of the loop's p', the hydrostatic equilibration of the
+  // column stays with the slow stage's implicit solve
+  (void)tau;
+  vertical_solve_(_qs, StepDt::device(_tau_v));
   // the vertical response of the loop's own deviation goes into e and q
   for (int row : {IDN, IVX, IPR}) {
     e[row].add_(_qs[row]).sub_(_q[row]);

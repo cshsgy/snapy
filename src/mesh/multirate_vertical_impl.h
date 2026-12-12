@@ -48,7 +48,9 @@ DISPATCH_MACRO inline void fast_vertical_column(FastVerticalArgs const& a,
       D[3] += al * Au * hu * gi / (2. * cu);
       C[2] += al * Au * hu * 0.5;
       C[3] += -al * Au * hu * gu / (2. * cu);
-    } else {  // top wall: p'* = p' + c m1 of the cell, m* = 0
+    } else {  // top wall: p'* = p' + c m1 of the cell, m* = 0 (an open top
+              // was tried, ADI thread 1797061234: it leaks mass and did not
+              // cure the tall column, so the lid stays)
       D[0] += al * Au * cu;
       D[1] += al * Au * gi;
     }

@@ -1,0 +1,151 @@
+# The tall-column deck of the vertical fast update (ADI thread 1797060160/1797060383): the gate deck's
+# six panels (16 x 16, nghost 4) on the D1b ice-giant column, the deck's 71 x1 faces as posted (70 cells,
+# 22.4 km at the bottom, 2.9 km near r = 25,455 km, 5.06 km at the top), its forcings (gravity -8.87,
+# coriolis omega1 1.0124e-4, relax-bot-temp 86400 s / 327.936 K, no sponge) and a Jupiter-like dry gas.
+# The reproduction of the k = 69 p' pile-up: gate.py --init isothermal --init-rd 3940 --init-t0 100
+# --init-p0 1e6 --init-wind 95 (a 10-scale-height cold column under a 95 m/s solid-body jet).
+boundary-condition:
+  external:
+    x1-inner: reflecting
+    x1-outer: reflecting
+    x2-inner: custom
+    x2-outer: custom
+    x3-inner: custom
+    x3-outer: custom
+distribute:
+  blocks_per_process: 6
+  layout: cubed-sphere
+  nb2: 1
+  nb3: 1
+  verbose: false
+dynamics:
+  equation-of-state:
+    density-floor: 1.0e-10
+    limiter: false
+    pressure-floor: 1.0e-10
+    type: ideal-moist
+  flux-covariance: false
+  precision: float64
+  reconstruct:
+    horizontal:
+      scale: false
+      shock: false
+      type: weno5
+    vertical:
+      scale: false
+      shock: false
+      type: weno5
+  riemann-solver:
+    type: hllc
+forcing:
+  const-gravity:
+    grav1: -8.87
+  coriolis:
+    type: xyz
+    omega1: 0.00010124
+  relax-bot-temp:
+    tau: 86400.0
+    btemp: 327.936
+geometry:
+  bounds:
+    x1max: 25600000.0
+    x1min: 25150000.0
+    x2max_pi: 0.25
+    x2min_pi: -0.25
+    x3max_pi: 0.25
+    x3min_pi: -0.25
+  cells:
+    nghost: 4
+    nx1: 70
+    nx2: 16
+    nx3: 16
+  type: gnomonic-equiangle
+  x1f:
+  - 25150000.0
+  - 25172400.0
+  - 25193493.0
+  - 25213355.0
+  - 25232057.0
+  - 25249668.0
+  - 25266252.0
+  - 25281866.0
+  - 25296568.0
+  - 25310407.0
+  - 25323426.0
+  - 25335645.0
+  - 25347040.0
+  - 25357480.0
+  - 25366697.0
+  - 25374516.0
+  - 25381169.0
+  - 25387057.0
+  - 25392462.0
+  - 25397540.0
+  - 25402372.0
+  - 25407003.0
+  - 25411454.0
+  - 25415742.0
+  - 25419876.0
+  - 25423864.0
+  - 25427712.0
+  - 25431428.0
+  - 25435018.0
+  - 25438490.0
+  - 25441849.0
+  - 25445103.0
+  - 25448260.0
+  - 25451328.0
+  - 25454320.0
+  - 25457253.0
+  - 25460155.0
+  - 25463070.0
+  - 25466069.0
+  - 25469244.0
+  - 25472673.0
+  - 25476345.0
+  - 25480143.0
+  - 25483951.0
+  - 25487717.0
+  - 25491428.0
+  - 25495088.0
+  - 25498709.0
+  - 25502301.0
+  - 25505878.0
+  - 25509459.0
+  - 25513073.0
+  - 25516756.0
+  - 25520544.0
+  - 25524461.0
+  - 25528522.0
+  - 25532724.0
+  - 25537059.0
+  - 25541515.0
+  - 25546075.0
+  - 25550726.0
+  - 25555454.0
+  - 25560246.0
+  - 25565093.0
+  - 25569986.0
+  - 25574919.0
+  - 25579884.0
+  - 25584879.0
+  - 25589898.0
+  - 25594939.0
+  - 25600000.0
+integration:
+  cfl: 0.5
+  execution: cuda-graph
+  execution-strict: true
+  implicit-scheme: 1
+  ncycle_out: 0
+  nlim: 1
+  type: rk3s4
+reference-state:
+  Pref: 100000.0
+  Tref: 0.0
+species:
+- name: dry
+  composition:
+    H: 1.5
+    He: 0.15
+  cv_R: 2.5

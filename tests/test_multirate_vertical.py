@@ -15,6 +15,10 @@ test_multirate_fb_corners), after multirate_begin:
    backward-Euler correction is O(acoustic Courant^2) at the tau used), and
    the column sums of rho' and E' (volume weighted) are unchanged to CONS_TOL
    up to the work of gravity on the solved m1 (the walls carry no fast flux);
+3. the D1b-like tall column (tools/multirate/tall_ng4.yaml, 10 scale heights,
+   95 m/s jet): one fb rho 3 n 6 step with the update keeps |p'/p| at the top
+   level below 0.1 at every stage and takes the step without a retry (the
+   reflecting lid of 99bbdfb1 piled the deep p' up at the top and retried);
 2. one full fb rho 3 n 6 step with the update on is finite and differs from
    the step with it off in the m1 row (the update is live in the stage loop;
    there it acts on the loop's own deviation, what the horizontal halves built
@@ -138,6 +142,62 @@ def full_step(device, states):
     assert d > 0., "the vertical update left the stage loop unchanged"
 
 
+TALL_DECK = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "tools", "multirate", "tall_ng4.yaml")
+TOP_TOL = 0.1    # |p'/p| at the top level, every stage of the step
+TALL_RHO, TALL_WIND, TALL_T0, TALL_RD, TALL_P0, TALL_GRAV = 3.0, 95.0, 100.0, 3940.0, 1.0e6, 8.87
+
+
+def tall_column(device):
+    """the D1b-like column (tools/multirate/tall_ng4.yaml: the deck's 71 faces, its forcings, no
+    sponge) as a 10-scale-height cold isothermal column under a 95 m/s solid-body jet: one fb rho 3
+    n 6 step with the vertical update must keep the fast deviation's p'/p at the top level below
+    TOP_TOL at every stage and take the step without a retry. Under the reflecting lid of
+    99bbdfb1 the column solve carried the deep absolute p' to the top (0.12-0.16 of p here, O(1)
+    on D1b) and the step retried."""
+    import tempfile
+    import yaml
+    from snapy import Mesh, MeshOptions, kIPR
+    from gate import isothermal_state, panel_of
+    with open(TALL_DECK) as f:
+        d = yaml.safe_load(f)
+    d["integration"]["execution"] = "eager"
+    d["integration"]["execution-strict"] = False
+    d["integration"]["multirate"] = fb(True)
+    f = tempfile.NamedTemporaryFile("w", suffix=".yaml", delete=False)
+    yaml.safe_dump(d, f)
+    f.close()
+    try:
+        mesh = Mesh(MeshOptions.from_yaml(f.name))
+    finally:
+        os.unlink(f.name)
+    blocks = list(mesh.blocks)
+    os.environ.setdefault("SNAPY_BLOCKS_PER_PROCESS", str(len(blocks)))
+    mv, p_top = [], []
+    for i, blk in enumerate(blocks):
+        blk.to(torch.device(device), torch.float64)
+        w = dict(blk.named_buffers())["hydro.D"].detach().clone().zero_()
+        isothermal_state(blk, w, panel_of(blk, i), smooth=False, rd=TALL_RD, t0=TALL_T0, p0=TALL_P0,
+                         grav=TALL_GRAV, wind=TALL_WIND)
+        p_top.append(C.interior(blk, w)[kIPR][..., -1].double().clone())
+        mv.append({"hydro_w": w})
+    mv, _ = mesh.initialize(mv)
+    dt = TALL_RHO * float(mesh.max_time_step(mv))
+    worst = 0.
+    for s in range(4):
+        mesh.forward(mv, dt, s)
+        for blk, v, p in zip(blocks, mv, p_top):
+            e = v["hydro_u"].double() - blk.state_storage("multirate.ybar").double()
+            coord = blk.module("coord")
+            gm1 = blk.state_storage("multirate.gm1").double()[coord.kl():coord.ku() + 1, coord.jl():coord.ju() + 1, -1]
+            pp = C.interior(blk, e)[kIPR][..., -1] * gm1 / p
+            worst = max(worst, float(pp.abs().max()))
+            assert torch.isfinite(v["hydro_u"]).all(), f"stage {s}: nonfinite state"
+    redo = int(mesh.check_redo(mv))
+    print(f"tall column: max |p'/p| at the top over the stages {worst:.3e} (tol {TOP_TOL}); redo {redo}")
+    assert worst <= TOP_TOL, f"top-level p'/p {worst:.3e} above {TOP_TOL}"
+    assert redo == 0, "the tall-column step asked for a retry"
+
+
 def main():
     faulthandler.dump_traceback_later(WATCHDOG_S, exit=True)
     device = sys.argv[1] if len(sys.argv) > 1 else "cpu"
@@ -148,6 +208,7 @@ def main():
     states = C.start_states(device)
     substep_response(device, states)
     full_step(device, states)
+    tall_column(device)
     print("PASSED")
 
 
