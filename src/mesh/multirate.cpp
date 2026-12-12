@@ -323,9 +323,21 @@ void MultirateImpl::vertical_(torch::Tensor& e, StepDt tau) {
     e[row].add_(_qs[row]).sub_(_q[row]);
     _q[row].copy_(_qs[row]);
   }
+  // the x1 register holds the flux as a rate over the substep tau (the
+  // tracer correction applies its average over c_i dt), while the solve
+  // moved the mass over tau_v: scale by tau_v / tau so the species follow
+  // the dry mass the solve moved (ADI thread 1797066326: at kappa 2 the
+  // unscaled rate moved tau / tau_v times the dry mass into the receiving
+  // cell, whose dry density then went negative in the stage's solve)
   int r = 0;
-  for (int row : {IDN, IVX, IPR})
-    _avg1[row].narrow(-1, c.il(), ni + 1).add_(_vflux[r++]);
+  if (_kappa_v > 0.) {
+    auto scale = tau.on_device() ? _tau_v / tau.tensor() : _tau_v / tau.value();
+    for (int row : {IDN, IVX, IPR})
+      _avg1[row].narrow(-1, c.il(), ni + 1).add_(_vflux[r++] * scale);
+  } else {
+    for (int row : {IDN, IVX, IPR})
+      _avg1[row].narrow(-1, c.il(), ni + 1).add_(_vflux[r++]);
+  }
 }
 
 void MultirateImpl::tracer_correction_x1_(torch::Tensor& e, StepDt cdt) {
