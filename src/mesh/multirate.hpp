@@ -213,6 +213,19 @@ class MultirateImpl {
   std::array<torch::Tensor, 2> _rho_f, _inv2rhoc_f, _h_f;  //!< face means
   std::array<torch::Tensor, 2> _area, _vol;  //!< computable faces, interior
   std::array<torch::Tensor, 2> _S;           //!< metric source rows (2, cells)
+  //! SNAPY_MULTIRATE_METRIC_KINETIC=1 (ADI thread 1796305540, the corner-cell
+  //! metric probe): the fb forward carries the linearised kinetic metric
+  //! source S_aa x 2 rho v_bar dv sin^2(theta), the first-order response of
+  //! the hydro's lateral metric term metric x rho v_t^2 sin^2(theta) (frozen
+  //! in the slow part through the substeps) to the fast momentum deviation;
+  //! v_bar the step state's contravariant tangential velocity of the other
+  //! direction (v3 on the x2 row, v2 on the x3 row), dv the deviation's,
+  //! raised at the cell. Off: the fb's metric source is the pressure part
+  //! alone, and at a panel corner column the omitted response is 30-40 % of
+  //! it per stage (1e-5 in a panel interior)
+  bool _metric_kinetic = false;
+  std::array<torch::Tensor, 2> _vbar;  //!< cell: v3 (x2 row), v2 (x3 row)
+  torch::Tensor _sin2;                 //!< cell 1 - cos^2 (sphere)
   // fixed storage
   torch::Tensor _ybar, _e, _yrk;
   torch::Tensor _cf;  //!< c_{i-1} dt F_{i-1}: the previous stage's forcing

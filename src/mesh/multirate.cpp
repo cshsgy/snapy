@@ -100,6 +100,9 @@ MultirateImpl::MultirateImpl(MeshBlockImpl* pmb, int substeps)
     _corner_skip = std::max(-1, std::atoi(w));
   if (char const* m = std::getenv("SNAPY_MULTIRATE_SEAM_RECONCILE"))
     _seam_substep = _sphere && _seam && std::string(m) == "substep";
+  // the linearised kinetic metric source in the fb forward (multirate.hpp)
+  if (char const* k = std::getenv("SNAPY_MULTIRATE_METRIC_KINETIC"))
+    _metric_kinetic = _sphere && std::atoi(k) > 0;
 }
 
 int MultirateImpl::stage_substeps(int stage) const {
@@ -217,6 +220,15 @@ void MultirateImpl::begin_step(Variables const& vars) {
   if (_sphere) {
     _cos =
         x1(c.cosine_cell_kj.expand({u.size(1), u.size(2), u.size(3)})).to(opt);
+    if (_metric_kinetic) {
+      // the step state's contravariant tangential velocities (the hydro's
+      // prim rows) and the cell sin^2 for the kinetic metric source
+      fixed_("vbar2", _vbar[0], rho, u.scalar_type());
+      fixed_("vbar3", _vbar[1], rho, u.scalar_type());
+      _vbar[0].copy_(x1(w[IVZ]).to(opt));
+      _vbar[1].copy_(x1(w[IVY]).to(opt));
+      _sin2 = 1. - _cos * _cos;
+    }
   }
   for (int a = 0; a < 2; ++a)
     if (_active[a]) freeze_direction_(a);
@@ -561,6 +573,13 @@ void MultirateImpl::forward_(torch::Tensor& e, StepDt tau, int o) {
   // scale while the normal rows agree, and the owner's copy injected into
   // the non-owner's tangential equation every substep made the corner
   // clamps worse; momentum is not a conserved quantity on the sphere)
+  // the deviation's contravariant velocity at the cell, for the kinetic
+  // metric source (as contra_normal_)
+  torch::Tensor dv;
+  if (_metric_kinetic) {
+    dv = e.narrow(0, IVX, 3).narrow(-1, c.il(), ni) / _rho;
+    coord_vec_raise_(dv, _cos);
+  }
   for (int a = 0; a < 2; ++a) {
     if (!_active[a]) continue;
     auto const& d = _dir[a];
@@ -572,6 +591,17 @@ void MultirateImpl::forward_(torch::Tensor& e, StepDt tau, int o) {
     auto S1 = _S[a][1].narrow(d.dim, o - _fo, nf - 1);
     tend[a] = torch::stack({divergence_(ff[IVY], a, o) - dp * S0,
                             divergence_(ff[IVZ], a, o) - dp * S1});
+    if (_metric_kinetic) {
+      // the hydro's lateral metric source on this direction's row is
+      // metric x (p + rho v_t^2 sin^2 theta), v_t the other tangential
+      // velocity (x_ov_rD x rho v3^2 on the x2 row); S_aa is that metric
+      // coefficient (the covariant unit normal at the face is (sin theta,
+      // 0)), so the kinetic term's first-order response to the deviation,
+      // 2 rho v_bar dv, enters the way dp does
+      auto K = (2. * _rho * _vbar[a] * dv[a == 0 ? 2 : 1] * _sin2)
+                   .narrow(d.dim, o, nf - 1);
+      tend[a][a].sub_((a == 0 ? S0 : S1) * K);
+    }
     // the substep-averaged fast momentum flux of the direction, covariant;
     // the operator-zero path keeps every call but accumulates nothing, so
     // the seam and tracer corrections see a zero flux
