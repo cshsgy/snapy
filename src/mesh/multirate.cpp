@@ -98,6 +98,8 @@ MultirateImpl::MultirateImpl(MeshBlockImpl* pmb, int substeps)
   // skips the four (nghost + w)^2 corner squares of the block
   if (char const* w = std::getenv("SNAPY_MULTIRATE_VERTICAL_CORNER_SKIP"))
     _corner_skip = std::max(-1, std::atoi(w));
+  if (char const* m = std::getenv("SNAPY_MULTIRATE_SEAM_RECONCILE"))
+    _seam_substep = _sphere && _seam && std::string(m) == "substep";
 }
 
 int MultirateImpl::stage_substeps(int stage) const {
@@ -553,6 +555,18 @@ void MultirateImpl::forward_(torch::Tensor& e, StepDt tau, int o) {
       else
         c.flux2global3_(ff);
     }
+  }
+  // (the momentum rows are not reconciled across seams in substep mode: the
+  // two panels' tangential rows at a seam face differ at O(1) of their own
+  // scale while the normal rows agree, and the owner's copy injected into
+  // the non-owner's tangential equation every substep made the corner
+  // clamps worse; momentum is not a conserved quantity on the sphere)
+  for (int a = 0; a < 2; ++a) {
+    if (!_active[a]) continue;
+    auto const& d = _dir[a];
+    int N = e.size(d.dim + 1);
+    int nf = N - 2 * o + 1;
+    auto& ff = _ff[a];
     auto dp = (_gm1 * e[IPR].narrow(-1, c.il(), ni)).narrow(d.dim, o, nf - 1);
     auto S0 = _S[a][0].narrow(d.dim, o - _fo, nf - 1);
     auto S1 = _S[a][1].narrow(d.dim, o - _fo, nf - 1);
@@ -596,6 +610,16 @@ void MultirateImpl::backward_(torch::Tensor& e, StepDt tau, int o) {
     auto& ff = _ff[a];
     ff[IDN].narrow(d.dim, o, nf).narrow(-1, c.il(), ni).copy_(frho);
     ff[IPR].narrow(d.dim, o, nf).narrow(-1, c.il(), ni).copy_(fe);
+  }
+  // substep seam reconcile: the seam faces take the owner's mass and energy
+  // flux before the divergence
+  if (_seam_substep) reconcile_ff_(kTagMultirateSeams + 4);
+  for (int a = 0; a < 2; ++a) {
+    if (!_active[a]) continue;
+    auto const& d = _dir[a];
+    int N = e.size(d.dim + 1);
+    int nf = N - 2 * o + 1;
+    auto& ff = _ff[a];
     drho[a] = divergence_(ff[IDN], a, o);
     de[a] = divergence_(ff[IPR], a, o);
     if (_n > 0) {
@@ -761,6 +785,23 @@ void MultirateImpl::substep(torch::Tensor& e, double tau) {
   exchange_(e);
 }
 
+void MultirateImpl::reconcile_ff_(int tag) {
+  // both directions' face flux buffers through the flux register's totals:
+  // the owner's seam strip replaces the non-owner's (reconcile_panel_seams,
+  // one call for both directions), then back into the buffers
+  for (int a = 0; a < 2; ++a) {
+    if (!_active[a]) continue;
+    _reg.total(a + 2).copy_(_ff[a]);
+    _reg.total(a + 2).narrow(0, IVX, 3).zero_();
+  }
+  reconcile_panel_seams(_reg, _pmb, tag);
+  for (int a = 0; a < 2; ++a) {
+    if (!_active[a]) continue;
+    _ff[a][IDN].copy_(_reg.total(a + 2)[IDN]);
+    _ff[a][IPR].copy_(_reg.total(a + 2)[IPR]);
+  }
+}
+
 void MultirateImpl::seam_correction_(torch::Tensor& e, StepDt cdt) {
   auto const& c = *_pmb->pcoord;
   int ni = c.iu() - c.il() + 1;
@@ -784,6 +825,7 @@ void MultirateImpl::seam_correction_(torch::Tensor& e, StepDt cdt) {
     int N = e.size(d.dim + 1);
     int nf = N - 2 * _ng + 1;
     auto dA = _reg.total(a + 2) - _avg[a];
+    if (_seam_substep) continue;  // the substep reconcile left nothing to add
     for (int r : {IDN, IVY, IVZ, IPR})
       e[r].narrow(-1, c.il(), ni)
           .narrow(d.dim, _ng, nf - 1)
