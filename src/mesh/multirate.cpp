@@ -16,6 +16,7 @@
 #include "../eos/equation_of_state.hpp"
 #include "../hydro/hydro.hpp"
 #include "multirate.hpp"
+#include "multirate_vertical.hpp"
 
 namespace snap {
 
@@ -72,6 +73,7 @@ MultirateImpl::MultirateImpl(MeshBlockImpl* pmb, int substeps)
       SyncOptions().type(kConserved).interpolate(true).phyid(kMultiratePhyid);
   _seam = pmb->options->multirate_seam_correction();
   _fb = pmb->options->multirate_fast_operator() == "fb";
+  _vertical = pmb->options->multirate_vertical();
   // fb: the frozen face arrays cover faces 1 .. N-1 and the substeps of an
   // exchange round shrink their face range by two per substep (forward over
   // faces 1+2k .. N-1-2k, backward over 2+2k .. N-2-2k), so the interior is
@@ -212,6 +214,106 @@ void MultirateImpl::begin_step(Variables const& vars) {
   }
   for (int a = 0; a < 2; ++a)
     if (_active[a]) freeze_direction_(a);
+  if (_vertical) {
+    fixed_("avg1", _avg1, u, u.scalar_type());
+    freeze_vertical_();
+  }
+}
+
+void MultirateImpl::freeze_vertical_() {
+  auto const& c = *_pmb->pcoord;
+  int ni = c.iu() - c.il() + 1;
+  TORCH_CHECK(ni >= 2, "integration/multirate/vertical needs nx1 >= 2");
+  auto opt = _rho.options();
+  int64_t nc3 = _rho.size(0), nc2 = _rho.size(1);
+  // face f = the lower face of interior cell f; the walls take their cell
+  auto face_mean1 = [&](torch::Tensor const& x) {
+    return torch::cat({x.narrow(-1, 0, 1),
+                       0.5 * (x.narrow(-1, 0, ni - 1) + x.narrow(-1, 1, ni - 1)),
+                       x.narrow(-1, ni - 1, 1)},
+                      -1);
+  };
+  fixed_("cf1", _cf1, {nc3, nc2, ni + 1}, opt);
+  fixed_("hf1", _hf1, {nc3, nc2, ni + 1}, opt);
+  fixed_("area1", _area1, {nc3, nc2, ni + 1}, opt);
+  fixed_("vol1", _vol1, {nc3, nc2, ni}, opt);
+  fixed_("vflux", _vflux, {3, nc3, nc2, ni + 1}, opt);
+  fixed_("vscratch", _vscratch, {nc3, nc2, ni, 6}, opt);
+  _cf1.copy_(face_mean1(_rhoc / _rho));
+  _hf1.copy_(face_mean1(_h));
+  auto area = c.face_area1();
+  TORCH_CHECK(area.dim() == 3 && area.size(-1) >= c.il() + ni + 1,
+              "integration/multirate/vertical: face_area1 has no x1 faces");
+  _area1.copy_(area.narrow(-1, c.il(), ni + 1).to(opt));
+  _vol1.copy_(c.cell_volume().narrow(-1, c.il(), ni).to(opt));
+}
+
+void MultirateImpl::vertical_(torch::Tensor& e, StepDt tau) {
+  if (_n == 0) return;  // the operator-zero path moves nothing
+  auto const& c = *_pmb->pcoord;
+  int ni = c.iu() - c.il() + 1;
+  TORCH_CHECK(e.scalar_type() == torch::kFloat64 && e.stride(3) == 1 &&
+                  e.size(1) == _vol1.size(0) && e.size(2) == _vol1.size(1),
+              "multirate vertical_: e must be an FP64 [nvar, nc3, nc2, nc1] "
+              "row-contiguous state");
+  FastVerticalArgs a;
+  a.e = e.data_ptr<double>() + c.il();
+  a.es0 = e.stride(0);
+  a.es1 = e.stride(1);
+  a.es2 = e.stride(2);
+  a.gm1 = _gm1.data_ptr<double>();
+  a.cf = _cf1.data_ptr<double>();
+  a.hf = _hf1.data_ptr<double>();
+  a.area = _area1.data_ptr<double>();
+  a.vol = _vol1.data_ptr<double>();
+  a.flux = _vflux.data_ptr<double>();
+  a.scratch = _vscratch.data_ptr<double>();
+  a.nc3 = static_cast<int>(_vol1.size(0));
+  a.nc2 = static_cast<int>(_vol1.size(1));
+  a.ni = ni;
+  a.tau = tau.on_device() ? 0. : tau.value();
+  a.tau_device = tau.on_device() ? tau.tensor().data_ptr<double>() : nullptr;
+  auto const& hopt = _pmb->phydro->options;
+  a.grav = hopt->grav() ? hopt->grav()->grav1() : 0.;
+  at::native::call_fast_vertical(e.device().type(), e.device(), a);
+  int r = 0;
+  for (int row : {IDN, IVX, IPR})
+    _avg1[row].narrow(-1, c.il(), ni + 1).add_(_vflux[r++]);
+}
+
+void MultirateImpl::tracer_correction_x1_(torch::Tensor& e, StepDt cdt) {
+  int ns = static_cast<int>(e.size(0)) - ICY;
+  if (ns <= 0) return;
+  auto const& c = *_pmb->pcoord;
+  int ni = c.iu() - c.il() + 1, nf = ni + 1;
+  auto rho = _ybar[IDN].narrow(-1, c.il(), ni);
+  // the averaged vertical fast mass flux on the faces (the walls carry none)
+  auto A = _avg1[IDN].narrow(-1, c.il(), nf);
+  auto donor_left = A >= 0.;
+  double dt = cdt.value();
+  for (int s = 0; s < ns; ++s) {
+    auto q = _ybar[ICY + s].narrow(-1, c.il(), ni) / rho;
+    auto qL = torch::cat({q.narrow(-1, 0, 1), q}, -1);       // cell f - 1 of face f
+    auto qR = torch::cat({q, q.narrow(-1, ni - 1, 1)}, -1);  // cell f
+    auto F = A * torch::where(donor_left, qL, qR);
+    auto amount = _area1 * F;
+    auto outflow = dt *
+                   (amount.narrow(-1, 1, ni).clamp_min(0.) -
+                    amount.narrow(-1, 0, ni).clamp_max(0.)) /
+                   _vol1;
+    auto content =
+        (_ybar[ICY + s] + e[ICY + s]).narrow(-1, c.il(), ni).clamp_min(0.);
+    auto alpha = torch::where(outflow > content,
+                              content / outflow.clamp_min(1e-300),
+                              torch::ones_like(content));
+    auto one = torch::ones_like(alpha.narrow(-1, 0, 1));
+    auto pad = torch::cat({one, alpha, one}, -1);
+    auto scale = torch::where(donor_left, pad.narrow(-1, 0, nf),
+                              pad.narrow(-1, 1, nf));
+    amount = amount * scale;
+    e[ICY + s].narrow(-1, c.il(), ni).sub_(
+        cdt * ((amount.narrow(-1, 1, ni) - amount.narrow(-1, 0, ni)) / _vol1));
+  }
 }
 
 void MultirateImpl::freeze_direction_(int a) {
@@ -515,6 +617,7 @@ void MultirateImpl::combine(torch::Tensor& hydro_u, torch::Tensor const& u0,
   // of the stage states that formed Ybar_i (the exchange is linear)
   _e.copy_(u0).sub_(_ybar);
   for (int a = 0; a < 2; ++a) _avg[a].zero_();
+  if (_vertical) _avg1.zero_();
   // tau = c_i dt / n_i from the device dt (V3 D), n_i fixed per stage
   StepDt tau = dt / (static_cast<double>(ni) / ci);
   // the forcing increment of a substep: the momentum and other rows after the
@@ -542,6 +645,7 @@ void MultirateImpl::combine(torch::Tensor& hydro_u, torch::Tensor const& u0,
       exchange_(_e);
       backward_(_e, tau, _ng);
       force(true, _ng);
+      if (_vertical) vertical_(_e, tau);
       exchange_(_e);
       continue;
     }
@@ -553,15 +657,22 @@ void MultirateImpl::combine(torch::Tensor& hydro_u, torch::Tensor const& u0,
     force(false, 1 + 2 * k);
     backward_(_e, tau, 2 + 2 * k);
     force(true, 2 + 2 * k);
+    // the vertical outlet of the substep's horizontal convergence (ADI
+    // thread 1797051161): the column update after the horizontal halves,
+    // as WRF's acoustic step solves w and p vertically implicitly with the
+    // horizontal divergence of the updated momenta known
+    if (_vertical) vertical_(_e, tau);
     if (k == _per_round - 1 || m == nrun - 1) exchange_(_e);
   }
   for (int a = 0; a < 2; ++a) _avg[a].div_(static_cast<double>(nrun));
+  if (_vertical) _avg1.div_(static_cast<double>(nrun));
   StepDt cdt = dt / (1.0 / ci);  // c_i dt
   seam_correction_(_e, cdt);
   // Ybar_i + e = the Shu-Osher species state before the tracer correction
   if (ns > 0)
     _e.narrow(0, ICY, ns).copy_(species_ssp - _ybar.narrow(0, ICY, ns));
   tracer_correction_(_e, cdt);
+  if (_vertical) tracer_correction_x1_(_e, cdt);
   // the operator-zero path leaves Y_i to the control's own combine
   // (bitwise main); the bookkeeping above ran as for n > 0
   if (write) hydro_u.copy_(_ybar).add_(_e);
@@ -574,6 +685,10 @@ void MultirateImpl::substep(torch::Tensor& e, double tau) {
   forward_(e, StepDt(tau), _ng);
   exchange_(e);
   backward_(e, StepDt(tau), _ng);
+  if (_vertical) {
+    _avg1.zero_();
+    vertical_(e, StepDt(tau));
+  }
   exchange_(e);
 }
 

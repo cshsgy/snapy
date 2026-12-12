@@ -71,8 +71,10 @@ MeshBlockOptions MeshBlockOptionsImpl::from_yaml(std::string input_file,
     // integration.multirate.substeps (round 3 variant B); absent: main's step
     if (intg["multirate"]) {
       check_keys(intg["multirate"], "integration/multirate",
-                 {"substeps", "seam-correction", "fast-operator"});
+                 {"substeps", "seam-correction", "fast-operator", "vertical"});
       op->multirate_substeps() = intg["multirate"]["substeps"].as<int>();
+      op->multirate_vertical() =
+          intg["multirate"]["vertical"].as<bool>(false);
       op->multirate_seam_correction() =
           intg["multirate"]["seam-correction"].as<bool>(true);
       op->multirate_fast_operator() =

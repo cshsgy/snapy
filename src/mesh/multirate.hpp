@@ -70,6 +70,9 @@ class MultirateImpl {
   //! x3: a = 1), full face layout, covariant momentum rows; defined after a
   //! stage with n > 0
   torch::Tensor const& stage_fast_flux(int a) const { return _avg[a]; }
+  //! the substep-averaged vertical fast flux (integration/multirate/vertical),
+  //! full row layout, face i = the lower face of cell i; undefined when off
+  torch::Tensor const& stage_fast_flux_x1() const { return _avg1; }
 
   //! the operator entry points for the tests of design section 7 (4, 8, 9,
   //! 11), after begin_step: one forward-backward substep of the fast
@@ -122,6 +125,16 @@ class MultirateImpl {
   //! it ends the stage as if advanced with the owner's flux; a no-op off the
   //! cubed sphere. Leaves the reconciled flux in _reg
   void seam_correction_(torch::Tensor& e, StepDt cdt);
+  //! integration/multirate/vertical (ADI thread 1797051161): the frozen x1
+  //! face coefficients and geometry of the column update
+  void freeze_vertical_();
+  //! the vertically implicit (m1, p') column update of one substep on the
+  //! x1 interior of every column (multirate_vertical.hpp), its face fluxes
+  //! accumulated into _avg1
+  void vertical_(torch::Tensor& e, StepDt tau);
+  //! the species rows' vertical fast mass flux over c_i dt (the x1 twin of
+  //! tracer_correction_: upwind mixing ratio of Ybar, Zalesak outflow limiter)
+  void tracer_correction_x1_(torch::Tensor& e, StepDt cdt);
   //! the species rows' fast mass flux (design section 2, item 6): the
   //! reconciled averaged mass flux times the upwind face mixing ratio of the
   //! forcing state, over c_i dt, so a constant mixing ratio stays exact
@@ -138,6 +151,12 @@ class MultirateImpl {
   std::array<bool, 2> _active{{false, false}};  //!< resolved directions
   SyncOptions _opts;
   bool _seam = true;  //!< the seam-cell correction (option)
+  bool _vertical = false;  //!< the vertical column update (option)
+  //! the frozen x1 face sound speed and enthalpy [nc3, nc2, ni + 1], the x1
+  //! face areas and cell volumes, the substep's face fluxes [3, nc3, nc2,
+  //! ni + 1], the block Thomas scratch and the substep-averaged vertical
+  //! fast flux in the full row layout (face i = the lower face of cell i)
+  torch::Tensor _cf1, _hf1, _area1, _vol1, _vflux, _vscratch, _avg1;
   bool _fb = false;   //!< fast-operator fb: centred face means (item 3)
   int _fo = 3;        //!< face offset of the frozen face arrays (1 for fb)
   int _per_round = 1; //!< fb: substeps per ghost exchange, (nghost-2)/2+1

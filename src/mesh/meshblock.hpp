@@ -109,6 +109,11 @@ struct MeshBlockOptionsImpl {
   //! forward-backward operator, face means in place of the characteristic
   //! reconstruction)
   ADD_ARG(std::string, multirate_fast_operator) = "B";
+  //! integration.multirate.vertical (ADI thread 1797051161): the vertically
+  //! implicit (m1, p') column update inside every fast substep, so the p'
+  //! the substeps build horizontally has a vertical outlet before the
+  //! stage's implicit solve sees it; off keeps the horizontal-only loop
+  ADD_ARG(bool, multirate_vertical) = false;
   //! chemistry/dt_max [s] (m6, opt-in): the largest substep of the
   //! registered chemistry step. 0 (the default) runs it once per step at the
   //! step's dt, as before. With dt_max > 0 it runs n = ceil(dt/dt_max -
