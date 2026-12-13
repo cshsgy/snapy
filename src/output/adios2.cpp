@@ -1,8 +1,12 @@
-// ADIOS2 sink (lane 5 of the output-formats campaign, sketch): one BP5 (or
-// SST) stream per output, one step per write, every block Put at its global
-// offset, no combine. Serial ADIOS2 build: each rank writes its own stream,
-// with the block's global Shape/Start/Count recorded in the variable, so a
-// reader assembles the ranks without a combine pass.
+// ADIOS2 sink (lane 5 of the output-formats campaign): one BP5 (or SST)
+// stream per output and rank, one ADIOS2 step per write (the step is the
+// time axis), every block Put at its global offset, no combine. Serial ADIOS2
+// build: each rank writes its own stream with the block's global
+// Shape/Start/Count recorded in the variable, so a reader assembles the ranks
+// without a combine pass. Cells are [x1, x3, x2]; on the cubed sphere every
+// global array carries a face axis, [x1, face, x3, x2], with lon and lat as
+// [face, x3, x2] arrays (CANOE-108); the 3 x 2 panel mosaic stays in the
+// netcdf and pnetcdf files only.
 //
 // Deck: `type: adios2`, `engine: BP5|SST` (default BP5); float32 unless
 // `double_precision: true`. Refused at setup when the build has ADIOS2=OFF
@@ -107,12 +111,17 @@ void Adios2Sink::put(adios2::Variable<T> var, torch::Tensor const& t) {
 void Adios2Sink::open(MeshBlockImpl* pmb, OutputOptionsImpl const& op,
                       int file_number, double time) {
   int rank = pmb->options->layout()->rank();
-  int nproc = pmb->options->layout()->process_world_size();
+  // every block of the run (the cubed-sphere panels are not in the px*py*pz count)
+  int nblocks = pmb->options->layout()->process_world_size() *
+                pmb->options->layout()->blocks_per_process();
   make_output_dir(pmb);
-  // <basename>.<fileid>[.r<rank>].bp ; one stream per output and rank
+  // <basename>.<fileid>[.r<rank>].bp ; one stream per output and block rank
+  // (one block per process: the block rank is the process rank; several
+  // blocks on a process each keep their own stream until lane 1's shared
+  // per-process stream lands)
   std::string fname = pmb->options->output_dir() + "/" +
                       pmb->options->basename() + "." + op.file_id() +
-                      (nproc > 1 ? ".r" + std::to_string(rank) : "") + ".bp";
+                      (nblocks > 1 ? ".r" + std::to_string(rank) : "") + ".bp";
   adios_ = std::make_unique<adios2::ADIOS>();
   io_ = adios_->DeclareIO("snapy." + op.file_id());
   io_.SetEngine(engine_name_);
@@ -203,11 +212,12 @@ void Adios2Sink::write(MeshBlockImpl* pmb, Frame const& fr,
   for (int d = 0; d < 3; ++d)
     if (sl[d]) loc[d] = 0, nb[d] = 1;
   bool cs = layout->options->is_cubed_sphere();
-  // the panels are laid out 3 x 2 along (x2, x3), as the netcdf combine does
+  // CANOE-108 (Q2): on the cubed sphere every global array carries a face
+  // axis, [x1, face, x3, x2], and a block's x2/x3 indices are panel-local;
+  // output_block_location folds the panels 3 x 2 for netcdf, undone here
   if (cs) {
-    nb[1] *= 3, nb[2] *= 2;
-    loc[1] += pcol * nb1 * 0 + pcol * (nb[1] / 3);
-    loc[2] += prow * (nb[2] / 2);
+    if (!sl[1]) nb[1] /= 3, loc[1] -= pcol * nb[1];
+    if (!sl[2]) nb[2] /= 2, loc[2] -= prow * nb[2];
   }
 
   engine_.BeginStep();
@@ -218,22 +228,22 @@ void Adios2Sink::write(MeshBlockImpl* pmb, Frame const& fr,
     io_.DefineVariable<int>("file_number");
   engine_.Put(io_.InquireVariable<int>("file_number"), file_number);
 
-  // coordinates once per stream: the block's cell centres along each axis,
-  // at their global offsets (faces follow in the full implementation); their
-  // type follows the stream precision, as the netcdf coordinates do
+  // coordinates once per stream: the block's cell centres along each axis at
+  // their global offsets; their type follows the stream precision, as the
+  // netcdf coordinates do. On the sphere x2 and x3 are the panel-local angles
+  // (the same on every face) and lon/lat follow as [face, x3, x2] arrays.
   std::vector<torch::Tensor> keep;  // deferred Put: alive until EndStep
   if (!coords_written_) {
     auto pc = pmb->pcoord;
     torch::Tensor cv[3] = {pc->x1v, pc->x2v, pc->x3v};
     int lo[3] = {fr.is, fr.js, fr.ks};
-    double shift[3] = {0., pcol * M_PI / 2., prow * M_PI / 2.};
     for (int d = 0; d < 3; ++d) {
       std::string name = "x" + std::to_string(d + 1);
       auto x = cv[d].to(torch::kCPU, torch::kFloat64).contiguous();
       std::vector<double> v;
       auto const* xp = x.data_ptr<double>();
       for (int i = lo[d]; i < lo[d] + nc[d]; ++i)
-        v.push_back(xp[sl[d] ? fr.slice[d][i] : i] + (cs ? shift[d] : 0.));
+        v.push_back(xp[sl[d] ? fr.slice[d][i] : i]);
       adios2::Dims cshape{size_t(nc[d] * nb[d])}, cstart{size_t(nc[d] * loc[d])},
           ccount{size_t(nc[d])};
       if (double_) {
@@ -248,24 +258,63 @@ void Adios2Sink::write(MeshBlockImpl* pmb, Frame const& fr,
         engine_.Put(var, keep.back().data_ptr<float>());
       }
     }
+    if (cs) {
+      // CANOE-108: lon and lat of the cell centres as [face, x3, x2] global
+      // arrays in the stream's precision, from the panel's longitude/latitude
+      // the coordinate registers at reset (this block's interior)
+      auto bufs = std::dynamic_pointer_cast<torch::nn::Module>(pmb->pcoord)
+                      ->named_buffers();
+      std::vector<long> jdx, kdx;
+      for (int j = fr.js; j < fr.js + nc[1]; ++j)
+        jdx.push_back(sl[1] ? fr.slice[1][j] : j);
+      for (int k = fr.ks; k < fr.ks + nc[2]; ++k)
+        kdx.push_back(sl[2] ? fr.slice[2][k] : k);
+      auto ji = torch::tensor(jdx, torch::kLong);
+      auto ki = torch::tensor(kdx, torch::kLong);
+      adios2::Dims lshape{6, size_t(nc[2] * nb[2]), size_t(nc[1] * nb[1])},
+          lstart{size_t(face), size_t(nc[2] * loc[2]), size_t(nc[1] * loc[1])},
+          lcount{1, size_t(nc[2]), size_t(nc[1])};
+      std::pair<std::string, std::string> const ll[2] = {
+          {"lon", "longitude"}, {"lat", "latitude"}};
+      for (auto const& [name, key] : ll) {
+        auto t = bufs[key]
+                     .squeeze(-1)
+                     .to(torch::kCPU, torch::kFloat64)
+                     .index_select(0, ki)
+                     .index_select(1, ji)
+                     .contiguous();
+        if (double_) {
+          auto var = io_.InquireVariable<double>(name);
+          if (!var)
+            var = io_.DefineVariable<double>(name, lshape, lstart, lcount);
+          keep.push_back(t);
+          engine_.Put(var, keep.back().data_ptr<double>());
+        } else {
+          auto var = io_.InquireVariable<float>(name);
+          if (!var)
+            var = io_.DefineVariable<float>(name, lshape, lstart, lcount);
+          keep.push_back(t.to(torch::kFloat32).contiguous());
+          engine_.Put(var, keep.back().data_ptr<float>());
+        }
+      }
+    }
     coords_written_ = true;
   }
 
-  // fields: cells ('c') as one global array [x1, x3, x2]; every other kind
-  // (face grids, columns, planes, scalars) as a block-local array for now
+  // fields: cells ('c') as one global array [x1, x3, x2], or [x1, face, x3,
+  // x2] on the cubed sphere; every other kind (face grids, columns, planes,
+  // scalars) as a block-local array for now
   for (auto const& f : fr.fields) {
     char k = fr.kind(f);
-    // horizontal face grids on the cubed sphere: a mosaic-wide face axis
-    // would join edges that are not neighbours on the sphere at four of the
-    // seven internal seams of the 3 x 2 mosaic, and a per-panel axis would
-    // be a new layout; both wait for the Q2 ruling (no registered field
+    // horizontal face grids on the cubed sphere are refused by name until a
+    // per-panel face axis is designed (CANOE-114 ruling; no registered field
     // uses them today: *_flux grids are CCF, kind '1')
     if (cs && (k == '2' || k == '3'))
       throw std::runtime_error(
           "Output type 'adios2': field '" + f.names().front() +
           "' lives on an x" + std::string(1, k) +
-          " face grid, which is not written on the cubed sphere until the "
-          "face-axis layout is ruled (lane 5, Q2)");
+          " face grid, which is not written on the cubed sphere: the "
+          "per-panel face axis for x2/x3 face grids is not designed");
     std::array<size_t, 3> count;
     if (k == 'p')
       count = {1, size_t(nc[2]), size_t(nc[1])};
@@ -278,11 +327,17 @@ void Adios2Sink::write(MeshBlockImpl* pmb, Frame const& fr,
     // axis holds nc*nb + 1 points, each block writes its nc + 1 faces from
     // nc*loc, so neighbours overlap on the one shared face and write the
     // same value twice, as the netcdf combine does; columns, planes and
-    // scalars stay block-local for now; on the cubed sphere the x1 face
-    // grid is still one global array (the fold touches x2/x3 only) and the
-    // x2/x3 face grids are refused above
+    // scalars stay block-local for now; on the cubed sphere the global
+    // arrays carry the face axis, [x1, face, x3, x2], the x1 face grid
+    // included, and the x2/x3 face grids are refused above
     bool global = k == 'c' || k == '1' || (!cs && (k == '2' || k == '3'));
-    if (global) {
+    if (global && cs) {
+      shape = {size_t(nc[0] * nb[0] + (k == '1')), 6, size_t(nc[2] * nb[2]),
+               size_t(nc[1] * nb[1])};
+      start = {size_t(nc[0] * loc[0]), size_t(face), size_t(nc[2] * loc[2]),
+               size_t(nc[1] * loc[1])};
+      cnt = {count[0], 1, count[1], count[2]};
+    } else if (global) {
       shape = {size_t(nc[0] * nb[0] + (k == '1')),
                size_t(nc[2] * nb[2] + (k == '3')),
                size_t(nc[1] * nb[1] + (k == '2'))};
