@@ -77,11 +77,17 @@ torch::Tensor reconstruct_faces(HydroImpl& hydro, FaceDir const& dir,
 //! one Riemann solve of the face states lr into flux, with its events. On the
 //! split path (perturb) the solver sees perturbations about background (the
 //! static face gauge if undefined) and face_pressure keeps totals
+//! u_eff: the energy split's FP64 face row (HydroImpl::u_eff(dim)) on the
+//! split path; undefined otherwise
 void riemann_solve(HydroImpl& hydro, torch::Tensor lr, int dim,
                    torch::Tensor flux, torch::Tensor face_pressure,
                    torch::Tensor& background,
                    IdealMoistPerturbations const* perturb,
-                   torch::Tensor central = torch::Tensor());
+                   torch::Tensor central = torch::Tensor(),
+                   torch::Tensor u_eff = torch::Tensor());
+
+//! CANOE-136 (c) experiment switch (env SNAPY_PERT_ENERGY_FP64)
+bool pert_energy_fp64();
 
 //! called with the unrotated face states before the solve
 using FaceHook = std::function<void(torch::Tensor const&, int)>;

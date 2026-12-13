@@ -693,6 +693,25 @@ void FluxRegister::replace(int dim, torch::Tensor const& faces,
              merged(t, peer.narrow(0, 0, nvar)));
 }
 
+void FluxRegister::prescribe_face_row(int dim, torch::Tensor const& face,
+                                      int row) const {
+  TORCH_CHECK(dim >= 1 && dim <= 3 && face.defined() && face.dim() == 3,
+              "[FluxRegister] prescribe_face_row: a (nc3, nc2, nc1) face field "
+              "of direction 1-3");
+  int d = dim - 1, ax = 3 - dim;  // the face axis of (nc3, nc2, nc1)
+  if (_pwall_set[d]) {
+    // host-side plane and free-row lists: no device read in a stage
+    for (size_t k = 0; k < _pwall[d].size(); ++k) {
+      auto const& fr = _pfree[d][k];
+      if (std::find(fr.begin(), fr.end(), row) != fr.end()) continue;
+      face.select(ax, _pwall[d][k]).zero_();
+    }
+  } else if (_pmask[d].defined()) {
+    auto m = _pmask[d].size(0) == 1 ? _pmask[d][0] : _pmask[d][row];
+    face.masked_fill_(m.to(face.device()), 0.);
+  }
+}
+
 void FluxRegister::set_prescribed(int dim, torch::Tensor const& mask,
                                   torch::Tensor const& value) {
   auto t = slot(dim, "boundary.prescribed");

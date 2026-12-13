@@ -194,10 +194,12 @@ torch::Tensor RiemannSolverImpl::forward(torch::Tensor wl, torch::Tensor wr,
 torch::Tensor RiemannSolverImpl::forward_perturbations(
     torch::Tensor wl, torch::Tensor wr, int dim, torch::Tensor flx,
     torch::Tensor reference_pressure, torch::Tensor face_pressure_delta,
-    torch::Tensor central) {
+    torch::Tensor central, torch::Tensor u_eff) {
   TORCH_CHECK(kind == RiemannKind::hllc || kind == RiemannKind::lmars,
               "Riemann solver perturbations need hllc or lmars, not ",
               options->type());
+  TORCH_CHECK(!u_eff.defined() || kind == RiemannKind::hllc,
+              "the energy split (u_eff) is an hllc solve");
   TORCH_CHECK(
       reference_pressure.defined(),
       "Riemann perturbations require a shared face pressure background");
@@ -216,7 +218,7 @@ torch::Tensor RiemannSolverImpl::forward_perturbations(
   TORCH_CHECK(!central.defined() || central.scalar_type() == flx.scalar_type(),
               "riemann.central must have the flux dtype");
   return solve(wl, wr, dim, flx, face_pressure_delta, reference_pressure,
-               central);
+               central, true, u_eff);
 }
 
 //! the faces of an x<dim> per-face tensor (nc3, nc2, nc1) the block owns:
@@ -243,8 +245,10 @@ torch::Tensor RiemannSolverImpl::solve(torch::Tensor wl, torch::Tensor wr,
                                        int dim, torch::Tensor flx,
                                        torch::Tensor face_pressure,
                                        torch::Tensor reference_pressure,
-                                       torch::Tensor central, bool rotate) {
+                                       torch::Tensor central, bool rotate,
+                                       torch::Tensor u_eff) {
   auto pcoord = phydro->pmb->pcoord;
+  bool energy_split = u_eff.defined();
   auto peos = phydro->peos;
   RiemannParams params;
   torch::Tensor inv_mu_ratio_m1, cv_ratio_m1, u0;
@@ -261,15 +265,22 @@ torch::Tensor RiemannSolverImpl::solve(torch::Tensor wl, torch::Tensor wr,
     // the perturbation entry: the EOS sees the totals
     auto* moist = dynamic_cast<IdealMoistImpl*>(peos.get());
     bool dry_split = reference_pressure.defined() && moist &&
-                     wl.scalar_type() == torch::kFloat32 && wl.size(0) == ICY;
+                     (wl.scalar_type() == torch::kFloat32 || energy_split) &&
+                     wl.size(0) == ICY;
     if (reference_pressure.defined())
       reference_pressure =
           reference_pressure.to(wl.options()).expand_as(wl[IPR]);
+    TORCH_CHECK(!energy_split || dry_split,
+                "the energy split needs the dry FP32 face thermo (hllc, "
+                "ideal-moist without species, FP32 faces)");
     if (dry_split) {
       // The dry EOS needs only density and total pressure at a face. Keep
       // both input states in their residual representation for HLLC.
+      // The energy split takes the face energy of the residual pressure
+      // alone (no E - E_ref cancellation); c and gamma stay on the totals.
       double gm1 = moist->gammad_(moist->pthermo->options->cref_R()[0]) - 1.;
-      if (wl.is_cuda() && wr.scalar_type() == wl.scalar_type() &&
+      if (wl.is_cuda() && wl.scalar_type() == torch::kFloat32 &&
+          wr.scalar_type() == wl.scalar_type() &&
           (moist->u0.scalar_type() == torch::kFloat32 ||
            moist->u0.scalar_type() == torch::kFloat64) &&
           !torch::autograd::compute_requires_grad(wl, wr, reference_pressure,
@@ -284,14 +295,16 @@ torch::Tensor RiemannSolverImpl::solve(torch::Tensor wl, torch::Tensor wr,
           config.add_owned_input(w[IDN]).add_owned_input(w[IPR]);
         config.add_input(reference_pressure).add_owned_input(moist->u0[0]);
         auto iter = config.build();
-        at::native::call_dry_face_thermo(wl.device().type(), iter, gm1);
+        at::native::call_dry_face_thermo(wl.device().type(), iter, gm1,
+                                         energy_split);
         for (auto const& out : {elr, glr, clr})
           torch::autograd::increment_version(out);
       } else {
         glr.fill_(1.f + static_cast<float>(gm1));
         for (auto [side, w] : {std::pair{ILT, wl}, std::pair{IRT, wr}}) {
           auto pressure = w[IPR] + reference_pressure;
-          elr[side].copy_(pressure / gm1 + w[IDN] * moist->u0[0]);
+          elr[side].copy_((energy_split ? w[IPR] : pressure) / gm1 +
+                          w[IDN] * moist->u0[0]);
           clr[side].copy_((glr[side] * pressure / w[IDN]).sqrt());
         }
       }
@@ -363,6 +376,15 @@ torch::Tensor RiemannSolverImpl::solve(torch::Tensor wl, torch::Tensor wr,
   // riemann.central: the mass rows of 1/2 (F(w_L) + F(w_R)), in the kernel
   if (central.defined()) config.add_output(central);
   params.central = central.defined();
+  // the energy split: u_eff, FP64, one face row, after central
+  if (energy_split) {
+    TORCH_CHECK(u_eff.scalar_type() == torch::kFloat64 &&
+                    u_eff.sizes() == wl[IDN].sizes() &&
+                    u_eff.device() == wl.device(),
+                "u_eff must be an FP64 face row shaped like wl[IDN]");
+    config.add_owned_output(u_eff.unsqueeze(0));
+    params.ueff = true;
+  }
   // roe's LLF fallback, one flag per face (riemann.llf)
   torch::Tensor llf;
   if (kind == RiemannKind::roe) {

@@ -702,6 +702,24 @@ torch::Tensor CoordinateImpl::divergence(torch::Tensor flux1,
   auto dtype = pmb && pmb->policy.fp32()
                    ? pmb->policy.compute(Quantity::kHydroState)
                    : flux.scalar_type();
+  return divergence_(flux1, flux2, flux3, dtype);
+}
+
+torch::Tensor CoordinateImpl::wide_divergence(torch::Tensor flux1,
+                                              torch::Tensor flux2,
+                                              torch::Tensor flux3) const {
+  auto const& flux =
+      flux1.defined() ? flux1 : (flux2.defined() ? flux2 : flux3);
+  TORCH_CHECK(flux.defined(), "At least one flux tensor must be defined");
+  return divergence_(flux1, flux2, flux3, flux.scalar_type());
+}
+
+torch::Tensor CoordinateImpl::divergence_(torch::Tensor flux1,
+                                          torch::Tensor flux2,
+                                          torch::Tensor flux3,
+                                          torch::Dtype dtype) const {
+  auto const& flux =
+      flux1.defined() ? flux1 : (flux2.defined() ? flux2 : flux3);
   auto dflx = torch::empty_like(flux, flux.options().dtype(dtype));
   auto volume = volume_cast_.get(cell_volume(), dflx);
   std::array<torch::Tensor, 3> faces{flux1, flux2, flux3}, areas{};

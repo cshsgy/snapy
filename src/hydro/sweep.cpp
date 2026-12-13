@@ -1,3 +1,4 @@
+#include <cstdlib>
 #include "sweep.hpp"
 
 // C/C++
@@ -225,6 +226,15 @@ void post_riemann_events(RiemannSolverImpl const& solver,
   for (auto const& [row, mask] : solver.events) monitor.count(names[row], mask);
 }
 
+// CANOE-136 (c) experiment (SNAPY_PERT_ENERGY_FP64): the split path's face
+// states stay FP64 (the reconstruction's own dtype) and the perturbation
+// Riemann solve runs in FP64 -- its residual flux is cast into the FP32
+// register row, u_eff and the reference share are FP64 as in (b)
+bool pert_energy_fp64() {
+  static bool const on = std::getenv("SNAPY_PERT_ENERGY_FP64") != nullptr;
+  return on;
+}
+
 torch::Tensor reconstruct_faces(HydroImpl& hydro, FaceDir const& dir,
                                 torch::Tensor const& w,
                                 IdealMoistPerturbations const* perturb,
@@ -241,6 +251,14 @@ torch::Tensor reconstruct_faces(HydroImpl& hydro, FaceDir const& dir,
     auto wp = w.clone();
     wp[IDN] = perturb->density_delta, wp[IPR] = perturb->pressure_delta;
     auto lr = recon->forward(wp, dim, /*floor=*/false);
+    if (pert_energy_fp64() && hydro.energy_split() &&
+        w.scalar_type() == torch::kFloat32) {
+      lr = lr.to(torch::kFloat64);
+      auto c64 = hydro.column_cells();  // the FP64 master
+      lr.select(1, IDN) += c64[0].view({1, 1, -1});
+      background = c64[1].view({1, 1, -1}).expand_as(w[IPR]).contiguous();
+      return lr;
+    }
     auto c = hydro.column_cells_as(w);
     lr.select(1, IDN) += c[0].view({1, 1, -1});
     background = c[1].view({1, 1, -1}).expand_as(w[IPR]).contiguous();
@@ -321,16 +339,20 @@ void riemann_solve(HydroImpl& hydro, torch::Tensor lr, int dim,
                    torch::Tensor flux, torch::Tensor face_pressure,
                    torch::Tensor& background,
                    IdealMoistPerturbations const* perturb,
-                   torch::Tensor central) {
+                   torch::Tensor central, torch::Tensor u_eff) {
   // the solve's events (C5): hllc's clamped contact pressure, roe's LLF
   auto post_events = [&] {
     post_riemann_events(*hydro.priemann, hydro.flux_register().monitor());
   };
   if (auto g = hydro.pmb->eb_geometry(); g && g->panel >= 0) {
+    TORCH_CHECK(!u_eff.defined(),
+                "the energy split is not on the cubed-sphere panel path");
     sphere_riemann(hydro, lr, dim, flux, face_pressure, central);
     post_events();
     return;
   }
+  TORCH_CHECK(!u_eff.defined() || perturb,
+              "the energy split is a split-path solve");
   if (!perturb) {
     hydro.priemann->forward(lr[ILT], lr[IRT], dim, flux, face_pressure,
                             central);
@@ -355,9 +377,30 @@ void riemann_solve(HydroImpl& hydro, torch::Tensor lr, int dim,
                       : lr.clone();
     lr.select(1, IPR).copy_(pressure);
   }
+  if (pert_energy_fp64() && u_eff.defined() &&
+      lr.scalar_type() == torch::kFloat64 &&
+      flux.scalar_type() == torch::kFloat32) {
+    // (c): the whole solve in FP64 on the FP64 faces; the residual flux
+    // rows are cast into the FP32 register, u_eff stays FP64
+    auto flux64 =
+        torch::empty(flux.sizes(), flux.options().dtype(torch::kFloat64));
+    auto central64 =
+        central.defined() ? torch::empty(central.sizes(), central.options().dtype(
+                                                              torch::kFloat64))
+                          : torch::Tensor();
+    hydro.priemann->forward_perturbations(lr[ILT], lr[IRT], dim, flux64,
+                                          background.to(torch::kFloat64),
+                                          face_pressure, central64, u_eff);
+    flux.copy_(flux64);
+    if (central.defined()) central.copy_(central64);
+    post_events();
+    if (face_pressure.defined() && face_pressure.numel())
+      face_pressure += background;
+    return;
+  }
   if (hydro.fp32()) lr = lr.to(torch::kFloat32);
   hydro.priemann->forward_perturbations(lr[ILT], lr[IRT], dim, flux, background,
-                                        face_pressure, central);
+                                        face_pressure, central, u_eff);
   post_events();
   // Public face pressure and all implicit/energy consumers keep TOTALS.
   if (face_pressure.defined() && face_pressure.numel())
@@ -377,7 +420,8 @@ void solve_faces(HydroImpl& hydro, FaceDir const& dir,
   // riemann.central@d, kept for A until the next stage (R-2, C5)
   riemann_solve(
       hydro, wlr, dir.dim, reg.slot(d, "riemann"), torch::Tensor(), background,
-      perturb, central ? reg.part_slot(d, "riemann.central") : torch::Tensor());
+      perturb, central ? reg.part_slot(d, "riemann.central") : torch::Tensor(),
+      hydro.energy_split() ? hydro.u_eff(dir.dim) : torch::Tensor());
   reg.post_slot(d, "riemann");
 }
 
