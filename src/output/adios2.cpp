@@ -8,6 +8,14 @@
 // [face, x3, x2] arrays (CANOE-108); the 3 x 2 panel mosaic stays in the
 // netcdf and pnetcdf files only.
 //
+// Beside every stream a `<stream>.index.json` (written atomically after the
+// first step) records the block rank, its process and local index, its face,
+// the layout and, per variable, the global shape, start and count; the same
+// values sit on the stream as attributes (`<name>/global_shape`, `<name>/start`,
+// `<name>/count`; `layout`, `time_axis`, `precision`, `block_rank`, `face`).
+// Before lane 1's per-process stream lands, every block writes its own stream
+// and index file; a reader lists the index files to assemble the run.
+//
 // Deck: `type: adios2`, `engine: BP5|SST` (default BP5); float32 unless
 // `double_precision: true`. Refused at setup when the build has ADIOS2=OFF
 // (meshblock.cpp names the type), and here when `include_ghost_zones` is on
@@ -17,9 +25,11 @@
 #include <algorithm>
 #include <array>
 #include <cmath>
+#include <cstdio>
 #include <fstream>
 #include <map>
 #include <memory>
+#include <sstream>
 #include <string>
 #include <vector>
 
@@ -74,15 +84,102 @@ class Adios2Sink : public Sink {
   //! Put t (host, or device memory when ADIOS2 has GPU support) deferred
   template <typename T>
   void put(adios2::Variable<T> var, torch::Tensor const& t);
+  //! the stream-level and per-variable attributes, once, before the first
+  //! EndStep (so a reader of step 0 sees them)
+  void define_attributes(int rank, int face, bool cs);
+  //! `<stream>.index.json` beside the stream, written to a temporary name and
+  //! renamed, once the first step is committed
+  void write_index_file(MeshBlockImpl const* pmb, int rank, int face, bool cs);
+
+  //! a variable as this block writes it: global shape (empty when the
+  //! variable is block-local), start and count
+  struct VarMeta {
+    adios2::Dims shape, start, count;
+  };
 
   bool device_direct_ = false;
   std::string engine_name_;
+  std::string fname_;
   std::unique_ptr<adios2::ADIOS> adios_;
   adios2::IO io_;
   adios2::Engine engine_;
   bool double_ = false;
   bool coords_written_ = false;
+  bool index_written_ = false;
+  std::map<std::string, VarMeta> meta_;
 };
+
+namespace {
+std::string json_escape(std::string const& s) {
+  std::string out;
+  for (char c : s) {
+    if (c == '\\' || c == '"') out += '\\';
+    out += c;
+  }
+  return out;
+}
+std::string json_dims(adios2::Dims const& d) {
+  std::string s = "[";
+  for (size_t i = 0; i < d.size(); ++i)
+    s += (i ? ", " : "") + std::to_string(d[i]);
+  return s + "]";
+}
+}  // namespace
+
+void Adios2Sink::define_attributes(int rank, int face, bool cs) {
+  io_.DefineAttribute<std::string>("layout",
+                                   std::string(cs ? "cubed-sphere" : "cartesian"));
+  io_.DefineAttribute<std::string>("time_axis", std::string("adios2 step"));
+  io_.DefineAttribute<std::string>(
+      "precision", std::string(double_ ? "float64" : "float32"));
+  io_.DefineAttribute<int64_t>("block_rank", int64_t(rank));
+  io_.DefineAttribute<int64_t>("face", cs ? int64_t(face) : int64_t(-1));
+  for (auto const& [name, m] : meta_) {
+    std::vector<int64_t> gs(m.shape.begin(), m.shape.end()),
+        st(m.start.begin(), m.start.end()), ct(m.count.begin(), m.count.end());
+    if (!gs.empty()) {
+      io_.DefineAttribute<int64_t>("global_shape", gs.data(), gs.size(), name);
+      io_.DefineAttribute<int64_t>("start", st.data(), st.size(), name);
+    }
+    io_.DefineAttribute<int64_t>("count", ct.data(), ct.size(), name);
+  }
+}
+
+void Adios2Sink::write_index_file(MeshBlockImpl const* pmb, int rank, int face,
+                                  bool cs) {
+  auto lo = pmb->options->layout();
+  std::string path = fname_.substr(0, fname_.size() - 3) + ".index.json";
+  std::ostringstream o;
+  o << "{\n  \"stream\": \"" << json_escape(fname_) << "\",\n"
+    << "  \"engine\": \"" << engine_name_ << "\",\n"
+    << "  \"rank\": " << rank << ",\n"
+    << "  \"process\": " << lo->owner_process_rank(rank) << ",\n"
+    << "  \"local_block\": " << lo->local_block_index(rank) << ",\n"
+    << "  \"face\": " << (cs ? std::to_string(face) : std::string("null"))
+    << ",\n"
+    << "  \"layout\": \"" << (cs ? "cubed-sphere" : "cartesian") << "\",\n"
+    << "  \"time\": \"adios2 step\",\n"
+    << "  \"precision\": \"" << (double_ ? "float64" : "float32") << "\",\n"
+    << "  \"variables\": {\n";
+  bool first = true;
+  for (auto const& [name, m] : meta_) {
+    o << (first ? "" : ",\n") << "    \"" << json_escape(name)
+      << "\": {\"global_shape\": " << json_dims(m.shape)
+      << ", \"start\": " << json_dims(m.start) << ", \"count\": "
+      << json_dims(m.count) << "}";
+    first = false;
+  }
+  o << "\n  }\n}\n";
+  std::string tmp = path + ".tmp";
+  {
+    std::ofstream f(tmp);
+    if (!f) throw std::runtime_error("Output type 'adios2': cannot write " + tmp);
+    f << o.str();
+  }
+  if (std::rename(tmp.c_str(), path.c_str()) != 0)
+    throw std::runtime_error("Output type 'adios2': cannot rename " + tmp +
+                             " to " + path);
+}
 
 template <typename T>
 void Adios2Sink::put(adios2::Variable<T> var, torch::Tensor const& t) {
@@ -194,6 +291,7 @@ void Adios2Sink::open(MeshBlockImpl* pmb, OutputOptionsImpl const& op,
       mode = adios2::Mode::Append;
     }
   }
+  fname_ = fname;
   engine_ = io_.Open(fname, mode);
 }
 
@@ -246,6 +344,7 @@ void Adios2Sink::write(MeshBlockImpl* pmb, Frame const& fr,
         v.push_back(xp[sl[d] ? fr.slice[d][i] : i]);
       adios2::Dims cshape{size_t(nc[d] * nb[d])}, cstart{size_t(nc[d] * loc[d])},
           ccount{size_t(nc[d])};
+      meta_[name] = VarMeta{cshape, cstart, ccount};
       if (double_) {
         auto var = io_.InquireVariable<double>(name);
         if (!var) var = io_.DefineVariable<double>(name, cshape, cstart, ccount);
@@ -277,6 +376,7 @@ void Adios2Sink::write(MeshBlockImpl* pmb, Frame const& fr,
       std::pair<std::string, std::string> const ll[2] = {
           {"lon", "longitude"}, {"lat", "latitude"}};
       for (auto const& [name, key] : ll) {
+        meta_[name] = VarMeta{lshape, lstart, lcount};
         auto t = bufs[key]
                      .squeeze(-1)
                      .to(torch::kCPU, torch::kFloat64)
@@ -306,6 +406,12 @@ void Adios2Sink::write(MeshBlockImpl* pmb, Frame const& fr,
   // scalars) as a block-local array for now
   for (auto const& f : fr.fields) {
     char k = fr.kind(f);
+    // on the sphere the frame also carries the panel's lon/lat as planes
+    // (load_hydro_output_data); the stream has them once as [face, x3, x2]
+    // from the coordinate, so the planes are not written a second time
+    if (cs && k == 'p' && f.names().size() == 1 &&
+        (f.names().front() == "lon" || f.names().front() == "lat"))
+      continue;
     // horizontal face grids on the cubed sphere are refused by name until a
     // per-panel face axis is designed (CANOE-114 ruling; no registered field
     // uses them today: *_flux grids are CCF, kind '1')
@@ -347,6 +453,7 @@ void Adios2Sink::write(MeshBlockImpl* pmb, Frame const& fr,
     int n = 0;
     for (auto const& raw_name : f.names()) {
       std::string name = sanitize_netcdf_name(raw_name);
+      meta_[name] = VarMeta{shape, start, cnt};
       auto t = fr.pack(f, n++);
       if (double_) {
         auto var = io_.InquireVariable<double>(name);
@@ -363,7 +470,12 @@ void Adios2Sink::write(MeshBlockImpl* pmb, Frame const& fr,
       }
     }
   }
+  if (!index_written_) define_attributes(rank, face, cs);
   engine_.EndStep();  // the step becomes visible to a reader here
+  if (!index_written_) {
+    write_index_file(pmb, rank, face, cs);
+    index_written_ = true;
+  }
 }
 
 }  // namespace
