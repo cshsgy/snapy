@@ -156,8 +156,23 @@ IdealMoistPerturbations IdealMoistImpl::perturbations(
                 "and total volumetric heat capacities");
   }
   auto pressure0 = thermal0 * gas0 / cv0;
-  auto pressure_delta = kintera::eval_const_cv_pressure_delta(
-      thermal0, gas0, cv0, dthermal, dot(drho, gas), dcv);
+  // The pressure increment of the constant-cv mixture without the cancelling
+  // products thermal0 * dgas and p0 * dcv of eval_const_cv_pressure_delta:
+  // each is ~ thermal0 drho R / cv0 (~5e3 Pa for a 5% density departure)
+  // and in the stored FP32 each rounds at eps32 x 4e6 before the subtraction,
+  // leaving ~5e-4 Pa of per-cell noise in p' wherever drho != 0, which the
+  // HLLC solve turns into spurious contact fluxes (CANOE-68). Written as
+  // thermal0 / cv0 * sum_s drho_s sum_t rho0_t (g_s c_t - g_t c_s) the
+  // coefficient matrix is antisymmetric with a zero diagonal: one species
+  // gives exactly zero and a mixture keeps its composition term at relative
+  // round-off. The thermal share dthermal (gas0 + dgas) is unchanged.
+  auto dgas = dot(drho, gas);
+  auto coef = gas.view({-1, 1}) * cv.view({1, -1}) -
+              gas.view({1, -1}) * cv.view({-1, 1});
+  auto coef_rho0 = torch::einsum("st,t...->s...", {coef, rho0});
+  auto composition = (drho * coef_rho0).sum(0);
+  auto pressure_delta =
+      (dthermal * (gas0 + dgas) + thermal0 / cv0 * composition) / (cv0 + dcv);
   return {density0, pressure0, density_delta.to(stored.scalar_type()),
           pressure_delta.to(stored.scalar_type())};
 }
