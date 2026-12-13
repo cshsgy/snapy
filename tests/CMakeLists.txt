@@ -388,6 +388,24 @@ set_tests_properties(test_radiating_boundary_python PROPERTIES
 )
 set_property(GLOBAL APPEND PROPERTY SNAPY_PYTHON_TESTS test_radiating_boundary_python)
 
+# lane 5 (adios2 output): the six-panel BP5 layout and the per-rank index files,
+# driven through the shallow_splash example and read back with the adios2
+# Python bindings (skips without ADIOS2, the example binary or the bindings)
+if(ADIOS2 AND BUILD_EXAMPLES)
+  add_test(
+    NAME test_adios2_faces_python
+    COMMAND ${Python3_EXECUTABLE}
+            ${CMAKE_CURRENT_SOURCE_DIR}/test_adios2_faces_python.py
+            --build-dir ${CMAKE_BINARY_DIR} --build-type ${buildl}
+  )
+  set_tests_properties(test_adios2_faces_python PROPERTIES
+    WORKING_DIRECTORY ${CMAKE_BINARY_DIR}/tests
+    LABELS "adios2;output;python;cubed-sphere"
+    TIMEOUT 300
+    SKIP_RETURN_CODE 125
+  )
+endif()
+
 # Every python ctest that imports snapy goes through this, so it is enrolled for
 # SNAPY_TEST_PYTHONPATH below; the raw add_test ones drive a built binary and import none.
 function(snapy_add_python_test name)
