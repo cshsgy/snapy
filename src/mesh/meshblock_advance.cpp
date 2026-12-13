@@ -375,6 +375,14 @@ void MeshBlockImpl::stage_combine(Variables& vars, StepDt dt, int stage) {
       at::native::call_rk_stage(at::kCUDA, initial, state, tendency,
                                 weight.wght0(), weight.wght1(), weight.wght2());
       torch::autograd::increment_version(state);
+    } else if (state.scalar_type() == torch::kFloat32 &&
+               std::abs(pintg->stages.at(stage).wght0() +
+                        pintg->stages.at(stage).wght1() - 1.) < 1.e-14) {
+      // the FP32 delta form of the fused kernel (rk_stage.cu) on every
+      // device: u0 + w1 (u1 - u0) + w2 du, exact for a state at rest
+      auto const& weight = pintg->stages.at(stage);
+      auto d = state - initial;
+      state.copy_(initial.add(d, weight.wght1()).add(tendency, weight.wght2()));
     } else {
       pintg->forward(stage, initial, state, tendency, state);
     }
