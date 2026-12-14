@@ -1,16 +1,17 @@
 // Lane 2 (perturbation form, FP32 end to end): the eager FP32 stage combine
-// in MeshBlockImpl::advance (meshblock_advance.cpp), the branch taken when
-// the fused CUDA kernel is not (on CPU, or when the kernel's guards fail).
-// For an FP32 state and w0 + w1 = 1 (every Shu-Osher stage) it forms the
-// delta u0 + w1 (u1 - u0) + w2 du as
+// in MeshBlockImpl::stage_combine (meshblock_advance.cpp), the branch taken
+// when the fused CUDA kernel is not (on CPU, or when the kernel's guards
+// fail). For an FP32 state and w0 + w1 = 1 (every Shu-Osher stage) it forms
+// the delta u0 + w1 (u1 - u0) + w2 du as
 //   d = u1 - u0;  u0.add(d, w1).add(du, w2)
 // with torch's add-with-alpha rounding (CANOE-136). That is the delta form
 // of rk_stage.cu, not its operation order, so this path and the fused CUDA
 // path are not bitwise; both leave a state at rest exactly unchanged on
 // every stage, where the weighted form's FP32 weights 1/3 and 2/3 (which sum
 // to 1 + 3e-8) move a third of the cells by one ulp on rk3's third stage
-// (the control). The branch is a lambda inside advance, so this test repeats
-// its expression verbatim; the comment next to the branch points here.
+// (the control). The branch is a lambda inside stage_combine, so this test
+// repeats its expression verbatim; the comment next to the branch points
+// here.
 
 // gtest
 #include <gtest/gtest.h>
