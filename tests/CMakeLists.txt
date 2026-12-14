@@ -15,8 +15,10 @@ setup_test(test_eos_io_core)
 setup_test(test_aneos_metric)
 setup_test(test_split_reference)
 setup_test(test_precision_policy)
-# lane 2: the fused CUDA RK stage is pyharp bitwise in FP64 and FP32
+# lane 2: the fused CUDA RK stage is pyharp bitwise in FP64, the delta form in FP32
 setup_test(test_rk_stage_dtypes)
+# lane 2: the eager FP32 delta combine without the fused kernel (CPU)
+setup_test(test_rk_stage_eager)
 # moist-mixture W->T returns a tensor the next call does not overwrite
 setup_test(test_moist_mixture_temp_alias)
 setup_test(test_fp32_typed_constants)

@@ -357,7 +357,8 @@ void MeshBlockImpl::stage_combine(Variables& vars, StepDt dt, int stage) {
   // -------- (4) multi-stage averaging --------
   auto combine = [&](torch::Tensor const& initial, torch::Tensor& state,
                      torch::Tensor const& tendency) {
-    // the fused kernel rounds as pyharp does in FP64 and FP32 (rk_stage.cu);
+    // the fused kernel (rk_stage.cu) rounds as pyharp does in FP64, bitwise
+    // with the integrator; in FP32 it takes the delta form instead (below);
     // the FP32 state is the perturbation form's, the anomaly path keeps FP64
     auto fused_dtype = state.scalar_type() == torch::kFloat64 ||
                        state.scalar_type() == torch::kFloat32;
@@ -378,8 +379,12 @@ void MeshBlockImpl::stage_combine(Variables& vars, StepDt dt, int stage) {
     } else if (state.scalar_type() == torch::kFloat32 &&
                std::abs(pintg->stages.at(stage).wght0() +
                         pintg->stages.at(stage).wght1() - 1.) < 1.e-14) {
-      // the FP32 delta form of the fused kernel (rk_stage.cu) on every
-      // device: u0 + w1 (u1 - u0) + w2 du, exact for a state at rest
+      // FP32 without the fused kernel (CPU, or the kernel's guards failing):
+      // the delta form u0 + w1 (u1 - u0) + w2 du with torch's add-with-alpha
+      // rounding, u0.add(d, w1).add(du, w2): the same form as rk_stage.cu but
+      // not its operation order, so this path and the fused CUDA path are not
+      // bitwise; both leave a state at rest exactly unchanged
+      // (tests/test_rk_stage_eager.cpp repeats this expression)
       auto const& weight = pintg->stages.at(stage);
       auto d = state - initial;
       state.copy_(initial.add(d, weight.wght1()).add(tendency, weight.wght2()));

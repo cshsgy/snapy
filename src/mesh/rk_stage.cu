@@ -15,8 +15,8 @@ namespace {
 // multiplies each term by the double weight as a tensor-scalar product (the
 // weight is cast to the tensor's dtype first, the product rounded once) and
 // adds the terms in order: (w0 u0 + w1 u1) + w2 du. The kernel mirrors that
-// rounding exactly, in FP64 and in FP32, so the fused path stays bitwise with
-// the integrator in both dtypes.
+// rounding exactly in FP64, so the fused path stays bitwise with the
+// integrator there; FP32 takes the delta form below instead.
 //
 // FP32 and w0 + w1 = 1 (every Shu-Osher stage): the delta form
 //   u0 + w1 (u1 - u0) + w2 du
