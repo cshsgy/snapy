@@ -69,7 +69,12 @@ CPU: 1 step 1.62e-5 | 8.53e-6 (1.89); 1 s 7.31e-5 | 2.82e-5 (2.59);
 10 s 5.74e-4 | 2.81e-4 (2.04); 100 s 3.43e-3 | 2.11e-3 (1.63);
 300 s 1.83e-2 | 1.33e-2 (1.38).
 The rho', theta' and p' rows follow the same pattern; the worst ratio over
-all rows and times is 2.59 (p' at 1 s on CPU). Item-3 one-step ratios:
-CPU E'/p' 1.28, rho' 0.77, theta' 0.73; CUDA 0.79 / 0.64 / 0.64.
+all rows and times is 2.59 (p' at 1 s on CPU). Item-3 one-step ratios,
+each relative to its own bound: E'/p' 5.5e-4 (CPU) and 3.4e-4 (CUDA) of
+eps32 * max|total| (`ratio_c125`, the bound that gates them); rho' 0.77
+(CPU) / 0.64 (CUDA) and theta' 0.73 / 0.64 of 8 eps32 * max|departure|
+(`ratio_c117`). The departure-relative E'/p' ratio, 1.28 (CPU) / 0.79
+(CUDA), is recorded only (`ratio_c117` of those rows); it is not the
+item-3 criterion for E'/p'.
 The Straka deck has one species, so the kintera switch commit is bitwise
 with the fix-only commit on every row.
