@@ -18,6 +18,8 @@
 // arg
 #include <snap/add_arg.h>
 
+#include <snap/utils/tensor_cast_cache.hpp>
+
 #include "source_term.hpp"
 
 namespace snap {
@@ -194,6 +196,11 @@ class CoriolisImpl : public SourceModule<CoriolisImpl, CoriolisOptions> {
   CoriolisImpl(CoriolisOptions op, HydroImpl const* p);
   void reset() override;
   void add(torch::Tensor du, StageState const& s) override;
+
+ private:
+  //! the sphere's rotation and basis matrices in an FP32 state's dtype,
+  //! cast once from the FP64 masters (lane 5, L5.4)
+  mutable TensorCastCache o1_cast_, o2_cast_, o3_cast_, c2s_cast_, s2c_cast_;
 };
 TORCH_MODULE(Coriolis);
 

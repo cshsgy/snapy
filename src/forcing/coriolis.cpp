@@ -155,13 +155,17 @@ void CoriolisImpl::add(torch::Tensor du, StageState const &s) {
     return;
   }
   if (cubed_sphere) {
+    // the masters themselves for an FP64 state; one cast each for the FP32
+    // perturbation state (lane 5)
+    auto const &c2s = c2s_cast_.get(contra_to_spherical, w);
+    auto const &s2c = s2c_cast_.get(spherical_to_covariant, w);
     auto force = w.narrow(0, IVX, 3).clone();
     force *= w[IDN].unsqueeze(0);
-    cs_apply_velocity_transform_(force, contra_to_spherical);
+    cs_apply_velocity_transform_(force, c2s);
 
-    auto o1 = omega1;
-    auto o2 = omega2;
-    auto o3 = omega3;
+    auto o1 = o1_cast_.get(omega1, w);
+    auto o2 = o2_cast_.get(omega2, w);
+    auto o3 = o3_cast_.get(omega3, w);
     if (traditional) {
       o2 = torch::zeros_like(omega2);
       o3 = torch::zeros_like(omega3);
@@ -174,7 +178,7 @@ void CoriolisImpl::add(torch::Tensor du, StageState const &s) {
     force[VEL2] = 2. * (o1 * m3 - o3 * m1);
     force[VEL3] = 2. * (o2 * m1 - o1 * m2);
 
-    cs_apply_velocity_transform_(force, spherical_to_covariant);
+    cs_apply_velocity_transform_(force, s2c);
     // conserve-axial-momentum: exact: along the rotation, the flux-form
     // torque of the dissipative x2/x3 mass flux, on top of the cell-form
     // force (pre_implicit only: Hydro arms it once per stage)

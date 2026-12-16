@@ -543,8 +543,33 @@ def case_total_sources():
     scale = max(t.abs().max().item() for t in inc[False])
     diff = max((a - b).abs().max().item() for a, b in zip(inc[False], inc[True]))
     assert diff <= 1.0e-9 * scale, f"Coriolis key on vs off {diff:.3e} (max {scale:.3e})"
+    # (c) the FP32 key-on Coriolis increment against the FP64 one, under the
+    # fp32 one-step rule on the momentum rows (8 eps32 max|rho u|)
+    change32, top = {}, 0.0
+    for cor in (False, True):
+        cfg = deck(**({"forcing/coriolis": coriolis} if cor else {}),
+                   **{"dynamics/precision": "float32"})
+        m = build_or_red(cfg, what="FP32 key-on deck")
+        state = []
+        for b, (cells, _) in zip(m.blocks, column_of(cfg)):
+            w = buf(b, "hydro.D").double().clone().zero_()
+            w[kIDN] = cells[0].double().view(1, 1, -1)
+            w[kIPR] = cells[1].double().view(1, 1, -1)
+            wind(b, w)
+            state.append({"hydro_w": w})
+        state, _ = m.initialize(state)
+        before = [v["hydro_u"][kIV1:kIV3 + 1].double().clone() for v in state]
+        top = max(top, max(interior(b, u0).abs().max().item()
+                           for b, u0 in zip(m.blocks, before)))
+        m.forward(state, 1.0, 0)
+        change32[cor] = [interior(b, v["hydro_u"][kIV1:kIV3 + 1].double() - u0)
+                         for b, v, u0 in zip(m.blocks, state, before)]
+    inc32 = [a - b for a, b in zip(change32[True], change32[False])]
+    diff32 = max((a - b).abs().max().item() for a, b in zip(inc32, inc[True]))
+    assert diff32 <= 8 * EPS32 * top, \
+        f"FP32 Coriolis {diff32:.3e} > 8 eps32 max|rho u| {8 * EPS32 * top:.3e}"
     print(f"total-momentum sources: metric {max(worst):.3e}; Coriolis {diff:.3e} "
-          f"<= 1e-9 * {scale:.3e}")
+          f"<= 1e-9 * {scale:.3e}; FP32 Coriolis {diff32:.3e} <= {8 * EPS32 * top:.3e}")
 
 
 CASES = {f.__name__[5:]: f for f in [case_admission, case_reference, case_rest,
