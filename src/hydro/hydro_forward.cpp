@@ -496,6 +496,11 @@ torch::Tensor HydroImpl::forward_into(StepDt dt, torch::Tensor u,
   torch::Tensor rho_grav = torch::zeros_like(w[IDN]);
   torch::Tensor rho_grav_delta;
   torch::Tensor pressure_base1, pressure_base1_before_seam;
+  // lane 5 (L5.3): the sphere keeps the x1 face pressure departure p'* in
+  // its own array for the radial metric, never re-formed from totals
+  bool const sphere_pert = options->perturbation() && pmb->pcoord &&
+                           pmb->pcoord->options->type() == "gnomonic-equiangle";
+  torch::Tensor face_dp1;
   torch::Tensor pressure_base2, pressure_base3;
   torch::Tensor background_force1;
   auto face_gradient = [&](torch::Tensor const& p, int dim) {
@@ -721,9 +726,11 @@ torch::Tensor HydroImpl::forward_into(StepDt dt, torch::Tensor u,
       auto face_pressure1 = options->eos()->type() == "shallow-water"
                                 ? torch::Tensor()
                                 : _face_pressure1;
+      if (sphere_pert && face_pressure1.defined() && face_pressure1.numel())
+        face_dp1 = torch::empty_like(face_pressure1);
       riemann_solve(*this, wlr1, DIM1, freg.slot(1, "riemann"), face_pressure1,
                     pressure_base1, split, torch::Tensor(),
-                    energy_split() ? _ueff1 : torch::Tensor());
+                    energy_split() ? _ueff1 : torch::Tensor(), face_dp1);
       freg.post_slot(1, "riemann");
       report_time("Flux-x1");
     }
@@ -772,6 +779,8 @@ torch::Tensor HydroImpl::forward_into(StepDt dt, torch::Tensor u,
             rows.push_back(_face_pressure1.select(-1, face).unsqueeze(0));
           if (pressure_base1.defined())
             rows.push_back(pressure_base1.select(-1, face).unsqueeze(0));
+          if (face_dp1.defined())
+            rows.push_back(face_dp1.select(-1, face).unsqueeze(0));
           return torch::cat(rows, 0);
         };
         torch::Tensor up_mine, dn_mine;
@@ -795,6 +804,9 @@ torch::Tensor HydroImpl::forward_into(StepDt dt, torch::Tensor u,
           if (pressure_base1.defined())
             pressure_base1.select(-1, face).copy_(0.5 *
                                                   (mine[row] + theirs[row]));
+          if (pressure_base1.defined()) ++row;
+          if (face_dp1.defined())  // the departures average on their own
+            face_dp1.select(-1, face).copy_(0.5 * (mine[row] + theirs[row]));
         };
         if (above >= 0) companions(iu + 1, up_mine, from_above);
         if (below >= 0) companions(il, dn_mine, from_below);
@@ -1141,10 +1153,16 @@ torch::Tensor HydroImpl::forward_into(StepDt dt, torch::Tensor u,
   auto sphere_split =
       split_flux ? dynamic_cast<GnomonicEquiangleImpl*>(pmb->pcoord.get())
                  : nullptr;
-  auto divergence = [&](torch::Tensor const& prim) {
+  // dp: the cell pressure departure the sphere's lateral metric reads
+  auto divergence = [&](torch::Tensor const& prim,
+                        torch::Tensor const& dp = torch::Tensor()) {
     if (!sphere_split)
       return pmb->pcoord->forward(prim, _flux1, _flux2, _flux3,
                                   _face_pressure1);
+    if (sphere_pert)
+      return sphere_split->forward_perturbation(
+          prim, _flux1, _flux2, _flux3, face_dp1,
+          dp.defined() ? dp : perturb.pressure_delta);
     // The radial gradient of the background is already booked as a force.
     auto p1 = pressure_base1.defined() ? _face_pressure1 - pressure_base1
                                        : _face_pressure1;
@@ -1157,14 +1175,26 @@ torch::Tensor HydroImpl::forward_into(StepDt dt, torch::Tensor u,
     _div.set_data(divergence(w));
   } else {
     int n1 = w.size(-1);
-    auto dsh = pmb->pcoord->face_centroid_shift_x1()
-                   .to(w.device(), w.scalar_type())
-                   .narrow(0, 1, n1 - 2);
     auto x1v = pmb->pcoord->x1v_as(w);
-    auto wsrc = w.clone();
-    wsrc[IPR].narrow(-1, 1, n1 - 2) -=
-        dsh * d1_pressure(w[IPR], x1v, pmb->pcoord->il(), pmb->pcoord->iu());
-    auto div = divergence(wsrc);
+    torch::Tensor wsrc, dpsrc;
+    if (sphere_pert) {
+      // lane 5: the lateral faces carry p', so the shift is of p' alone
+      auto dsh = dsh_cast_.get(pmb->pcoord->face_centroid_shift_x1(), w)
+                     .narrow(0, 1, n1 - 2);
+      wsrc = w;
+      dpsrc = perturb.pressure_delta.clone();
+      dpsrc.narrow(-1, 1, n1 - 2) -=
+          dsh * d1_pressure(perturb.pressure_delta, x1v, pmb->pcoord->il(),
+                            pmb->pcoord->iu());
+    } else {
+      auto dsh = pmb->pcoord->face_centroid_shift_x1()
+                     .to(w.device(), w.scalar_type())
+                     .narrow(0, 1, n1 - 2);
+      wsrc = w.clone();
+      wsrc[IPR].narrow(-1, 1, n1 - 2) -=
+          dsh * d1_pressure(w[IPR], x1v, pmb->pcoord->il(), pmb->pcoord->iu());
+    }
+    auto div = divergence(wsrc, dpsrc);
     // a resolved direction whose faces are NOT corrected keeps the plain p
     if ((any2 && !cov2) || (any3 && !cov3)) {
       auto plain = divergence(w);

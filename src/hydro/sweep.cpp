@@ -340,7 +340,8 @@ void riemann_solve(HydroImpl& hydro, torch::Tensor lr, int dim,
                    torch::Tensor flux, torch::Tensor face_pressure,
                    torch::Tensor& background,
                    IdealMoistPerturbations const* perturb,
-                   torch::Tensor central, torch::Tensor u_eff) {
+                   torch::Tensor central, torch::Tensor u_eff,
+                   torch::Tensor face_departure) {
   // the solve's events (C5): hllc's clamped contact pressure, roe's LLF
   auto post_events = [&] {
     post_riemann_events(*hydro.priemann, hydro.flux_register().monitor());
@@ -396,6 +397,7 @@ void riemann_solve(HydroImpl& hydro, torch::Tensor lr, int dim,
     flux.copy_(flux64);
     if (central.defined()) central.copy_(central64);
     post_events();
+    if (face_departure.defined()) face_departure.copy_(face_pressure);
     if (face_pressure.defined() && face_pressure.numel())
       face_pressure += background;
     return;
@@ -404,7 +406,9 @@ void riemann_solve(HydroImpl& hydro, torch::Tensor lr, int dim,
   hydro.priemann->forward_perturbations(lr[ILT], lr[IRT], dim, flux, background,
                                         face_pressure, central, u_eff);
   post_events();
-  // Public face pressure and all implicit/energy consumers keep TOTALS.
+  // Public face pressure and all implicit/energy consumers keep TOTALS; the
+  // sphere's radial metric reads the departure itself (lane 5, L5.3)
+  if (face_departure.defined()) face_departure.copy_(face_pressure);
   if (face_pressure.defined() && face_pressure.numel())
     face_pressure += background;
 }

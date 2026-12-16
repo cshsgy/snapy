@@ -369,7 +369,8 @@ class HydroImpl : public torch::nn::Cloneable<HydroImpl> {
   void _check_stretched_x1(torch::Tensor const& u) const;
   //! SNAP_X1_CENTROID_EXACT r^2 -> plain-mean stencils, built on first use
   mutable std::shared_ptr<X1PlainMeanStencils> x1pm_;
-  mutable TensorCastCache uref_cast_, species_cast_, colc_cast_, colf_cast_;
+  mutable TensorCastCache uref_cast_, species_cast_, colc_cast_, colf_cast_,
+      dsh_cast_;
   //! and its pressure-force stencils, for the hydrostatic correction
   mutable std::shared_ptr<X1PressureSourceStencils> x1src_;
   //! conversion order 4 (its x1 rows and wall ghosts), built on first use and

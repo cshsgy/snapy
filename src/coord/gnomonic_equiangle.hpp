@@ -88,6 +88,16 @@ class GnomonicEquiangleImpl
                               torch::Tensor const& pressure_base3);
   void x1_mass_source_(torch::Tensor du, torch::Tensor const& prim,
                        torch::Tensor const& m1, StepDt dt) const override;
+  //! dynamics.perturbation (lane 5, #419 L5.2): the split metric terms on
+  //! the departures. Pressure metrics read p' (the x1 face departure
+  //! `dp_face1`, the cell departure `dp_cell`); centrifugal and kinetic
+  //! metrics read the totals in `prim`. The reference's own metric terms
+  //! cancel identically and are never formed. Every metric product is
+  //! formed in FP64 and cast once into the state's dtype.
+  torch::Tensor forward_perturbation(torch::Tensor prim, torch::Tensor flux1,
+                                     torch::Tensor flux2, torch::Tensor flux3,
+                                     torch::Tensor const& dp_face1,
+                                     torch::Tensor const& dp_cell);
 
  private:
   torch::Tensor _interp_ghost_LR(torch::Tensor buf, bool flip) const;
@@ -108,6 +118,11 @@ class GnomonicEquiangleImpl
   torch::Tensor ones2_, ones3_, gi2_, gi3_;       // x2/x3 face metric (g, gi)
   torch::Tensor sq2_, rsq2_, t32_, sq3_, rsq3_, t23_;  // face rotation scales
   torch::Tensor ghost_idx_[4], ghost_w_[4];  // edge interpolation (LR/BT, flip)
+
+  //! FP64 metric products of forward_perturbation and their FP32 copies
+  mutable GeomCache _sine2_cache, _a1hi_cache, _a1lo_cache;
+  mutable TensorCastCache sine2_cast_, a1hi_cast_, a1lo_cast_, xov_cast_,
+      yov_cast_;
 
   //! set metric terms at face 2
   void _set_face2_metric() const;

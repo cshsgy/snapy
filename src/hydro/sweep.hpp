@@ -84,7 +84,8 @@ void riemann_solve(HydroImpl& hydro, torch::Tensor lr, int dim,
                    torch::Tensor& background,
                    IdealMoistPerturbations const* perturb,
                    torch::Tensor central = torch::Tensor(),
-                   torch::Tensor u_eff = torch::Tensor());
+                   torch::Tensor u_eff = torch::Tensor(),
+                   torch::Tensor face_departure = torch::Tensor());
 
 //! CANOE-136 (c) experiment switch (env SNAPY_PERT_ENERGY_FP64)
 bool pert_energy_fp64();

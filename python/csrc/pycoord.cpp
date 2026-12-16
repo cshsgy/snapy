@@ -109,6 +109,10 @@ void bind_coord(py::module &m) {
            [](snap::GnomonicEquiangleImpl &self, std::string name) {
              return self.named_buffers()[name];
            })
+      .def("forward_perturbation",
+           &snap::GnomonicEquiangleImpl::forward_perturbation, py::arg("prim"),
+           py::arg("flux1"), py::arg("flux2"), py::arg("flux3"),
+           py::arg("dp_face1"), py::arg("dp_cell"))
       .def(
           "module",
           [](snap::GnomonicEquiangleImpl &self, std::string name) {
