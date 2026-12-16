@@ -137,10 +137,23 @@ void HydroImpl::reset() {
                 "it needs the lmars or hllc riemann solver");
     TORCH_CHECK(options->conversion_order() == 2, why,
                 "conversion-order 4 is not covered");
-    TORCH_CHECK(!pmb->pcoord || pmb->pcoord->options->type() == "cartesian",
-                why,
-                "lane 1 covers Cartesian grids only; radial columns "
-                "are lane 5");
+    auto const geom = pmb->pcoord ? pmb->pcoord->options->type() : "cartesian";
+    TORCH_CHECK(geom == "cartesian" || geom == "gnomonic-equiangle", why,
+                "it covers Cartesian grids and the gnomonic-equiangle cubed "
+                "sphere only, got '",
+                geom, "'");
+    if (geom == "gnomonic-equiangle") {  // lane 5 (#436, #419 L5.5)
+      TORCH_CHECK(pmb->options->layout()->is_cubed_sphere(), why,
+                  "gnomonic-equiangle needs the cubed-sphere layout, got '",
+                  pmb->options->layout()->type(), "'");
+      TORCH_CHECK(pmb->pcoord->options->nx1() > 1, why,
+                  "every block needs nx1 > 1 on the sphere (the radial "
+                  "face-pressure form), got nx1 = 1 in this block");
+      TORCH_CHECK(options->conserve_axial_momentum() == "off", why,
+                  "conserve-axial-momentum ",
+                  options->conserve_axial_momentum(),
+                  " is not covered on the sphere (#400, CANOE-84); set off");
+    }
     TORCH_CHECK(
         options->grav() && options->grav()->grav1() < 0. &&
             options->grav()->grav2() == 0. && options->grav()->grav3() == 0.,
