@@ -210,7 +210,17 @@ torch::Tensor RiemannSolverImpl::forward_perturbations(
     wl = wl.clone(), wr = wr.clone();
     wl[IPR] += ref, wr[IPR] += ref;
     auto out = solve(wl, wr, dim, flx, face_pressure_delta, {}, central);
-    flx[IPR - dim] -= ref;
+    auto const& pc = phydro->pmb->pcoord;
+    if (pc && pc->options->type() == "gnomonic-equiangle") {
+      // lane 5: solve() returned the flux in the global frame, so the
+      // background's share leaves through the same face rotation
+      auto share = torch::zeros_like(flx);
+      share[IPR - dim].copy_(ref);
+      to_global_frame_(*pc, dim, share);
+      flx -= share;
+    } else {
+      flx[IPR - dim] -= ref;
+    }
     if (face_pressure_delta.defined() && face_pressure_delta.numel())
       face_pressure_delta -= ref;
     return out;
