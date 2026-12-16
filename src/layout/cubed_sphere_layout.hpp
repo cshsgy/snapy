@@ -78,6 +78,9 @@ class CubedSphereLayoutImpl : public LayoutImpl {
       torch::Tensor var) const;
 
   mutable std::map<std::string, torch::Tensor> _velocity_transform_cache;
+  //! dynamics.perturbation (lane 5, L5.4): form the panel rotation in FP64,
+  //! then cast it once into the rows' dtype; set by (de)serialize
+  mutable bool _fp64_rotation = false;
 
   //! \brief Global rank layout: face-major, Z-order within face
   int _global_rank_from_face_local(int face, int r_local) const {
