@@ -346,7 +346,11 @@ without its closure (the flux-form Coriolis torque only).)doc")
       .def(
           "initialize",
           [](snap::MeshImpl& self, snap::MeshVariables& vars) {
-            self.initialize(vars);
+            {  // the block workers may drop Python-owned tensors (an FP32
+               // store replaces hydro_w): they need the GIL this thread holds
+              py::gil_scoped_release release;
+              self.initialize(vars);
+            }
             return std::make_pair(vars, 0.);
           },
           py::arg("vars"))
