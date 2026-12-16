@@ -674,8 +674,9 @@ void GnomonicEquiangleImpl::x1_mass_source_(torch::Tensor du,
   // du[v_i] -= dt m1 v_i / r with the covariant v_2 = v2 + c v3, v_3 = v3 + c
   // v2. (-dt m1 / r) first, as addcmul_(mr, v, -dt) forms (-dt mr) v: the
   // same bits with a host dt, and a device dt (V3 B3) is read on the device
-  auto c = cosine_cell_kj;
-  auto mdt = (-dt) * (m1 / x1v.unsqueeze(0).unsqueeze(1));
+  // the grid in du's dtype (the masters themselves when du is FP64)
+  auto c = cosine_cell_kj_as(du);
+  auto mdt = (-dt) * (m1 / x1v_as(du).unsqueeze(0).unsqueeze(1));
   du[IVY].addcmul_(mdt, torch::addcmul(prim[IVY], prim[IVZ], c));
   du[IVZ].addcmul_(mdt, torch::addcmul(prim[IVZ], prim[IVY], c));
 }
