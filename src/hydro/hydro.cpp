@@ -14,6 +14,7 @@
 #include <snap/mesh/meshblock.hpp>
 #include <snap/utils/log.hpp>
 
+#include "../eos/ideal_moist.hpp"
 #include "gravity_work_radial.hpp"
 #include "hydro.hpp"
 #include "hydro_dispatch.hpp"
@@ -270,6 +271,27 @@ void HydroImpl::reset() {
 
   _div = register_buffer("D",
                          torch::zeros({nvar, nc3, nc2, nc1}, torch::kFloat64));
+
+  // lane 2 (b), CANOE-136: the energy split on the dry FP32 split path
+  // (energy_split()); U1/U2/U3 are the kernels' u_eff rows, FP64
+  auto* moist = dynamic_cast<IdealMoistImpl*>(peos.get());
+  auto layout = pmb->options->layout();
+  _energy_split = fp32_perturbation() && moist && nvar == ICY &&
+                  priemann->kind == RiemannKind::hllc &&
+                  !(layout && layout->is_cubed_sphere());
+  _ueff1 = _ueff2 = _ueff3 = torch::Tensor();
+  _eref_factor = 0.;
+  if (_energy_split) {
+    double g = moist->gammad_(moist->pthermo->options->cref_R()[0]);
+    _eref_factor = g / (g - 1.);
+    auto face = [&](int n) {
+      return n > 1 ? torch::zeros({nc3, nc2, nc1}, torch::kFloat64)
+                   : torch::Tensor();
+    };
+    _ueff1 = register_buffer("U1", face(nc1));
+    _ueff2 = register_buffer("U2", face(nc2));
+    _ueff3 = register_buffer("U3", face(nc3));
+  }
 
   // the positivity meters live in the block's EfStatus; the buffers are the
   // same tensors, so they keep their names and move with Module::to

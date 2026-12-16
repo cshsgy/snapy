@@ -57,11 +57,18 @@ void DISPATCH_MACRO hllc_impl(T* flx, T* wl, T* wr, T el, T er, T gammal,
                               T gammar, T cl, T cr, int dim, int ny,
                               int stride_w, int stride_f,
                               T* face_pressure = nullptr,
-                              T reference_pressure = T(0)) {
+                              T reference_pressure = T(0),
+                              double* u_eff = nullptr) {
   // With a shared face background, pressure rows and momentum pressure flux
   // are perturbations. Wave speeds and energy transport still use totals.
   // Typed constants keep float instantiations on FP32 arithmetic throughout.
+  // Energy split (lane 2 (b), CANOE-136): with u_eff the row carries the
+  // residual energy flux only -- el, er are then the residual face energies
+  // e' = p'/(gamma - 1) + rho u0 of the face thermo -- and the reference
+  // share (E_ref + p_ref) u_eff is formed in FP64 outside the kernel from
+  // the u_eff written here (hydro_forward.cpp step 5).
   bool shifted = reference_pressure != T(0);
+  bool const split = u_eff != nullptr;
   auto pl = shifted ? reference_pressure + WL(IPR) : WL(IPR);
   auto pr = shifted ? reference_pressure + WR(IPR) : WR(IPR);
 
@@ -159,8 +166,8 @@ void DISPATCH_MACRO hllc_impl(T* flx, T* wl, T* wr, T el, T er, T gammal,
   fl[ivz] = WL(IDN) * WL(ivz) * vxl;
   fr[ivz] = WR(IDN) * WR(ivz) * vxr;
 
-  fl[IPR] = el * vxl + pl * WL(ivx);
-  fr[IPR] = er * vxr + pr * WR(ivx);
+  fl[IPR] = split ? el * vxl + WL(IPR) * WL(ivx) : el * vxl + pl * WL(ivx);
+  fr[IPR] = split ? er * vxr + WR(IPR) * WR(ivx) : er * vxr + pr * WR(ivx);
 
   //--- Step 8. Compute flux weights or scales
 
@@ -183,8 +190,21 @@ void DISPATCH_MACRO hllc_impl(T* flx, T* wl, T* wr, T el, T er, T gammal,
   FLX(ivx) = sl * fl[ivx] + sr * fr[ivx] + sm * cp;
   FLX(ivy) = sl * fl[ivy] + sr * fr[ivy];
   FLX(ivz) = sl * fl[ivz] + sr * fr[ivz];
-  auto cp_total = shifted ? reference_pressure + cp : cp;
+  auto cp_total = shifted && !split ? reference_pressure + cp : cp;
   FLX(IPR) = sl * fl[IPR] + sr * fr[IPR] + sm * cp_total * am;
+  if (split) {
+    // the transport speed of the reference enthalpy: E_ref u_E + p_ref u_p
+    // with u_E = sl vxl + sr vxr (the energy weights) and u_p = sl u_L +
+    // sr u_R + sm am (the pressure-work weights), equal in exact arithmetic,
+    // so (E_ref + p_ref) u_eff = p_ref (u_E/(gamma-1) + u_p). In double from
+    // the face's own weights: the reference flux carries no FP32 product
+    // rounding, only the face states' own rounding
+    double ue = double(sl) * double(vxl) + double(sr) * double(vxr);
+    double up = double(sl) * double(WL(ivx)) + double(sr) * double(WR(ivx)) +
+                double(sm) * double(am);
+    double g = 0.5 * (double(gammal) + double(gammar));
+    *u_eff = (ue + (g - 1.) * up) / g;
+  }
 
   for (int n = 0; n < ny; ++n) {
     auto fln = WL(IDN) * WL(ICY + n) * vxl;
@@ -535,17 +555,19 @@ DISPATCH_MACRO void riemann_central(T* cen, T const* wl, T const* wr,
 }
 
 //! one face of kind K; p holds the operands of call_riemann
-//! (lane-c-notes.md)
-template <RiemannKind K, bool C, bool E, typename T>
+//! (lane-c-notes.md); U when the iterator carries hllc's u_eff (a double
+//! output after central), the energy split
+template <RiemannKind K, bool C, bool E, bool U, typename T>
 DISPATCH_MACRO void riemann_face(T* const* p, RiemannArgs<T> const& a) {
   auto s = a.stride;
   constexpr int o = K == RiemannKind::shallow_roe ? 1 : 2;
-  constexpr int i = o + (C ? 1 : 0) + (E ? 1 : 0);
+  constexpr int u = o + (C ? 1 : 0) + (E ? 1 : 0);
+  constexpr int i = u + (U ? 1 : 0);
   if constexpr (K == RiemannKind::hllc) {
     auto p0 = a.background ? *p[i + 5] : T(0);
     hllc_impl(p[0], p[i], p[i + 1], *p[i + 2], *(p[i + 2] + s), *p[i + 3],
               *(p[i + 3] + s), *p[i + 4], *(p[i + 4] + s), a.dim, a.ny, s, s,
-              p[1], p0);
+              p[1], p0, U ? reinterpret_cast<double*>(p[u]) : nullptr);
   } else if constexpr (K == RiemannKind::lmars) {
     lmars_impl(p[0], p[i], p[i + 1], *p[i + 2], *(p[i + 2] + s), *p[i + 3],
                *(p[i + 3] + s), a.dim, a.ny, s, s, p[1]);

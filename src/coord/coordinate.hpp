@@ -427,6 +427,14 @@ class CoordinateImpl {
   torch::Tensor divergence(torch::Tensor flux1, torch::Tensor flux2,
                            torch::Tensor flux3) const;
 
+  //! the divergence into dtype
+  torch::Tensor divergence_(torch::Tensor flux1, torch::Tensor flux2,
+                            torch::Tensor flux3, torch::Dtype dtype) const;
+  //! divergence in the fluxes' own dtype, whatever the precision policy:
+  //! lane 2 (b)'s FP64 reference energy flux
+  torch::Tensor wide_divergence(torch::Tensor flux1, torch::Tensor flux2,
+                                torch::Tensor flux3) const;
+
   //! divergence's x1 term before the division by the cell volume:
   //! A_{i+1} F_{i+1} - A_i F_i over the interior cells (last axis), with the
   //! caller's face areas `area1`. Mixed-precision divergence and gravity

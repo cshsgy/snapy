@@ -37,6 +37,9 @@ struct RiemannParams {
   bool central = false;
   //! roe: the iterator carries the LLF flag (an output after central)
   bool llf = false;
+  //! hllc: the iterator carries u_eff (a double output after central) and
+  //! the energy row is the residual flux (the energy split, lane 2 (b))
+  bool ueff = false;
 };
 
 struct RiemannSolverOptionsImpl {
@@ -126,12 +129,16 @@ class RiemannSolverImpl : public torch::nn::Cloneable<RiemannSolverImpl> {
                             torch::Tensor out, torch::Tensor pressure = {},
                             torch::Tensor central = {});
   //! hllc only: pressure rows are perturbations about one face background
-  //! (lane-c-notes.md); central as in forward
+  //! (lane-c-notes.md); central as in forward. u_eff (FP64, shaped like one
+  //! face row): the energy split -- the dry FP32 face thermo gives the
+  //! residual face energy, the kernel books the residual energy flux and
+  //! writes the transport speed of the reference enthalpy into u_eff
   torch::Tensor forward_perturbations(
       torch::Tensor wl, torch::Tensor wr, int dim, torch::Tensor out,
       torch::Tensor reference_pressure,
       torch::Tensor face_pressure_delta = torch::Tensor(),
-      torch::Tensor central = torch::Tensor());
+      torch::Tensor central = torch::Tensor(),
+      torch::Tensor u_eff = torch::Tensor());
 
  protected:
   FORWARD_HAS_DEFAULT_ARGS({4, torch::nn::AnyValue(torch::Tensor())},
@@ -142,7 +149,8 @@ class RiemannSolverImpl : public torch::nn::Cloneable<RiemannSolverImpl> {
   torch::Tensor solve(torch::Tensor wl, torch::Tensor wr, int dim,
                       torch::Tensor flx, torch::Tensor face_pressure,
                       torch::Tensor reference_pressure, torch::Tensor central,
-                      bool rotate = true);
+                      bool rotate = true,
+                      torch::Tensor u_eff = torch::Tensor());
 };
 using RiemannSolver = std::shared_ptr<RiemannSolverImpl>;
 
@@ -173,7 +181,9 @@ using riemann_fn = void (*)(at::TensorIterator& iter, int kind, int dim,
                             at::Tensor const& cv_ratio_m1,
                             at::Tensor const& u0);
 
-using dry_face_thermo_fn = void (*)(at::TensorIterator& iter, double gm1);
+// residual: the face energy of the residual pressure alone (the energy split)
+using dry_face_thermo_fn = void (*)(at::TensorIterator& iter, double gm1,
+                                    bool residual);
 DECLARE_DISPATCH(dry_face_thermo_fn, call_dry_face_thermo);
 DECLARE_DISPATCH(riemann_fn, call_riemann);
 

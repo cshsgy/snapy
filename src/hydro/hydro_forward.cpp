@@ -588,7 +588,11 @@ torch::Tensor HydroImpl::forward_into(StepDt dt, torch::Tensor u,
       // p' by even parity of its non-hydrostatic part: p' about the static
       // column also carries the weight of rho' (dp'/dz = g rho'), which an
       // even mirror would drop at the wall
-      auto wp = wx1.clone();
+      // CANOE-136 (c) experiment (SNAPY_PERT_ENERGY_FP64): the x1 faces,
+      // their column totals and the x1 solve in FP64 from the FP32 departures
+      bool faces64 = pert_energy_fp64() && energy_split() &&
+                     wx1.scalar_type() == torch::kFloat32;
+      auto wp = faces64 ? wx1.to(torch::kFloat64) : wx1.clone();
       wp[IDN] = perturb.density_delta, wp[IPR] = perturb.pressure_delta;
       int il = pmb->pcoord->il(), iu = pmb->pcoord->iu();
       int ng = pmb->pcoord->options->nghost();
@@ -623,11 +627,11 @@ torch::Tensor HydroImpl::forward_into(StepDt dt, torch::Tensor u,
       }
       wtmp = precon1->forward(wp, DIM1, /*floor=*/false);
       // face totals for c and h: rho_h at a face is the mean of its cells
-      auto rc = column_cells_as(wtmp)[0];
+      auto rc = faces64 ? column_cells()[0] : column_cells_as(wtmp)[0];
       auto below =
           torch::cat({rc.narrow(0, 0, 1), rc.narrow(0, 0, rc.size(0) - 1)});
       wtmp.select(1, IDN) += (0.5 * (rc + below)).view({1, 1, -1});
-      pressure_base1 = column_faces_as(w)
+      pressure_base1 = (faces64 ? column_faces() : column_faces_as(w))
                            .narrow(0, 0, rc.size(0))
                            .view({1, 1, -1})
                            .expand_as(w[IPR])
@@ -718,7 +722,8 @@ torch::Tensor HydroImpl::forward_into(StepDt dt, torch::Tensor u,
                                 ? torch::Tensor()
                                 : _face_pressure1;
       riemann_solve(*this, wlr1, DIM1, freg.slot(1, "riemann"), face_pressure1,
-                    pressure_base1, split);
+                    pressure_base1, split, torch::Tensor(),
+                    energy_split() ? _ueff1 : torch::Tensor());
       freg.post_slot(1, "riemann");
       report_time("Flux-x1");
     }
@@ -1168,6 +1173,11 @@ torch::Tensor HydroImpl::forward_into(StepDt dt, torch::Tensor u,
     }
     _div.set_data(div);
   }
+  // lane 2 (b), CANOE-136: the reference share of the energy flux,
+  // (E_ref + p_ref) u_eff, its divergence in FP64, folded into the FP32
+  // energy row: the one cross-dtype op of an FP32 perturbation stage
+  // (test_perturbation_no_cast.py admits it by name)
+  if (energy_split()) _div[IPR].add_(energy_reference_divergence(off));
   // axial angular momentum in flux form (#314): the rotation component of the
   // momentum rows from the same face fluxes, so it telescopes across faces
   bool aam = axial_flux_form();
@@ -1551,6 +1561,33 @@ torch::Tensor HydroImpl::forward_into(StepDt dt, torch::Tensor u,
   }
 
   return du;
+}
+
+torch::Tensor HydroImpl::energy_reference_divergence(bool const off[3]) const {
+  TORCH_CHECK(_energy_split,
+              "[Hydro] energy_reference_divergence needs the "
+              "energy split");
+  // E_ref + p_ref = gamma/(gamma - 1) p0 at the face: the x1 faces take the
+  // face column, the x2/x3 faces the cell column (both sides of such a face
+  // sit at one level); the FP64 masters, so no cast and no FP32 product
+  int n1 = _div.size(-1);
+  auto faces = column_faces().narrow(0, 0, n1).view({1, 1, 1, -1});
+  auto cells = column_cells()[1].view({1, 1, 1, -1});
+  // a prescribed face (a reflecting wall: the register zeroes the booked
+  // row) carries no reference share either: u_eff takes the energy row's
+  // prescription first
+  for (int d = 1; d <= 3; ++d) {
+    auto const& u = d == 1 ? _ueff1 : d == 2 ? _ueff2 : _ueff3;
+    if (u.defined() && !off[d - 1]) freg.prescribe_face_row(d, u, IPR);
+  }
+  torch::Tensor f1, f2, f3;
+  if (_ueff1.defined() && !off[0])
+    f1 = _eref_factor * faces * _ueff1.unsqueeze(0);
+  if (_ueff2.defined() && !off[1])
+    f2 = _eref_factor * cells * _ueff2.unsqueeze(0);
+  if (_ueff3.defined() && !off[2])
+    f3 = _eref_factor * cells * _ueff3.unsqueeze(0);
+  return pmb->pcoord->wide_divergence(f1, f2, f3)[0];
 }
 
 }  // namespace snap

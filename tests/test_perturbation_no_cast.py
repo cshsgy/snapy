@@ -158,8 +158,17 @@ def main():
         for c in probe.casts[:60]:
             print("  ", c)
         sys.exit(2)
-    assert not probe.casts, "\n".join(map(str, probe.casts[:20]))
-    print("no cross-dtype op in one FP32 perturbation step")
+    # lane 2 (b), CANOE-136: the reference share of the energy flux is formed
+    # in FP64 from the column masters and folded into the FP32 energy row once
+    # per stage (hydro_forward.cpp step 5), the one cross-dtype op the promise
+    # admits, by name and count
+    fold = ("aten.add_.Tensor", ["torch.float32", "torch.float64"])
+    folds = [c for c in probe.casts if (c[0], c[1]) == fold]
+    rest = [c for c in probe.casts if (c[0], c[1]) != fold]
+    assert len(folds) <= len(block.intg.stages), folds
+    assert not rest, "\n".join(map(str, rest[:20]))
+    print(f"no cross-dtype op in one FP32 perturbation step besides the "
+          f"{len(folds)} energy-reference folds")
 
     graph, gstate = make_case(cuda, key_on, "cuda-graph", True)
     eager, estate = make_case(cuda, key_on)

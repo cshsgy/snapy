@@ -178,6 +178,20 @@ class HydroImpl : public torch::nn::Cloneable<HydroImpl> {
     return _cov_dry[dim == 2 ? 0 : 1];
   }
   torch::Tensor face_pressure1() const { return _face_pressure1; }
+  //! lane 2 (b), CANOE-136: the energy flux in perturbation form on the dry
+  //! FP32 split path (ideal-moist without species, hllc, not the cubed
+  //! sphere): the register's energy row holds the residual flux of e' + p' +
+  //! K, the reference share (E_ref + p_ref) u_eff is formed in FP64 from the
+  //! column masters and its divergence folded into the energy row
+  //! (hydro_forward.cpp step 5)
+  bool energy_split() const { return _energy_split; }
+  //! the energy split's u_eff of the x<dim> faces (FP64 buffers U1/U2/U3)
+  torch::Tensor u_eff(int dim) const {
+    return dim == 3 ? _ueff1 : dim == 2 ? _ueff2 : _ueff3;
+  }
+  //! the divergence of the reference energy flux (E_ref + p_ref) u_eff, FP64,
+  //! (nc3, nc2, nc1); off[d]: a direction whose flux is disabled this stage
+  torch::Tensor energy_reference_divergence(bool const off[3]) const;
   torch::Tensor implicit_mass_correction() const;
   //! V3 C1: the implicit correction's scratch for the state `w` (hydro_w), in
   //! the dtypes its call uses: the solve's and, with the FP64 retry on, the
@@ -373,6 +387,10 @@ class HydroImpl : public torch::nn::Cloneable<HydroImpl> {
   FluxRegister freg;
   torch::Tensor _eb_transport, _eb_wall_state;
   torch::Tensor _flux1, _flux2, _flux3, _face_pressure1, _div, _forcing_dry;
+  //! the energy split (energy_split()): u_eff per direction, gamma/(gamma-1)
+  torch::Tensor _ueff1, _ueff2, _ueff3;
+  bool _energy_split = false;
+  double _eref_factor = 0.;
   // Reusable stage scratch; not restart state. Recreated on shape/device
   // change.
   torch::Tensor _forcing_work;
