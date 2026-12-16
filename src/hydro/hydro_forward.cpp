@@ -1431,7 +1431,9 @@ torch::Tensor HydroImpl::forward_into(StepDt dt, torch::Tensor u,
         pmb->pcoord->x1_face_difference(vertical_mass_flux1, area1) /
         volume.slice(-1, is, ie);
     torch::Tensor face_gravity_work;
-    if (pmb->pcoord->options->type() == "cartesian") {
+    // lane 5 (L5.2 energy): under the key the sphere books the face-mass
+    // work with A1 F too; key-off non-Cartesian grids keep the potential flux
+    if (pmb->pcoord->options->type() == "cartesian" || sphere_pert) {
       auto face_mass = area1.narrow(-1, 0, vertical_mass_flux1.size(-1)) *
                        vertical_mass_flux1;
       face_gravity_work = dt * gravity_work_from_face_mass(
