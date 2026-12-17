@@ -207,7 +207,11 @@ void reconcile_panel_seams(FluxRegister& reg, MeshBlockImpl const* pmb,
     rot.cart_to_face_rows_(momentum_rows(g), panel, grouped(op));
     auto ix = strip_index(s.side);
     auto& side = cache.sides[s.side];
-    auto wide = PrecisionPolicy::wide(g.device());
+    // the register's booking dtype: wide, or the FP32 state's under the
+    // FP32 perturbation mode, whose other pushes into the shared wall batch
+    // are FP32. A second dtype re-lays the batch's buffer out at every push,
+    // its storage moves and every captured stage recaptures (lane 5)
+    auto wide = reg.booking_dtype(g);
     // The batch reuses its weights by tensor identity. Refresh them when the
     // area operands, strip bounds, device or register row count change.
     using Stamp = SeamRotationCache::Stamp;

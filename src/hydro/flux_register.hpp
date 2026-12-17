@@ -247,6 +247,12 @@ class FluxRegister {
   void set_wall_batch(std::shared_ptr<WallBatch> batch) {
     _wall_batch = std::move(batch);
   }
+  //! the dtype this register books amounts in for a tensor like t: wide,
+  //! or t's own under the FP32 perturbation mode (a pusher into the wall
+  //! batch uses it, so the batch keeps one buffer dtype)
+  torch::Dtype booking_dtype(torch::Tensor const& t) const {
+    return book_dtype(t);
+  }
   //! allocate T_d for the active directions (dims 1, 2, 3 are x1, x2, x3),
   //! shape {nvar, nc3, nc2, nc1}, dtype kFlux, zero; mark the step fields of
   //! req.step_field

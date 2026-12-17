@@ -639,8 +639,8 @@ void FluxRegister::replace_panel_strip(
           peer.size(0) == nvar * static_cast<int64_t>(1 + kept.size()) &&
           peer.scalar_type() == own.scalar_type() &&
           peer.device() == own.device() && weights.device() == own.device() &&
-          weights.scalar_type() == PrecisionPolicy::wide(own.device()) &&
-          weights.dim() == 1 && weights.numel() == own.numel(),
+          weights.scalar_type() == book_dtype(own) && weights.dim() == 1 &&
+          weights.numel() == own.numel(),
       "[FluxRegister] incompatible panel strip, peer rows or weights");
   auto after = peer.narrow(0, 0, nvar);
   auto delta = after.to(weights.scalar_type()) - own.to(weights.scalar_type());
