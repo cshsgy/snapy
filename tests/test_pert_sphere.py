@@ -572,9 +572,39 @@ def case_total_sources():
           f"<= 1e-9 * {scale:.3e}; FP32 Coriolis {diff32:.3e} <= {8 * EPS32 * top:.3e}")
 
 
+def case_graph():
+    """an FP32 key-on sphere under strict cuda-graph captures each stage once:
+    after four steps the executor reports 3 captures per block (one per RK3
+    stage) and replays every stage, as the FP64 key-on sphere does. A buffer
+    that a stage re-allocates moves the store generation in the graph key
+    and recaptures every replay (JW06 C24 P32 did: captures == replays)"""
+    if not torch.cuda.is_available():
+        print("graph: skipped, no CUDA device")
+        return
+    for prec in ("float64", "float32"):
+        cfg = deck(**{"dynamics/precision": prec,
+                      "integration/execution": "cuda-graph",
+                      "integration/execution-strict": True})
+        mesh = build_or_red(cfg, "cuda", f"{prec} cuda-graph deck")
+        state = rest_state(mesh, lambda b, w: w.__setitem__(kIV2, 10.0))
+        nst = len(mesh.blocks[0].module("intg").stages)
+        for cycle in range(1, 5):
+            mesh.set_cycle(cycle)
+            step(mesh, state, 5.0)
+        rep = dict(mesh.execution_report())
+        nb = len(mesh.blocks)
+        assert rep["eager"] == 0 and rep["replays"] == 4 * nst * nb, (prec, rep)
+        assert rep["captures"] == nst * nb, \
+            f"{prec}: {rep['captures']} captures for {nb} blocks x {nst} stages " \
+            f"(want {nst} per block); replays {rep['replays']}"
+        print(f"graph {prec}: {rep['captures'] // nb} captures per block, "
+              f"{rep['replays']} replays")
+
+
 CASES = {f.__name__[5:]: f for f in [case_admission, case_reference, case_rest,
                                      case_seam, case_x1face, case_cache,
-                                     case_gravity_work, case_total_sources]}
+                                     case_gravity_work, case_total_sources,
+                                     case_graph]}
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(description=__doc__,

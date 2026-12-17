@@ -651,7 +651,7 @@ snapy_add_python_test(test_perturbation_flux TIMEOUT 300 LABELS "python;hydro;fp
 snapy_add_python_test(test_perturbation_flux_x1_mass_covariance SCRIPT test_perturbation_flux.py
   ARGS --x1-mass-covariance TIMEOUT 300 LABELS "python;hydro;fp32-foundations;fp32-dynamics")
 # lane 5 (#436): the perturbation form on the cubed sphere, one case per promise
-foreach(case admission reference rest seam x1face cache gravity_work total_sources)
+foreach(case admission reference rest seam x1face cache gravity_work total_sources graph)
   snapy_add_python_test(test_pert_sphere_${case} SCRIPT test_pert_sphere.py
     ARGS --case ${case} TIMEOUT 900 LABELS "python;hydro;perturbation;lane5")
 endforeach()
