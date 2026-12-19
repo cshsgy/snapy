@@ -455,9 +455,18 @@ void MeshBlockImpl::stage_saturation(Variables& vars, StepDt dt, int stage) {
       auto [rho_ref, e_ref] = phydro->reference_for(de.sizes());
       auto sub = part({0, 0, 0}, PartOptions().exterior(false));
       auto sub3 = part({0, 0, 0}, PartOptions().exterior(false).ndim(3));
-      auto inc =
-          pthermo->forward_increments(rho_ref.index(sub), e_ref.index(sub3),
-                                      drho.index(sub), de.index(sub3));
+      // R2-5 (happysky19/snapy#12): a zero density at a level where the
+      // reference holds c_ref is stored as fl32(-c_ref); its FP64 total
+      // c_ref - fl32(c_ref) can be an O(1e-10) negative that kintera prints
+      // and clamps per cell. Clamp the upcast departure at -rho_ref so that
+      // total is exactly zero, and cast the increment back to the stored dtype
+      auto rho_ref_i = rho_ref.index(sub);
+      auto drho64 = torch::maximum(drho.index(sub).to(torch::kFloat64),
+                                   -rho_ref_i);
+      auto inc = pthermo
+                     ->forward_increments(rho_ref_i, e_ref.index(sub3),
+                                          drho64, de.index(sub3))
+                     .to(hydro_u.scalar_type());
       apply_phase_increments_(hydro_u.narrow(0, ICY, ny).index(sub),
                               inc.narrow(0, 1, ny));
     } else if (_eb) {
