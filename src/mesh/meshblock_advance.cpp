@@ -357,6 +357,14 @@ void MeshBlockImpl::rk_stage_pair_rows(torch::Tensor const& initial,
   TORCH_CHECK(std::abs(w0 + w1 - 1.) < 1.e-14,
               "rk_stage_pair_rows: the delta form needs w0 + w1 = 1, got ",
               w0 + w1);
+  // FP32 rows only: an FP64 initial or tendency would alias the FP64 work
+  // buffers below and be overwritten in place
+  TORCH_CHECK(state.scalar_type() == torch::kFloat32 &&
+                  initial.scalar_type() == torch::kFloat32 &&
+                  tendency.scalar_type() == torch::kFloat32,
+              "rk_stage_pair_rows: FP32 rows only, got state ",
+              state.scalar_type(), ", initial ", initial.scalar_type(),
+              ", tendency ", tendency.scalar_type());
   // both rows at once in FP64 from the pre-stage FP32 rows, in place in one
   // buffer; the condensate is cast first and the vapour absorbs its residual
   auto f64 = torch::kFloat64;
@@ -367,6 +375,29 @@ void MeshBlockImpl::rk_stage_pair_rows(torch::Tensor const& initial,
   auto r = v[1].to(state.scalar_type()).to(f64).sub_(v[1]);
   v[0].sub_(r);
   pair.copy_(v);
+}
+
+bool MeshBlockImpl::water_pair_rows_() {
+  if (pair_rows_cache_ < 0) {
+    pair_rows_cache_ = 0;
+    // the thermo card (kintera ThermoOptions): vapor_ids() holds the dry gas
+    // in slot 0; names() is its own species table (vapours, then clouds),
+    // populated when the EOS was built
+    auto eos = phydro->options->eos();
+    auto th = eos ? eos->thermo() : nullptr;
+    if (th && th->vapor_ids().size() == 2 && th->cloud_ids().size() == 1 &&
+        th->names().size() == 3 && th->nucleation()) {
+      auto const& names = th->names();
+      for (auto const& reaction : th->nucleation()->reactions()) {
+        if (reaction.reactants().count(names[1]) &&
+            reaction.products().count(names[2])) {
+          pair_rows_cache_ = 1;
+          break;
+        }
+      }
+    }
+  }
+  return pair_rows_cache_ == 1;
 }
 
 void MeshBlockImpl::stage_combine(Variables& vars, StepDt dt, int stage) {
@@ -406,9 +437,10 @@ void MeshBlockImpl::stage_combine(Variables& vars, StepDt dt, int stage) {
         at::native::call_rk_stage.is_device_supported(at::kCUDA)) {
       auto const& weight = pintg->stages.at(stage);
       if (state.scalar_type() == torch::kFloat32 && state.is_same(hydro_u) &&
-          state.size(0) == ICY + 2) {
+          state.size(0) == ICY + 2 && water_pair_rows_()) {
         // R2-5: the water pair conserved (rk_stage_pair_rows), the fused
-        // stage on the other rows
+        // stage on the other rows; two rows that are not a vapour and its
+        // condensate take the plain path below
         rk_stage_pair_rows(initial, state, tendency, weight.wght0(),
                            weight.wght1(), weight.wght2());
         auto head = state.narrow(0, 0, ICY);
@@ -432,8 +464,11 @@ void MeshBlockImpl::stage_combine(Variables& vars, StepDt dt, int stage) {
       // rest exactly unchanged. Without the key an FP32 state (MPS, which
       // has no FP64) keeps the integrator's weighted form as before.
       auto const& weight = pintg->stages.at(stage);
-      if (state.is_same(hydro_u) && state.size(0) == ICY + 2) {
-        // R2-5: the water pair conserved, the delta form on the other rows
+      if (state.is_same(hydro_u) && state.size(0) == ICY + 2 &&
+          water_pair_rows_()) {
+        // R2-5: the water pair conserved, the delta form on the other rows;
+        // two rows that are not a vapour and its condensate take the plain
+        // delta form below
         rk_stage_pair_rows(initial, state, tendency, weight.wght0(),
                            weight.wght1(), weight.wght2());
         auto head = state.narrow(0, 0, ICY);
@@ -509,8 +544,10 @@ void MeshBlockImpl::stage_saturation(Variables& vars, StepDt dt, int stage) {
                      ->forward_increments(rho_ref_i, e_ref.index(sub3),
                                           drho64, de.index(sub3))
                      .to(hydro_u.scalar_type());
-      // R2-5: an FP32 vapour and its condensate: conserve the stored pair
-      if (ny == 2 && hydro_u.scalar_type() == torch::kFloat32)
+      // R2-5: an FP32 vapour and its condensate: conserve the stored pair;
+      // any other two species rows keep the plain write-back
+      if (ny == 2 && hydro_u.scalar_type() == torch::kFloat32 &&
+          water_pair_rows_())
         apply_phase_increments_pair_(hydro_u.narrow(0, ICY, ny).index(sub),
                                      inc.narrow(0, 1, ny));
       else

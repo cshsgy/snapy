@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """Lane 3 (moist perturbation rows), promise: a moist FP32 perturbation step
-keeps every stored row in FP32 with no dtype conversion inside a stage, apart
-from the phase step's FP64 solve (CANOE-79 option A: kintera upcasts the
-departures once per step and casts the increment back).
+keeps every stored row in FP32, and the only dtype conversions inside a stage
+are the water pair's FP64 combine (R2-5) and, in the last stage, the phase
+step's FP64 solve (CANOE-79 option A: kintera upcasts the departures once per
+step and casts the increment back) with the pair's write-back.
 
 The deck is the reference-column fixture (dry + H2O + H2O(l), Bryan's
 nucleation, a condensate-bearing reference) with `precision: float32`, hllc,
@@ -18,7 +19,9 @@ FP32 write-back; the last stage adds the solve's three conversions on the
 interior cells, drho (1 + ny rows) and de up, the increment (1 + ny rows)
 down, and the pair write-back's four (the condensate before and after its
 increment and the vapour up, the vapour down). hydro_u, hydro_w, scalar_s
-and scalar_r stay FP32. CPU, and CUDA when built. On CUDA the same deck
+and scalar_r stay FP32. Two species rows that are not a vapour and its
+condensate (H2O and NH3 vapours, no reactions) take the plain path: no
+conversion in any stage. CPU, and CUDA when built. On CUDA the same deck
 without the tracer (strict capture admits the limiter on a state without
 scalars) runs four captured steps: one capture per stage, replayed after that
 (the phase step leaves kintera's buffers where prepare_thermo put them, so no
@@ -67,12 +70,22 @@ class CastProbe(TorchDispatchMode):
         return out
 
 
-def make_case(device, execution="eager", tracer=True):
+def make_case(device, execution="eager", tracer=True, pair=True):
     os.environ["DEVICE"] = device.type
     os.environ["DEVICE_ID"] = "0"
     cfg = yaml.safe_load(Path(HERE, "test_reference_column.yaml").read_text())
     cfg["dynamics"].update({"precision": "float32",
                             "riemann-solver": {"type": "hllc"}})
+    if not pair:
+        # two species rows that are not a vapour and its condensate: H2O
+        # and NH3, both vapours, no reactions (R2-5: the plain path); a
+        # species without a reaction needs its phase to get a row
+        cfg["species"] = cfg["species"][:2] + [
+            {"name": "NH3", "composition": {"N": 1, "H": 3},
+             "cv_R": 2.5, "u0_R": 0.}]
+        for species in cfg["species"][1:]:
+            species["phase"] = "gas"
+        cfg.pop("reactions", None)
     if tracer:
         cfg["scalar"] = {"nvar": 1, "names": ["tracer"]}
     cfg["outputs"] = []
@@ -96,6 +109,8 @@ def make_case(device, execution="eager", tracer=True):
     w[kIPR] = 1.0e5 * exner ** (cp / rd)
     w[kIDN] = w[kIPR] / (rd * (temp + bubble))
     w[kICY] = (1.0e-2 - 9.0e-3 * (z / 6.4e3).clamp(0, 1)) * (1.0 + 0.3 * bubble)
+    if not pair:
+        w[kICY + 1] = 1.0e-3 * (1.0 + 0.3 * bubble)
     init = {"hydro_w": w}
     if tracer:
         init["scalar_r"] = torch.zeros_like(w[:1]) + (z / 6.4e3).clamp(0, 1)
@@ -160,10 +175,36 @@ def check(device):
           "solve and the pair write-back); stored rows FP32", flush=True)
 
 
+def check_non_pair(device):
+    """two species rows that are not a vapour and its condensate take the
+    plain path: no conversion in any stage (no reactions, so no solve)"""
+    block, state = make_case(device, pair=False)
+    assert state["hydro_u"].shape[0] == kICY + 2
+    nst, dt = len(block.intg.stages), 0.2
+    for s in range(nst):
+        block.forward(state, dt, s)
+    assert block.check_redo(state) == 0
+    counts = []
+    for s in range(nst):
+        probe = CastProbe()
+        with probe:
+            block.forward(state, dt, s)
+        counts.append(len(probe.casts))
+        assert not probe.casts, (device, s,
+                                 Counter(probe.casts).most_common(12))
+    assert block.check_redo(state) == 0
+    for k in KEYS:
+        assert state[k].dtype == torch.float32, (k, state[k].dtype)
+    print(f"{device}: two vapours, no condensate: cross-dtype ops per stage "
+          f"{counts} (the plain path); stored rows FP32", flush=True)
+
+
 def main():
     check(torch.device("cpu"))
+    check_non_pair(torch.device("cpu"))
     if build_has_cuda():
         check(torch.device("cuda"))
+        check_non_pair(torch.device("cuda"))
         check_capture()
 
 

@@ -177,6 +177,23 @@ void expect_pair_conserves_stored_sum(torch::Device device) {
   EXPECT_THROW(pair_stage(three, three_state, torch::zeros_like(three),
                           intg->stages.at(0)),
                c10::Error);
+  // and FP64 rows, which would alias its FP64 work buffers: an FP64 state,
+  // an FP64 initial with an FP32 state, an FP64 tendency with an FP32 state
+  auto const& w0 = intg->stages.at(0);
+  auto u64 = u0.to(f64);
+  auto state64 = u64.clone();
+  EXPECT_THROW(pair_stage(u64, state64, torch::zeros_like(u64), w0),
+               c10::Error);
+  auto state32 = u0.clone();
+  EXPECT_THROW(
+      MeshBlockImpl::rk_stage_pair_rows(u64, state32, torch::zeros_like(u0),
+                                        w0.wght0(), w0.wght1(), w0.wght2()),
+      c10::Error);
+  EXPECT_THROW(
+      MeshBlockImpl::rk_stage_pair_rows(u0, state32, torch::zeros_like(u64),
+                                        w0.wght0(), w0.wght1(), w0.wght2()),
+      c10::Error);
+  EXPECT_TRUE(torch::equal(state32, u0));
 }
 
 }  // namespace

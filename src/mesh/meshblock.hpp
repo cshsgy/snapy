@@ -391,6 +391,12 @@ class MeshBlockImpl : public torch::nn::Cloneable<MeshBlockImpl> {
   double _init_from_restart(Variables& vars, std::string fname);
 
  private:
+  //! R2-5: true when the two species rows are a vapour and its own
+  //! condensate (the thermo holds the dry gas, one vapour and one cloud, and
+  //! a nucleation reaction turns that vapour into that cloud); any other
+  //! two-row layout keeps the plain stage and write-back. Decided once.
+  bool water_pair_rows_();
+  int pair_rows_cache_ = -1;
   std::shared_ptr<EBGeometry> _eb;
   uint64_t _eb_generation = 0;
   //! an installed all-regular cubed-sphere geometry while suspended
