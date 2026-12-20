@@ -5,27 +5,26 @@
 // set dt and its argmin cell, retry counting and wall time per simulated day.
 // Usage: stage1_x1.release -i deck.yaml [-r restart] ; env STAGE1_DIAG_EVERY
 // (default 10), STAGE1_SUMMARY (json path).
+#include <kintera/constants.h>
+#include <snap/snap.h>
+#include <yaml-cpp/yaml.h>
+
 #include <chrono>
 #include <cmath>
 #include <cstdlib>
 #include <fstream>
 #include <iomanip>
 #include <iostream>
-#include <limits>
-#include <memory>
-#include <string>
-#include <vector>
-
-#include <yaml-cpp/yaml.h>
-
-#include <kintera/constants.h>
 #include <kintera/kinetics/kinetics.hpp>
 #include <kintera/thermo/thermo.hpp>
-
-#include <snap/snap.h>
+#include <limits>
+#include <memory>
+#include <snap/hydro/flux_positivity.hpp>
 #include <snap/hydro/hydro.hpp>
 #include <snap/hydro/reference_column.hpp>
 #include <snap/mesh/mesh.hpp>
+#include <string>
+#include <vector>
 
 #include "command_line.hpp"
 
@@ -203,7 +202,46 @@ int main(int argc, char** argv) {
     }
   }
   double t = mesh->initialize(vars, cli->restart_filename);
-  mesh->set_chemistry(*kintera::KineticsOptionsImpl::from_yaml(infile));
+  // STAGE1_CHEMISTRY=0 leaves the kinetics out (the EOS saturation adjustment
+  // still runs); at e016c954 the kinetics step mixes the FP64 phase thermo
+  // with an FP32 perturbation state and aborts, so the arms run without it
+  bool chemistry = !(std::getenv("STAGE1_CHEMISTRY") &&
+                     std::atoi(std::getenv("STAGE1_CHEMISTRY")) == 0);
+  if (chemistry)
+    mesh->set_chemistry(*kintera::KineticsOptionsImpl::from_yaml(infile));
+  std::cout << "chemistry=" << (chemistry ? "on" : "off") << std::endl;
+  // positivity census slots (reserved here, outside any CUDA graph capture)
+  bool census = std::getenv("STAGE1_POS_CENSUS") != nullptr;
+  if (census)
+    for (auto& b : mesh->blocks) {
+      auto w = vars[0].at("hydro_w");
+      auto sl = b->part({0, 0, 0}, PartOptions().exterior(false).ndim(3));
+      int n1 = w[0].index(sl).size(2);
+      stage1_pos_census_reserve(b->options->layout()->rank(), ny, n1, device);
+    }
+  auto print_census = [&](char const* when) {
+    if (!census) return;
+    for (auto& b : mesh->blocks) {
+      int rank = b->options->layout()->rank();
+      auto acc = stage1_pos_census(rank);
+      if (!acc.defined()) continue;
+      auto a = acc.cpu();
+      auto rows = a.sum(1);
+      for (int n = 0; n < rows.size(0); ++n) {
+        auto c = rows[n].item<int64_t>();
+        if (c == 0) continue;
+        auto lv = a[n];
+        auto nz = lv.nonzero().flatten();
+        std::cout << "POSCENSUS " << when << " rank=" << rank
+                  << " panel=" << b->get_layout()->panel_of(rank)
+                  << " species=" << thermo_y->options->species()[n + 1]
+                  << " severe=" << c << " i_min=" << nz[0].item<int64_t>()
+                  << " i_max=" << nz[-1].item<int64_t>()
+                  << " i_peak=" << lv.argmax().item<int64_t>()
+                  << " peak=" << lv.max().item<int64_t>() << std::endl;
+      }
+    }
+  };
   if (cli->restart_filename == nullptr) mesh->make_outputs(vars, t);
 
   auto pintg = b0->pintg;
@@ -280,6 +318,7 @@ int main(int argc, char** argv) {
     ++steps;
     mesh->set_cycle(cycle);
     t += dt;
+    if (steps <= 3) print_census(("cycle" + std::to_string(steps)).c_str());
     mesh->make_outputs(vars, t);
     if (steps % 50 == 0)
       std::cout << "WALL steps=" << steps << " retries=" << retries
@@ -287,6 +326,7 @@ int main(int argc, char** argv) {
                 << " wall_per_simday=" << wall / ((t - t0) / 86400.)
                 << std::endl;
   }
+  print_census("end");
   int status = mesh->finalize(vars, t);
   double simdays = (t - t0) / 86400.;
   std::cout << "SUMMARY steps=" << steps << " retries=" << retries

@@ -1,5 +1,7 @@
 // C/C++
 #include <limits>
+#include <map>
+#include <mutex>
 #include <numeric>
 #include <utility>
 
@@ -181,6 +183,30 @@ void flux_positivity_sync_theta_(MeshBlockImpl const* pmb,
   }
 }
 
+namespace {
+std::mutex g_census_mutex;
+std::map<int, torch::Tensor> g_census;
+}  // namespace
+
+torch::Tensor* stage1_pos_census_slot_(int rank) {
+  std::lock_guard<std::mutex> lock(g_census_mutex);
+  auto it = g_census.find(rank);
+  return it == g_census.end() ? nullptr : &it->second;
+}
+
+void stage1_pos_census_reserve(int rank, int nchan, int n1,
+                               torch::Device device) {
+  std::lock_guard<std::mutex> lock(g_census_mutex);
+  g_census[rank] = torch::zeros(
+      {nchan, n1}, torch::TensorOptions().dtype(torch::kInt64).device(device));
+}
+
+torch::Tensor stage1_pos_census(int rank) {
+  std::lock_guard<std::mutex> lock(g_census_mutex);
+  auto it = g_census.find(rank);
+  return it == g_census.end() ? torch::Tensor() : it->second;
+}
+
 PositivityLimiter::PositivityLimiter(MeshBlockImpl const* pmb, EfStatus* status,
                                      EfStatus::Slot hits)
     : pmb_(pmb), status_(status), hits_(hits) {}
@@ -241,9 +267,18 @@ void PositivityLimiter::census_(PositivityInputs const& in,
   auto withheld = ((1. - theta) * drain).index(cells).to(wide);
   auto above = withheld > positivity_roundoff(in.u.scalar_type()) *
                               cell_mass.unsqueeze(0).index(cells).to(wide);
-  status_->slot(EfStatus::kPosSevere) += ((ti < 0.9) & above).sum();
+  auto severe = (ti < 0.9) & above;
+  status_->slot(EfStatus::kPosSevere) += severe.sum();
   auto& tmin = status_->slot(EfStatus::kPosMin);
   torch::minimum_out(tmin, tmin, ti.min());
+  // Stage 1 harness census (sihe/stage1-x1, not for main): cumulative
+  // severe count per (row, x1 level) into a slot the driver reserved outside
+  // capture; device ops only, so a captured step may run it
+  if (hits_ == EfStatus::kPosHits) {
+    int rank = pmb_->options->layout()->rank();
+    auto* acc = stage1_pos_census_slot_(rank);
+    if (acc) *acc += severe.to(torch::kInt64).sum({1, 2});
+  }
 }
 
 void PositivityLimiter::sync_(PositivityInputs const& in,

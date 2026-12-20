@@ -100,6 +100,15 @@ torch::Tensor flux_positivity_relax(torch::Tensor const& theta,
                                     torch::Tensor const& phi);
 
 class MeshBlockImpl;
+//! Stage 1 harness (sihe/stage1-x1, not for main): a cumulative census of the
+//! severe positivity entries per (species row, x1 level) for one rank. The
+//! driver reserves the slot outside CUDA graph capture; without a slot the
+//! limiter records nothing.
+void stage1_pos_census_reserve(int rank, int nchan, int n1,
+                               torch::Device device);
+torch::Tensor stage1_pos_census(int rank);
+torch::Tensor* stage1_pos_census_slot_(int rank);
+
 //! \brief Fill theta's ghosts in place like a conserved variable's: a raw
 //! copy at internal seams (never interpolated), then the boundary functions.
 void flux_positivity_sync_theta_(MeshBlockImpl const* pmb,
