@@ -10,14 +10,19 @@ the EOS limiter, one tracer and a warm, moister bubble, so the phase step
 condenses. The second step runs stage by stage under lane 2's probe
 (test_perturbation_no_cast.py): every op whose floating tensors mix dtypes;
 for _to_copy/copy_/to every tensor counts, otherwise tensors with more than
-one element. Stages before the last must be empty; the last holds exactly
-the solve's three conversions on the interior cells: drho (1 + ny rows) and
-de up, the increment (1 + ny rows) down. hydro_u, hydro_w, scalar_s and scalar_r stay FP32. CPU,
-and CUDA when built. On CUDA the same deck without the tracer (strict capture
-admits the limiter on a state without scalars) runs four captured steps: one
-capture per stage, replayed after that (the phase step leaves kintera's
-buffers where prepare_thermo put them, so no step recaptures), and bitwise
-with the eager block.
+one element. Every stage holds exactly the water pair's stage conversions
+(R2-5: the vapour and condensate rows are combined in FP64 from the FP32
+rows, so the stored pair sum is kept to one FP32 unit): the three pair rows
+up, the condensate down and up again for its cast residual, and the pair's
+FP32 write-back; the last stage adds the solve's three conversions on the
+interior cells, drho (1 + ny rows) and de up, the increment (1 + ny rows)
+down, and the pair write-back's four (the condensate before and after its
+increment and the vapour up, the vapour down). hydro_u, hydro_w, scalar_s
+and scalar_r stay FP32. CPU, and CUDA when built. On CUDA the same deck
+without the tracer (strict capture admits the limiter on a state without
+scalars) runs four captured steps: one capture per stage, replayed after that
+(the phase step leaves kintera's buffers where prepare_thermo put them, so no
+step recaptures), and bitwise with the eager block.
 
   python test_perturbation_moist_no_cast.py
 """
@@ -130,6 +135,13 @@ def check(device):
     inner = (cells["nx3"], cells["nx2"], cells["nx1"])
     rows = (1 + state["hydro_u"].shape[0] - kICY,) + inner
     solve = Counter({("aten._to_copy", rows): 2, ("aten._to_copy", inner): 1})
+    # R2-5: the water pair (vapour, condensate) is combined in FP64 every
+    # stage over the whole block, and written back in FP32 after the solve
+    full = tuple(state["hydro_u"].shape[1:])
+    pair_stage = Counter({("aten._to_copy", (2,) + full): 3,
+                          ("aten._to_copy", full): 2,
+                          ("aten.copy_", (2,) + full): 1})
+    pair_write_back = Counter({("aten._to_copy", inner): 4})
     counts = []
     for s in range(nst):
         probe = CastProbe()
@@ -137,13 +149,15 @@ def check(device):
             block.forward(state, dt, s)
         got = Counter(probe.casts)
         counts.append(len(probe.casts))
-        want = solve if s == nst - 1 else Counter()
+        want = pair_stage + (solve + pair_write_back if s == nst - 1
+                             else Counter())
         assert got == want, (device, s, got.most_common(12))
     assert block.check_redo(state) == 0
     for k in KEYS:
         assert state[k].dtype == torch.float32, (k, state[k].dtype)
-    print(f"{device}: cross-dtype ops per stage {counts} (the last: the "
-          "phase step's FP64 solve); stored rows FP32", flush=True)
+    print(f"{device}: cross-dtype ops per stage {counts} (the water pair's "
+          "FP64 combine every stage; the last adds the phase step's FP64 "
+          "solve and the pair write-back); stored rows FP32", flush=True)
 
 
 def main():
