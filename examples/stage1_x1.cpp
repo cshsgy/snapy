@@ -242,6 +242,19 @@ int main(int argc, char** argv) {
       }
     }
   };
+  // STAGE1_TIMING=1 (X13/X4 single-GPU parts): per-stage, dt-reduction and
+  // 6-block hydro_u exchange times, host-timed with a device sync around each
+  bool timing = std::getenv("STAGE1_TIMING") != nullptr;
+  std::vector<double> t_stage;
+  double t_dt = 0., t_exch = 0.;
+  int64_t ncells = 0;
+  for (auto& b : mesh->blocks) {
+    auto sl = b->part({0, 0, 0}, PartOptions().exterior(false).ndim(3));
+    ncells += vars[0].at("hydro_w")[0].index(sl).numel();
+  }
+  auto sync = [&] {
+    if (device.is_cuda()) torch::cuda::synchronize();
+  };
   if (cli->restart_filename == nullptr) mesh->make_outputs(vars, t);
 
   auto pintg = b0->pintg;
@@ -259,7 +272,14 @@ int main(int argc, char** argv) {
   std::map<std::string, int> bound_count;
   while (!pintg->stop(cycle, t)) {
     auto c0 = std::chrono::steady_clock::now();
+    if (timing) sync();
     double dt = mesh->max_time_step(vars);
+    if (timing) {
+      sync();
+      t_dt +=
+          std::chrono::duration<double>(std::chrono::steady_clock::now() - c0)
+              .count();
+    }
     if (diag_every > 0 && cycle % diag_every == 0) {
       Bound best[4];
       const char* names[4] = {"x1", "x2", "x3", "settle"};
@@ -303,8 +323,31 @@ int main(int argc, char** argv) {
                 << " retries=" << retries << std::endl;
     }
     mesh->print_cycle_info(vars, t, dt);
-    for (int stage = 0; stage < pintg->stages.size(); ++stage)
+    if (timing && t_stage.empty()) t_stage.assign(pintg->stages.size(), 0.);
+    for (int stage = 0; stage < pintg->stages.size(); ++stage) {
+      auto s0 = std::chrono::steady_clock::now();
       mesh->forward(vars, dt, stage);
+      if (timing) {
+        sync();
+        t_stage[stage] +=
+            std::chrono::duration<double>(std::chrono::steady_clock::now() - s0)
+                .count();
+      }
+    }
+    if (timing) {  // one serial 6-block exchange of hydro_u (3 ghosts, as the
+                   // deck)
+      auto e0 = std::chrono::steady_clock::now();
+      for (size_t ib = 0; ib < mesh->blocks.size(); ++ib) {
+        Variables sv;
+        sv["hydro_u"] = vars[ib].at("hydro_u");
+        mesh->blocks[ib]->exchange(
+            sv, SyncOptions().interpolate(true).type(kConserved));
+      }
+      sync();
+      t_exch +=
+          std::chrono::duration<double>(std::chrono::steady_clock::now() - e0)
+              .count();
+    }
     int err = mesh->check_redo(vars);
     if (device.is_cuda()) torch::cuda::synchronize();
     wall += std::chrono::duration<double>(std::chrono::steady_clock::now() - c0)
@@ -325,6 +368,17 @@ int main(int argc, char** argv) {
                 << " t=" << t << " wall_s=" << wall
                 << " wall_per_simday=" << wall / ((t - t0) / 86400.)
                 << std::endl;
+  }
+  if (timing && steps > 0) {
+    std::cout << "TIMING cells=" << ncells << " steps=" << steps
+              << " stage_ms=[";
+    for (size_t i = 0; i < t_stage.size(); ++i)
+      std::cout << (i ? "," : "") << 1e3 * t_stage[i] / (steps + retries);
+    std::cout << "] step_ms=" << 1e3 * wall / (steps + retries)
+              << " dt_ms=" << 1e3 * t_dt / (steps + retries)
+              << " exch6_ms=" << 1e3 * t_exch / (steps + retries)
+              << " us_per_cell_step=" << 1e6 * wall / (steps + retries) / ncells
+              << std::endl;
   }
   print_census("end");
   {  // the limiter's own cumulative counters (theta < 1 hits, severe)
