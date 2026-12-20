@@ -244,7 +244,8 @@ int main(int argc, char** argv) {
   };
   // STAGE1_TIMING=1 (X13/X4 single-GPU parts): per-stage, dt-reduction and
   // 6-block hydro_u exchange times, host-timed with a device sync around each
-  bool timing = std::getenv("STAGE1_TIMING") != nullptr;
+  bool timing = std::getenv("STAGE1_TIMING") &&
+                std::atoi(std::getenv("STAGE1_TIMING")) != 0;
   std::vector<double> t_stage;
   double t_dt = 0., t_exch = 0.;
   int64_t ncells = 0;
@@ -335,20 +336,11 @@ int main(int argc, char** argv) {
                 .count();
       }
     }
-    if (timing) {  // one 6-block exchange of hydro_u (3 ghosts, as the deck),
-                   // in the three phases the mesh uses, host-driven
+    if (timing) {  // one ghost exchange of hydro_u over the process's six
+                   // blocks through the mesh's own protocol (worker pool,
+                   // two-phase cubed-sphere sync)
       auto e0 = std::chrono::steady_clock::now();
-      auto opts = SyncOptions().interpolate(true).type(kConserved);
-      std::vector<Variables> sv(mesh->blocks.size());
-      std::vector<std::vector<CommWorkPtr>> works(mesh->blocks.size());
-      for (size_t ib = 0; ib < mesh->blocks.size(); ++ib) {
-        sv[ib]["hydro_u"] = vars[ib].at("hydro_u");
-        mesh->blocks[ib]->begin_exchange(sv[ib], opts);
-      }
-      for (size_t ib = 0; ib < mesh->blocks.size(); ++ib)
-        mesh->blocks[ib]->launch_exchange(opts, works[ib]);
-      for (size_t ib = 0; ib < mesh->blocks.size(); ++ib)
-        mesh->blocks[ib]->finalize_exchange(sv[ib], opts, works[ib]);
+      mesh->exchange_ghost_zones(vars, kConserved);
       sync();
       t_exch +=
           std::chrono::duration<double>(std::chrono::steady_clock::now() - e0)
