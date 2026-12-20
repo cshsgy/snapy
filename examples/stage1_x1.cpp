@@ -335,15 +335,20 @@ int main(int argc, char** argv) {
                 .count();
       }
     }
-    if (timing) {  // one serial 6-block exchange of hydro_u (3 ghosts, as the
-                   // deck)
+    if (timing) {  // one 6-block exchange of hydro_u (3 ghosts, as the deck),
+                   // in the three phases the mesh uses, host-driven
       auto e0 = std::chrono::steady_clock::now();
+      auto opts = SyncOptions().interpolate(true).type(kConserved);
+      std::vector<Variables> sv(mesh->blocks.size());
+      std::vector<std::vector<CommWorkPtr>> works(mesh->blocks.size());
       for (size_t ib = 0; ib < mesh->blocks.size(); ++ib) {
-        Variables sv;
-        sv["hydro_u"] = vars[ib].at("hydro_u");
-        mesh->blocks[ib]->exchange(
-            sv, SyncOptions().interpolate(true).type(kConserved));
+        sv[ib]["hydro_u"] = vars[ib].at("hydro_u");
+        mesh->blocks[ib]->begin_exchange(sv[ib], opts);
       }
+      for (size_t ib = 0; ib < mesh->blocks.size(); ++ib)
+        mesh->blocks[ib]->launch_exchange(opts, works[ib]);
+      for (size_t ib = 0; ib < mesh->blocks.size(); ++ib)
+        mesh->blocks[ib]->finalize_exchange(sv[ib], opts, works[ib]);
       sync();
       t_exch +=
           std::chrono::duration<double>(std::chrono::steady_clock::now() - e0)
