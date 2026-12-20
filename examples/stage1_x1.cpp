@@ -1,0 +1,329 @@
+// stage1_x1: moist Jupiter cubed-sphere driver for Stage 1 / X1 of the sound-wave
+// design round (local harness; never pushed). It is run_hydro.cpp's moist
+// adiabatic column on a Mesh of six panels, plus: the reference column for
+// dynamics/perturbation (as bryan.cpp does), a per-step report of which bound
+// set dt and its argmin cell, retry counting and wall time per simulated day.
+// Usage: stage1_x1.release -i deck.yaml [-r restart] ; env STAGE1_DIAG_EVERY
+// (default 10), STAGE1_SUMMARY (json path).
+#include <chrono>
+#include <cmath>
+#include <cstdlib>
+#include <fstream>
+#include <iomanip>
+#include <iostream>
+#include <limits>
+#include <memory>
+#include <string>
+#include <vector>
+
+#include <yaml-cpp/yaml.h>
+
+#include <kintera/constants.h>
+#include <kintera/kinetics/kinetics.hpp>
+#include <kintera/thermo/thermo.hpp>
+
+#include <snap/snap.h>
+#include <snap/hydro/hydro.hpp>
+#include <snap/hydro/reference_column.hpp>
+#include <snap/mesh/mesh.hpp>
+
+#include "command_line.hpp"
+
+using namespace snap;
+
+namespace {
+struct Bound {
+  double dt = std::numeric_limits<double>::infinity();
+  int block = -1, panel = -1, k = -1, j = -1, i = -1;
+};
+
+// min and argmin of a (nc3,nc2,nc1) field restricted to the owned cells
+Bound min_arg(torch::Tensor field, MeshBlock const& b, int ib, int panel) {
+  auto sl = b->part({0, 0, 0}, PartOptions().exterior(false).ndim(3));
+  auto f = field.index(sl).contiguous();
+  auto flat = f.flatten();
+  auto idx = flat.argmin().item<int64_t>();
+  Bound r;
+  r.dt = flat[idx].item<double>();
+  int n2 = f.size(1), n1 = f.size(2);
+  r.k = idx / (n2 * n1);
+  r.j = (idx / n1) % n2;
+  r.i = idx % n1;
+  r.block = ib;
+  r.panel = panel;
+  return r;
+}
+}  // namespace
+
+int main(int argc, char** argv) {
+  torch::set_num_threads(1);
+  torch::set_num_interop_threads(1);
+  auto cli = CommandLine::ParseArguments(argc, argv);
+  if (!cli) return 0;
+  auto infile = std::string(cli->input_filename);
+  auto config = YAML::LoadFile(infile);
+  auto Ps = config["problem"]["Ps"].as<double>(1.e5);
+  auto Ts = config["problem"]["Ts"].as<double>(300.);
+  auto Tmin = config["problem"]["Tmin"].as<double>(200.);
+  auto grav = -config["forcing"]["const-gravity"]["grav1"].as<double>();
+  double vsed_max = 0.;
+  if (config["sedimentation"] && config["sedimentation"]["const-vsed"])
+    for (auto it : config["sedimentation"]["const-vsed"])
+      vsed_max = std::max(vsed_max, std::abs(it.second.as<double>()));
+  int diag_every = std::getenv("STAGE1_DIAG_EVERY")
+                       ? std::atoi(std::getenv("STAGE1_DIAG_EVERY"))
+                       : 10;
+  std::string summary_path =
+      std::getenv("STAGE1_SUMMARY") ? std::getenv("STAGE1_SUMMARY") : "";
+
+  auto opts = MeshOptionsImpl::from_yaml(infile);
+  auto mesh = Mesh(opts);
+  torch::Device device(torch::kCPU);
+  if (torch::cuda::is_available() &&
+      opts->block()->layout()->device() == "cuda") {
+    int id = opts->block()->layout()->device_id();
+    if (id < 0) id = 0;
+    device = torch::Device(torch::kCUDA, id);
+    std::cout << "Running on CUDA " << id << std::endl;
+  }
+  for (auto& b : mesh->blocks) b->to(device);
+  size_t nb = mesh->blocks.size();
+  std::cout << "blocks=" << nb << std::endl;
+
+  // moist adiabatic column from block 0's thermo (all panels share the radial grid)
+  auto b0 = mesh->blocks[0];
+  auto pcoord0 = b0->pcoord;
+  auto peos = b0->phydro->peos;
+  auto m = b0->named_modules()["hydro.eos.thermo"];
+  auto thermo_y = std::dynamic_pointer_cast<kintera::ThermoYImpl>(m);
+  TORCH_CHECK(thermo_y, "hydro.eos.thermo is not a ThermoY");
+  int ny = thermo_y->options->species().size() - 1;
+  int nvar = peos->nvar();
+  int nc1 = pcoord0->x1v.size(0);
+  int il = pcoord0->il(), iu = pcoord0->iu();
+  kintera::ThermoX thermo_x(thermo_y->options);
+  thermo_x->to(device);
+  auto dopt = torch::TensorOptions().dtype(torch::kDouble).device(device);
+  auto temp = Ts * torch::ones({1, 1}, dopt);
+  auto pres = Ps * torch::ones({1, 1}, dopt);
+  auto xfrac = torch::zeros({1, 1, 1 + ny}, dopt);
+  for (int s = 1; s <= ny; ++s) {
+    auto name = thermo_y->options->species()[s];
+    xfrac.select(2, s) = config["problem"]["x" + name].as<double>(0.);
+  }
+  xfrac.select(2, 0) = 1. - xfrac.narrow(-1, 1, ny).sum(-1);
+  auto dz = pcoord0->dx1f[il].item<double>();
+  thermo_x->extrapolate_dz(
+      temp, pres, xfrac,
+      kintera::ExtrapOptions().dz(dz / 2.).grav(grav).ds_dz(0.));
+  std::vector<double> col_p(nc1, 0.), col_rho(nc1, 0.), col_T(nc1, 0.);
+  std::vector<std::vector<double>> col_Y(ny, std::vector<double>(nc1, 0.));
+  auto store = [&](int i) {
+    auto conc = thermo_x->compute("TPX->V", {temp, pres, xfrac});
+    col_p[i] = pres.item<double>();
+    col_rho[i] = thermo_x->compute("V->D", {conc}).item<double>();
+    col_T[i] = temp.item<double>();
+    auto Y = thermo_x->compute("X->Y", {xfrac}).cpu();
+    for (int s = 0; s < ny; ++s) col_Y[s][i] = Y[s][0][0].item<double>();
+  };
+  int i = il;
+  for (; i <= iu; ++i) {
+    store(i);
+    if ((temp < Tmin).any().item<double>()) break;
+    dz = pcoord0->dx1v[i + 1].item<double>();
+    thermo_x->extrapolate_dz(
+        temp, pres, xfrac,
+        kintera::ExtrapOptions().dz(dz).grav(grav).ds_dz(0.));
+  }
+  for (; i <= iu; ++i) {
+    auto mu = (thermo_x->mu * xfrac).sum(-1);
+    dz = pcoord0->dx1v[i].item<double>();
+    pres *= exp(-grav * mu * dz / (kintera::constants::Rgas * temp));
+    store(i);
+  }
+  int nlev = iu - il + 1;
+  if (std::getenv("STAGE1_DUMP_COLUMN")) {
+    // write the state-derived reference column as JSON and stop
+    std::ofstream js(std::getenv("STAGE1_DUMP_COLUMN"));
+    auto z = pcoord0->x1v.cpu();
+    js << std::setprecision(10) << "{\"pressure\":" << Ps << ",\"x1min\":"
+       << pcoord0->x1f[il].item<double>() << ",\"height\":[";
+    for (int ii = 0; ii < nlev; ++ii)
+      js << (ii ? "," : "") << z[il + ii].item<double>();
+    js << "],\"temperature\":[";
+    for (int ii = 0; ii < nlev; ++ii) js << (ii ? "," : "") << col_T[il + ii];
+    js << "],\"pressure_c\":[";
+    for (int ii = 0; ii < nlev; ++ii) js << (ii ? "," : "") << col_p[il + ii];
+    js << "],\"mass_fractions\":{";
+    for (int s = 0; s < ny; ++s) {
+      js << (s ? "," : "") << "\"" << thermo_y->options->species()[s + 1]
+         << "\":[";
+      for (int ii = 0; ii < nlev; ++ii) js << (ii ? "," : "") << col_Y[s][il + ii];
+      js << "]";
+    }
+    js << "}}\n";
+    std::cout << "column dumped to " << std::getenv("STAGE1_DUMP_COLUMN")
+              << std::endl;
+    CommandLine::Destroy();
+    return 0;
+  }
+  std::cout << "column: Ts=" << Ts << " Ps=" << Ps << " levels=" << nlev
+            << " T[il]=" << col_T[il] << " T[iu]=" << col_T[iu]
+            << " p[iu]=" << col_p[iu] << std::endl;
+
+  MeshVariables vars(nb);
+  std::vector<int> panels(nb, 0);
+  for (size_t ib = 0; ib < nb; ++ib) {
+    auto b = mesh->blocks[ib];
+    auto c = b->pcoord;
+    int nc3 = c->x3v.size(0), nc2 = c->x2v.size(0);
+    auto w = torch::zeros({nvar, nc3, nc2, nc1}, dopt);
+    for (int ii = il; ii <= iu; ++ii) {
+      w[IPR].select(2, ii).fill_(col_p[ii]);
+      w[IDN].select(2, ii).fill_(col_rho[ii]);
+      for (int s = 0; s < ny; ++s) w[ICY + s].select(2, ii).fill_(col_Y[s][ii]);
+    }
+    w[IVX] += 0.01 * torch::rand_like(w[IVX]);
+    w[IVY] += 0.01 * torch::rand_like(w[IVY]);
+    vars[ib]["hydro_w"] = w;
+    panels[ib] = b->get_layout()->panel_of(b->options->layout()->rank());
+    if (b->phydro->options->perturbation()) {
+      auto rc = std::make_shared<ReferenceColumnOptionsImpl>();
+      rc->pressure = Ps;
+      auto z = c->x1v.narrow(0, il, nlev).cpu();
+      for (int ii = 0; ii < nlev; ++ii) {
+        rc->height.push_back(z[ii].item<double>());
+        rc->temperature.push_back(col_T[il + ii]);
+      }
+      for (int s = 0; s < ny; ++s) {
+        auto& colY = rc->mass_fractions[thermo_y->options->species()[s + 1]];
+        for (int ii = 0; ii < nlev; ++ii) colY.push_back(col_Y[s][il + ii]);
+      }
+      b->phydro->options->refcol() = rc;
+    }
+  }
+  double t = mesh->initialize(vars, cli->restart_filename);
+  mesh->set_chemistry(*kintera::KineticsOptionsImpl::from_yaml(infile));
+  if (cli->restart_filename == nullptr) mesh->make_outputs(vars, t);
+
+  auto pintg = b0->pintg;
+  double cfl = pintg->options->cfl();
+  bool filter = b0->phydro->options->acoustic_filter();
+  auto icorr = b0->phydro->options->icorr();
+  int scheme = icorr ? icorr->scheme() : 0;
+  double adv = icorr ? cfl / icorr->advection_cfl() : 0.;
+  std::cout << "cfl=" << cfl << " filter=" << filter << " scheme=" << scheme
+            << " vsed_max=" << vsed_max << " diag_every=" << diag_every
+            << std::endl;
+
+  int cycle = b0->cycle, retries = 0, steps = 0;
+  double t0 = t, wall = 0.;
+  std::map<std::string, int> bound_count;
+  while (!pintg->stop(cycle, t)) {
+    auto c0 = std::chrono::steady_clock::now();
+    double dt = mesh->max_time_step(vars);
+    if (diag_every > 0 && cycle % diag_every == 0) {
+      Bound best[4];
+      const char* names[4] = {"x1", "x2", "x3", "settle"};
+      for (size_t ib = 0; ib < nb; ++ib) {
+        auto b = mesh->blocks[ib];
+        auto w = vars[ib]["hydro_w"];
+        auto cs = b->phydro->peos->sound_speed(w);
+        auto c = b->pcoord;
+        torch::Tensor d1 = (icorr && (scheme & 1)) ? w[IVX].abs() * adv
+                                                   : w[IVX].abs() + cs;
+        torch::Tensor d2 = (icorr && ((scheme >> 1) & 1))
+                               ? w[IVY].abs() * adv
+                               : w[IVY].abs() + cs;
+        torch::Tensor d3 = (icorr && ((scheme >> 2) & 1))
+                               ? w[IVZ].abs() * adv
+                               : w[IVZ].abs() + cs;
+        Bound r[4];
+        r[0] = min_arg(cfl * c->center_width1() / d1, b, ib, panels[ib]);
+        r[1] = min_arg(cfl * c->center_width2() / d2, b, ib, panels[ib]);
+        r[2] = min_arg(cfl * c->center_width3() / d3, b, ib, panels[ib]);
+        if (filter && vsed_max > 0.) {
+          double base = .7;  // three active directions
+          double fac = cfl > base ? base : cfl;
+          r[3] = min_arg(fac * c->center_width1() / (w[IVX].abs() + vsed_max),
+                         b, ib, panels[ib]);
+        }
+        for (int q = 0; q < 4; ++q)
+          if (r[q].dt < best[q].dt) best[q] = r[q];
+      }
+      int which = 0;
+      for (int q = 1; q < 4; ++q)
+        if (best[q].dt < best[which].dt) which = q;
+      bound_count[names[which]]++;
+      std::cout << std::setprecision(10) << "DIAG cycle=" << cycle
+                << " t=" << t << " dt=" << dt << " bound=" << names[which]
+                << " block=" << best[which].block
+                << " panel=" << best[which].panel << " kji=(" << best[which].k
+                << "," << best[which].j << "," << best[which].i << ")"
+                << " dt_x1=" << best[0].dt << " dt_x2=" << best[1].dt
+                << " dt_x3=" << best[2].dt << " dt_settle=" << best[3].dt
+                << " retries=" << retries << std::endl;
+    }
+    mesh->print_cycle_info(vars, t, dt);
+    for (int stage = 0; stage < pintg->stages.size(); ++stage)
+      mesh->forward(vars, dt, stage);
+    int err = mesh->check_redo(vars);
+    if (device.is_cuda()) torch::cuda::synchronize();
+    wall += std::chrono::duration<double>(std::chrono::steady_clock::now() - c0)
+                .count();
+    if (err > 0) {
+      ++retries;
+      continue;
+    }
+    if (err < 0) break;
+    ++cycle;
+    ++steps;
+    mesh->set_cycle(cycle);
+    t += dt;
+    mesh->make_outputs(vars, t);
+    if (steps % 50 == 0)
+      std::cout << "WALL steps=" << steps << " retries=" << retries
+                << " t=" << t << " wall_s=" << wall
+                << " wall_per_simday=" << wall / ((t - t0) / 86400.)
+                << std::endl;
+  }
+  int status = mesh->finalize(vars, t);
+  double simdays = (t - t0) / 86400.;
+  std::cout << "SUMMARY steps=" << steps << " retries=" << retries
+            << " t_end=" << t << " sim_s=" << (t - t0) << " wall_s=" << wall
+            << " wall_per_simday=" << (simdays > 0 ? wall / simdays : 0.)
+            << " mean_dt=" << (steps ? (t - t0) / steps : 0.) << std::endl;
+  if (!summary_path.empty()) {
+    std::ofstream js(summary_path);
+    js << std::setprecision(12) << "{\"steps\":" << steps
+       << ",\"retries\":" << retries << ",\"t_end\":" << t
+       << ",\"sim_s\":" << (t - t0) << ",\"wall_s\":" << wall
+       << ",\"wall_per_simday\":" << (simdays > 0 ? wall / simdays : 0.)
+       << ",\"mean_dt\":" << (steps ? (t - t0) / steps : 0.)
+       << ",\"cfl\":" << cfl << ",\"filter\":" << filter
+       << ",\"bound_counts\":{";
+    bool first = true;
+    for (auto& kv : bound_count) {
+      js << (first ? "" : ",") << "\"" << kv.first << "\":" << kv.second;
+      first = false;
+    }
+    js << "},\"column\":{\"pressure\":" << Ps << ",\"height\":[";
+    auto zc = pcoord0->x1v.cpu();
+    for (int ii = 0; ii < nlev; ++ii)
+      js << (ii ? "," : "") << zc[il + ii].item<double>();
+    js << "],\"temperature\":[";
+    for (int ii = 0; ii < nlev; ++ii) js << (ii ? "," : "") << col_T[il + ii];
+    js << "],\"pressure_c\":[";
+    for (int ii = 0; ii < nlev; ++ii) js << (ii ? "," : "") << col_p[il + ii];
+    js << "],\"mass_fractions\":{";
+    for (int s = 0; s < ny; ++s) {
+      js << (s ? "," : "") << "\"" << thermo_y->options->species()[s + 1]
+         << "\":[";
+      for (int ii = 0; ii < nlev; ++ii) js << (ii ? "," : "") << col_Y[s][il + ii];
+      js << "]";
+    }
+    js << "}}}\n";
+  }
+  CommandLine::Destroy();
+  return status;
+}
