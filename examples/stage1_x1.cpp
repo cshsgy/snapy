@@ -69,6 +69,12 @@ int main(int argc, char** argv) {
   if (config["sedimentation"] && config["sedimentation"]["const-vsed"])
     for (auto it : config["sedimentation"]["const-vsed"])
       vsed_max = std::max(vsed_max, std::abs(it.second.as<double>()));
+  int corner_every = std::getenv("STAGE1_CORNER_EVERY")
+                         ? std::atoi(std::getenv("STAGE1_CORNER_EVERY"))
+                         : 0;
+  int max_retries = std::getenv("STAGE1_MAX_RETRIES")
+                        ? std::atoi(std::getenv("STAGE1_MAX_RETRIES"))
+                        : -1;
   int diag_every = std::getenv("STAGE1_DIAG_EVERY")
                        ? std::atoi(std::getenv("STAGE1_DIAG_EVERY"))
                        : 10;
@@ -425,6 +431,38 @@ int main(int argc, char** argv) {
     t += dt;
     if (steps <= 3) print_census(("cycle" + std::to_string(steps)).c_str());
     mesh->make_outputs(vars, t);
+    if (corner_every > 0 && steps % corner_every == 0) {
+      // X6 metric: per panel, max |u1| in the bottom 4 levels of the 4 corner
+      // columns vs the rest of the panel, plus the VIC clamp residual
+      for (size_t ib = 0; ib < mesh->blocks.size(); ++ib) {
+        auto& b = mesh->blocks[ib];
+        auto sl = b->part({0, 0, 0}, PartOptions().exterior(false).ndim(3));
+        auto u1 = vars[ib].at("hydro_w")[IVX].index(sl).abs().narrow(2, 0, 4);
+        int n3 = u1.size(0), n2 = u1.size(1);
+        auto cm = torch::zeros_like(u1);
+        for (int k : {0, n3 - 1})
+          for (int j : {0, n2 - 1}) cm[k][j].fill_(1.);
+        double corner = (u1 * cm).max().item<double>();
+        double interior = (u1 * (1. - cm)).max().item<double>();
+        double clamp = -1.;
+        auto pc = b->phydro->picorr;
+        if (pc && pc->clamp_residual().defined())
+          clamp = pc->clamp_residual()
+                      .cpu()
+                      .to(torch::kDouble)
+                      .max()
+                      .item<double>();
+        std::cout << "CORNERMET cycle=" << cycle << " t=" << t
+                  << " panel=" << panels[ib] << " corner_u1=" << corner
+                  << " interior_u1=" << interior << " clamp=" << clamp
+                  << " retries=" << retries << std::endl;
+      }
+    }
+    if (max_retries >= 0 && retries > max_retries) {
+      std::cout << "STOP retries " << retries << " > " << max_retries
+                << std::endl;
+      break;
+    }
     if (steps % 50 == 0)
       std::cout << "WALL steps=" << steps << " retries=" << retries
                 << " t=" << t << " wall_s=" << wall
