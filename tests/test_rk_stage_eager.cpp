@@ -200,7 +200,12 @@ TEST(RkStageEager, fp32_pair_write_back_conserves_stored_sum) {
   auto options = torch::device(torch::kCPU).dtype(torch::kFloat32);
   auto f64 = torch::kFloat64;
   auto rows = torch::empty({2, 1, 16, 32}, options);
-  rows[0] = torch::randn({1, 16, 32}, options).abs() * 1.0e-2;
+  // half the cells carry a vapour on the condensate's scale: there an
+  // independent cast of each row misses the bound, the pair form does not
+  auto scale = torch::where(torch::rand({1, 16, 32}, options) < 0.5,
+                            torch::full({1, 16, 32}, 1.0e-2, options),
+                            torch::full({1, 16, 32}, 1.0e-4, options));
+  rows[0] = torch::randn({1, 16, 32}, options).abs() * scale;
   rows[1] = torch::randn({1, 16, 32}, options).abs() * 1.0e-4;
   // water-conserving increments, a quarter of the cells untouched
   auto inc = torch::empty({2, 1, 16, 32}, options);
