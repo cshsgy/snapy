@@ -327,6 +327,14 @@ int main(int argc, char** argv) {
                 << std::endl;
   }
   print_census("end");
+  {  // the limiter's own cumulative counters (theta < 1 hits, severe)
+    int64_t hits = 0, severe = 0;
+    for (auto& b : mesh->blocks) {
+      hits += b->phydro->positivity_hits().cpu().item<int64_t>();
+      severe += b->phydro->positivity_severe().cpu().item<int64_t>();
+    }
+    std::cout << "POSHITS hits=" << hits << " severe=" << severe << std::endl;
+  }
   int status = mesh->finalize(vars, t);
   double simdays = (t - t0) / 86400.;
   std::cout << "SUMMARY steps=" << steps << " retries=" << retries
