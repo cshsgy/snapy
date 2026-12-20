@@ -354,6 +354,68 @@ int main(int argc, char** argv) {
                 .count();
     if (err > 0) {
       ++retries;
+      if (retries == 1) {
+        // the state just before the first retry (check_redo restored the
+        // pre-step hydro_u and recomputed hydro_w, meshblock_redo.cpp L74-80):
+        // the column holding the largest |u1|, with u1, T, p and the vapour
+        // mass fractions per level, and each block's VIC clamp residual
+        int best_ib = -1, bk = 0, bj = 0;
+        double best_u = -1.;
+        for (size_t ib = 0; ib < mesh->blocks.size(); ++ib) {
+          auto& b = mesh->blocks[ib];
+          auto sl = b->part({0, 0, 0}, PartOptions().exterior(false).ndim(3));
+          auto u1 = vars[ib].at("hydro_w")[IVX].index(sl).abs().contiguous();
+          auto flat = u1.flatten();
+          auto idx = flat.argmax().item<int64_t>();
+          double v = flat[idx].item<double>();
+          if (v > best_u) {
+            best_u = v;
+            best_ib = ib;
+            int n2 = u1.size(1), n1 = u1.size(2);
+            bk = idx / (n2 * n1);
+            bj = (idx / n1) % n2;
+          }
+        }
+        auto& b = mesh->blocks[best_ib];
+        auto sl = b->part({0, 0, 0}, PartOptions().exterior(false).ndim(3));
+        auto w = vars[best_ib].at("hydro_w").index(sl);
+        auto T = b->phydro->peos->compute("W->T", {w.to(torch::kDouble)});
+        auto col = w.select(1, bk).select(1, bj).cpu().to(torch::kDouble);
+        auto Tc = T.select(0, bk).select(0, bj).cpu();
+        auto x1v = b->pcoord->x1v.narrow(0, il, nlev).cpu();
+        std::vector<int> vap;
+        for (int sp = 0; sp < ny; ++sp) {
+          auto const& nm = thermo_y->options->species()[sp + 1];
+          if (nm == "H2O" || nm == "NH3" || nm == "H2S") vap.push_back(sp);
+        }
+        std::cout << "CORNER first-retry cycle=" << cycle << " dt=" << dt
+                  << " panel=" << panels[best_ib] << " k=" << bk << " j=" << bj
+                  << " max|u1|=" << best_u << std::endl;
+        for (size_t ib = 0; ib < mesh->blocks.size(); ++ib) {
+          auto pc = mesh->blocks[ib]->phydro->picorr;
+          if (pc && pc->clamp_residual().defined())
+            std::cout << "CORNER clamp panel=" << panels[ib] << " residual="
+                      << pc->clamp_residual()
+                             .cpu()
+                             .to(torch::kDouble)
+                             .max()
+                             .item<double>()
+                      << std::endl;
+        }
+        std::cout << "CORNER level x1v u1 T p";
+        for (int sp : vap)
+          std::cout << " Y_" << thermo_y->options->species()[sp + 1];
+        std::cout << std::endl;
+        for (int ii = 0; ii < nlev; ++ii) {
+          std::cout << "CORNER " << ii << " " << x1v[ii].item<double>() << " "
+                    << col[IVX][ii].item<double>() << " "
+                    << Tc[ii].item<double>() << " "
+                    << col[IPR][ii].item<double>();
+          for (int sp : vap)
+            std::cout << " " << col[ICY + sp][ii].item<double>();
+          std::cout << std::endl;
+        }
+      }
       continue;
     }
     if (err < 0) break;
