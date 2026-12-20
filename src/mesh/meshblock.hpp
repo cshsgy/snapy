@@ -284,6 +284,12 @@ class MeshBlockImpl : public torch::nn::Cloneable<MeshBlockImpl> {
   static void rk_stage_delta(torch::Tensor const& initial, torch::Tensor& state,
                              torch::Tensor const& tendency, double w1,
                              double w2);
+  //! R2-5: the FP32 delta-form stage of rows ICY (vapour) and ICY + 1 (its
+  //! condensate) as a pair, conserving their stored sum; needs w0 + w1 = 1.
+  static void rk_stage_pair_rows(torch::Tensor const& initial,
+                                 torch::Tensor& state,
+                                 torch::Tensor const& tendency, double w0,
+                                 double w1, double w2);
   void stage_saturation(Variables& vars, StepDt dt, int stage);
   void stage_chemistry(Variables& vars, StepDt dt, int stage);
   void stage_boundaries(Variables& vars, StepDt dt, int stage);
@@ -385,6 +391,12 @@ class MeshBlockImpl : public torch::nn::Cloneable<MeshBlockImpl> {
   double _init_from_restart(Variables& vars, std::string fname);
 
  private:
+  //! R2-5: true when the two species rows are a vapour and its own
+  //! condensate (the thermo holds the dry gas, one vapour and one cloud, and
+  //! a nucleation reaction turns that vapour into that cloud); any other
+  //! two-row layout keeps the plain stage and write-back. Decided once.
+  bool water_pair_rows_();
+  int pair_rows_cache_ = -1;
   std::shared_ptr<EBGeometry> _eb;
   uint64_t _eb_generation = 0;
   //! an installed all-regular cubed-sphere geometry while suspended
@@ -456,6 +468,7 @@ TORCH_MODULE(MeshBlock);
 //! dynamics.perturbation's phase write-back: rows += inc where inc != 0
 //! (a -0.0 increment is zero, a NaN one is written)
 void apply_phase_increments_(torch::Tensor rows, torch::Tensor const& inc);
+void apply_phase_increments_pair_(torch::Tensor rows, torch::Tensor const& inc);
 }  // namespace snap
 
 #undef ADD_ARG
