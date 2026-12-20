@@ -75,6 +75,19 @@ int main(int argc, char** argv) {
   int max_retries = std::getenv("STAGE1_MAX_RETRIES")
                         ? std::atoi(std::getenv("STAGE1_MAX_RETRIES"))
                         : -1;
+  // X6 (ii) diagnostic only: STAGE1_DAMP=alpha,nlev,bottom|top relaxes u1 in
+  // the lowest (or highest) nlev interior levels by (1 - alpha) after every
+  // accepted step; a probe of where the mode lives, never a model change
+  double damp_alpha = 0.;
+  int damp_nlev = 0;
+  bool damp_top = false;
+  if (char const* dmp = std::getenv("STAGE1_DAMP")) {
+    std::string spec(dmp);
+    auto c1 = spec.find(','), c2 = spec.rfind(',');
+    damp_alpha = std::stod(spec.substr(0, c1));
+    damp_nlev = std::stoi(spec.substr(c1 + 1, c2 - c1 - 1));
+    damp_top = spec.substr(c2 + 1) == "top";
+  }
   int diag_every = std::getenv("STAGE1_DIAG_EVERY")
                        ? std::atoi(std::getenv("STAGE1_DIAG_EVERY"))
                        : 10;
@@ -431,6 +444,17 @@ int main(int argc, char** argv) {
     t += dt;
     if (steps <= 3) print_census(("cycle" + std::to_string(steps)).c_str());
     mesh->make_outputs(vars, t);
+    if (damp_alpha > 0. && damp_nlev > 0) {
+      for (size_t ib = 0; ib < mesh->blocks.size(); ++ib) {
+        auto& b = mesh->blocks[ib];
+        auto sl = b->part({0, 0, 0}, PartOptions().exterior(false).ndim(3));
+        int lo = damp_top ? iu - damp_nlev + 1 : il;
+        for (char const* key : {"hydro_u", "hydro_w"}) {
+          auto row = vars[ib].at(key)[IVX].index({sl[0], sl[1]});
+          row.narrow(-1, lo, damp_nlev).mul_(1. - damp_alpha);
+        }
+      }
+    }
     if (corner_every > 0 && steps % corner_every == 0) {
       // X6 metric: per panel, max |u1| in the bottom 4 levels of the 4 corner
       // columns vs the rest of the panel, plus the VIC clamp residual
