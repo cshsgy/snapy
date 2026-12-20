@@ -72,16 +72,14 @@ TEST(RkStageEager, fp32_delta_on_cpu_is_exact_at_rest) {
 }
 
 // R2-5 (happysky19/snapy#13): the pair form of the FP32 delta-form stage for
-// a hydro state whose two species rows are one vapour and its condensate.
-// Each row's stage value is formed in FP64; the condensate is cast first and
-// the vapour absorbs the condensate's cast residual before its own cast, so
-// the stored v + c equals the FP64 pair sum to within one ulp of the vapour
-// row in every cell (two independent casts leave a per-row bias, the
-// +2.6e-6 water-mass share of the combine over 1000 s on the Bryan deck).
-// The other rows keep the delta form bitwise. Checked on rk3's first stage
-// (w0 = 0, w1 = 1) and last stage (w0 = 1/3, w1 = 2/3), CPU
-// (MeshBlockImpl::rk_stage_delta_pair) and CUDA (call_rk_stage_pair on the
-// pair, call_rk_stage on the other rows, the order stage_combine uses).
+// a hydro state whose two species rows are one vapour and its condensate
+// (MeshBlockImpl::rk_stage_pair_rows): each row's stage value is formed in
+// FP64, the condensate is cast first and the vapour absorbs the condensate's
+// cast residual before its own cast, so the stored v + c equals the FP64
+// pair sum to within one ulp of the vapour row in every cell (two
+// independent casts leave a per-row bias). The other rows keep their delta
+// form bitwise (rk_stage_delta on CPU, the fused kernel on CUDA). Checked on
+// rk3's first stage (w0 = 0, w1 = 1) and last stage (w0 = 1/3, w1 = 2/3).
 namespace {
 
 // the FP32 ulp of |x|, in FP64
@@ -91,20 +89,20 @@ torch::Tensor ulp32(torch::Tensor const& x) {
   return (torch::nextafter(a, inf) - a).to(torch::kFloat64);
 }
 
-// the pair stage on the device, the way stage_combine applies it
+// the pair stage on the device, the way stage_combine applies it: the pair
+// rows by rk_stage_pair_rows, the other rows by the device's delta form
 void pair_stage(torch::Tensor const& u0, torch::Tensor& state,
                 torch::Tensor const& du, harp::IntegratorWeight const& w) {
-  if (state.is_cuda()) {
-    at::native::call_rk_stage_pair(at::kCUDA, u0, state, du, w.wght0(),
-                                   w.wght1(), w.wght2(), ICY, ICY + 1);
-    auto head = state.narrow(0, 0, ICY);
+  MeshBlockImpl::rk_stage_pair_rows(u0, state, du, w.wght0(), w.wght1(),
+                                    w.wght2());
+  auto head = state.narrow(0, 0, ICY);
+  if (state.is_cuda())
     at::native::call_rk_stage(at::kCUDA, u0.narrow(0, 0, ICY), head,
                               du.narrow(0, 0, ICY), w.wght0(), w.wght1(),
                               w.wght2());
-  } else {
-    MeshBlockImpl::rk_stage_delta_pair(u0, state, du, w.wght0(), w.wght1(),
-                                       w.wght2());
-  }
+  else
+    MeshBlockImpl::rk_stage_delta(u0.narrow(0, 0, ICY), head,
+                                  du.narrow(0, 0, ICY), w.wght1(), w.wght2());
 }
 
 // the delta form of the other rows on the device, as stage_combine applies
@@ -173,15 +171,12 @@ void expect_pair_conserves_stored_sum(torch::Device device) {
     pair_stage(u0, rest, torch::zeros_like(du), w);
     EXPECT_TRUE(torch::equal(rest, u0)) << "stage " << s;
   }
-  // the CPU pair form refuses a state without exactly two species rows (on
-  // CUDA that guard is stage_combine's, before the kernel is chosen)
-  if (!device.is_cuda()) {
-    auto three = torch::randn({ICY + 3, 1, 16, 32}, options);
-    auto three_state = three.clone();
-    EXPECT_THROW(pair_stage(three, three_state, torch::zeros_like(three),
-                            intg->stages.at(0)),
-                 c10::Error);
-  }
+  // the pair form refuses a state without exactly two species rows
+  auto three = torch::randn({ICY + 3, 1, 16, 32}, options);
+  auto three_state = three.clone();
+  EXPECT_THROW(pair_stage(three, three_state, torch::zeros_like(three),
+                          intg->stages.at(0)),
+               c10::Error);
 }
 
 }  // namespace
@@ -193,6 +188,39 @@ TEST(RkStageEager, fp32_pair_conserves_stored_sum_on_cpu) {
 TEST(RkStageEager, fp32_pair_conserves_stored_sum_on_cuda) {
   if (!snapy_cuda_test_enabled()) GTEST_SKIP() << "no CUDA build or device";
   expect_pair_conserves_stored_sum(torch::kCUDA);
+}
+
+// R2-5 (b): the phase write-back of an FP32 vapour and its condensate
+// (apply_phase_increments_pair_) conserves the stored pair sum: after one
+// key-on write-back the stored vapour plus condensate change of every cell
+// is zero to one FP32 unit of the vapour row; the condensate row is the one
+// apply_phase_increments_ writes; cells with a zero increment are untouched.
+TEST(RkStageEager, fp32_pair_write_back_conserves_stored_sum) {
+  torch::manual_seed(13);
+  auto options = torch::device(torch::kCPU).dtype(torch::kFloat32);
+  auto f64 = torch::kFloat64;
+  auto rows = torch::empty({2, 1, 16, 32}, options);
+  rows[0] = torch::randn({1, 16, 32}, options).abs() * 1.0e-2;
+  rows[1] = torch::randn({1, 16, 32}, options).abs() * 1.0e-4;
+  // water-conserving increments, a quarter of the cells untouched
+  auto inc = torch::empty({2, 1, 16, 32}, options);
+  inc[1] = torch::randn({1, 16, 32}, options) * 1.0e-6;
+  inc[1].masked_fill_(torch::rand({1, 16, 32}, options) < 0.25, 0.);
+  inc[0] = -inc[1];
+  auto before = rows.clone();
+  auto reference = rows.clone();
+  snap::apply_phase_increments_(reference, inc);
+  snap::apply_phase_increments_pair_(rows, inc);
+  EXPECT_EQ(rows.scalar_type(), torch::kFloat32);
+  EXPECT_TRUE(torch::equal(rows[1], reference[1]));
+  auto change = (rows[0].to(f64) + rows[1].to(f64)) -
+                (before[0].to(f64) + before[1].to(f64));
+  auto bound = ulp32(rows[0]);
+  EXPECT_TRUE((change.abs() <= bound).all().item<bool>())
+      << "max |change|/ulp " << (change.abs() / bound).max().item<double>();
+  auto untouched = inc[1].eq(0);
+  EXPECT_TRUE(torch::equal(rows[0].masked_select(untouched),
+                           before[0].masked_select(untouched)));
 }
 
 int main(int argc, char** argv) {

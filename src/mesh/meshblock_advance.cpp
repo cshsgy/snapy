@@ -36,8 +36,6 @@
 namespace at::native {
 DEFINE_DISPATCH(call_rk_stage);
 REGISTER_NO_CPU_DISPATCH(call_rk_stage);
-DEFINE_DISPATCH(call_rk_stage_pair);
-REGISTER_NO_CPU_DISPATCH(call_rk_stage_pair);
 }  // namespace at::native
 
 namespace snap {
@@ -350,24 +348,17 @@ void MeshBlockImpl::rk_stage_delta(torch::Tensor const& initial,
   state.copy_(initial.add(d, w1).add(tendency, w2));
 }
 
-void MeshBlockImpl::rk_stage_delta_pair(torch::Tensor const& initial,
-                                        torch::Tensor& state,
-                                        torch::Tensor const& tendency,
-                                        double w0, double w1, double w2) {
+void MeshBlockImpl::rk_stage_pair_rows(torch::Tensor const& initial,
+                                       torch::Tensor& state,
+                                       torch::Tensor const& tendency, double w0,
+                                       double w1, double w2) {
   TORCH_CHECK(state.size(0) == ICY + 2,
-              "rk_stage_delta_pair: a hydro state with one vapour and its "
-              "condensate (",
-              ICY + 2, " rows), got ", state.size(0));
-  // the delta form u0 + w1 (u1 - u0) + w2 du stands for the weighted form
-  // w0 u0 + w1 u1 + w2 du only when w0 + w1 = 1 (every Shu-Osher stage)
-  TORCH_CHECK(
-      std::abs(w0 + w1 - 1.) < 1.e-14,
-      "rk_stage_delta_pair: the delta form needs w0 + w1 = 1, got w0 = ", w0,
-      ", w1 = ", w1);
-  // the pair, from the pre-stage rows: each row's stage value in FP64 (the
-  // same three roundings as the delta form, in FP64), the condensate cast
-  // first, the vapour absorbing the condensate's cast residual before its
-  // own cast; a pair at rest (u1 = u0, du = 0) is exactly unchanged
+              "rk_stage_pair_rows: needs ICY + 2 rows, got ", state.size(0));
+  TORCH_CHECK(std::abs(w0 + w1 - 1.) < 1.e-14,
+              "rk_stage_pair_rows: the delta form needs w0 + w1 = 1, got ",
+              w0 + w1);
+  // both rows in FP64 from the pre-stage FP32 rows; the condensate cast
+  // first, the vapour absorbing the condensate's cast residual
   auto f64 = torch::kFloat64;
   auto iv = initial[ICY].to(f64), ic = initial[ICY + 1].to(f64);
   auto v64 = iv + (state[ICY].to(f64) - iv) * w1 + tendency[ICY].to(f64) * w2;
@@ -375,10 +366,6 @@ void MeshBlockImpl::rk_stage_delta_pair(torch::Tensor const& initial,
       ic + (state[ICY + 1].to(f64) - ic) * w1 + tendency[ICY + 1].to(f64) * w2;
   auto c32 = c64.to(state.scalar_type());
   auto v32 = (v64 - (c32.to(f64) - c64)).to(state.scalar_type());
-  // the other rows keep the delta form
-  auto head = state.narrow(0, 0, ICY);
-  rk_stage_delta(initial.narrow(0, 0, ICY), head, tendency.narrow(0, 0, ICY),
-                 w1, w2);
   state[ICY].copy_(v32);
   state[ICY + 1].copy_(c32);
 }
@@ -421,14 +408,10 @@ void MeshBlockImpl::stage_combine(Variables& vars, StepDt dt, int stage) {
       auto const& weight = pintg->stages.at(stage);
       if (state.scalar_type() == torch::kFloat32 && state.is_same(hydro_u) &&
           state.size(0) == ICY + 2) {
-        // R2-5: the perturbation form's hydro state with one vapour and its
-        // condensate: the pair's stage first, from the pre-stage rows
-        // (call_rk_stage_pair conserves the stored pair sum), then the fused
+        // R2-5: the water pair conserved (rk_stage_pair_rows), the fused
         // stage on the other rows
-        TORCH_CHECK(state.size(0) == ICY + 2);
-        at::native::call_rk_stage_pair(at::kCUDA, initial, state, tendency,
-                                       weight.wght0(), weight.wght1(),
-                                       weight.wght2(), ICY, ICY + 1);
+        rk_stage_pair_rows(initial, state, tendency, weight.wght0(),
+                           weight.wght1(), weight.wght2());
         auto head = state.narrow(0, 0, ICY);
         at::native::call_rk_stage(at::kCUDA, initial.narrow(0, 0, ICY), head,
                                   tendency.narrow(0, 0, ICY), weight.wght0(),
@@ -450,13 +433,18 @@ void MeshBlockImpl::stage_combine(Variables& vars, StepDt dt, int stage) {
       // rest exactly unchanged. Without the key an FP32 state (MPS, which
       // has no FP64) keeps the integrator's weighted form as before.
       auto const& weight = pintg->stages.at(stage);
-      if (state.is_same(hydro_u) && state.size(0) == ICY + 2)
-        // R2-5: one vapour and its condensate: conserve the stored pair sum
-        rk_stage_delta_pair(initial, state, tendency, weight.wght0(),
-                            weight.wght1(), weight.wght2());
-      else
+      if (state.is_same(hydro_u) && state.size(0) == ICY + 2) {
+        // R2-5: the water pair conserved, the delta form on the other rows
+        rk_stage_pair_rows(initial, state, tendency, weight.wght0(),
+                           weight.wght1(), weight.wght2());
+        auto head = state.narrow(0, 0, ICY);
+        rk_stage_delta(initial.narrow(0, 0, ICY), head,
+                       tendency.narrow(0, 0, ICY), weight.wght1(),
+                       weight.wght2());
+      } else {
         rk_stage_delta(initial, state, tendency, weight.wght1(),
                        weight.wght2());
+      }
     } else {
       pintg->forward(stage, initial, state, tendency, state);
     }
@@ -522,7 +510,8 @@ void MeshBlockImpl::stage_saturation(Variables& vars, StepDt dt, int stage) {
                      ->forward_increments(rho_ref_i, e_ref.index(sub3),
                                           drho64, de.index(sub3))
                      .to(hydro_u.scalar_type());
-      if (ny == 2)  // one vapour and its condensate: conserve the pair (R2-5)
+      // R2-5: an FP32 vapour and its condensate: conserve the stored pair
+      if (ny == 2 && hydro_u.scalar_type() == torch::kFloat32)
         apply_phase_increments_pair_(hydro_u.narrow(0, ICY, ny).index(sub),
                                      inc.narrow(0, 1, ny));
       else
@@ -579,16 +568,13 @@ void apply_phase_increments_(torch::Tensor rows, torch::Tensor const& inc) {
 
 void apply_phase_increments_pair_(torch::Tensor rows,
                                   torch::Tensor const& inc) {
-  // rows = [vapour, condensate]: the condensate takes its cast increment as
-  // above; the vapour takes minus the change actually stored in the
-  // condensate, formed in FP64 and cast once, so the stored pair conserves
-  // water to one unit of the vapour row instead of two independent casts
+  // rows = [vapour, condensate]: the condensate takes its increment as above;
+  // the vapour takes minus the change actually stored in the condensate
   auto vap = rows[0], cloud = rows[1];
   auto cloud_old = cloud.to(torch::kFloat64);
   auto cloud_new = torch::where(inc[1].eq(0), cloud, cloud + inc[1]);
   auto stored = cloud_new.to(torch::kFloat64) - cloud_old;
-  auto vap_new = (vap.to(torch::kFloat64) - stored).to(vap.scalar_type());
-  vap.copy_(torch::where(stored.eq(0).logical_and(inc[0].eq(0)), vap, vap_new));
+  vap.copy_((vap.to(torch::kFloat64) - stored).to(vap.scalar_type()));
   cloud.copy_(cloud_new);
 }
 

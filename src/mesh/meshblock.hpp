@@ -284,18 +284,12 @@ class MeshBlockImpl : public torch::nn::Cloneable<MeshBlockImpl> {
   static void rk_stage_delta(torch::Tensor const& initial, torch::Tensor& state,
                              torch::Tensor const& tendency, double w1,
                              double w2);
-  //! R2-5: rk_stage_delta for a hydro state whose two species rows are one
-  //! vapour and its condensate (ICY + 2 rows): rows [0, ICY) take the delta
-  //! form; the pair is combined in FP64, the condensate cast first and the
-  //! vapour absorbing the condensate's cast residual, so the stored pair sum
-  //! is conserved to half an ulp of the vapour row (no per-row cast bias).
-  //! stage_combine takes it for the perturbation form's FP32 hydro state
-  //! (CPU, or the kernel's guards failing); the fused CUDA path's
-  //! counterpart is call_rk_stage_pair (rk_stage.cu). Needs w0 + w1 = 1.
-  static void rk_stage_delta_pair(torch::Tensor const& initial,
-                                  torch::Tensor& state,
-                                  torch::Tensor const& tendency, double w0,
-                                  double w1, double w2);
+  //! R2-5: the FP32 delta-form stage of rows ICY (vapour) and ICY + 1 (its
+  //! condensate) as a pair, conserving their stored sum; needs w0 + w1 = 1.
+  static void rk_stage_pair_rows(torch::Tensor const& initial,
+                                 torch::Tensor& state,
+                                 torch::Tensor const& tendency, double w0,
+                                 double w1, double w2);
   void stage_saturation(Variables& vars, StepDt dt, int stage);
   void stage_chemistry(Variables& vars, StepDt dt, int stage);
   void stage_boundaries(Variables& vars, StepDt dt, int stage);
