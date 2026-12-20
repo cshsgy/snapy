@@ -357,17 +357,16 @@ void MeshBlockImpl::rk_stage_pair_rows(torch::Tensor const& initial,
   TORCH_CHECK(std::abs(w0 + w1 - 1.) < 1.e-14,
               "rk_stage_pair_rows: the delta form needs w0 + w1 = 1, got ",
               w0 + w1);
-  // both rows in FP64 from the pre-stage FP32 rows; the condensate cast
-  // first, the vapour absorbing the condensate's cast residual
+  // both rows at once in FP64 from the pre-stage FP32 rows, in place in one
+  // buffer; the condensate is cast first and the vapour absorbs its residual
   auto f64 = torch::kFloat64;
-  auto iv = initial[ICY].to(f64), ic = initial[ICY + 1].to(f64);
-  auto v64 = iv + (state[ICY].to(f64) - iv) * w1 + tendency[ICY].to(f64) * w2;
-  auto c64 =
-      ic + (state[ICY + 1].to(f64) - ic) * w1 + tendency[ICY + 1].to(f64) * w2;
-  auto c32 = c64.to(state.scalar_type());
-  auto v32 = (v64 - (c32.to(f64) - c64)).to(state.scalar_type());
-  state[ICY].copy_(v32);
-  state[ICY + 1].copy_(c32);
+  auto pair = state.narrow(0, ICY, 2);
+  auto v = initial.narrow(0, ICY, 2).to(f64);
+  auto d = pair.to(f64).sub_(v).mul_(w1);
+  v.add_(d).add_(tendency.narrow(0, ICY, 2).to(f64).mul_(w2));
+  auto r = v[1].to(state.scalar_type()).to(f64).sub_(v[1]);
+  v[0].sub_(r);
+  pair.copy_(v);
 }
 
 void MeshBlockImpl::stage_combine(Variables& vars, StepDt dt, int stage) {
