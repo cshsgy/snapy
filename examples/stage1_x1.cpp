@@ -270,6 +270,7 @@ int main(int argc, char** argv) {
   int cycle = b0->cycle, retries = 0, steps = 0;
   double t0 = t, wall = 0.;
   std::map<std::string, int> bound_count;
+  print_census("init");  // limiter passes before the first step, if any
   while (!pintg->stop(cycle, t)) {
     auto c0 = std::chrono::steady_clock::now();
     if (timing) sync();
@@ -378,7 +379,9 @@ int main(int argc, char** argv) {
         }
         auto& b = mesh->blocks[best_ib];
         auto sl = b->part({0, 0, 0}, PartOptions().exterior(false).ndim(3));
-        auto w = vars[best_ib].at("hydro_w").index(sl);
+        auto sl4 = sl;  // the channel dim stays whole
+        sl4.insert(sl4.begin(), torch::indexing::Slice());
+        auto w = vars[best_ib].at("hydro_w").index(sl4);
         auto T = b->phydro->peos->compute("W->T", {w.to(torch::kDouble)});
         auto col = w.select(1, bk).select(1, bj).cpu().to(torch::kDouble);
         auto Tc = T.select(0, bk).select(0, bj).cpu();
