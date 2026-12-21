@@ -16,8 +16,12 @@ res = json.load(open(lim_json))["hours"]
 hrs = np.array([r["hour"] for r in res]); h0 = hrs[0]
 fig, axs = plt.subplots(1, 3, figsize=(17, 4.8))
 ax = axs[0]
-ax.plot(t, psl, color="C3", label="sea-level reduced  p·exp(gz/RT), z = 688 m")
-ax.plot(t, ps, color="C0", label="raw lowest-level (688 m) minimum")
+import os
+if os.path.exists(f"{run_dir}/psurf.json"):
+    pr = json.load(open(f"{run_dir}/psurf.json"))
+    ax.plot([r["hour"] / 24 for r in pr], [r["ps_min_hPa"] for r in pr], color="k", lw=1.8, label="reduced to the analytic JW06 surface z_s(lat)  (marker; hourly)")
+ax.plot(t, psl, color="C3", lw=0.8, label="reduced to z = 0  (per step)")
+ax.plot(t, ps, color="C0", lw=0.8, label="raw lowest-level (688 m) minimum  (per step)")
 ax.axvspan(h0 / 24, (hrs[-1]) / 24, color="gold", alpha=0.3, label="measured day")
 ax.set_xlabel("model day"); ax.set_ylabel("global minimum (hPa)"); ax.set_title("surface-pressure minimum"); ax.legend(fontsize=7); ax.grid(alpha=0.3)
 ax2 = ax.twinx(); ax2.plot(t, dt, color="gray", lw=0.6, alpha=0.6); ax2.set_ylabel("solver dt (s)", color="gray")
