@@ -128,6 +128,13 @@ int main(int argc, char** argv) {
     w[IVX] += 0.01 * torch::rand_like(w[IVX]);
     w[IVY] += 0.01 * torch::rand_like(w[IVY]);
     vars[ib]["hydro_w"] = w;
+    // X5T_LOAD: a saved state (hydro_w of every block) replaces the column
+    if (char const* lp = std::getenv("X5T_LOAD")) {
+      static std::vector<torch::Tensor> saved;
+      if (saved.empty()) torch::load(saved, lp);
+      TORCH_CHECK((int)saved.size() == nb, "X5T_LOAD: block count mismatch");
+      vars[ib]["hydro_w"] = saved[ib].to(device).to(torch::kDouble);
+    }
     ncells += (int64_t)(iu - il + 1) * (nc2 - 2 * c->options->nghost()) *
               (nc3 - 2 * c->options->nghost());
   }
@@ -238,6 +245,17 @@ int main(int argc, char** argv) {
     dt_sum += dt;
     double mass, energy;
     totals(mass, energy);
+    double maxu1 = 0., maxvh = 0.;
+    for (int ib = 0; ib < nb; ++ib) {
+      auto w = vars[ib].at("hydro_w");
+      maxu1 = std::max(maxu1, w[IVX].index(sls[ib]).abs().max().item<double>());
+      maxvh = std::max(
+          maxvh, std::max(w[IVY].index(sls[ib]).abs().max().item<double>(),
+                          w[IVZ].index(sls[ib]).abs().max().item<double>()));
+    }
+    std::cout << "MAXU cycle=" << cycle << " maxu1=" << maxu1
+              << " maxvh=" << maxvh << " dt=" << dt
+              << " dt_adv1=" << 3000. / std::max(maxu1, 1e-30) << std::endl;
     std::cout << "STEP cycle=" << cycle << " t=" << t << " dt=" << dt
               << " stage_ms=";
     for (int s = 0; s < nstage; ++s) std::cout << (s ? "," : "") << 1e3 * ts[s];
@@ -267,5 +285,13 @@ int main(int argc, char** argv) {
             << " dmass=" << std::setprecision(10) << mass / mass0 - 1.
             << " denergy=" << energy / energy0 - 1. << std::setprecision(6)
             << " substeps_n=" << nsub << std::endl;
+  if (char const* sp = std::getenv("X5T_SAVE")) {
+    std::vector<torch::Tensor> out;
+    for (int ib = 0; ib < nb; ++ib)
+      out.push_back(vars[ib].at("hydro_w").cpu().contiguous());
+    torch::save(out, sp);
+    std::cout << "SAVED hydro_w of " << nb << " blocks to " << sp
+              << " at t=" << t << std::endl;
+  }
   return 0;
 }
