@@ -1,0 +1,70 @@
+boundary-condition:
+  external:
+    x1-inner: reflecting
+    x1-outer: reflecting
+    x2-inner: custom
+    x2-outer: custom
+    x3-inner: custom
+    x3-outer: custom
+distribute:
+  blocks_per_process: 6
+  layout: cubed-sphere
+  nb2: 1
+  nb3: 1
+  verbose: false
+dynamics:
+  anomaly: false
+  equation-of-state:
+    limiter: false
+    type: ideal-moist
+  perturbation-flux: false
+  precision: float64
+  reconstruct:
+    horizontal:
+      scale: false
+      shock: false
+      type: weno5
+    vertical:
+      scale: false
+      shock: false
+      type: weno5
+  riemann-solver:
+    type: hllc
+forcing:
+  const-gravity:
+    grav1: -9.80616
+  coriolis:
+    omega1: 7.29212e-05
+    traditional: true
+    type: xyz
+geometry:
+  bounds:
+    x1max: 6401229.0
+    x1min: 6371342.0
+    x2max_pi: 0.25
+    x2min_pi: -0.25
+    x3max_pi: 0.25
+    x3min_pi: -0.25
+  cells:
+    nghost: 3
+    nx1: 26
+    nx2: 48
+    nx3: 48
+  type: gnomonic-equiangle
+integration:
+  cfl: 0.5
+  execution: eager
+  execution-strict: false
+  implicit-scheme: 9
+  ncycle_out: 0
+  type: rk3
+reference-state:
+  Pref: 100000.0
+  Tref: 0.0
+species:
+- composition:
+    Ar: 0.01
+    N: 1.560014790041652
+    O: 0.4200039819342909
+  cv_R: 2.5
+  name: dry
