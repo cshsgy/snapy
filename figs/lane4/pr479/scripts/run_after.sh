@@ -39,11 +39,59 @@ for dev in cpu cuda; do py $dev pkg_479_$([ $dev = cpu ] && echo cpu || echo cu)
 py cuda pkg_479_cu gates_keyon32_cuda $D/gates_l4_rule.py --snapy $T --arm keyon32 --device cuda --steps 100 --out $R/gates_keyon32_cuda.json
 py cuda pkg_479_cu gates_dry_keyon32_cuda $D/gates_l4_rule.py --snapy $T --arm keyon32 --device cuda --steps 100 --dry --out $R/gates_dry_keyon32_cuda.json
 echo "AFTER_GATES_DONE $(date -u +%FT%TZ)"
+# --- states vs caab0612 (Xi's condition): gate decks four arms x moist/dry x CUDA/CPU, short Straka four arms, then STATECMP
+for arm in keyoff64 keyon32 keyon32tr32 keyon64; do
+  py cuda pkg_479_cu gates_state_moist_${arm}_cuda $Q/gates_state_l4.py --snapy $T --arm $arm --device cuda --steps 100 --out $R/gates_state_moist_${arm}_cuda.json --state-out $ST/gates_moist_${arm}_cuda.pt
+  py cuda pkg_479_cu gates_state_dry_${arm}_cuda $Q/gates_state_l4.py --snapy $T --arm $arm --device cuda --steps 100 --dry --out $R/gates_state_dry_${arm}_cuda.json --state-out $ST/gates_dry_${arm}_cuda.pt
+done
+for arm in keyon32 keyon32tr32 keyon64 total64; do py cuda pkg_479_cu straka_short_${arm}_cuda $Q/straka_l4.py --snapy $T --arm $arm --device cuda --tlim 5 --deckdir $Q/decks/straka --out $R/straka_short_${arm}_cuda.json --state-out $ST/straka_short_${arm}_cuda.pt; done
+for arm in keyoff64 keyon32 keyon32tr32 keyon64; do
+  py cpu pkg_479_cpu gates_state_moist_${arm}_cpu $Q/gates_state_l4.py --snapy $T --arm $arm --device cpu --steps 100 --deckdir $Q/decks/moist --out $R/gates_state_moist_${arm}_cpu.json --state-out $ST/gates_moist_${arm}_cpu.pt
+  py cpu pkg_479_cpu gates_state_dry_${arm}_cpu $Q/gates_state_l4.py --snapy $T --arm $arm --device cpu --steps 100 --dry --deckdir $Q/decks/dry --out $R/gates_state_dry_${arm}_cpu.json --state-out $ST/gates_dry_${arm}_cpu.pt
+done
+for arm in keyon32 keyon32tr32 keyon64 total64; do py cpu pkg_479_cpu straka_short_${arm}_cpu $Q/straka_l4.py --snapy $T --arm $arm --device cpu --tlim 5 --deckdir $Q/decks/straka --out $R/straka_short_${arm}_cpu.json --state-out $ST/straka_short_${arm}_cpu.pt; done
+$VENV/bin/python - <<PY
+import torch, glob, os, json
+def walk(x, y):
+    if isinstance(x, dict): return set(x) == set(y) and all(walk(x[k], y[k]) for k in x)
+    if isinstance(x, (list, tuple)): return len(x) == len(y) and all(walk(p, q) for p, q in zip(x, y))
+    if torch.is_tensor(x): return torch.is_tensor(y) and x.shape == y.shape and x.dtype == y.dtype and torch.equal(x.cpu(), y.cpu())
+    return x == y
+for f in sorted(glob.glob('$ST/gates_*.pt') + glob.glob('$ST/straka_short_*.pt')):
+    ref = os.path.join('$Q/states/prefix', os.path.basename(f))
+    if not os.path.exists(ref): print('STATECMP', os.path.basename(f), 'NO_REFERENCE'); continue
+    a = torch.load(f, weights_only=False); b = torch.load(ref, weights_only=False)
+    print('STATECMP', os.path.basename(f), 'identical' if walk(a, b) else 'DIFFERENT')
+for name in ('moist', 'dry'):
+    for dev in ('cpu', 'cuda'):
+        for arm in ('keyoff64', 'keyon32', 'keyon32tr32', 'keyon64'):
+            a = '$R/gates_state_%s_%s_%s.json' % (name, arm, dev); b = '$Q/results/prefix/gates_state_%s_%s_%s.json' % (name, arm, dev)
+            if os.path.exists(a) and os.path.exists(b):
+                ja, jb = json.load(open(a)), json.load(open(b)); print('DECKSHA', name, arm, dev, 'same' if ja['deck_sha256'] == jb['deck_sha256'] else 'DIFFERENT', ja['deck_sha256'][:12])
+PY
+echo "AFTER_STATES_DONE $(date -u +%FT%TZ)"
+# --- rest step-1 where at the fix head
+py cpu pkg_479_cpu rr_where_fix_keyon32 $Q/rest_restart_l4.py --snapy $T --arm keyon32 --device cpu --steps 5 --moving-steps 2 --post-steps 2 --rest-mode zero-departure --workdir $Q/restart_work/where_fix_keyon32 --out $R/rr_where_fix_keyon32.json
+py cuda pkg_479_cu rr_where_fix_keyon32_cuda $Q/rest_restart_l4.py --snapy $T --arm keyon32 --device cuda --steps 5 --moving-steps 2 --post-steps 2 --rest-mode zero-departure --workdir $Q/restart_work/where_fix_keyon32_cuda --out $R/rr_where_fix_keyon32_cuda.json
+# --- booking tests from the diff: ctest in build-cu and build-cpu, verbose, totals captured in the logs
+for f in $(git -C $T diff --name-only $BASE $FIX | grep -E '^tests/.*\.(cpp|cu)$'); do
+  base=$(basename $f); base=${base%.*}
+  for bd in build-cu build-cpu; do
+    names=$(ctest --test-dir $T/$bd -N 2>/dev/null | grep -oE "Test +#[0-9]+: [^ ]+" | awk '{print $3}' | grep -i "${base#test_}" | tr '\n' '|' | sed 's/|$//')
+    if [ -n "$names" ]; then ctest --test-dir $T/$bd -R "^(${names})" -V > $Q/logs/after/ctest_${bd}_${base}.log 2>&1; echo "CTEST $bd $base names=$names exit=$? $(grep -ciE 'passed|failed' $Q/logs/after/ctest_${bd}_${base}.log) lines"; grep -iE 'book|total|rate|amount' $Q/logs/after/ctest_${bd}_${base}.log | head -20
+    else echo "CTEST $bd $base NO_MATCHING_TEST (list: $(ctest --test-dir $T/$bd -N 2>/dev/null | grep -c 'Test #'))"; fi
+  done
+done
 for arm in keyon32 keyon32tr32 keyon64 keyoff64; do py cuda pkg_479_cu graph_after_straka_${arm}_limoff $Q/graph_count_l4.py --snapy $T --device cuda --steps 20 --deck straka --arm $arm --limiter off --out $R/graph_after_straka_${arm}_limoff.json; done
 py cuda pkg_479_cu graph_after_gate_keyon32_limoff $Q/graph_count_l4.py --snapy $T --device cuda --steps 20 --deck gate --arm keyon32 --limiter off --out $R/graph_after_gate_keyon32_limoff.json
 for arm in keyon32 keyon32tr32 keyon64 keyoff64; do py cuda pkg_479_cu seam_after_${arm} $Q/seam_state_l4.py --snapy $T --arm $arm --steps 10 --out $R/seam_after_${arm}.json --state-out $ST/seam_after_${arm}.pt; done
 py cuda pkg_479_cu seam_after_keyon32_run2 $Q/seam_state_l4.py --snapy $T --arm keyon32 --steps 10 --out $R/seam_after_keyon32_run2.json --state-out $ST/seam_after_keyon32_run2.pt
 for arm in keyon32 keyon32tr32 keyon64 keyoff64; do $VENV/bin/python $Q/compare_seam.py $Q/states/seam_before_$arm.pt $ST/seam_after_$arm.pt > $R/seam_cmp_${arm}_before_after.txt 2>&1; echo "SEAMCMP $arm $(cut -c1-120 $R/seam_cmp_${arm}_before_after.txt)"; done
+for arm in keyon32 keyon32tr32 keyon64 keyoff64; do $VENV/bin/python $Q/compare_seam.py $Q/states/prefix/seam_idle_head_$arm.pt $ST/seam_after_$arm.pt > $R/seam_cmp_${arm}_idlehead_after.txt 2>&1; echo "SEAMCMP idle-head $arm $(cut -c1-120 $R/seam_cmp_${arm}_idlehead_after.txt)"; done
+for arm in keyon32 keyon64; do for r in 1 2; do
+  py cuda pkg_479_cu seam_long_fix_${arm}_r$r $Q/seam_state_l4.py --snapy $T --arm $arm --steps 50 --out $R/seam_long_fix_${arm}_r$r.json
+  py cuda pkg_main29_cu seam_long_mainagain_${arm}_r$r $Q/seam_state_l4.py --snapy $TM --arm $arm --steps 50 --out $R/seam_long_mainagain_${arm}_r$r.json
+done; done
 $VENV/bin/python $Q/compare_seam.py $ST/seam_after_keyon32.pt $ST/seam_after_keyon32_run2.pt > $R/seam_cmp_keyon32_run1_run2.txt 2>&1; echo "SEAMCMP keyon32 run1 vs run2 $(cut -c1-120 $R/seam_cmp_keyon32_run1_run2.txt)"
 $VENV/bin/python - <<PY
 import json,torch

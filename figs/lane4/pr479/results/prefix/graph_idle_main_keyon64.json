@@ -1,0 +1,230 @@
+{
+ "arm": "keyon64",
+ "deck": "straka",
+ "limiter": "off",
+ "device": "cuda",
+ "steps": 20,
+ "execution": null,
+ "report_start": {
+  "captures": 0,
+  "cuts": 0,
+  "eager": 0,
+  "graphs": 0,
+  "host": 0,
+  "pools": 0,
+  "replays": 0,
+  "seam_captures": 0,
+  "seam_replays": 0
+ },
+ "per_step": [
+  {
+   "n": 1,
+   "ms": 264.94407653808594,
+   "captures": 3,
+   "replays": 3,
+   "eager": 0,
+   "graphs": 3
+  },
+  {
+   "n": 2,
+   "ms": 4.438638687133789,
+   "captures": 3,
+   "replays": 6,
+   "eager": 0,
+   "graphs": 3
+  },
+  {
+   "n": 3,
+   "ms": 4.126787185668945,
+   "captures": 3,
+   "replays": 9,
+   "eager": 0,
+   "graphs": 3
+  },
+  {
+   "n": 4,
+   "ms": 4.10008430480957,
+   "captures": 3,
+   "replays": 12,
+   "eager": 0,
+   "graphs": 3
+  },
+  {
+   "n": 5,
+   "ms": 4.137516021728516,
+   "captures": 3,
+   "replays": 15,
+   "eager": 0,
+   "graphs": 3
+  },
+  {
+   "n": 6,
+   "ms": 4.273414611816406,
+   "captures": 3,
+   "replays": 18,
+   "eager": 0,
+   "graphs": 3
+  },
+  {
+   "n": 7,
+   "ms": 4.259586334228516,
+   "captures": 3,
+   "replays": 21,
+   "eager": 0,
+   "graphs": 3
+  },
+  {
+   "n": 8,
+   "ms": 4.22215461730957,
+   "captures": 3,
+   "replays": 24,
+   "eager": 0,
+   "graphs": 3
+  },
+  {
+   "n": 9,
+   "ms": 4.364490509033203,
+   "captures": 3,
+   "replays": 27,
+   "eager": 0,
+   "graphs": 3
+  },
+  {
+   "n": 10,
+   "ms": 4.37474250793457,
+   "captures": 3,
+   "replays": 30,
+   "eager": 0,
+   "graphs": 3
+  },
+  {
+   "n": 11,
+   "ms": 4.508495330810547,
+   "captures": 3,
+   "replays": 33,
+   "eager": 0,
+   "graphs": 3
+  },
+  {
+   "n": 12,
+   "ms": 4.59742546081543,
+   "captures": 3,
+   "replays": 36,
+   "eager": 0,
+   "graphs": 3
+  },
+  {
+   "n": 13,
+   "ms": 4.716396331787109,
+   "captures": 3,
+   "replays": 39,
+   "eager": 0,
+   "graphs": 3
+  },
+  {
+   "n": 14,
+   "ms": 4.236936569213867,
+   "captures": 3,
+   "replays": 42,
+   "eager": 0,
+   "graphs": 3
+  },
+  {
+   "n": 15,
+   "ms": 4.36711311340332,
+   "captures": 3,
+   "replays": 45,
+   "eager": 0,
+   "graphs": 3
+  },
+  {
+   "n": 16,
+   "ms": 4.446983337402344,
+   "captures": 3,
+   "replays": 48,
+   "eager": 0,
+   "graphs": 3
+  },
+  {
+   "n": 17,
+   "ms": 4.304647445678711,
+   "captures": 3,
+   "replays": 51,
+   "eager": 0,
+   "graphs": 3
+  },
+  {
+   "n": 18,
+   "ms": 4.388570785522461,
+   "captures": 3,
+   "replays": 54,
+   "eager": 0,
+   "graphs": 3
+  },
+  {
+   "n": 19,
+   "ms": 4.451990127563477,
+   "captures": 3,
+   "replays": 57,
+   "eager": 0,
+   "graphs": 3
+  },
+  {
+   "n": 20,
+   "ms": 4.456758499145508,
+   "captures": 3,
+   "replays": 60,
+   "eager": 0,
+   "graphs": 3
+  }
+ ],
+ "capability": {
+  "eager_fp64": true,
+  "eager_fp32": false,
+  "graph_fp64": true,
+  "graph_fp32": false,
+  "eager_reasons": [],
+  "segments": [
+   {
+    "index": 0,
+    "kind": "host-exchange",
+    "capturable": false,
+    "reads_host_dt": false,
+    "host": true,
+    "ops": [
+     "exchange"
+    ],
+    "reasons": []
+   },
+   {
+    "index": 1,
+    "kind": "compute",
+    "capturable": true,
+    "reads_host_dt": false,
+    "host": false,
+    "ops": [
+     "advance",
+     "forcing",
+     "combine",
+     "saturation",
+     "chemistry",
+     "boundaries"
+    ],
+    "reasons": []
+   }
+  ]
+ },
+ "report_end": {
+  "captures": 3,
+  "cuts": 0,
+  "eager": 0,
+  "graphs": 3,
+  "host": 60,
+  "pools": 1,
+  "replays": 60,
+  "seam_captures": 0,
+  "seam_replays": 0
+ },
+ "wall_s": 0.4168281555175781,
+ "ms_per_step_after_warmup": 4.397980372111003
+}

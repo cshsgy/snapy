@@ -1,0 +1,53 @@
+{
+ "arm": "keyon32tr32",
+ "device": "cpu",
+ "deck_sha256": "fe78cc9e283027742a8c02dbe923d5b3e88fcf95230337e6c4574e8d2bb8bd9d",
+ "tlim": 5.0,
+ "t_end": 5.0,
+ "steps": 20,
+ "last_step_clipped": true,
+ "dt_last": 0.0707617998123169,
+ "hydro_u_dtype": "torch.float32",
+ "scalar_s_dtype": "torch.float32",
+ "anomaly": true,
+ "initial_ratio_range": [
+  0.9843749675886703,
+  1.1728663699972497e-10,
+  0.0009980735926234752
+ ],
+ "inventory_rel_change": [
+  1.2060347082369616e-09,
+  1.1283426882888287e-09,
+  5.4024562268708125e-09
+ ],
+ "negative_cell_stages": 0,
+ "negative_min_s": 0.0,
+ "negative_first_step_stage": null,
+ "negatives_required_zero": false,
+ "negatives_pass": null,
+ "uniform_drift": {
+  "N1": {
+   "t": 0.2594360500574112,
+   "uniform_cell_drift": 1.2803106030911948e-07,
+   "uniform_drift_vs_mean": 1.621060801149099e-07,
+   "rule_D_0N": 0.05540446888441744,
+   "rule_D_1N": 0.055402447397189324,
+   "rule_limit": 3.814697265625e-06,
+   "rule_headroom": 29.795092350362143,
+   "rule_pass": true,
+   "rule": "k(u64+u32 D) keyon32 / k u32 keyon32tr32 / k u64 FP64 arms; D at step ends over 0..N"
+  }
+ },
+ "uniform_drift_rule_pass": true,
+ "final_min_ratio": [
+  0.007812497902398072,
+  0.0009999992405567224,
+  0.0
+ ],
+ "final_max_ratio": [
+  0.9921878235190074,
+  0.0010000008993869462,
+  0.0009983841289832882
+ ],
+ "wall_s": 2.920719623565674
+}
