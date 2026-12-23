@@ -1,0 +1,26 @@
+ .github/workflows/ci.yml              |  63 +++++++
+ .github/workflows/release.yml         |   4 +-
+ CMakeLists.txt                        |   1 +
+ cmake/modules/FindKintera.cmake       |   2 +-
+ cmake/nczarr_probe.c                  |  40 ++++
+ cmake/parameters.cmake                |  41 +++++
+ configure.h.in                        |   3 +
+ docs/derivations/perturbation-form.md |  11 +-
+ docs/user_guide/acoustic_filter.rst   |  39 +++-
+ docs/user_guide/output.rst            |  62 ++++++-
+ python/snapy/output.pyi               |   4 +-
+ src/implicit/forward_sweep_impl.h     | 130 ++++++++++---
+ src/implicit/implicit_dispatch.hpp    |   7 +-
+ src/implicit/implicit_hydro.cpp       |  52 +++++-
+ src/implicit/implicit_hydro.hpp       |   9 +
+ src/implicit/vic_kernels.h            |  61 ++++++-
+ src/mesh/meshblock.cpp                |   3 +
+ src/options/output.yaml               |   2 +-
+ src/output/netcdf.cpp                 |  50 ++++-
+ src/output/writer_core.cpp            |  31 ++++
+ src/output/writer_core.hpp            |   9 +
+ tests/CMakeLists.txt                  |  18 ++
+ tests/test_lu_failure.cpp             | 130 +++++++++++++
+ tests/test_nczarr_python.py           | 335 ++++++++++++++++++++++++++++++++++
+ tests/test_output_stream.cpp          |  81 +++++++-
+ 25 files changed, 1122 insertions(+), 66 deletions(-)

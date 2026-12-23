@@ -1,0 +1,13 @@
+[HydroOptions] forcing:
+  const-gravity:
+    grav1: -9.80616
+torch 2.10.0+cu128 device cuda execution cuda-graph filter True scale 1e+31
+reasons to run eager: ['acoustic-filter capture requires a local cubed sphere']
+Traceback (most recent call last):
+  File "$WS/aam/advlim470/pr480/retry/src/fp64_retry_deck.py", line 178, in <module>
+    compare(*a.compare) if a.compare else run(a)
+                                          ^^^^^^
+  File "$WS/aam/advlim470/pr480/retry/src/fp64_retry_deck.py", line 136, in run
+    mesh.forward(state, dt, stage)
+RuntimeError: integration/execution-strict: this case cannot run as a CUDA graph: segment 0 (advance, forcing, combine, saturation, chemistry, boundaries) of block 0, stage 0 runs eager:
+  - acoustic-filter capture requires a local cubed sphere

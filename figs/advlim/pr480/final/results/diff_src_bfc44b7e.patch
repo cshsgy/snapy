@@ -1,0 +1,804 @@
+diff --git a/src/hydro/acoustic_filter.cpp b/src/hydro/acoustic_filter.cpp
+index f6cb87e5..5b978ab2 100644
+--- a/src/hydro/acoustic_filter.cpp
++++ b/src/hydro/acoustic_filter.cpp
+@@ -322,7 +322,8 @@ acoustic_filter_capture() {
+ }
+ 
+ void HydroImpl::filter_acoustic_increment(const Tensor &w_in, Tensor &du,
+-                                          Variables const &vars, Tensor ds) {
++                                          Variables const &vars, Tensor ds,
++                                          StepDt dt) {
+   auto coord = pmb->pcoord;
+   auto co = coord->options;
+   int nz = co->nx1(), nx = co->nx2(), ny = co->nx3(), ng = co->nghost();
+@@ -508,11 +509,15 @@ void HydroImpl::filter_acoustic_increment(const Tensor &w_in, Tensor &du,
+     sph_cart_to_contra_(change.narrow(0, IVX, 3), alpha, beta);
+   }
+   // All transfers stay on one height when x1 is implicit. The column
+-  // solver has already accounted for the vertical mass and its work.
++  // solver has accounted for its own vertical mass and work, and it solves
++  // the exchange again so that the vertical momentum follows the new pressure.
+   if (horizontal_only || !radial_exact_work()) {
+     if (auto &sink = acoustic_filter_capture(); sink)
+       sink(pmb, change, tracer_change);
+-    du.add_(change);
++    if (picorr && (dt.on_device() || dt.value() > 0.))
++      _add_filter_change(w_in, du, change, vars, ds, dt);
++    else
++      du.add_(change);
+     return;
+   }
+   // Each pair carries the cell potential. Match the parent's higher moment
+diff --git a/src/hydro/hydro.cpp b/src/hydro/hydro.cpp
+index dd9ad214..b3c009f4 100644
+--- a/src/hydro/hydro.cpp
++++ b/src/hydro/hydro.cpp
+@@ -10,6 +10,7 @@
+ 
+ #include <snap/coord/x1_centroid.hpp>
+ #include <snap/eb/geometry.hpp>
++#include <snap/implicit/implicit_dispatch.hpp>
+ #include <snap/layout/exchange.hpp>
+ #include <snap/mesh/meshblock.hpp>
+ #include <snap/sedimentation/sed_hydro_dispatch.hpp>
+@@ -515,9 +516,79 @@ void HydroImpl::prepare_implicit(torch::Tensor const& w) {
+   picorr->prepare(w.device(), row.compute, w.sizes(), retry);
+ }
+ 
++StepDt HydroImpl::_implicit_dt(StepDt dt) const {
++  if (pmb->pintg->stages.size() < 3) return dt;
++  if (rk_stage >= 0 && rk_stage < pmb->pintg->stages.size())
++    return dt.scaled(pmb->pintg->stages[rk_stage].wght2());
++  // Loud, but not fatal: some callers drive HydroImpl::forward directly
++  // without the stage loop (tests/test_forcing.cpp), and those must keep
++  // working. A silent full-dt operator would be wrong there, so say so.
++  TORCH_WARN_ONCE(
++      "[Hydro] rk_stage was not published before the implicit "
++      "correction, so it is running with the FULL dt -- the operator "
++      "this fix replaces. MeshBlockImpl::advance_local publishes it; a "
++      "caller invoking HydroImpl::forward directly will see this.");
++  return dt;
++}
++
+ torch::Tensor HydroImpl::_apply_implicit_correction(torch::Tensor& du,
+                                                     torch::Tensor const& w,
+                                                     StepDt dt, StepDt post_dt) {
++  return _solve_increment(du, w, dt, post_dt, {});
++}
++
++void HydroImpl::carry_implicit_transfer(Variables const& vars,
++                                        torch::Tensor& ds) const {
++  auto mass_corr = implicit_mass_correction();
++  if (!mass_corr.defined() || mass_corr.numel() == 0 || !vars.count("scalar_r"))
++    return;
++  auto pcoord = pmb->pcoord;
++  // r is per dry air: move it with the clamped dry transfer, not total M
++  auto M = mass_corr[IVY];  // slot IVX+(dir+1)%3 with dir == 0 (x1 only)
++  auto r = vars.at("scalar_r");
++  int nc1 = r.size(-1);
++  // V3 S4: the shifted copies in one pad each, no zero fill
++  auto r_below = torch::constant_pad_nd(r.slice(-1, 0, nc1 - 1), {1, 0});
++  auto P = torch::where(M > 0., r_below, r) * M;
++  // cap each donor at held + inflow below, as in vic_constituent_column
++  auto held = ((vars.at("scalar_s") + ds).clamp_min(0.) * pcoord->cell_volume())
++                  .to(P.options());
++  at::native::donor_cap(P.device().type(), P, held, pcoord->il(), pcoord->iu());
++  auto P_above = torch::zeros_like(P);
++  P_above.slice(-1, 0, nc1 - 1) = P.slice(-1, 1, nc1);
++  auto vol = pcoord->cell_volume();
++  if (pmb->eb_geometry()) vol = torch::where(vol > 0., vol, 1.);
++  ds.add_((P - P_above) / vol);
++}
++
++void HydroImpl::_add_filter_change(torch::Tensor const& w, torch::Tensor& du,
++                                   torch::Tensor const& change,
++                                   Variables const& vars, torch::Tensor& ds,
++                                   StepDt dt) {
++  // The filter changes the pressure after the column solve has set the
++  // vertical momentum for the unfiltered one. Left like that, the mismatch
++  // feeds gravity waves in a stratified column (#470). With X the solved
++  // increment, F the filter and V the solve, take X + V(F(X) - X).
++  auto first = picorr->correction().clone();
++  std::vector<std::pair<torch::Tensor, torch::Tensor>> kept;
++  for (auto const* part : {"vic.mass_total", "vic.mass_dry", "vic.momentum_t"})
++    if (freg.keeps(1, part)) {
++      auto t = freg.kept(1, part);
++      kept.emplace_back(t, t.clone());
++    }
++  auto solved = change.clone();
++  auto correction = _solve_increment(solved, w, _implicit_dt(dt), dt, du);
++  du.add_(change).add_(correction);
++  // the stage's kept transfers and its reported correction cover both solves
++  for (auto& [t, before] : kept) t.add_(before);
++  if (freg.total(1).defined()) freg.apply_prescribed(1);
++  if (ds.defined()) carry_implicit_transfer(vars, ds);
++  picorr->correction().add_(first);
++}
++
++torch::Tensor HydroImpl::_solve_increment(torch::Tensor& du,
++                                          torch::Tensor const& w, StepDt dt,
++                                          StepDt post_dt, torch::Tensor base) {
+   if (!picorr) return torch::Tensor();
+   // V3 I-4: the solve posts its face transfers into total(1), which the hydro
+   // rewrites each stage, its flux on or off
+@@ -540,6 +611,13 @@ torch::Tensor HydroImpl::_apply_implicit_correction(torch::Tensor& du,
+   bool boundary = fp32() || solve_float;
+   if (boundary) du = du.to(row.storage);
+   du[IPR].sub_(peos->internal_energy_offset(du));
++  if (base.defined()) {
++    base = base.to(row.storage, /*non_blocking=*/false, /*copy=*/true);
++    base[IPR].sub_(peos->internal_energy_offset(base));
++  }
++  auto base_as = [&](torch::Tensor const& t) {
++    return base.defined() ? base.to(t.scalar_type()) : base;
++  };
+   torch::Tensor rhs_roundoff;
+   auto rhs64 = solve_float ? du.clone() : torch::Tensor();
+   if (solve_float) {
+@@ -551,7 +629,7 @@ torch::Tensor HydroImpl::_apply_implicit_correction(torch::Tensor& du,
+   // block.to(float32) can narrow a block with the default FP64 policy.
+   auto wi = w.to(du.scalar_type());
+   auto correction = picorr->forward_stage(du, wi, peos->adiabatic_index(wi), dt,
+-                                          &freg, post_dt);
++                                          &freg, post_dt, {}, base_as(du));
+   // V3 I-6: the predicated FP64 stage, always run with the FP32 solve and
+   // its fallback: only the columns whose FP32 solve failed are solved again,
+   // from rhs64 and wi64, and no host read decides it; the other columns keep
+@@ -561,7 +639,7 @@ torch::Tensor HydroImpl::_apply_implicit_correction(torch::Tensor& du,
+     retry = picorr->stage_failed();
+     auto wi64 = w.to(rhs64.scalar_type());
+     picorr->forward_stage(rhs64, wi64, peos->adiabatic_index(wi64), dt, &freg,
+-                          post_dt, retry);
++                          post_dt, retry, base_as(rhs64));
+     correction = picorr->merge_fp64(retry);
+     picorr->count_fp64_columns(retry);
+     freg.monitor().count("implicit.fp64_columns", retry);
+diff --git a/src/hydro/hydro.hpp b/src/hydro/hydro.hpp
+index 3b706701..1d49f5a9 100644
+--- a/src/hydro/hydro.hpp
++++ b/src/hydro/hydro.hpp
+@@ -230,9 +230,13 @@ class HydroImpl : public torch::nn::Cloneable<HydroImpl> {
+   //! E+P is then the conserved invariant: E+PE_d checks measure the wrong one
+   bool radial_exact_work() const;
+   //! Conservative pressure correction after the hydro and tracer transfers.
++  //! With the vertical implicit solve on and the step's dt (> 0) given, the
++  //! exchange goes through the same column solve again (#470)
+   void filter_acoustic_increment(torch::Tensor const& w, torch::Tensor& du,
+                                  Variables const& vars = {},
+-                                 torch::Tensor ds = {});
++                                 torch::Tensor ds = {}, StepDt dt = 0.);
++  //! move the tracers with the dry mass of the last implicit solve
++  void carry_implicit_transfer(Variables const& vars, torch::Tensor& ds) const;
+   //! the x1 neighbour blocks {below, above} across a split, non-periodic x1
+   //! column, -1 where there is none (as the W reference relay pairs them)
+   std::pair<int, int> x1_neighbors() const;
+@@ -372,8 +376,17 @@ class HydroImpl : public torch::nn::Cloneable<HydroImpl> {
+   torch::Tensor _apply_implicit_correction(torch::Tensor& du,
+                                            torch::Tensor const& w, StepDt dt,
+                                            StepDt post_dt = StepDt(0.));
++  //! the same solve for a change du on top of the solved increment base
++  torch::Tensor _solve_increment(torch::Tensor& du, torch::Tensor const& w,
++                                 StepDt dt, StepDt post_dt, torch::Tensor base);
+ 
+  private:
++  //! the implicit solve's dt: the step's, times this RK stage's weight
++  StepDt _implicit_dt(StepDt dt) const;
++  //! #470: du += the filter's change, solved again with the stage's matrix
++  void _add_filter_change(torch::Tensor const& w, torch::Tensor& du,
++                          torch::Tensor const& change, Variables const& vars,
++                          torch::Tensor& ds, StepDt dt);
+   friend class MeshBlockImpl;
+   //! The mesh's dedicated stage buffer can take the CUDA tendency in place.
+   torch::Tensor forward_into(StepDt dt, torch::Tensor hydro_u,
+diff --git a/src/hydro/hydro_forward.cpp b/src/hydro/hydro_forward.cpp
+index 1a60304a..9db45c14 100644
+--- a/src/hydro/hydro_forward.cpp
++++ b/src/hydro/hydro_forward.cpp
+@@ -1530,22 +1530,7 @@ torch::Tensor HydroImpl::forward_into(StepDt dt, torch::Tensor u,
+     // V3 C4: dt_corr and the posts' dt are StepDt; in a captured stage they
+     // are the block's device dt (scaled on the device, bitwise the host
+     // product), so the solve reads no host dt and a dt change replays
+-    StepDt dt_corr = dt;
+-    if (pmb->pintg->stages.size() >= 3) {
+-      if (rk_stage >= 0 && rk_stage < pmb->pintg->stages.size()) {
+-        dt_corr = dt.scaled(pmb->pintg->stages[rk_stage].wght2());
+-      } else {
+-        // Loud, but not fatal: some callers drive HydroImpl::forward directly
+-        // without the stage loop (tests/test_forcing.cpp), and those must keep
+-        // working. A silent fallback here would restore the full-dt operator
+-        // this commit exists to remove, so say so.
+-        TORCH_WARN_ONCE(
+-            "[Hydro] rk_stage was not published before the implicit "
+-            "correction, so it is running with the FULL dt -- the operator "
+-            "this fix replaces. MeshBlockImpl::advance_local publishes it; a "
+-            "caller invoking HydroImpl::forward directly will see this.");
+-      }
+-    }
++    StepDt dt_corr = _implicit_dt(dt);
+     // face work in the operator: the solve also sees the explicit face
+     // correction, so the energy it inverts is the face-form energy
+     if (gravity_energy_correction.defined()) {
+@@ -1615,7 +1600,7 @@ torch::Tensor HydroImpl::forward_into(StepDt dt, torch::Tensor u,
+   // When tracers ride on dry mass the filter needs their provisional
+   // increments too. The mesh runs it after the matching tracer transfers.
+   if (options->acoustic_filter() && !has_scalars)
+-    filter_acoustic_increment(w, du);
++    filter_acoustic_increment(w, du, {}, {}, dt);
+   return du;
+ }
+ 
+diff --git a/src/implicit/forward_sweep_impl.h b/src/implicit/forward_sweep_impl.h
+index f678dd76..b66aa709 100644
+--- a/src/implicit/forward_sweep_impl.h
++++ b/src/implicit/forward_sweep_impl.h
+@@ -21,19 +21,57 @@
+ #define W(n, i) w[(n) * stride1 + (i) * stride2]
+ #define VOL(n) vol[(n) * stride2]
+ 
++// one compiled copy on a CPU, so every caller gets the same rounding
++#ifdef __CUDACC__
++#define VIC_SHARED_CODE DISPATCH_MACRO
++#else
++#define VIC_SHARED_CODE __attribute__((noinline))
++#endif
++
+ namespace snap {
+ 
++// The forward elimination of one cell's right-hand side: solve the pivoted
++// factors A for x = rhs - b * above (above = nullptr in the first cell), the
++// rows scaled by s (nullptr: unscaled). ForwardSweep and ResolveSweep both call
++// it, out of line: with fused multiply-add a compiler contracts the same
++// expression differently at two places, and a solve on kept factors would then
++// differ from a rebuild by round-off.
++template <typename T, int N>
++VIC_SHARED_CODE void vic_eliminate_rhs(
++    Eigen::Matrix<T, N, N, Eigen::RowMajor> const& A, int const* indx,
++    T const* s, Eigen::Matrix<T, N, 1> const& rhs,
++    Eigen::Matrix<T, N, N> const& b, Eigen::Matrix<T, N, 1> const* above,
++    Eigen::Matrix<T, N, 1>& x) {
++  // the second column is idle: it selects the row-wise lubksb
++  Eigen::Matrix<T, N, 2, Eigen::RowMajor> solved;
++  if (above)
++    solved.col(0) = rhs - b * *above;
++  else
++    solved.col(0) = rhs;
++  solved.col(1).setZero();
++  if (s)
++    for (int n = 0; n < N; ++n) solved(n, 0) *= s[n];
++  lubksb(A, indx, solved);
++  x = solved.col(0);
++}
++
+ // K = 2 (Woodbury): the same factorisation also sweeps two unit right-hand
+ // sides, e_E at cells k0 and k1, into z0 and z1 (forward-eliminated; the
+ // caller back-substitutes them with a, as for delta)
++//
++// With pivot set (N = 5; 2 N values per cell), the factors stay for
++// ResolveSweep: a[i] holds the eliminated upper block as always, c[i] the LU
++// factors of the pivoted diagonal block, pivot its row permutation and row
++// scales. They depend on the matrix alone: a right-hand side that fails does
++// not stop the factorisation. pivot[0] < 0 marks a matrix that failed.
+ template <int K = 0, typename T, int N>
+-bool DISPATCH_MACRO
+-ForwardSweep(Eigen::Matrix<T, N, N>* a, Eigen::Matrix<T, N, N>* b,
+-             Eigen::Matrix<T, N, N>* c, Eigen::Matrix<T, N, 1>* delta, T* du,
+-             double dt, int il, int iu, int dir, int ny, int stride1,
+-             int stride2, bool first_block, bool last_block,
+-             bool rhs_in_delta = false, Eigen::Matrix<T, N, 1>* z0 = nullptr,
+-             Eigen::Matrix<T, N, 1>* z1 = nullptr, int k0 = 0, int k1 = 0) {
++bool DISPATCH_MACRO ForwardSweep(
++    Eigen::Matrix<T, N, N>* a, Eigen::Matrix<T, N, N>* b,
++    Eigen::Matrix<T, N, N>* c, Eigen::Matrix<T, N, 1>* delta, T* du, double dt,
++    int il, int iu, int dir, int ny, int stride1, int stride2, bool first_block,
++    bool last_block, bool rhs_in_delta = false,
++    Eigen::Matrix<T, N, 1>* z0 = nullptr, Eigen::Matrix<T, N, 1>* z1 = nullptr,
++    int k0 = 0, int k1 = 0, T* pivot = nullptr) {
+   Eigen::Matrix<T, N, 1> rhs;
+   auto unit = [&](int i, int k) {
+     Eigen::Matrix<T, N, 1> e = Eigen::Matrix<T, N, 1>::Zero();
+@@ -41,7 +79,13 @@ ForwardSweep(Eigen::Matrix<T, N, N>* a, Eigen::Matrix<T, N, N>* b,
+     return e;
+   };
+   int indx[N];
++  bool rhs_ok = true;
++  auto fail = [&] {
++    if (pivot) pivot[2 * N * il] = -1;
++    return vic_fail_column(delta, il, iu);
++  };
+   Eigen::Matrix<T, N, N, Eigen::RowMajor> A;
++  // [c, idle, z0, z1]: the idle column fills the vectors of a row
+   Eigen::Matrix<T, N, N + 1 + K, Eigen::RowMajor> solved;
+ 
+   // one elimination step per cell; the first cell has no row above it
+@@ -79,18 +123,14 @@ ForwardSweep(Eigen::Matrix<T, N, N>* a, Eigen::Matrix<T, N, N>* b,
+     if constexpr (N > 4) {
+       for (int n = 0; n < N; ++n) indx[n] = n;
+       if constexpr (rowscale) A = s.asDiagonal() * A;
+-      if (ludcmp<T, N, !rowscale>(A, indx) == 0)
+-        return vic_fail_column(delta, il, iu);
++      if (ludcmp<T, N, !rowscale>(A, indx) == 0) return fail();
+       solved.template leftCols<N>() = c[i];
+-      if (i > il) {
+-        solved.col(N) = rhs - b[i] * delta[i - 1];
+-        if constexpr (K == 2) {
++      solved.col(N).setZero();
++      if constexpr (K == 2) {
++        if (i > il) {
+           solved.col(N + 1) = unit(i, k0) - b[i] * z0[i - 1];
+           solved.col(N + 2) = unit(i, k1) - b[i] * z1[i - 1];
+-        }
+-      } else {
+-        solved.col(N) = rhs;
+-        if constexpr (K == 2) {
++        } else {
+           solved.col(N + 1) = unit(i, k0);
+           solved.col(N + 2) = unit(i, k1);
+         }
+@@ -99,12 +139,24 @@ ForwardSweep(Eigen::Matrix<T, N, N>* a, Eigen::Matrix<T, N, N>* b,
+       lubksb(A, indx, solved);
+       for (int row = 0; row < N; ++row)
+         for (int col = 0; col < N + 1 + K; ++col)
+-          if (!std::isfinite(solved(row, col)))
+-            return vic_fail_column(delta, il, iu);
++          if (!std::isfinite(solved(row, col))) return fail();
+       a[i] = solved.template leftCols<N>();
+-      delta[i] = solved.col(N);
+       if constexpr (K == 2)
+         z0[i] = solved.col(N + 1), z1[i] = solved.col(N + 2);
++      vic_eliminate_rhs<T, N>(A, indx, rowscale ? s.data() : nullptr, rhs, b[i],
++                              i > il ? &delta[i - 1] : nullptr, delta[i]);
++      for (int row = 0; row < N; ++row)
++        if (!std::isfinite(delta[i](row))) {
++          if (!pivot) return fail();
++          rhs_ok = false;
++        }
++      if (pivot) {
++        c[i] = A;
++        for (int n = 0; n < N; ++n) {
++          pivot[2 * N * i + n] = T(indx[n]);
++          if constexpr (rowscale) pivot[2 * N * i + N + n] = s(n);
++        }
++      }
+     } else {  // retain the nonsingular small-matrix arithmetic
+       if (ludcmp(A, indx) == 0) return vic_fail_column(delta, il, iu);
+       a[i] = a[i].inverse().eval();
+@@ -122,17 +174,51 @@ ForwardSweep(Eigen::Matrix<T, N, N>* a, Eigen::Matrix<T, N, N>* b,
+       a[i] = a[i] * c[i];
+     }
+     for (int row = 0; row < N; ++row) {
+-      if (!std::isfinite(delta[i](row))) return vic_fail_column(delta, il, iu);
++      if (!pivot && !std::isfinite(delta[i](row)))
++        return vic_fail_column(delta, il, iu);
+       for (int col = 0; col < N; ++col)
+-        if (!std::isfinite(a[i](row, col)))
+-          return vic_fail_column(delta, il, iu);
++        if (!std::isfinite(a[i](row, col))) return fail();
+     }
+   }
++  return rhs_ok || vic_fail_column(delta, il, iu);
++}
++
++// The forward sweep of another right-hand side with the factors that
++// ForwardSweep kept. Full matrix only.
++template <typename T, int N>
++bool DISPATCH_MACRO ResolveSweep(Eigen::Matrix<T, N, N> const* b,
++                                 Eigen::Matrix<T, N, N> const* lu,
++                                 Eigen::Matrix<T, N, 1>* delta, T const* du,
++                                 double dt, int il, int iu, int dir, int ny,
++                                 int stride1, int stride2, T const* pivot) {
++  static_assert(N == 5, "only the full matrix keeps its factors");
++  if (pivot[2 * N * il] < 0) return vic_fail_column(delta, il, iu);
++  int indx[N];
++  Eigen::Matrix<T, N, N, Eigen::RowMajor> A;
++  for (int i = il; i <= iu; ++i) {
++    Eigen::Matrix<T, N, 1> rhs;
++    rhs(0) = DU(IDN, i);
++    for (int n = 0; n < ny; ++n) rhs(0) += DU(ICY + n, i);
++    rhs(0) /= dt;
++    rhs(1) = DU(IVX + dir, i) / dt;
++    rhs(2) = DU(IVX + (IVY - IVX + dir) % 3, i) / dt;
++    rhs(3) = DU(IVX + (IVZ - IVX + dir) % 3, i) / dt;
++    rhs(4) = DU(IPR, i) / dt;
++    A = lu[i];
++    for (int n = 0; n < N; ++n)
++      indx[n] = static_cast<int>(pivot[2 * N * i + n]);
++    vic_eliminate_rhs<T, N>(
++        A, indx, std::is_same_v<T, float> ? pivot + 2 * N * i + N : nullptr,
++        rhs, b[i], i > il ? &delta[i - 1] : nullptr, delta[i]);
++    for (int r = 0; r < N; ++r)
++      if (!std::isfinite(delta[i](r))) return vic_fail_column(delta, il, iu);
++  }
+   return true;
+ }
+ 
+ }  // namespace snap
+ 
++#undef VIC_SHARED_CODE
+ #undef VOL
+ #undef DU
+ #undef W
+diff --git a/src/implicit/implicit_dispatch.hpp b/src/implicit/implicit_dispatch.hpp
+index 2f3ea440..e60cbdec 100644
+--- a/src/implicit/implicit_dispatch.hpp
++++ b/src/implicit/implicit_dispatch.hpp
+@@ -9,8 +9,10 @@
+ 
+ namespace snap {
+ 
+-//! the three stages of the VIC column solve
+-enum class VicStage : int { assemble, solve, redistribute };
++//! the stages of the VIC column solve
++//! resolve: the column solve of another right-hand side with the factors that
++//! a solve with VicParams::keep left behind
++enum class VicStage : int { assemble, solve, redistribute, resolve };
+ //! Bits of each column's status (I.rst section 7; skeleton
+ //! vertical_implicit.hpp), written by the column's own thread, no atomics
+ enum VicStatusBit : int32_t {
+@@ -35,6 +37,7 @@ struct VicParams {
+   VicStage stage = VicStage::assemble;
+   int n = 3;
+   bool woodbury = false;
++  bool keep = false;  //!< solve: keep the factors for a resolve
+   double dt = 0., grav = 0.;
+   //! V3 C4: a captured stage's device dt (a 0-dim FP64 tensor's data on the
+   //! iterator's device), which the kernels read in place of dt, so one graph
+diff --git a/src/implicit/implicit_hydro.cpp b/src/implicit/implicit_hydro.cpp
+index 9b1b4d97..bcfc6af4 100644
+--- a/src/implicit/implicit_hydro.cpp
++++ b/src/implicit/implicit_hydro.cpp
+@@ -148,11 +148,17 @@ void ImplicitHydroImpl::reset() {
+       register_buffer("dry_clamp_step", torch::zeros({1}, torch::kFloat64));
+ }
+ 
++bool ImplicitHydroImpl::keeps_factors() const {
++  return phydro->options->acoustic_filter() &&
++         options->matrix() == VicMatrix::full;
++}
++
+ void ImplicitHydroImpl::prepare(torch::Device device, torch::Dtype dtype,
+                                 at::IntArrayRef shape,
+                                 std::optional<torch::Dtype> retry_dtype) {
+   auto opts = torch::TensorOptions().dtype(dtype).device(device);
+   ensure_workspace(shape, opts);
++  if (keeps_factors()) ensure_factors_();
+   if (retry_dtype) {  // the FP64 stage's scratch, swapped in as in its call
+     swap_scratch_();
+     ensure_workspace(shape, opts.dtype(*retry_dtype));
+@@ -196,6 +202,7 @@ void ImplicitHydroImpl::ensure_workspace(at::IntArrayRef wshape,
+     }
+   };
+ 
++  if (needs_reset(_a, abc_shape)) _factored = false;
+   maybe_resize(_a, abc_shape);
+   maybe_resize(_b, abc_shape);
+   maybe_resize(_c, abc_shape);
+@@ -222,6 +229,22 @@ void ImplicitHydroImpl::ensure_workspace(at::IntArrayRef wshape,
+     _stage_failed = torch::zeros(st_shape, b8);
+ }
+ 
++void ImplicitHydroImpl::ensure_factors_() {
++  auto fits = [&](torch::Tensor const& t, int64_t n) {
++    return t.defined() && t.dtype() == _delta.dtype() &&
++           t.device() == _delta.device() && t.size(1) == _delta.size(1) &&
++           t.size(2) == _delta.size(2) && t.size(3) == n;
++  };
++  int64_t n = _delta.size(3);
++  if (!fits(_pivot, 2 * n))
++    _pivot = torch::empty({1, _delta.size(1), _delta.size(2), 2 * n},
++                          _delta.options());
++  if (!fits(_z0, n)) {
++    _z0 = torch::empty_like(_delta);
++    _z1 = torch::empty_like(_delta);
++  }
++}
++
+ torch::Tensor ImplicitHydroImpl::col_status() const { return _status; }
+ 
+ torch::Tensor ImplicitHydroImpl::status() const {
+@@ -311,7 +334,8 @@ torch::Tensor ImplicitHydroImpl::forward(torch::Tensor du, torch::Tensor w,
+ 
+ torch::Tensor ImplicitHydroImpl::forward_stage(
+     torch::Tensor du, torch::Tensor w, torch::Tensor gamma, StepDt dt,
+-    FluxRegister* reg, StepDt post_dt, torch::Tensor const& retry) {
++    FluxRegister* reg, StepDt post_dt, torch::Tensor const& retry,
++    torch::Tensor const& base) {
+   auto eb = phydro->pmb->eb_geometry();
+   TORCH_CHECK(eb || phydro->options->grav(),
+               "[ImplicitHydro] forcing does not have const-gravity");
+@@ -334,6 +358,11 @@ torch::Tensor ImplicitHydroImpl::forward_stage(
+   } swap{this, retry.defined()};
+   if (swap.on) swap_scratch_();
+   ensure_workspace(w.sizes(), w.options());
++  // one use per kept factorisation: the second solve of the same stage
++  bool keep = !retry.defined() && !base.defined() && keeps_factors();
++  bool reuse = !retry.defined() && base.defined() && _factored;
++  if (keep) ensure_factors_();
++  if (!retry.defined()) _factored = keep;
+   _du0.copy_(du);
+   _mass_corr.zero_();
+ 
+@@ -401,7 +430,8 @@ torch::Tensor ImplicitHydroImpl::forward_stage(
+         .add_input(_delta)
+         .add_owned_input(face_lo.index(interior))
+         .add_owned_input(face_hi.index(interior))
+-        .add_owned_input(per_column(status_in));  // written per column
++        .add_owned_input(per_column(status_in))  // written per column
++        .add_input(keep || reuse ? _pivot : _delta);
+     return cfg;
+   };
+   auto iter = vic_config().build();
+@@ -456,9 +486,11 @@ torch::Tensor ImplicitHydroImpl::forward_stage(
+     auto entry = [&](torch::Tensor const& t) {
+       return t.view({nx3, nx2, nx1, m, m}).select(-2, 0).select(-1, m - 1);
+     };
+-    entry(_a).sub_(dt.divide(rx_mid));
+-    entry(_b).sub_(dt.divide(rx_lo));
+-    entry(_c).sub_(dt.divide(rx_hi));
++    if (!reuse) {
++      entry(_a).sub_(dt.divide(rx_mid));
++      entry(_b).sub_(dt.divide(rx_lo));
++      entry(_c).sub_(dt.divide(rx_hi));
++    }
+     rx_mass0 = _du0[IDN].index(in3).clone();
+     if (du.size(0) > ICY)
+       rx_mass0 += _du0.narrow(0, ICY, du.size(0) - ICY).sum(0).index(in3);
+@@ -472,6 +504,7 @@ torch::Tensor ImplicitHydroImpl::forward_stage(
+     prm.stage = s;
+     prm.n = options->size();
+     prm.woodbury = woodbury;
++    prm.keep = keep;
+     // V3 C4: a device dt is read by the kernels (vic_stage_run); a host dt
+     // is passed by value
+     if (dt.on_device()) {
+@@ -490,7 +523,9 @@ torch::Tensor ImplicitHydroImpl::forward_stage(
+     }
+     return prm;
+   };
+-  at::native::vic_stage(du.device().type(), iter, stage(VicStage::assemble, 0));
++  if (!reuse)
++    at::native::vic_stage(du.device().type(), iter,
++                          stage(VicStage::assemble, 0));
+   torch::Tensor grad, wall_vector, explicit_tangent, lower_pressure, wall_rate;
+   int m = options->size();
+   auto cellshape = std::vector<int64_t>{
+@@ -545,13 +580,15 @@ torch::Tensor ImplicitHydroImpl::forward_stage(
+   // x = y - Z (I + V^T Z)^{-1} V^T y, T y = r, T Z = U. One factorisation of
+   // T per column solves y and both columns of Z (they depend on T only)
+   bool woodbury = radial_exact && nx1 >= 3;
++  auto solve = reuse ? VicStage::resolve : VicStage::solve;
+   if (!woodbury) {
+-    at::native::vic_stage(du.device().type(), iter, stage(VicStage::solve, 0));
++    at::native::vic_stage(du.device().type(), iter, stage(solve, 0));
+   } else {
+     // the 2x2 correction runs in the kernel, after the back substitution of
+     // each column (V3 I-5), with its wall coefficients one value per column
+     int nx2 = pcoord->options->nx2(), nx3 = pcoord->options->nx3();
+-    auto z0 = torch::empty_like(_delta), z1 = torch::empty_like(_delta);
++    auto z0 = keep || reuse ? _z0 : torch::empty_like(_delta);
++    auto z1 = keep || reuse ? _z1 : torch::empty_like(_delta);
+     auto it = vic_config()
+                   .add_input(z0)
+                   .add_input(z1)
+@@ -559,7 +596,28 @@ torch::Tensor ImplicitHydroImpl::forward_stage(
+                   .add_owned_input(per_column(rx_t1.expand({nx3, nx2})))
+                   .build();
+     at::native::vic_stage(du.device().type(), it,
+-                          stage(VicStage::solve, 0, /*woodbury=*/true));
++                          stage(solve, 0, /*woodbury=*/true));
++  }
++
++  // #470: the solve is linear in its right-hand side, so the solution for
++  // base + du is base plus the solution for du. Shifting the solution and the
++  // right-hand side together leaves the requested transfers those of du, and
++  // the clamps below see what a donor really holds.
++  if (base.defined()) {
++    auto shift = base.clone();
++    coord_vec_raise_(shift.narrow(0, IVX, 3), cos_theta);
++    pcoord->prim2local1_(shift);
++    auto cells = shift.index(interior);
++    auto total = cells[IDN].clone();
++    if (du.size(0) > ICY)
++      total += cells.narrow(0, ICY, du.size(0) - ICY).sum(0);
++    auto solved = vectors(_delta);
++    solved[0].add_(total);
++    solved.narrow(0, 1, m - 2).add_(cells.narrow(0, IVX, m - 2));
++    solved[m - 1].add_(cells[IPR]);
++    if (rx_mass0.defined()) rx_mass0 += total;
++    du.add_(shift);
++    _du0.add_(base);
+   }
+ 
+   if (eb) {
+diff --git a/src/implicit/implicit_hydro.hpp b/src/implicit/implicit_hydro.hpp
+index f71471c8..3e7aeeef 100644
+--- a/src/implicit/implicit_hydro.hpp
++++ b/src/implicit/implicit_hydro.hpp
+@@ -94,10 +94,17 @@ class ImplicitHydroImpl : public torch::nn::Cloneable<ImplicitHydroImpl> {
+   //! V3 I-6: with retry ([nc3, nc2] bool) defined, the predicated FP64
+   //! stage: only those columns are solved, every other one is left as it
+   //! came in (and posts -0)
++  //! #470: with base (the shape of du) defined, du is a change on top of the
++  //! already solved increment base. The solve sees du alone. The availability
++  //! clamps, the work of the moved mass and the returned du see base + du.
++  //! w, gamma and dt must be those of the solve of base, called just before:
++  //! with the filter on, the full matrix keeps that solve's factors and uses
++  //! them here. The FP64 stage (retry) always builds its own, for its columns.
+   torch::Tensor forward_stage(torch::Tensor du, torch::Tensor w,
+                               torch::Tensor gamma, StepDt dt,
+                               FluxRegister* reg = nullptr, StepDt post_dt = 0.,
+-                              torch::Tensor const& retry = {});
++                              torch::Tensor const& retry = {},
++                              torch::Tensor const& base = {});
+ 
+   //! V3 C1: allocates the solve's scratch, the step status and the FP64
+   //! stage's predicate for a state of `shape` on `device`, the solve in
+@@ -162,6 +169,12 @@ class ImplicitHydroImpl : public torch::nn::Cloneable<ImplicitHydroImpl> {
+   torch::Tensor _a64, _b64, _c64, _delta64, _du064, _corr64, _mass_corr64,
+       _stage_status64;
+   void swap_scratch_();
++  //! the kept factors: the pivots and row scales, and the Woodbury solves.
++  //! _factored: _a, _b, _c hold the last solve's factors, not yet used
++  bool keeps_factors() const;
++  void ensure_factors_();
++  torch::Tensor _pivot, _z0, _z1;
++  bool _factored = false;
+ 
+   torch::Tensor _a, _b, _c, _delta, _du0, _corr, _mass_corr, _clamp_residual,
+       _dry_clamp_step;
+diff --git a/src/implicit/vic_kernels.h b/src/implicit/vic_kernels.h
+index 6fccfe58..a1bc4ec9 100644
+--- a/src/implicit/vic_kernels.h
++++ b/src/implicit/vic_kernels.h
+@@ -37,6 +37,7 @@ enum VicOperand : int {
+   kVicWorkLo,
+   kVicWorkHi,
+   kVicStatus,
++  kVicPivot,  //!< the kept factors' pivots and row scales (VicParams::keep)
+   kVicZ0,
+   kVicZ1,
+   kVicKt0,  //!< the wall slopes' third points, one value per column
+@@ -141,7 +142,7 @@ DISPATCH_MACRO void vic_woodbury_column(char* const* p, int nlayer, double dt) {
+ //! the same factorisation also solves the unit E rows at the two wall cells
+ template <typename T, int N, int K>
+ DISPATCH_MACRO void vic_solve_column(char* const* p, VicLayout const& L,
+-                                     double dt, int dir) {
++                                     double dt, int dir, bool keep) {
+   using Matrix = Eigen::Matrix<T, N, N>;
+   using Vector = Eigen::Matrix<T, N, 1>;
+   auto du = vic_op<T>(p, kVicDu);
+@@ -162,7 +163,11 @@ DISPATCH_MACRO void vic_solve_column(char* const* p, VicLayout const& L,
+   // partial: delta holds the assembly's m_t right-hand-side term
+   if (!ForwardSweep<K>(a, b, c, delta, du, dt, 0, nlayer - 1, dir, L.ny,
+                        L.stride1, L.stride2, /*first_block=*/true,
+-                       /*last_block=*/true, N == 3, z0, z1, 0, nlayer - 1)) {
++                       /*last_block=*/true, N == 3, z0, z1, 0, nlayer - 1,
++                       keep ? vic_op<T>(p, kVicPivot) : nullptr)) {
++    // kept factors whose own right-hand side failed: finish z0 and z1
++    if (K == 2 && keep && vic_op<T>(p, kVicPivot)[0] >= 0)
++      vic_backward_substitute(a, delta, 0, nlayer - 1, z0, z1);
+     status[0] = static_cast<T>(bits | kVicSingular);
+     return;
+   }
+@@ -174,6 +179,33 @@ DISPATCH_MACRO void vic_solve_column(char* const* p, VicLayout const& L,
+   status[0] = static_cast<T>(bits);
+ }
+ 
++//! the column solve of another right-hand side with the kept factors; z0 and
++//! z1 are the earlier solve's, already back-substituted
++template <typename T, int N, int K>
++DISPATCH_MACRO void vic_resolve_column(char* const* p, VicLayout const& L,
++                                       double dt, int dir) {
++  using Matrix = Eigen::Matrix<T, N, N>;
++  using Vector = Eigen::Matrix<T, N, 1>;
++  auto delta = vic_op<Vector>(p, kVicDelta);
++  int nlayer = L.nlayer;
++  auto status = vic_op<T>(p, kVicStatus);
++  int32_t bits = static_cast<int32_t>(status[0]);
++  if (bits & kVicSkipColumn) return;
++  if (!vic_column_finite<T>(p, L)) bits |= kVicInputNonfinite;
++  if (!ResolveSweep(vic_op<Matrix>(p, kVicB), vic_op<Matrix>(p, kVicC), delta,
++                    vic_op<T>(p, kVicDu), dt, 0, nlayer - 1, dir, L.ny,
++                    L.stride1, L.stride2, vic_op<T>(p, kVicPivot))) {
++    status[0] = static_cast<T>(bits | kVicSingular);
++    return;
++  }
++  vic_backward_substitute(vic_op<Matrix>(p, kVicA), delta, 0, nlayer - 1);
++  if constexpr (K == 2) vic_woodbury_column<T, N>(p, nlayer, dt);
++  for (int i = 0; i < nlayer; ++i)
++    for (int row = 0; row < N; ++row)
++      if (!std::isfinite(delta[i](row))) bits |= kVicResultNonfinite;
++  status[0] = static_cast<T>(bits);
++}
++
+ //! the redistribution's serial column pass, per fluid segment: constituents
+ //! (and, for the partial matrix, the tangential momenta). It writes mass_fix
+ //! and the m_t rows of du, which vic_redistribute_one does not touch.
+@@ -231,6 +263,7 @@ void vic_stage_run(at::TensorIterator& iter, VicLayout L,
+   // so its graph replays with whatever dt the executor wrote there
+   double const* dt_device = prm.dt_device;
+   int dir = prm.dir;
++  bool keep = prm.keep;
+   switch (prm.stage) {
+     case VicStage::assemble:
+       Launch::template cells<kVicStatus + 1>(
+@@ -244,15 +277,33 @@ void vic_stage_run(at::TensorIterator& iter, VicLayout L,
+         Launch::template columns<kVicKt1 + 1, 64>(
+             iter, [=] DISPATCH_MACRO(char* const* p) {
+               double dt = dt_device ? *dt_device : host_dt;
+-              vic_solve_column<T, N, 2>(p, L, dt, dir);
++              vic_solve_column<T, N, 2>(p, L, dt, dir, keep);
+             });
+       else
+-        Launch::template columns<kVicStatus + 1, 128>(
++        Launch::template columns<kVicPivot + 1, 128>(
+             iter, [=] DISPATCH_MACRO(char* const* p) {
+               double dt = dt_device ? *dt_device : host_dt;
+-              vic_solve_column<T, N, 0>(p, L, dt, dir);
++              vic_solve_column<T, N, 0>(p, L, dt, dir, keep);
+             });
+       break;
++    case VicStage::resolve:
++      if constexpr (N == 5) {
++        if (prm.woodbury)
++          Launch::template columns<kVicKt1 + 1, 128>(
++              iter, [=] DISPATCH_MACRO(char* const* p) {
++                double dt = dt_device ? *dt_device : host_dt;
++                vic_resolve_column<T, N, 2>(p, L, dt, dir);
++              });
++        else
++          Launch::template columns<kVicPivot + 1, 128>(
++              iter, [=] DISPATCH_MACRO(char* const* p) {
++                double dt = dt_device ? *dt_device : host_dt;
++                vic_resolve_column<T, N, 0>(p, L, dt, dir);
++              });
++      } else {
++        TORCH_CHECK(false, "vic_stage: the partial matrix keeps no factors");
++      }
++      break;
+     case VicStage::redistribute:
+       Launch::template redistribute<kVicStatus + 1>(
+           iter, L.nlayer,
+diff --git a/src/mesh/meshblock_advance.cpp b/src/mesh/meshblock_advance.cpp
+index 1d48647d..fa9fe63e 100644
+--- a/src/mesh/meshblock_advance.cpp
++++ b/src/mesh/meshblock_advance.cpp
+@@ -213,28 +213,7 @@ void MeshBlockImpl::stage_advance(Variables& vars, StepDt dt, int stage) {
+   if (pscalar->nvar() > 0) {
+     keep_stage_tendency("stage.ds", _stage_ds,
+                         pscalar->forward(dt, scalar_s, vars));
+-    auto mass_corr = phydro->implicit_mass_correction();
+-    if (mass_corr.defined() && mass_corr.numel() > 0 &&
+-        vars.count("scalar_r")) {
+-      // r is per dry air: move it with the clamped dry transfer, not total M
+-      auto M = mass_corr[IVY];  // slot IVX+(dir+1)%3 with dir == 0 (x1 only)
+-      auto r = vars.at("scalar_r");
+-      int nc1 = r.size(-1);
+-      // V3 S4: the shifted copies in one pad each, no zero fill
+-      auto r_below = torch::constant_pad_nd(r.slice(-1, 0, nc1 - 1), {1, 0});
+-      auto P = torch::where(M > 0., r_below, r) * M;
+-      // cap each donor at held + inflow below, as in vic_constituent_column
+-      auto held =
+-          ((scalar_s + fut_scalar_ds).clamp_min(0.) * pcoord->cell_volume())
+-              .to(P.options());
+-      at::native::donor_cap(P.device().type(), P, held, pcoord->il(),
+-                            pcoord->iu());
+-      auto P_above = torch::zeros_like(P);
+-      P_above.slice(-1, 0, nc1 - 1) = P.slice(-1, 1, nc1);
+-      auto vol = pcoord->cell_volume();
+-      if (_eb) vol = torch::where(vol > 0., vol, 1.);
+-      fut_scalar_ds.add_((P - P_above) / vol);
+-    }
++    phydro->carry_implicit_transfer(vars, fut_scalar_ds);
+   }
+   if (_eb) {
+     auto const& weight = pintg->stages[stage];
+@@ -265,7 +244,7 @@ void MeshBlockImpl::stage_advance(Variables& vars, StepDt dt, int stage) {
+                      fut_scalar_ds);
+     if (phydro->options->acoustic_filter())
+       phydro->filter_acoustic_increment(vars.at("hydro_w"), fut_hydro_du, vars,
+-                                        fut_scalar_ds);
++                                        fut_scalar_ds, dt);
+   }
+ }
+ 
