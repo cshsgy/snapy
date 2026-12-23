@@ -26,9 +26,9 @@ def analyze_dump(path, coords):
     fields = {}
     for b in range(6):
         rho = d[f"b{b}_rho"]; p = d[f"b{b}_press"]; w = d[f"b{b}_vel1"]
-        fields[b] = {"T": p / (rho * RD), "w": w, "p": p}
+        fields[b] = {"T": p / (rho * RD), "w": w, "p": p, "u2": d[f"b{b}_vel2"], "u3": d[f"b{b}_vel3"]}
     nk = rho.shape[2]
-    for name in ("T", "w", "p"):
+    for name in ("T", "w", "p", "u2", "u3"):
         per_level = {b: [] for b in BANDS}; loc = {b: (0.0, None) for b in BANDS}
         for k in range(nk):
             acc = {b: 0.0 for b in BANDS}
