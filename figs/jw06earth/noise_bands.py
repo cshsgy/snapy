@@ -16,7 +16,7 @@ hann = np.hanning(N)[:, None] * np.hanning(N)[None, :]; wpow = (hann ** 2).mean(
 
 def band_rms(face2d):
     f = face2d - face2d.mean()
-    F = np.fft.fft2(f * hann) / N; P = (np.abs(F) ** 2) / N / wpow      # Parseval: sum P = mean(f^2) (window-corrected)
+    F = np.fft.fft2(f * hann) / N; P = (np.abs(F) ** 2) / (N * N) / wpow  # Parseval: sum P = mean(f^2) (window-corrected); the N**3 of the first version was 6.93x too large in amplitude
     return {b: float(np.sqrt(P[m].sum())) for b, m in MASKS.items()}
 
 def analyze_dump(path, coords):
