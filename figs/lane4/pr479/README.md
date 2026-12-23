@@ -7,3 +7,4 @@
 - states/: straka_<arm>_cuda.pt (four arms), bb_keyoff64_p_nb1_{cpu,cuda}_{479,main29}.pt, bb_keyon32_{p,m}_nb2_cuda.pt, seam_before_{keyon32,keyon64}.pt (the fix-head comparison reference). CPU Straka states and the other seam arms are kept locally (size).
 - logs/: chain and count logs.
 Fix-head reruns (same scripts) follow in results/after/ when #479 moves.
+- scripts/gates_state_l4.py: copy of Jiachen's gates_l4_rule.py (sha256 5957d6c6) with two additions only: `--state-out` (final hydro_u / scalar_s / rho_d dump for bitwise comparison across heads) and the `keyon64` arm (perturbation on, precision float64, FP64 tracers, rule limit k·u64). Diff vs the original: `diff <(sed 's/^//' gates_l4_rule.py) gates_state_l4.py`. rest_restart_l4.py now records `rest.step1_where` (owned vs ghost cells of the step-1 change). run_pre_fix_extra.sh / run_idle_long.sh / run_keyon64_states.sh: the caab0612 state and idle-timing runs; run_after.sh: the fix-head rerun.

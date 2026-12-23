@@ -160,6 +160,21 @@ for n in range(1, a.steps + 1):
                                             "max_rel": float(((s1 - s0u).abs() / s0u.abs().clamp_min(1e-300)).max()),
                                             "max_ulps_of_initial": float(((s1 - s0u).abs() / ulp).max())}
         rest["profile_row_step1_change_max_rel"] = float(((st["scalar_s"][2].double() - s0[2].double()).abs() / s0[2].double().abs().clamp_min(1e-300)).max())
+        # where: per tracer row, owned cells only — count of changed cells, argmax cell (x2, x1 indices incl. ghost offset), values
+        where = {}
+        for row, name in ((1, "uniform"), (2, "profile")):
+            d_all = (st["scalar_s"][row].double() - s0[row].double())
+            d_own = owned(d_all.unsqueeze(0))[0]; s_own = owned(s0[row].double().unsqueeze(0))[0]
+            rel = d_own.abs() / s_own.abs().clamp_min(1e-300)
+            idx = int(rel.argmax()); ij = [int(v) for v in torch.unravel_index(torch.tensor(idx), rel.shape)]
+            where[name] = {"owned_cells_changed": int((d_own != 0).sum()), "owned_cells_total": int(d_own.numel()),
+                           "ghost_cells_changed": int((d_all != 0).sum()) - int((d_own != 0).sum()),
+                           "argmax_owned_index_x2_x1": ij, "argmax_x1v_m": float(b.module("coord").buffer("x1v")[ng + ij[-1]]),
+                           "s_initial": float(s_own[tuple(ij)]), "s_step1": float(s_own[tuple(ij)] + d_own[tuple(ij)]),
+                           "rel_at_argmax": float(rel[tuple(ij)]),
+                           "rel_min_over_changed": float(rel[d_own != 0].min()) if int((d_own != 0).sum()) else 0.0,
+                           "sign": "s_step1 > s_initial" if float(d_own[tuple(ij)]) > 0 else "s_step1 < s_initial"}
+        rest["step1_where"] = where
     if not bool(torch.equal(owned(st["scalar_s"])[0], torch.zeros_like(owned(st["scalar_s"])[0]))):
         rest["zero_row_nonzero_at_step"] = rest.get("zero_row_nonzero_at_step") or n
     if n <= 5 or ch > 0:
