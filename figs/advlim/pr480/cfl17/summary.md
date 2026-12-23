@@ -42,7 +42,7 @@ Python (each test runs its CPU arm then its CUDA arm; `PASS cpu` and `PASS cuda`
 
 `ctest -j 4` over everything registered (1299 entries, of which 809 are vendored Eigen entries that are never run and 12 vendored BLAS entries that fail at 0 s in every build), then `ctest --rerun-failed --output-on-failure` serially.
 
-snapy tests (`test_*`): 372 entries: after the serial rerun **360 passed, 5 skipped, 12 failed, 0 timed out**. Six of the 18 parallel-run failures were torchrun/gloo port collisions and pass serially (`x1_seam_split_mp_co4_face_density`, `output_barrier`, `cycle_diagnostics_parallel`, `parentless_cloud_nb1_mp`, `restart_cycle_limit`, `mesh_multi_block`).
+snapy tests (`test_*`): 372 entries: after the serial rerun **355 passed, 5 skipped, 12 failed, 0 timed out** (349 passed in the parallel pass + 6 recovered serially; corrected from an earlier 360). Six of the 18 parallel-run failures were torchrun/gloo port collisions and pass serially (`x1_seam_split_mp_co4_face_density`, `output_barrier`, `cycle_diagnostics_parallel`, `parentless_cloud_nb1_mp`, `restart_cycle_limit`, `mesh_multi_block`).
 
 The 12 remaining failures are all build-configuration, none reachable by the cfl change, and their test sources are unchanged between `68685e3e` and `448bf7d8`:
 
