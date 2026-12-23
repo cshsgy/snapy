@@ -187,10 +187,10 @@
    "pass": true
   },
   "keyoff64_cuda_run1": {
-   "pulse_flux_abs_max_rel_diff": 0.0,
+   "pulse_flux_abs_max_rel_diff": 4.1303625211844974e-15,
    "donor_cell_ratio_max_abs_diff": 0.0,
    "limit_k_face_u_face": 2.220446049250313e-16,
-   "pass": true
+   "pass": false
   },
   "keyon32_cpu": {
    "pulse_flux_abs_max_rel_diff": 0.0,
@@ -199,7 +199,7 @@
    "pass": true
   },
   "keyon32_cuda_run1": {
-   "pulse_flux_abs_max_rel_diff": 1.89273450246219e-07,
+   "pulse_flux_abs_max_rel_diff": 1.892734568014565e-07,
    "donor_cell_ratio_max_abs_diff": 4.618623000718358e-08,
    "limit_k_face_u_face": 4.76837158203125e-07,
    "pass": true
@@ -211,7 +211,7 @@
    "pass": true
   },
   "keyon32tr32_cuda_run1": {
-   "pulse_flux_abs_max_rel_diff": 1.89273450246219e-07,
+   "pulse_flux_abs_max_rel_diff": 1.892734568014565e-07,
    "donor_cell_ratio_max_abs_diff": 4.618623039576164e-08,
    "limit_k_face_u_face": 4.76837158203125e-07,
    "pass": true

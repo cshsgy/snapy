@@ -25,7 +25,7 @@ for arm in ["keyoff64", "keyon32", "keyon32tr32"]:
     for dev in ["cpu", "cuda_run1"]:
         P = json.load(open(Q / "results" / f"{arm}_p_nb2_{dev}.json")); M = json.load(open(Q / "results" / f"{arm}_m_nb2_{dev}.json"))
         rp, rm = P["first_transfer"]["rows"], M["first_transfer"]["rows"]
-        fp = torch.tensor(rp["pulse_flux"]).abs(); fm = torch.tensor(rm["pulse_flux"]).abs()
+        fp = torch.tensor(rp["pulse_flux"], dtype=torch.float64).abs(); fm = torch.tensor(rm["pulse_flux"], dtype=torch.float64).abs()  # FP64: torch.tensor(list) defaults to FP32 and hid a 4e-15 difference
         rel = float(((fp - fm).abs() / fp.abs().clamp_min(1e-300))[fp.abs() > 0].max()) if (fp.abs() > 0).any() else 0.0
         qp = [v for v in rp["pulse_flux_over_donor_cell_flux"] if v is not None]; qm = [v for v in rm["pulse_flux_over_donor_cell_flux"] if v is not None]
         qdiff = max(abs(x - y) for x, y in zip(qp, qm)) if qp and len(qp) == len(qm) else None
