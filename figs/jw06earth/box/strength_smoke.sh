@@ -1,6 +1,6 @@
 #!/bin/bash
 # Xi 1797989766 point 3: same forced step (286.0 s) with no filter, filter at deck cfl 1.5, filter at deck cfl 1.8; plus run 2's own full step.
-source /home/sam/.local/share/slack-agents/ziwei/workspace/aam/jw06trial/box/env.sh
+source "$(dirname "$0")/env.sh"
 cd /tmp
 run_one() { name=$1; dyn=$2; intg=$3; fd=$4
   echo "STRENGTH $name $(date -u +%FT%TZ)"

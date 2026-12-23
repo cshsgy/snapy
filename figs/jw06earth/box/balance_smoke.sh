@@ -1,7 +1,7 @@
 #!/bin/bash
 # Xi 1797989766 points 1 and 3: (a) zero-noise 12-step runs on the raw, exp-rebuilt and lin-rebuilt columns, cfl 0.5 no filter -> spurious max|w|;
 # (b) filter-strength demonstration at one forced step (286.33 s): no filter / filter with deck cfl 1.5 / filter with deck cfl 1.8, 3 steps each, same noise.
-source /home/sam/.local/share/slack-agents/ziwei/workspace/aam/jw06trial/box/env.sh
+source "$(dirname "$0")/env.sh"
 cd /tmp
 for c in a13_day9_column a13_day9_column_exp a13_day9_column_lin; do
   echo "BALANCE $c $(date -u +%FT%TZ)"

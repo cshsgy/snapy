@@ -3,9 +3,9 @@ fractions, cloud mass fractions at every level; dT/dz, the dry-adiabatic lapse g
 mean gas mixture and N^2 = g/T (dT/dz + g/cp); T by 10-degree latitude band.
 Area weights: gnomonic-equiangle cell area 1/(cos^2 a cos^2 b (1+tan^2 a+tan^2 b)^1.5).
 Usage: python day6_column.py <nc> <out_prefix>"""
-import sys, json
+import os, sys, json
 import numpy as np, netCDF4 as nc
-sys.path.insert(0, "/home/sam/.local/share/slack-agents/ziwei/workspace/aam/soundwave/advlim")
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))  # analyze_advlim.py lives in figs/advlim
 import analyze_advlim as al
 G = 22.0
 d = nc.Dataset(sys.argv[1]); out = sys.argv[2]
