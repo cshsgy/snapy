@@ -1,0 +1,234 @@
+{
+ "arm": "keyon32tr32",
+ "deck": "straka",
+ "limiter": "on",
+ "device": "cuda",
+ "steps": 20,
+ "execution": null,
+ "report_start": {
+  "captures": 0,
+  "cuts": 0,
+  "eager": 0,
+  "graphs": 0,
+  "host": 0,
+  "pools": 0,
+  "replays": 0,
+  "seam_captures": 0,
+  "seam_replays": 0
+ },
+ "per_step": [
+  {
+   "n": 1,
+   "ms": 128.32212448120117,
+   "captures": 0,
+   "replays": 0,
+   "eager": 3,
+   "graphs": 0
+  },
+  {
+   "n": 2,
+   "ms": 34.20424461364746,
+   "captures": 0,
+   "replays": 0,
+   "eager": 6,
+   "graphs": 0
+  },
+  {
+   "n": 3,
+   "ms": 31.96406364440918,
+   "captures": 0,
+   "replays": 0,
+   "eager": 9,
+   "graphs": 0
+  },
+  {
+   "n": 4,
+   "ms": 31.909942626953125,
+   "captures": 0,
+   "replays": 0,
+   "eager": 12,
+   "graphs": 0
+  },
+  {
+   "n": 5,
+   "ms": 34.320831298828125,
+   "captures": 0,
+   "replays": 0,
+   "eager": 15,
+   "graphs": 0
+  },
+  {
+   "n": 6,
+   "ms": 31.297683715820312,
+   "captures": 0,
+   "replays": 0,
+   "eager": 18,
+   "graphs": 0
+  },
+  {
+   "n": 7,
+   "ms": 33.515214920043945,
+   "captures": 0,
+   "replays": 0,
+   "eager": 21,
+   "graphs": 0
+  },
+  {
+   "n": 8,
+   "ms": 34.26313400268555,
+   "captures": 0,
+   "replays": 0,
+   "eager": 24,
+   "graphs": 0
+  },
+  {
+   "n": 9,
+   "ms": 32.35292434692383,
+   "captures": 0,
+   "replays": 0,
+   "eager": 27,
+   "graphs": 0
+  },
+  {
+   "n": 10,
+   "ms": 31.73971176147461,
+   "captures": 0,
+   "replays": 0,
+   "eager": 30,
+   "graphs": 0
+  },
+  {
+   "n": 11,
+   "ms": 32.28354454040527,
+   "captures": 0,
+   "replays": 0,
+   "eager": 33,
+   "graphs": 0
+  },
+  {
+   "n": 12,
+   "ms": 31.275033950805664,
+   "captures": 0,
+   "replays": 0,
+   "eager": 36,
+   "graphs": 0
+  },
+  {
+   "n": 13,
+   "ms": 32.27400779724121,
+   "captures": 0,
+   "replays": 0,
+   "eager": 39,
+   "graphs": 0
+  },
+  {
+   "n": 14,
+   "ms": 32.24015235900879,
+   "captures": 0,
+   "replays": 0,
+   "eager": 42,
+   "graphs": 0
+  },
+  {
+   "n": 15,
+   "ms": 31.82363510131836,
+   "captures": 0,
+   "replays": 0,
+   "eager": 45,
+   "graphs": 0
+  },
+  {
+   "n": 16,
+   "ms": 32.51004219055176,
+   "captures": 0,
+   "replays": 0,
+   "eager": 48,
+   "graphs": 0
+  },
+  {
+   "n": 17,
+   "ms": 30.690670013427734,
+   "captures": 0,
+   "replays": 0,
+   "eager": 51,
+   "graphs": 0
+  },
+  {
+   "n": 18,
+   "ms": 32.11569786071777,
+   "captures": 0,
+   "replays": 0,
+   "eager": 54,
+   "graphs": 0
+  },
+  {
+   "n": 19,
+   "ms": 31.83746337890625,
+   "captures": 0,
+   "replays": 0,
+   "eager": 57,
+   "graphs": 0
+  },
+  {
+   "n": 20,
+   "ms": 34.088850021362305,
+   "captures": 0,
+   "replays": 0,
+   "eager": 60,
+   "graphs": 0
+  }
+ ],
+ "capability": {
+  "eager_fp64": false,
+  "eager_fp32": true,
+  "graph_fp64": false,
+  "graph_fp32": false,
+  "eager_reasons": [
+   "the EOS limiter is on with passive scalars; capture allows it on a dry state only"
+  ],
+  "segments": [
+   {
+    "index": 0,
+    "kind": "host-exchange",
+    "capturable": false,
+    "reads_host_dt": false,
+    "host": true,
+    "ops": [
+     "exchange"
+    ],
+    "reasons": []
+   },
+   {
+    "index": 1,
+    "kind": "compute",
+    "capturable": false,
+    "reads_host_dt": false,
+    "host": false,
+    "ops": [
+     "advance",
+     "forcing",
+     "combine",
+     "saturation",
+     "chemistry",
+     "boundaries"
+    ],
+    "reasons": [
+     "the EOS limiter is on with passive scalars; capture allows it on a dry state only"
+    ]
+   }
+  ]
+ },
+ "report_end": {
+  "captures": 0,
+  "cuts": 0,
+  "eager": 60,
+  "graphs": 0,
+  "host": 0,
+  "pools": 0,
+  "replays": 0,
+  "seam_captures": 0,
+  "seam_replays": 0
+ },
+ "wall_s": 0.8149263858795166,
+ "ms_per_step_after_warmup": 32.287184397379555
+}
