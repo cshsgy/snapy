@@ -3,7 +3,7 @@ from pathlib import Path
 Q = Path(sys.argv[1]); R = Q / "results"
 def load(t): return json.load(open(R / f"{t}.json"))
 L = ["# #419 L4.3 block-boundary / flux-reversal checks at 138f74f991b47b7ffe1ac7147d79e92575bf5ac5 (tree == (a) 4a81816b)\n",
-     "Script bb_l4.py (this directory; scoring = gates_l4_rule.py 728e28a8 semantics on a two-block snapy.Mesh). Deck: dry rule-pass deck widened to 32x8 (x2 0-3.2 km, periodic), no bubble, uniform u2 = +/-10 m/s, nb2 = 2 (block face at x2 = 1.6 km) or 1 (control); pulse (radius 600 m, peak at b) touching the face on the upwind side. 100 steps, cfl 0.9.",
+     "Script bb_l4.py (sha256 568396137051090b..., as committed at f2435074; the copy in this directory, c873d5f99ea6da56..., adds recording fields only; scoring = gates_l4_rule.py 728e28a8 semantics on a two-block snapy.Mesh). Deck: dry rule-pass deck widened to 32x8 (x2 0-3.2 km, periodic), no bubble, uniform u2 = +/-10 m/s, nb2 = 2 (block face at x2 = 1.6 km) or 1 (control); pulse (radius 600 m, peak at b) touching the face on the upwind side. 100 steps, cfl 0.9.",
      "Command: `python bb_l4.py --snapy <tree> --arm <arm> --device <cpu|cuda> --nb2 <2|1> --wind <10|-10> --steps 100 --out <json> --state-out <pt>`; CPU once, CUDA (L40S) twice.\n",
      "## Step 1, first RK stage, at the block face (nb2 = 2)\n",
      "| arm | device | wind | dt (s) | rows w/ pulse flux | pulse flux sign == mass flux sign | pulse transfer / donor cap (max) | uniform flux/mass flux vs r0 (max rel) | limit | pulse flux / donor-cell flux (min-max) | both sides agree |",
