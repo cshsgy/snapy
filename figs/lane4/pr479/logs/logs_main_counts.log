@@ -1,0 +1,8 @@
+MAIN_COUNTS_START 2026-12-23T15:36:35Z head=29df44912e0b43b726fe854d5a616c60eae3e3d5
+RUN graph_main_straka_keyon32_limoff exit=0 L4GRAPH_RESULT keyon32 straka off cuda captures 3 replays 60 graphs 3 ms/step 3.27
+RUN graph_main_straka_keyon64_limoff exit=0 L4GRAPH_RESULT keyon64 straka off cuda captures 3 replays 60 graphs 3 ms/step 3.94
+RUN graph_main_straka_keyoff64_limoff exit=0 L4GRAPH_RESULT keyoff64 straka off cuda captures 3 replays 60 graphs 3 ms/step 3.22
+RUN graph_main_gate_keyon32_limoff exit=0 L4GRAPH_RESULT keyon32 gate off cuda captures 3 replays 60 graphs 3 ms/step 2.96
+RUN seam_main_keyon32 exit=0 L4SEAM_RESULT keyon32 steps=10 captures 18 replays 180 eager 0 graphs 18 ms/step 18.56 neg 0 nan 0
+RUN seam_main_keyon64 exit=0 L4SEAM_RESULT keyon64 steps=10 captures 18 replays 180 eager 0 graphs 18 ms/step 18.29 neg 0 nan 0
+MAIN_COUNTS_DONE 2026-12-23T15:36:53Z

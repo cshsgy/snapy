@@ -1,0 +1,86 @@
+boundary-condition:
+  external:
+    x1-inner: reflecting
+    x1-outer: reflecting
+    x2-inner: reflecting
+    x2-outer: reflecting
+    x3-inner: reflecting
+    x3-outer: reflecting
+distribute:
+  layout: slab
+  nb2: 1
+  nb3: 1
+  verbose: false
+dynamics:
+  equation-of-state:
+    density-floor: 1.0e-10
+    limiter: false
+    pressure-floor: 1.0e-10
+    type: ideal-moist
+  perturbation: true
+  precision: float32
+  reconstruct:
+    horizontal:
+      scale: false
+      shock: false
+      type: weno5
+    vertical:
+      scale: false
+      shock: false
+      type: weno5
+  reference-column:
+    potential-temperature:
+    - 300.0
+    pressure: 100000.0
+  riemann-solver:
+    type: hllc
+forcing:
+  const-gravity:
+    grav1: -9.8
+geometry:
+  bounds:
+    x1max: 6.4e3
+    x1min: 0.0
+    x2max: 25.6e3
+    x2min: 0.0
+    x3max: 25.6e3
+    x3min: 0.0
+  cells:
+    nghost: 3
+    nx1: 64
+    nx2: 256
+    nx3: 1
+  type: cartesian
+integration:
+  cfl: 0.9
+  implicit-scheme: 0
+  ncycle_out: 0
+  nlim: 100000
+  tlim: 300.0
+  type: rk3
+outputs: []
+problem:
+  K: 75.0
+  Ts: 300.0
+  dT: -15.0
+  p0: 1.e5
+  xc: 0.0
+  xr: 4.e3
+  zc: 3.e3
+  zr: 2.e3
+reference-state:
+  Pref: 100000.0
+  Tref: 0.0
+scalar:
+  names:
+  - profile
+  - uniform
+  - pulse
+  nvar: 3
+species:
+- composition:
+    Ar: 0.01
+    N: 1.56
+    O: 0.42
+  cv_R: 2.5
+  name: dry

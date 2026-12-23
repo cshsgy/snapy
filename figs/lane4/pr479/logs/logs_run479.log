@@ -1,0 +1,86 @@
+RUN479_START 2026-12-23T14:47:35Z head=caab0612e956259a4c06b834034ac55f3ebf9ddf main=29df44912e0b43b726fe854d5a616c60eae3e3d5
+WT479 caab0612e956259a4c06b834034ac55f3ebf9ddf tree 8c94734a4ef990d4f4b6b30d41346829cf1b4564; WTMAIN 29df44912e0b43b726fe854d5a616c60eae3e3d5
+CFG_CPU_479_EXIT=0
+BUILD_CPU_479_EXIT=0 2026-12-23T14:53:55Z
+PIP_CPU_479_EXIT=0
+PKG_479_CPU_IMPORT_OK
+CFG_CU_479_EXIT=0
+BUILD_CU_479_EXIT=0 2026-12-23T15:05:11Z
+PIP_CU_479_EXIT=0
+PKG_479_CU_IMPORT_OK True
+CFG_CPU_main29_EXIT=0
+BUILD_CPU_main29_EXIT=0 2026-12-23T15:13:10Z
+PIP_CPU_main29_EXIT=0
+PKG_main29_CPU_IMPORT_OK
+CFG_CU_main29_EXIT=0
+BUILD_CU_main29_EXIT=0 2026-12-23T15:24:37Z
+PIP_CU_main29_EXIT=0
+PKG_main29_CU_IMPORT_OK True
+PHASE_BUILDS_DONE 2026-12-23T15:25:54Z
+RUN test_lane4_head exit=0 key-on FP32: hydro_u torch.float32, scalar_s torch.float64, tracer register torch.float64, 10 steps: negative cell-stages 0, min s 0.000e+00 
+RUN test_lane4_main exit=1 key-on FP32: hydro_u torch.float32, scalar_s torch.float64, tracer register torch.float32, 10 steps: negative cell-stages 6, min s -1.516e-30 AssertionError: 6 negative tracer cell-stages (min s -1.516e-30): the limited tracer flux was rounded in a torch.float32 register below the FP64 tracer 
+RUN gates_keyoff64_cpu exit=0 L4GATES_RESULT keyoff64 cpu PASS 
+RUN gates_dry_keyoff64_cpu exit=0 L4GATES_RESULT keyoff64 cpu PASS 
+RUN gates_keyon32_cpu exit=0 L4GATES_RESULT keyon32 cpu FAIL 
+RUN gates_dry_keyon32_cpu exit=0 L4GATES_RESULT keyon32 cpu FAIL 
+RUN gates_keyon32tr32_cpu exit=0 L4GATES_RESULT keyon32tr32 cpu PASS 
+RUN gates_dry_keyon32tr32_cpu exit=0 L4GATES_RESULT keyon32tr32 cpu PASS 
+RUN gates_keyoff64_cuda_run1 exit=0 L4GATES_RESULT keyoff64 cuda PASS 
+RUN gates_dry_keyoff64_cuda_run1 exit=0 L4GATES_RESULT keyoff64 cuda PASS 
+RUN gates_keyon32_cuda_run1 exit=0 L4GATES_RESULT keyon32 cuda FAIL 
+RUN gates_dry_keyon32_cuda_run1 exit=0 L4GATES_RESULT keyon32 cuda FAIL 
+RUN gates_keyon32tr32_cuda_run1 exit=0 L4GATES_RESULT keyon32tr32 cuda PASS 
+RUN gates_dry_keyon32tr32_cuda_run1 exit=0 L4GATES_RESULT keyon32tr32 cuda PASS 
+RUN gates_keyoff64_cuda_run2 exit=0 L4GATES_RESULT keyoff64 cuda PASS 
+RUN gates_dry_keyoff64_cuda_run2 exit=0 L4GATES_RESULT keyoff64 cuda PASS 
+RUN gates_keyon32_cuda_run2 exit=0 L4GATES_RESULT keyon32 cuda FAIL 
+RUN gates_dry_keyon32_cuda_run2 exit=0 L4GATES_RESULT keyon32 cuda FAIL 
+RUN gates_keyon32tr32_cuda_run2 exit=0 L4GATES_RESULT keyon32tr32 cuda PASS 
+RUN gates_dry_keyon32tr32_cuda_run2 exit=0 L4GATES_RESULT keyon32tr32 cuda PASS 
+RUN gates_keyoff64_cpu_main exit=0 L4GATES_RESULT keyoff64 cpu PASS 
+RUN gates_keyoff64_cuda_main exit=0 L4GATES_RESULT keyoff64 cuda PASS 
+RUN gates_dry_keyoff64_cpu_main exit=0 L4GATES_RESULT keyoff64 cpu PASS 
+RUN gates_dry_keyoff64_cuda_main exit=0 L4GATES_RESULT keyoff64 cuda PASS 
+RUN bb_keyoff64_p_nb1_cpu_479 exit=0 L4BB_RESULT keyoff64 cpu nb2=1 wind=+10 PASS 
+RUN bb_keyoff64_p_nb1_cpu_main29 exit=0 L4BB_RESULT keyoff64 cpu nb2=1 wind=+10 PASS 
+RUN bb_keyoff64_p_nb1_cuda_479 exit=0 L4BB_RESULT keyoff64 cuda nb2=1 wind=+10 PASS 
+RUN bb_keyoff64_p_nb1_cuda_main29 exit=0 L4BB_RESULT keyoff64 cuda nb2=1 wind=+10 PASS 
+RUN bb_keyon32_p_nb2_cuda exit=0 L4BB_RESULT keyon32 cuda nb2=2 wind=+10 PASS 
+RUN bb_keyon32_m_nb2_cuda exit=0 L4BB_RESULT keyon32 cuda nb2=2 wind=-10 PASS 
+PHASE_GATES_DONE 2026-12-23T15:28:07Z
+RUN rr_keyoff64_zero-departure_cpu exit=0 L4RR_RESULT keyoff64 cpu rest FAIL restart PASS 
+RUN rr_keyoff64_reference_cpu exit=0 L4RR_RESULT keyoff64 cpu rest FAIL restart PASS 
+RUN rr_keyoff64_formula_cpu exit=0 L4RR_RESULT keyoff64 cpu rest FAIL restart PASS 
+RUN rr_keyon32_zero-departure_cpu exit=0 L4RR_RESULT keyon32 cpu rest PASS restart PASS 
+RUN rr_keyon32_reference_cpu exit=0 L4RR_RESULT keyon32 cpu rest FAIL restart PASS 
+RUN rr_keyon32_formula_cpu exit=0 L4RR_RESULT keyon32 cpu rest FAIL restart PASS 
+RUN rr_keyon32tr32_zero-departure_cpu exit=0 L4RR_RESULT keyon32tr32 cpu rest PASS restart PASS 
+RUN rr_keyon32tr32_reference_cpu exit=0 L4RR_RESULT keyon32tr32 cpu rest FAIL restart PASS 
+RUN rr_keyon32tr32_formula_cpu exit=0 L4RR_RESULT keyon32tr32 cpu rest FAIL restart PASS 
+RUN rr_keyoff64_zero-departure_cuda exit=0 L4RR_RESULT keyoff64 cuda rest FAIL restart PASS 
+RUN rr_keyoff64_reference_cuda exit=0 L4RR_RESULT keyoff64 cuda rest FAIL restart PASS 
+RUN rr_keyoff64_formula_cuda exit=0 L4RR_RESULT keyoff64 cuda rest FAIL restart PASS 
+RUN rr_keyon32_zero-departure_cuda exit=0 L4RR_RESULT keyon32 cuda rest PASS restart PASS 
+RUN rr_keyon32_reference_cuda exit=0 L4RR_RESULT keyon32 cuda rest FAIL restart PASS 
+RUN rr_keyon32_formula_cuda exit=0 L4RR_RESULT keyon32 cuda rest FAIL restart PASS 
+RUN rr_keyon32tr32_zero-departure_cuda exit=0 L4RR_RESULT keyon32tr32 cuda rest PASS restart PASS 
+RUN rr_keyon32tr32_reference_cuda exit=0 L4RR_RESULT keyon32tr32 cuda rest FAIL restart PASS 
+RUN rr_keyon32tr32_formula_cuda exit=0 L4RR_RESULT keyon32tr32 cuda rest FAIL restart PASS 
+PHASE_RR_DONE 2026-12-23T15:29:34Z
+RUN straka_keyon32_cuda exit=0 L4STRAKA_RESULT keyon32 cuda steps=1216 t=300.000 
+RUN straka_keyon32tr32_cuda exit=0 L4STRAKA_RESULT keyon32tr32 cuda steps=1216 t=300.000 
+RUN straka_keyon64_cuda exit=0 L4STRAKA_RESULT keyon64 cuda steps=1216 t=300.000 
+RUN straka_total64_cuda exit=0 L4STRAKA_RESULT total64 cuda steps=1216 t=300.000 
+COMPARE_STRAKA_cuda_EXIT=0
+keyon32 vs keyon64 (cuda): profile: L2 8.045e-07 (pass), max 1.292e-05 vs 9.8e-04 (pass); uniform: L2 2.138e-08 (pass), max 2.262e-10 (uniform: no range); pulse: L2 1.112e-05 (pass), max 3.171e-08 vs 1.0e-06 (pass)
+keyon32tr32 vs keyon64 (cuda): profile: L2 1.201e-06 (pass), max 1.294e-05 vs 9.8e-04 (pass); uniform: L2 8.462e-07 (pass), max 6.054e-09 (uniform: no range); pulse: L2 1.118e-05 (pass), max 3.191e-08 vs 1.0e-06 (pass)
+keyon64 vs total64 (cuda): profile: L2 5.240e-04, max 7.715e-03; uniform: L2 6.888e-15, max 2.754e-17; pulse: L2 4.783e-03, max 1.830e-05; hydro rows max|diff|/max|row| ['9.53e-03', '2.31e-02', '8.65e-03', '0.00e+00', '9.56e-05']
+RUN straka_keyon32_cpu exit=0 L4STRAKA_RESULT keyon32 cpu steps=1216 t=300.000 
+RUN straka_keyon32tr32_cpu exit=0 L4STRAKA_RESULT keyon32tr32 cpu steps=1216 t=300.000 
+RUN straka_keyon64_cpu exit=0 L4STRAKA_RESULT keyon64 cpu steps=1216 t=300.000 
+RUN straka_total64_cpu exit=0 L4STRAKA_RESULT total64 cpu steps=1216 t=300.000 
+COMPARE_STRAKA_cpu_EXIT=0
+keyon32 vs keyon64 (cpu): profile: L2 9.325e-07 (pass), max 2.121e-05 vs 9.8e-04 (pass); uniform: L2 2.247e-08 (pass), max 1.957e-10 (uniform: no range); pulse: L2 1.315e-05 (pass), max 5.292e-08 vs 1.0e-06 (pass)
+keyon32tr32 vs keyon64 (cpu): profile: L2 1.565e-06 (pass), max 2.133e-05 vs 9.8e-04 (pass); uniform: L2 1.144e-06 (pass), max 7.006e-09 (uniform: no range); pulse: L2 1.316e-05 (pass), max 5.280e-08 vs 1.0e-06 (pass)
+keyon64 vs total64 (cpu): profile: L2 5.240e-04, max 7.715e-03; uniform: L2 6.843e-15, max 2.884e-17; pulse: L2 4.783e-03, max 1.830e-05; hydro rows max|diff|/max|row| ['9.53e-03', '2.31e-02', '8.65e-03', '0.00e+00', '9.56e-05']
+RUN479_DONE 2026-12-23T15:36:33Z

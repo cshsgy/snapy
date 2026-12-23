@@ -1,0 +1,87 @@
+{
+ "arm": "keyon32",
+ "device": "cpu",
+ "deck_sha256": "3ea424d1f68eebf58312bd5e735e426d01419d9c44c472ae90e6d5bb8a3a5283",
+ "steps": 100,
+ "moving_steps": 20,
+ "r0": 0.0009765625,
+ "profile": "r0*(1+z/H)",
+ "H": 6400.0,
+ "rest": {
+  "anomaly": true,
+  "departure_abs_max_step0": 0.0,
+  "momentum_abs_max_step0": 0.0,
+  "max_abs_mass_flux_x1": 0.0,
+  "max_abs_mass_flux_x2": 0.0,
+  "max_abs_tracer_flux_x1": 0.0,
+  "max_abs_tracer_flux_x2": 0.0,
+  "max_abs_scalar_tendency": 0.0,
+  "max_abs_momentum": 0.0,
+  "first_nonzero_stage": null,
+  "dt_first": 0.5191303431987763,
+  "rest_mode": "zero-departure",
+  "scalar_s_change_by_step": {
+   "1": 1.2738927976903638e-06,
+   "2": 0.0,
+   "3": 0.0,
+   "4": 0.0,
+   "5": 0.0
+  },
+  "uniform_row_step1_change": {
+   "max_abs": 6.628385288793767e-07,
+   "max_rel": 0.0011434817491775358,
+   "max_ulps_of_initial": 6113606352216.0
+  },
+  "profile_row_step1_change_max_rel": 0.001143481749177816,
+  "zero_row_exactly_zero_all_steps": true,
+  "scalar_s_bits_unchanged_after_step1": true,
+  "scalar_s_bits_unchanged": false,
+  "hydro_u_bits_unchanged": true,
+  "scalar_s_max_abs_change": 1.2738927976903638e-06,
+  "hydro_u_max_abs_change": 0.0,
+  "uniform_row_bits_unchanged": false,
+  "pass": true
+ },
+ "restart": {
+  "moving_steps": 20,
+  "t_restart": 10.383833223581314,
+  "t_from_file": 10.383833223581314,
+  "A_B_identical_at_split": true,
+  "dt_pairs_identical": true,
+  "restored_hydro_u_bits": true,
+  "restored_scalar_s_bits": true,
+  "dtypes": {
+   "hydro_u": [
+    "torch.float32",
+    "torch.float32"
+   ],
+   "scalar_s": [
+    "torch.float64",
+    "torch.float64"
+   ]
+  },
+  "next_step_dt": [
+   0.5193596720695496,
+   0.5193596720695496
+  ],
+  "next_step_hydro_u_bits": true,
+  "next_step_scalar_s_bits": true,
+  "next_step_hydro_u_max_abs_diff": 0.0,
+  "next_step_scalar_s_max_abs_diff": 0.0,
+  "anomaly_after_resume": true,
+  "restart_file": "tmpzje8m9fa.final.restart",
+  "post_split": {
+   "steps": 20,
+   "dt_identical_every_step": true,
+   "first_dt_mismatch_step": null,
+   "state_bits_identical_every_step": true,
+   "first_state_mismatch_step": null,
+   "final_hydro_u_max_abs_diff": 0.0,
+   "final_scalar_s_max_abs_diff": 0.0,
+   "final_step": 40
+  },
+  "pass": true
+ },
+ "wall_s": 1.8579745292663574,
+ "all_pass": true
+}

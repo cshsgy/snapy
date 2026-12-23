@@ -1,0 +1,2 @@
+cpu: head vs main identical (keys ['scalar_s', 'hydro_u', 'rho_d'])
+cuda: head vs main identical (keys ['scalar_s', 'hydro_u', 'rho_d'])

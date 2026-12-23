@@ -1,0 +1,8 @@
+GRAPH_BEFORE_START 2026-12-23T15:07:14Z head=caab0612e956259a4c06b834034ac55f3ebf9ddf
+RUN graph_before_straka_keyon32_limoff exit=0 L4GRAPH_RESULT keyon32 straka off cuda captures 60 replays 60 graphs 3 ms/step 70.23
+RUN graph_before_straka_keyon32_limon exit=0 L4GRAPH_RESULT keyon32 straka on cuda captures 0 replays 0 graphs 0 ms/step 34.21
+RUN graph_before_straka_keyon64_limoff exit=0 L4GRAPH_RESULT keyon64 straka off cuda captures 3 replays 60 graphs 3 ms/step 4.44
+RUN graph_before_straka_keyoff64_limoff exit=0 L4GRAPH_RESULT keyoff64 straka off cuda captures 3 replays 60 graphs 3 ms/step 3.45
+RUN graph_before_straka_keyon32tr32_limoff exit=0 L4GRAPH_RESULT keyon32tr32 straka off cuda captures 3 replays 60 graphs 3 ms/step 3.31
+RUN graph_before_gate_keyon32_limoff exit=0 L4GRAPH_RESULT keyon32 gate off cuda captures 60 replays 60 graphs 3 ms/step 111.58
+GRAPH_BEFORE_DONE 2026-12-23T15:07:43Z

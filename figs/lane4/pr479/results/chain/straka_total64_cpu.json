@@ -1,0 +1,64 @@
+{
+ "arm": "total64",
+ "device": "cpu",
+ "deck_sha256": "fbad62fc76b7210f4f290200bc7ee440d90102a58e3cc199ce2fd2b04b32c120",
+ "tlim": 300.0,
+ "t_end": 300.0,
+ "steps": 1216,
+ "last_step_clipped": true,
+ "dt_last": 0.18384074463313027,
+ "hydro_u_dtype": "torch.float64",
+ "scalar_s_dtype": "torch.float64",
+ "anomaly": false,
+ "initial_ratio_range": [
+  0.9843749999999999,
+  0.0,
+  0.0009980735811927486
+ ],
+ "inventory_rel_change": [
+  3.035058157391506e-15,
+  1.2758645198135533e-15,
+  2.848681219220046e-15
+ ],
+ "negative_cell_stages": 0,
+ "negative_min_s": 0.0,
+ "negative_first_step_stage": null,
+ "negatives_required_zero": false,
+ "negatives_pass": null,
+ "uniform_drift": {
+  "N1": {
+   "t": 0.25943602894433415,
+   "uniform_cell_drift": 4.440892098500626e-16,
+   "uniform_drift_vs_mean": 1.1102230246251565e-15,
+   "rule_D_0N": 0.0,
+   "rule_D_1N": 0.0,
+   "rule_limit": 7.105427357601002e-15,
+   "rule_headroom": 16.0,
+   "rule_pass": true,
+   "rule": "k(u64+u32 D) keyon32 / k u32 keyon32tr32 / k u64 FP64 arms; D at step ends over 0..N"
+  },
+  "N100": {
+   "t": 25.877391788083944,
+   "uniform_cell_drift": 5.662137425588298e-15,
+   "uniform_drift_vs_mean": 6.328271240363392e-15,
+   "rule_D_0N": 0.0,
+   "rule_D_1N": 0.0,
+   "rule_limit": 7.105427357601002e-14,
+   "rule_headroom": 12.549019607843137,
+   "rule_pass": true,
+   "rule": "k(u64+u32 D) keyon32 / k u32 keyon32tr32 / k u64 FP64 arms; D at step ends over 0..N"
+  }
+ },
+ "uniform_drift_rule_pass": true,
+ "final_min_ratio": [
+  0.0038147562698461848,
+  0.000999999999999978,
+  0.0
+ ],
+ "final_max_ratio": [
+  0.9959338090789351,
+  0.0010000000000000172,
+  0.0008928746961893972
+ ],
+ "wall_s": 79.70278811454773
+}

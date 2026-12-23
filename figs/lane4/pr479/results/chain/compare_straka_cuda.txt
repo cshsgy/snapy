@@ -1,0 +1,3 @@
+keyon32 vs keyon64 (cuda): profile: L2 8.045e-07 (pass), max 1.292e-05 vs 9.8e-04 (pass); uniform: L2 2.138e-08 (pass), max 2.262e-10 (uniform: no range); pulse: L2 1.112e-05 (pass), max 3.171e-08 vs 1.0e-06 (pass)
+keyon32tr32 vs keyon64 (cuda): profile: L2 1.201e-06 (pass), max 1.294e-05 vs 9.8e-04 (pass); uniform: L2 8.462e-07 (pass), max 6.054e-09 (uniform: no range); pulse: L2 1.118e-05 (pass), max 3.191e-08 vs 1.0e-06 (pass)
+keyon64 vs total64 (cuda): profile: L2 5.240e-04, max 7.715e-03; uniform: L2 6.888e-15, max 2.754e-17; pulse: L2 4.783e-03, max 1.830e-05; hydro rows max|diff|/max|row| ['9.53e-03', '2.31e-02', '8.65e-03', '0.00e+00', '9.56e-05']

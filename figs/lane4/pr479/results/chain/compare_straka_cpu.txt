@@ -1,0 +1,3 @@
+keyon32 vs keyon64 (cpu): profile: L2 9.325e-07 (pass), max 2.121e-05 vs 9.8e-04 (pass); uniform: L2 2.247e-08 (pass), max 1.957e-10 (uniform: no range); pulse: L2 1.315e-05 (pass), max 5.292e-08 vs 1.0e-06 (pass)
+keyon32tr32 vs keyon64 (cpu): profile: L2 1.565e-06 (pass), max 2.133e-05 vs 9.8e-04 (pass); uniform: L2 1.144e-06 (pass), max 7.006e-09 (uniform: no range); pulse: L2 1.316e-05 (pass), max 5.280e-08 vs 1.0e-06 (pass)
+keyon64 vs total64 (cpu): profile: L2 5.240e-04, max 7.715e-03; uniform: L2 6.843e-15, max 2.884e-17; pulse: L2 4.783e-03, max 1.830e-05; hydro rows max|diff|/max|row| ['9.53e-03', '2.31e-02', '8.65e-03', '0.00e+00', '9.56e-05']

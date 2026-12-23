@@ -1,0 +1,98 @@
+{
+ "keyon32_vs_keyon64": {
+  "profile": {
+   "vol_weighted_rel_L2": 9.324651477782012e-07,
+   "max_abs_ratio_error": 2.1209589477738655e-05,
+   "initial_range": 0.9843749999999999,
+   "L2_limit": 0.0002,
+   "L2_pass": true,
+   "max_limit": 0.000984375,
+   "max_pass": true
+  },
+  "uniform": {
+   "vol_weighted_rel_L2": 2.2472447440266263e-08,
+   "max_abs_ratio_error": 1.9565545841468412e-10,
+   "initial_range": 0.0,
+   "L2_limit": 0.0002,
+   "L2_pass": true,
+   "max_limit": null,
+   "max_pass": null
+  },
+  "pulse": {
+   "vol_weighted_rel_L2": 1.3151461735172885e-05,
+   "max_abs_ratio_error": 5.292409805692476e-08,
+   "initial_range": 0.0009980735811927486,
+   "L2_limit": 0.0002,
+   "L2_pass": true,
+   "max_limit": 9.980735811927487e-07,
+   "max_pass": true
+  },
+  "hydro_u_total_rowwise_max_abs_over_row_max": [
+   2.9064434665382057e-06,
+   1.9496387376230707e-05,
+   9.832098371975032e-06,
+   0.0,
+   7.864849186769957e-08
+  ]
+ },
+ "keyon32tr32_vs_keyon64": {
+  "profile": {
+   "vol_weighted_rel_L2": 1.565279759790759e-06,
+   "max_abs_ratio_error": 2.1329890982607624e-05,
+   "initial_range": 0.9843749999999999,
+   "L2_limit": 0.0002,
+   "L2_pass": true,
+   "max_limit": 0.000984375,
+   "max_pass": true
+  },
+  "uniform": {
+   "vol_weighted_rel_L2": 1.1444016208234026e-06,
+   "max_abs_ratio_error": 7.005672998531068e-09,
+   "initial_range": 0.0,
+   "L2_limit": 0.0002,
+   "L2_pass": true,
+   "max_limit": null,
+   "max_pass": null
+  },
+  "pulse": {
+   "vol_weighted_rel_L2": 1.3158822871671598e-05,
+   "max_abs_ratio_error": 5.280135093954988e-08,
+   "initial_range": 0.0009980735811927486,
+   "L2_limit": 0.0002,
+   "L2_pass": true,
+   "max_limit": 9.980735811927487e-07,
+   "max_pass": true
+  },
+  "hydro_u_total_rowwise_max_abs_over_row_max": [
+   2.9064434665382057e-06,
+   1.9496387376230707e-05,
+   9.832098371975032e-06,
+   0.0,
+   7.864849186769957e-08
+  ]
+ },
+ "keyon64_vs_total64": {
+  "profile": {
+   "vol_weighted_rel_L2": 0.0005239592508534839,
+   "max_abs_ratio_error": 0.007715364960818483,
+   "initial_range": 0.9843749999999999
+  },
+  "uniform": {
+   "vol_weighted_rel_L2": 6.843141174889524e-15,
+   "max_abs_ratio_error": 2.883977778811442e-17,
+   "initial_range": 0.0
+  },
+  "pulse": {
+   "vol_weighted_rel_L2": 0.004782946354593973,
+   "max_abs_ratio_error": 1.830067363113152e-05,
+   "initial_range": 0.0009980735811927486
+  },
+  "hydro_u_total_rowwise_max_abs_over_row_max": [
+   0.009531549127240701,
+   0.023103244954822782,
+   0.008649587294093621,
+   0.0,
+   9.559068281215316e-05
+  ]
+ }
+}

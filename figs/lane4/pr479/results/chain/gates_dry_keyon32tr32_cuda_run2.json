@@ -1,0 +1,85 @@
+{
+ "arm": "keyon32tr32",
+ "device": "cuda",
+ "steps": 100,
+ "bound": 0.002,
+ "r0": 0.001,
+ "deck_sha256": "55b0d2170e19c2dbb98c06f4430376db0857cad8084e68d1803f6218cc515fc5",
+ "hydro_u_dtype": "torch.float32",
+ "scalar_s_dtype": "torch.float32",
+ "u_p": 5.960464477539063e-08,
+ "k_p": 8,
+ "I0": [
+  8950.442634522915,
+  695.0641237199306
+ ],
+ "gates": {
+  "N1": {
+   "max_dep_ratio": 0.012141926409782846,
+   "u32_times_dep_ratio": 7.237152105440405e-10,
+   "inventory_rel": [
+    4.1621296851767186e-09,
+    6.25273570656583e-09
+   ],
+   "inventory_limit": 9.5367431640625e-07,
+   "inventory_pass": true,
+   "uniform_drift": 1.2109817704164527e-07,
+   "drift_limit": 3.814697265625e-06,
+   "drift_pass": true,
+   "dt": 0.5191329181194305,
+   "rule_cell_drift": 8.062234213568331e-08,
+   "rule_D_0N": 0.012401333297484227,
+   "rule_D_1N": 0.012141926409782846,
+   "rule_limit_D0N": 3.814697265625e-06,
+   "rule_limit_D1N": 3.814697265625e-06,
+   "rule_headroom_D0N": 47.31563440820236,
+   "rule_pass_D0N": true,
+   "rule_pass_D1N": true
+  },
+  "N100": {
+   "max_dep_ratio": 0.007729684079581158,
+   "u32_times_dep_ratio": 4.6072507378942717e-10,
+   "inventory_rel": [
+    4.8905023800826444e-08,
+    2.1176794453642334e-08
+   ],
+   "inventory_limit": 9.5367431640625e-06,
+   "inventory_pass": true,
+   "uniform_drift": 7.539952953106166e-07,
+   "drift_limit": 3.814697265625e-05,
+   "drift_pass": true,
+   "dt": 0.5194868087768555,
+   "rule_cell_drift": 7.257559677675829e-07,
+   "rule_D_0N": 0.012401333297484227,
+   "rule_D_1N": 0.012141926409782846,
+   "rule_limit_D0N": 3.814697265625e-05,
+   "rule_limit_D1N": 3.814697265625e-05,
+   "rule_headroom_D0N": 52.56170717216374,
+   "rule_pass_D0N": true,
+   "rule_pass_D1N": true
+  }
+ },
+ "rho_d_formed": "float64 = total_u(hydro_u.double()): FP64 departure + FP64 reference",
+ "rho_d_stored_departure_dtype": "torch.float32",
+ "total_u_state_dtype": "torch.float32",
+ "rho_d_fp32total_vs_fp64_rel": 9.095210637748616e-08,
+ "bounds": {
+  "min_s": 0.0,
+  "negative_cells": 0,
+  "worst_excess_ulp": -2172758.92003973,
+  "violations_over_k_ulp": 0,
+  "pass": true
+ },
+ "wall_s": 2.3686320781707764,
+ "anomaly": true,
+ "rule": {
+  "dry": true,
+  "inject_eps": 0.0,
+  "N0_offset_vs_input_r0": 4.69024746818647e-08,
+  "N0_offset_vs_mean_r0": 5.0792812622546535e-08,
+  "D_step0": 0.012401333297484227,
+  "pass_D0N": true,
+  "pass_D1N": true
+ },
+ "all_pass": true
+}
