@@ -1,7 +1,8 @@
 """Resting-column box runs (Xi 1797989376).  Deck box.yaml; state = the A13 day-9 area-weighted
 mean column (a13_day9_column.json: p, rho per level, interpolated in height) at rest, plus FP64
-white noise: --noise-w m/s in the vertical velocity and --noise-T K in temperature (applied to p
-at fixed rho), fixed seed.  Cases: --dynamics / --integration JSON overrides as in
+white noise: --noise-T K in temperature at fixed pressure (rho adjusted; --noise-mode T_fixed_rho
+applies it to p instead) and optionally --noise-w m/s in the vertical velocity, fixed seed so all
+runs start from the same field.  Cases: --dynamics / --integration JSON overrides as in
 run_jw06_trial.py; --column <json> picks the start column; --force-dt <s> takes every step at that value instead of the CFL bound (case 3:
 deck cfl 1.5 with the filter, step of the cfl 0.5 run).  Primitive dumps every --dump-every steps (prim_sNNNNN.npz:
 rho, press, vel1, vel2, vel3 on the interior, plus T), steps.csv, summary.json."""
@@ -32,7 +33,11 @@ def make(args, dyn_over, intg_over):
     gen = torch.Generator(device="cpu").manual_seed(args.seed); shape = w[snapy.kIDN].shape
     Tn = torch.randn(shape, generator=gen, dtype=torch.float64).to(device) * args.noise_T
     wn = torch.randn(shape, generator=gen, dtype=torch.float64).to(device) * args.noise_w
-    w[snapy.kIPR] = w[snapy.kIPR] + w[snapy.kIDN] * RD * Tn     # T' at fixed rho
+    if args.noise_mode == "T_fixed_rho":
+        w[snapy.kIPR] = w[snapy.kIPR] + w[snapy.kIDN] * RD * Tn     # T' at fixed rho (p changes)
+    else:
+        T0 = w[snapy.kIPR] / (w[snapy.kIDN] * RD)                   # T' at fixed p (Jiheng 1797991010): rho' = -rho T'/T
+        w[snapy.kIDN] = w[snapy.kIDN] * (1.0 - Tn / T0)
     w[snapy.kIV1] = wn
     states = [{"hydro_w": w}]
     states, _ = mesh.initialize(states)
@@ -51,7 +56,7 @@ def run(args):
     mesh, states, coords = make(args, dyn_over, intg_over); np.savez(out / "coords.npz", **coords)
     g = 3; block = mesh.blocks[0]; dt0 = mesh.max_time_step(states)
     cycle = 0; retries = 0; elapsed = 0.0; log = open(out / "steps.csv", "w"); log.write("cycle,t,dt,dt_bound,retries,wall\n")
-    print(json.dumps(dict(dt0=dt0, force_dt=args.force_dt, dynamics=dyn_over, integration=intg_over, noise_w=args.noise_w, noise_T=args.noise_T, seed=args.seed, device=args.device)), flush=True)
+    print(json.dumps(dict(dt0=dt0, force_dt=args.force_dt, dynamics=dyn_over, integration=intg_over, noise_w=args.noise_w, noise_T=args.noise_T, noise_mode=args.noise_mode, seed=args.seed, device=args.device)), flush=True)
     def dump(tag):
         w = prim(block, states[0])[:, g:-g, g:-g, g:-g].cpu().numpy()
         np.savez(out / f"prim_{tag}.npz", t=elapsed, cycle=cycle, retries=retries, rho=w[snapy.kIDN], press=w[snapy.kIPR], vel1=w[snapy.kIV1], vel2=w[snapy.kIV2], vel3=w[snapy.kIV3], T=w[snapy.kIPR] / (w[snapy.kIDN] * RD))
@@ -82,7 +87,7 @@ if __name__ == "__main__":
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--out", required=True); ap.add_argument("--device", choices=("cpu", "cuda"), default="cuda")
     ap.add_argument("--dynamics"); ap.add_argument("--integration"); ap.add_argument("--force-dt", type=float)
-    ap.add_argument("--noise-w", type=float, default=1e-3); ap.add_argument("--noise-T", type=float, default=1e-3); ap.add_argument("--seed", type=int, default=0)
+    ap.add_argument("--noise-w", type=float, default=0.0); ap.add_argument("--noise-T", type=float, default=1e-7); ap.add_argument("--noise-mode", choices=("T_fixed_p", "T_fixed_rho"), default="T_fixed_p"); ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--days", type=float, default=100.0); ap.add_argument("--max-steps", type=int, default=10**9); ap.add_argument("--max-retries", type=int, default=50)
     ap.add_argument("--dump-every", type=int, default=12); ap.add_argument("--column", default=str(HERE / "a13_day9_column_lin.json")); ap.add_argument("--flush-every", type=int, default=20)
     run(ap.parse_args())

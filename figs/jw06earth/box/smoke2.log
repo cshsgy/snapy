@@ -1,0 +1,19 @@
+{"dt0": 286.3294039359185, "force_dt": null, "dynamics": {}, "integration": {}, "noise_w": 0.0, "noise_T": 1e-07, "noise_mode": "T_fixed_p", "seed": 0, "device": "cuda"}
+STEP 4 t=1145.3 dt=286.329 bound=286.329 retries=0 wall=0.5 max|w|=4.139e-06
+STEP 8 t=2290.6 dt=286.329 bound=286.329 retries=0 wall=0.6 max|w|=2.295e-07
+STEP 12 t=3436.0 dt=286.329 bound=286.329 retries=0 wall=0.7 max|w|=2.205e-08
+STEP 16 t=4581.3 dt=286.329 bound=286.329 retries=0 wall=0.8 max|w|=7.383e-09
+STEP 20 t=5726.6 dt=286.329 bound=286.329 retries=0 wall=0.9 max|w|=5.807e-09
+STEP 24 t=6871.9 dt=286.329 bound=286.329 retries=0 wall=1.0 max|w|=5.647e-09
+{"steps": 24, "t_end": 6871.900965959928, "model_days": 0.07953589080972139, "wall_seconds": 0.9962922898121178, "retries": 0, "dt0": 286.3294039359185, "force_dt": null}
+SMOKE2_RC=0
+== noise_fixed_p: 7 dumps, steps 0..24
+  2cell/ge20km   w None %/step  window None-None (None pts) too few points  T None  p None  uh None
+  2cell/all      w None %/step  window None-None (None pts) too few points  T None  p None  uh None
+  3cell/ge20km   w None %/step  window None-None (None pts) too few points  T None  p None  uh None
+  3cell/all      w None %/step  window None-None (None pts) too few points  T None  p None  uh None
+  5cell/ge20km   w None %/step  window None-None (None pts) too few points  T None  p None  uh None
+  5cell/all      w None %/step  window None-None (None pts) too few points  T None  p None  uh None
+  w rms 4-6 cells >=20 km: first 0.000e+00 min 0.000e+00 last 8.065e-10
+BANDS_RC=0
+SMOKE2_DONE 2026-12-23T02:03:58Z
