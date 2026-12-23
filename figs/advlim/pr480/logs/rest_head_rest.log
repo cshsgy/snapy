@@ -1,0 +1,14 @@
+[HydroOptions] forcing:
+  const-gravity:
+    grav1: -9.80616
+step 20 dt 913.4 s, w rms m/s, all: 4.933e-10 2-2.5: 1.430e-10 2.5-4: 2.245e-10 4-6: 5.168e-10
+step 200 dt 913.4 s, w rms m/s, all: 1.513e-10 2-2.5: 5.214e-11 2.5-4: 4.744e-11 4-6: 6.581e-11
+W(200) / W(20) = 0.3068, limit 2
+PASS cpu rest
+[HydroOptions] forcing:
+  const-gravity:
+    grav1: -9.80616
+step 20 dt 913.4 s, w rms m/s, all: 4.933e-10 2-2.5: 1.430e-10 2.5-4: 2.245e-10 4-6: 5.168e-10
+step 200 dt 913.4 s, w rms m/s, all: 1.513e-10 2-2.5: 5.213e-11 2.5-4: 4.744e-11 4-6: 6.581e-11
+W(200) / W(20) = 0.3068, limit 2
+PASS cuda rest

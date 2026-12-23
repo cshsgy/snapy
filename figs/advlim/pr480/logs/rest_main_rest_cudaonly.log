@@ -1,0 +1,7 @@
+[HydroOptions] forcing:
+  const-gravity:
+    grav1: -9.80616
+step 20 dt 913.4 s, w rms m/s, all: 1.280e-09 2-2.5: 4.492e-10 2.5-4: 1.473e-09 4-6: 8.854e-10
+step 200 dt 913.4 s, w rms m/s, all: 4.988e-05 2-2.5: 2.921e-08 2.5-4: 2.311e-05 4-6: 7.384e-05
+W(200) / W(20) = 3.896e+04, limit 2
+FAIL cuda rest: AssertionError 

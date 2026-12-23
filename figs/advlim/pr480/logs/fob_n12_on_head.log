@@ -1,0 +1,4 @@
+[HydroOptions] forcing:
+  const-gravity:
+    grav1: -9.80616
+FOB_RESULT n=12 filter=on cfl=1.5 device=cuda column=False steps=30 redo=0 dt_last=913.426 max|w|=1.749e-09 final_sha=0031bf78ce7461e2

@@ -1,0 +1,46 @@
+R480_START 2026-12-23T17:15:04Z head=6da3c4f010f3ac762d2070fc83c06e2d144e5d6d tree=07738809fcc606c93d5d8ef99da7994eb5633117 main=8ae4aab065f4142f591dfa2aecb91d94fdc2bb4e
+BUILD_CU_EXIT=0 2026-12-23T17:11:01Z
+PKG_480_CU_IMPORT_OK True
+PKG_main8a_CPU_IMPORT_OK
+BUILD_CU_main8a_EXIT=0 2026-12-23T17:12:54Z
+PKG_main8a_CU_IMPORT_OK True
+RUN rest_head_rest exit=0 W(200) / W(20) = 0.3068, limit 2 PASS cpu rest W(200) / W(20) = 0.3068, limit 2 PASS cuda rest 
+RUN rest_head_band exit=0 2-2.5 cell w = 9.095e-11 m/s, limit 1e-9 PASS cpu band 2-2.5 cell w = 9.095e-11 m/s, limit 1e-9 PASS cuda band 
+RUN rest_head_quiet exit=0 2-2.5 cell w = 9.330e-11 m/s, limit 1e-9 PASS cpu quiet 2-2.5 cell w = 9.330e-11 m/s, limit 1e-9 PASS cuda quiet 
+RUN rest_main_rest_cpufirst exit=1 W(200) / W(20) = 3.896e+04, limit 2 AssertionError 
+RUN rest_main_band_cpufirst exit=1 [MeshBlock] Density/pressure at or within 0.1% of the floor, the VIC dry-gas clamp emptied a cell, the limiter patched one or found a NaN, or the saturation adjustment left a cell unadjusted, or the VIC solve rejected a singular/near-singular or nonfinite column. Redoing the step with smaller dt (causes: clamp).     assert mesh.check_redo(states) == 0, f"retry at step {step}" AssertionError: retry at step 291 
+RUN rest_main_quiet_cpufirst exit=1 2-2.5 cell w = 1.156e-08 m/s, limit 1e-9 AssertionError 
+RUN rest_main_rest_cudaonly exit=1 W(200) / W(20) = 3.896e+04, limit 2 FAIL cuda rest: AssertionError  
+RUN rest_main_band_cudaonly exit=1 [MeshBlock] Density/pressure at or within 0.1% of the floor, the VIC dry-gas clamp emptied a cell, the limiter patched one or found a NaN, or the saturation adjustment left a cell unadjusted, or the VIC solve rejected a singular/near-singular or nonfinite column. Redoing the step with smaller dt (causes: clamp). FAIL cuda band: AssertionError retry at step 291 
+RUN rest_main_quiet_cudaonly exit=1 2-2.5 cell w = 1.156e-08 m/s, limit 1e-9 FAIL cuda quiet: AssertionError  
+HEAD_DEVICES rest: PASS cpu rest PASS cuda rest 
+HEAD_DEVICES band: PASS cpu band PASS cuda band 
+HEAD_DEVICES quiet: PASS cpu quiet PASS cuda quiet 
+CTEST_HEAD exit=0 100% tests passed, 0 tests failed out of 8
+1/8 Test #936: test_acoustic_mesh_conservation.release ...................   Passed    4.19 sec
+2/8 Test #942: test_acoustic_filter_increment.release ....................   Passed    0.81 sec
+3/8 Test #944: test_acoustic_filter_increment_rounding.release ...........   Passed    1.64 sec
+4/8 Test #945: test_acoustic_filter_increment_rounding_cuda.release ......   Passed    5.26 sec
+5/8 Test #946: test_acoustic_filter_increment_trace_cloud.release ........   Passed    1.56 sec
+6/8 Test #947: test_acoustic_filter_increment_trace_cloud_cuda.release ...   Passed    5.09 sec
+7/8 Test #948: test_acoustic_filter_increment_trace_donor.release ........   Passed    0.48 sec
+8/8 Test #949: test_acoustic_filter_increment_trace_donor_cuda.release ...   Passed    0.81 sec
+CTEST_MAIN exit=0 100% tests passed, 0 tests failed out of 5
+1/5 Test #936: test_acoustic_mesh_conservation.release ...................   Passed    4.13 sec
+2/5 Test #944: test_acoustic_filter_increment_rounding.release ...........   Passed    1.54 sec
+3/5 Test #945: test_acoustic_filter_increment_rounding_cuda.release ......   Passed    5.16 sec
+4/5 Test #946: test_acoustic_filter_increment_trace_donor.release ........   Passed    0.44 sec
+5/5 Test #947: test_acoustic_filter_increment_trace_donor_cuda.release ...   Passed    0.78 sec
+RUN fob_n12_off_head exit=0 FOB_RESULT n=12 filter=off cfl=0.5 device=cuda column=False steps=30 redo=0 dt_last=304.475 max|w|=3.255e-09 final_sha=b329fc4b4a2343b4 
+RUN fob_n12_off_main exit=0 FOB_RESULT n=12 filter=off cfl=0.5 device=cuda column=False steps=30 redo=0 dt_last=304.475 max|w|=3.255e-09 final_sha=b329fc4b4a2343b4 
+BITWISE fob_n12_off_head.pt vs fob_n12_off_main.pt: cfg_same=True steps=30/30 identical first_diff_step=None max_abs_diff=0.000e+00 dt_identical=True final_sha_a=b329fc4b4a23 final_sha_b=b329fc4b4a23
+RUN fob_n48_off_head exit=0 FOB_RESULT n=48 filter=off cfl=0.5 device=cuda column=True steps=30 redo=0 dt_last=286.329 max|w|=4.424e-09 final_sha=d10c310550251bb3 
+RUN fob_n48_off_main exit=0 FOB_RESULT n=48 filter=off cfl=0.5 device=cuda column=True steps=30 redo=0 dt_last=286.329 max|w|=4.424e-09 final_sha=d10c310550251bb3 
+BITWISE fob_n48_off_head.pt vs fob_n48_off_main.pt: cfg_same=True steps=30/30 identical first_diff_step=None max_abs_diff=0.000e+00 dt_identical=True final_sha_a=d10c31055025 final_sha_b=d10c31055025
+RUN fob_n12_on_head exit=0 FOB_RESULT n=12 filter=on cfl=1.5 device=cuda column=False steps=30 redo=0 dt_last=913.426 max|w|=1.749e-09 final_sha=0031bf78ce7461e2 
+RUN fob_n12_on_main exit=0 FOB_RESULT n=12 filter=on cfl=1.5 device=cuda column=False steps=30 redo=0 dt_last=913.426 max|w|=1.158e-08 final_sha=cbafdb9eb4e70492 
+BITWISE fob_n12_on_head.pt vs fob_n12_on_main.pt: cfg_same=True steps=30/30 DIFFERENT first_diff_step=1 max_abs_diff=3.135e-05 dt_identical=False final_sha_a=0031bf78ce74 final_sha_b=cbafdb9eb4e7
+RUN fob_n48_on_head exit=0 FOB_RESULT n=48 filter=on cfl=1.5 device=cuda column=True steps=30 redo=0 dt_last=858.988 max|w|=2.933e-09 final_sha=d01e1f1451f934ac 
+RUN fob_n48_on_main exit=0 FOB_RESULT n=48 filter=on cfl=1.5 device=cuda column=True steps=30 redo=0 dt_last=858.988 max|w|=1.248e-08 final_sha=0190f8ee217126bf 
+BITWISE fob_n48_on_head.pt vs fob_n48_on_main.pt: cfg_same=True steps=30/30 DIFFERENT first_diff_step=1 max_abs_diff=3.211e-05 dt_identical=False final_sha_a=d01e1f1451f9 final_sha_b=0190f8ee2171
+R480_DONE 2026-12-23T17:28:38Z

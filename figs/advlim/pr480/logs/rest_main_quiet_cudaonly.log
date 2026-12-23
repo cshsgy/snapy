@@ -1,0 +1,11 @@
+[HydroOptions] forcing:
+  const-gravity:
+    grav1: -9.80616
+step 20 dt 859.0 s, w rms m/s, all: 4.948e-10 2-2.5: 7.461e-10 2.5-4: 2.318e-13 4-6: 1.148e-13
+step 192 dt 859.0 s, w rms m/s, all: 1.237e-09 2-2.5: 1.718e-09 2.5-4: 8.275e-10 4-6: 6.539e-11
+step 318 dt 859.0 s, w rms m/s, all: 4.148e-06 2-2.5: 1.156e-08 2.5-4: 6.769e-06 4-6: 1.579e-07
+2-2.5 cells: 1.525 % per step over 192-318
+2.5-4 cells: 7.412 % per step over 192-318
+4-6 cells: 6.377 % per step over 192-318
+2-2.5 cell w = 1.156e-08 m/s, limit 1e-9
+FAIL cuda quiet: AssertionError 

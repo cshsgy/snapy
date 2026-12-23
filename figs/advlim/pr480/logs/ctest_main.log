@@ -1,0 +1,328 @@
+UpdateCTestConfiguration  from :$WS/dev/snapy-main8a/build-cu/DartConfiguration.tcl
+ Add coverage exclude regular expressions.
+UpdateCTestConfiguration  from :$WS/dev/snapy-main8a/build-cu/DartConfiguration.tcl
+Test project $WS/dev/snapy-main8a/build-cu
+Constructing a list of tests
+Done constructing a list of tests
+Updating test list for fixtures
+Added 0 tests to meet fixture requirements
+Checking test dependency graph...
+Checking test dependency graph end
+test 936
+    Start 936: test_acoustic_mesh_conservation.release
+
+936: Test command: $WS/dev/snapy-main8a/build-cu/tests/test_acoustic_mesh.release "--case" "conservation"
+936: Working Directory: $WS/dev/snapy-main8a/build-cu/tests
+936: Environment variables: 
+936:  DEVICE=cpu
+936:  BACKEND=gloo
+936:  OMP_NUM_THREADS=1
+936: Test timeout computed to be: 180
+936: [HydroOptions] forcing: {const-gravity: {grav1: -9.8}}
+936: [MeshBlock] reference column: max |p_c - face mean| / p_c = 1.59987e-05
+936: [HydroOptions] forcing: {const-gravity: {grav1: -9.8}}
+936: [MeshBlock] reference column: max |p_c - face mean| / p_c = 1.59987e-05
+936: PASS conservation plane hllc weno5 VIC=0 float32 perturbation blocks=2 ranks=1 filter=1
+936: [HydroOptions] forcing: {const-gravity: {grav1: -9.8}}
+936: [MeshBlock] reference column: max |p_c - face mean| / p_c = 1.59987e-05
+936: [HydroOptions] forcing: {const-gravity: {grav1: -9.8}}
+936: [MeshBlock] reference column: max |p_c - face mean| / p_c = 1.59987e-05
+936: PASS conservation plane hllc wenoz VIC=0 float32 perturbation blocks=2 ranks=1 filter=1
+936: [HydroOptions] forcing: {const-gravity: {grav1: -9.8}}
+936: [MeshBlock] reference column: max |p_c - face mean| / p_c = 1.59987e-05
+936: [HydroOptions] forcing: {const-gravity: {grav1: -9.8}}
+936: [MeshBlock] reference column: max |p_c - face mean| / p_c = 1.59987e-05
+936: PASS conservation plane lmars weno5 VIC=0 float32 perturbation blocks=2 ranks=1 filter=1
+936: [HydroOptions] forcing: {const-gravity: {grav1: -9.8}}
+936: [MeshBlock] reference column: max |p_c - face mean| / p_c = 1.59987e-05
+936: [HydroOptions] forcing: {const-gravity: {grav1: -9.8}}
+936: [MeshBlock] reference column: max |p_c - face mean| / p_c = 1.59987e-05
+936: PASS conservation plane lmars wenoz VIC=0 float32 perturbation blocks=2 ranks=1 filter=1
+936: [HydroOptions] forcing: {const-gravity: {grav1: -9.8}}
+936: [MeshBlock] reference column: max |p_c - face mean| / p_c = 1.59987e-05
+936: [HydroOptions] forcing: {const-gravity: {grav1: -9.8}}
+936: [MeshBlock] reference column: max |p_c - face mean| / p_c = 1.59987e-05
+936: PASS conservation column hllc weno5 VIC=0 float32 perturbation blocks=4 ranks=1 filter=1
+936: [HydroOptions] forcing: {const-gravity: {grav1: -9.8}}
+936: [MeshBlock] reference column: max |p_c - face mean| / p_c = 1.59987e-05
+936: [HydroOptions] forcing: {const-gravity: {grav1: -9.8}}
+936: [MeshBlock] reference column: max |p_c - face mean| / p_c = 1.59987e-05
+936: PASS conservation column hllc wenoz VIC=0 float32 perturbation blocks=4 ranks=1 filter=1
+936: [HydroOptions] forcing: {const-gravity: {grav1: -9.8}}
+936: [MeshBlock] reference column: max |p_c - face mean| / p_c = 1.59987e-05
+936: [HydroOptions] forcing: {const-gravity: {grav1: -9.8}}
+936: [MeshBlock] reference column: max |p_c - face mean| / p_c = 1.59987e-05
+936: PASS conservation column lmars weno5 VIC=0 float32 perturbation blocks=4 ranks=1 filter=1
+936: [HydroOptions] forcing: {const-gravity: {grav1: -9.8}}
+936: [MeshBlock] reference column: max |p_c - face mean| / p_c = 1.59987e-05
+936: [HydroOptions] forcing: {const-gravity: {grav1: -9.8}}
+936: [MeshBlock] reference column: max |p_c - face mean| / p_c = 1.59987e-05
+936: PASS conservation column lmars wenoz VIC=0 float32 perturbation blocks=4 ranks=1 filter=1
+936: [HydroOptions] forcing: {const-gravity: {grav1: -9.8}}
+936: [MeshBlock] reference column: max |p_c - face mean| / p_c = 1.59987e-05
+936: [HydroOptions] forcing: {const-gravity: {grav1: -9.8}}
+936: [MeshBlock] reference column: max |p_c - face mean| / p_c = 1.59987e-05
+936: PASS conservation box hllc weno5 VIC=0 float32 perturbation blocks=4 ranks=1 filter=1
+936: [HydroOptions] forcing: {const-gravity: {grav1: -9.8}}
+936: [MeshBlock] reference column: max |p_c - face mean| / p_c = 1.59987e-05
+936: [HydroOptions] forcing: {const-gravity: {grav1: -9.8}}
+936: [MeshBlock] reference column: max |p_c - face mean| / p_c = 1.59987e-05
+936: PASS conservation box hllc wenoz VIC=0 float32 perturbation blocks=4 ranks=1 filter=1
+936: [HydroOptions] forcing: {const-gravity: {grav1: -9.8}}
+936: [MeshBlock] reference column: max |p_c - face mean| / p_c = 1.59987e-05
+936: [HydroOptions] forcing: {const-gravity: {grav1: -9.8}}
+936: [MeshBlock] reference column: max |p_c - face mean| / p_c = 1.59987e-05
+936: PASS conservation box lmars weno5 VIC=0 float32 perturbation blocks=4 ranks=1 filter=1
+936: [HydroOptions] forcing: {const-gravity: {grav1: -9.8}}
+936: [MeshBlock] reference column: max |p_c - face mean| / p_c = 1.59987e-05
+936: [HydroOptions] forcing: {const-gravity: {grav1: -9.8}}
+936: [MeshBlock] reference column: max |p_c - face mean| / p_c = 1.59987e-05
+936: PASS conservation box lmars wenoz VIC=0 float32 perturbation blocks=4 ranks=1 filter=1
+936: [HydroOptions] forcing: {const-gravity: {grav1: -9.8}}
+936: [MeshBlock] reference column: max |p_c - face mean| / p_c = 1.59987e-05
+936: [MeshBlock] reference column: max |p_c - face mean| / p_c = 1.59987e-05
+936: [MeshBlock] reference column: max |p_c - face mean| / p_c = 1.59987e-05
+936: [MeshBlock] reference column: max |p_c - face mean| / p_c = 1.59987e-05
+936: [MeshBlock] reference column: max |p_c - face mean| / p_c = 1.59987e-05
+936: [MeshBlock] reference column: max |p_c - face mean| / p_c = 1.59987e-05
+936: [HydroOptions] forcing: {const-gravity: {grav1: -9.8}}
+936: [MeshBlock] reference column: max |p_c - face mean| / p_c = 1.59987e-05
+936: [MeshBlock] reference column: max |p_c - face mean| / p_c = 1.59987e-05
+936: [MeshBlock] reference column: max |p_c - face mean| / p_c = 1.59987e-05
+936: [MeshBlock] reference column: max |p_c - face mean| / p_c = 1.59987e-05
+936: [MeshBlock] reference column: max |p_c - face mean| / p_c = 1.59987e-05
+936: [MeshBlock] reference column: max |p_c - face mean| / p_c = 1.59987e-05
+936: PASS conservation sphere hllc weno5 VIC=0 float32 perturbation blocks=6 ranks=1 filter=1
+936: [HydroOptions] forcing: {const-gravity: {grav1: -9.8}}
+936: [MeshBlock] reference column: max |p_c - face mean| / p_c = 1.59987e-05
+936: [MeshBlock] reference column: max |p_c - face mean| / p_c = 1.59987e-05
+936: [MeshBlock] reference column: max |p_c - face mean| / p_c = 1.59987e-05
+936: [MeshBlock] reference column: max |p_c - face mean| / p_c = 1.59987e-05
+936: [MeshBlock] reference column: max |p_c - face mean| / p_c = 1.59987e-05
+936: [MeshBlock] reference column: max |p_c - face mean| / p_c = 1.59987e-05
+936: [HydroOptions] forcing: {const-gravity: {grav1: -9.8}}
+936: [MeshBlock] reference column: max |p_c - face mean| / p_c = 1.59987e-05
+936: [MeshBlock] reference column: max |p_c - face mean| / p_c = 1.59987e-05
+936: [MeshBlock] reference column: max |p_c - face mean| / p_c = 1.59987e-05
+936: [MeshBlock] reference column: max |p_c - face mean| / p_c = 1.59987e-05
+936: [MeshBlock] reference column: max |p_c - face mean| / p_c = 1.59987e-05
+936: [MeshBlock] reference column: max |p_c - face mean| / p_c = 1.59987e-05
+936: PASS conservation sphere hllc wenoz VIC=0 float32 perturbation blocks=6 ranks=1 filter=1
+936: [HydroOptions] forcing: {const-gravity: {grav1: -9.8}}
+936: [MeshBlock] reference column: max |p_c - face mean| / p_c = 1.59987e-05
+936: [MeshBlock] reference column: max |p_c - face mean| / p_c = 1.59987e-05
+936: [MeshBlock] reference column: max |p_c - face mean| / p_c = 1.59987e-05
+936: [MeshBlock] reference column: max |p_c - face mean| / p_c = 1.59987e-05
+936: [MeshBlock[] MeshBlock] reference column: max |p_c - face mean| / p_c = 1.59987e-05
+936: reference column: max |p_c - face mean| / p_c = 1.59987e-05
+936: [HydroOptions] forcing: {const-gravity: {grav1: -9.8}}
+936: [MeshBlock] reference column: max |p_c - face mean| / p_c = 1.59987e-05
+936: [MeshBlock] reference column: max |p_c - face mean| / p_c = 1.59987e-05
+936: [MeshBlock] reference column: max |p_c - face mean| / p_c = 1.59987e-05
+936: [MeshBlock] reference column: max |p_c - face mean| / p_c = 1.59987e-05
+936: [MeshBlock] reference column: max |p_c - face mean| / p_c = 1.59987e-05
+936: [MeshBlock] reference column: max |p_c - face mean| / p_c = 1.59987e-05
+936: PASS conservation sphere lmars weno5 VIC=0 float32 perturbation blocks=6 ranks=1 filter=1
+936: [HydroOptions] forcing: {const-gravity: {grav1: -9.8}}
+936: [MeshBlock] reference column: max |p_c - face mean| / p_c = 1.59987e-05
+936: [MeshBlock] reference column: max |p_c - face mean| / p_c = 1.59987e-05
+936: [MeshBlock] reference column: max |p_c - face mean| / p_c = 1.59987e-05
+936: [MeshBlock] reference column: max |p_c - face mean| / p_c = 1.59987e-05
+936: [MeshBlock] reference column: max |p_c - face mean| / p_c = 1.59987e-05
+936: [MeshBlock] reference column: max |p_c - face mean| / p_c = 1.59987e-05
+936: [HydroOptions] forcing: {const-gravity: {grav1: -9.8}}
+936: [MeshBlock] reference column: max |p_c - face mean| / p_c = 1.59987e-05
+936: [MeshBlock] reference column: max |p_c - face mean| / p_c = 1.59987e-05
+936: [MeshBlock] reference column: max |p_c - face mean| / p_c = 1.59987e-05
+936: [MeshBlock] reference column: max |p_c - face mean| / p_c = 1.59987e-05
+936: [MeshBlock] reference column: max |p_c - face mean| / p_c = 1.59987e-05
+936: [MeshBlock] reference column: max |p_c - face mean| / p_c = 1.59987e-05
+936: PASS conservation sphere lmars wenoz VIC=0 float32 perturbation blocks=6 ranks=1 filter=1
+936: [HydroOptions] forcing: {const-gravity: {grav1: -9.8}, diffusion: {nu_iso: 2., kappa_iso: 1., dynamic: false, temperature_inner: 0.0, temperature_outer: 0.0, wall_velocity: stress-free, implicit_radial: false}}
+936: [MeshBlock] reference column: max |p_c - face mean| / p_c = 1.59987e-05
+936: [HydroOptions] forcing: {const-gravity: {grav1: -9.8}, diffusion: {nu_iso: 2., kappa_iso: 1., dynamic: false, temperature_inner: 0.0, temperature_outer: 0.0, wall_velocity: stress-free, implicit_radial: false}}
+936: [MeshBlock] reference column: max |p_c - face mean| / p_c = 1.59987e-05
+936: plane hllc wenoz VIC=9 float32 perturbation water relative exchange residual 1.50743e-07
+936: PASS conservation plane hllc wenoz VIC=9 float32 perturbation blocks=2 ranks=1 filter=1
+936: [HydroOptions] forcing: {const-gravity: {grav1: -9.8}, diffusion: {nu_iso: 2., kappa_iso: 1., dynamic: false, temperature_inner: 0.0, temperature_outer: 0.0, wall_velocity: stress-free, implicit_radial: false}}
+936: [MeshBlock] reference column: max |p_c - face mean| / p_c = 1.59987e-05
+936: [HydroOptions] forcing: {const-gravity: {grav1: -9.8}, diffusion: {nu_iso: 2., kappa_iso: 1., dynamic: false, temperature_inner: 0.0, temperature_outer: 0.0, wall_velocity: stress-free, implicit_radial: false}}
+936: [MeshBlock] reference column: max |p_c - face mean| / p_c = 1.59987e-05
+936: PASS conservation box hllc wenoz VIC=9 float32 perturbation blocks=4 ranks=1 filter=1
+936: [HydroOptions] forcing: {const-gravity: {grav1: -9.8}, diffusion: {nu_iso: 2., kappa_iso: 1., dynamic: false, temperature_inner: 0.0, temperature_outer: 0.0, wall_velocity: stress-free, implicit_radial: false}}
+936: [MeshBlock] reference column: max |p_c - face mean| / p_c = 1.59987e-05
+936: [MeshBlock] reference column: max |p_c - face mean| / p_c = 1.59987e-05
+936: [MeshBlock] reference column: max |p_c - face mean| / p_c = 1.59987e-05
+936: [MeshBlock] reference column: max |p_c - face mean| / p_c = 1.59987e-05
+936: [MeshBlock] reference column: max |p_c - face mean| / p_c = 1.59987e-05
+936: [MeshBlock] reference column: max |p_c - face mean| / p_c = 1.59987e-05
+936: [HydroOptions] forcing: {const-gravity: {grav1: -9.8}, diffusion: {nu_iso: 2., kappa_iso: 1., dynamic: false, temperature_inner: 0.0, temperature_outer: 0.0, wall_velocity: stress-free, implicit_radial: false}}
+936: [MeshBlock] reference column: max |p_c - face mean| / p_c = 1.59987e-05
+936: [MeshBlock] reference column: max |p_c - face mean| / p_c = 1.59987e-05
+936: [MeshBlock] reference column: max |p_c - face mean| / p_c = 1.59987e-05
+936: [MeshBlock] reference column: max |p_c - face mean| / p_c = 1.59987e-05
+936: [MeshBlock] reference column: max |p_c - face mean| / p_c = 1.59987e-05
+936: [MeshBlock] reference column: max |p_c - face mean| / p_c = 1.59987e-05
+936: PASS conservation sphere hllc wenoz VIC=9 float32 perturbation blocks=6 ranks=1 filter=1
+936: [HydroOptions] forcing: {const-gravity: {grav1: -9.8}}
+936: [HydroOptions] forcing: {const-gravity: {grav1: -9.8}}
+936: PASS conservation plane hllc wenoz VIC=0 float64 total blocks=2 ranks=1 filter=1
+936: [HydroOptions] forcing: {const-gravity: {grav1: -9.8}}
+936: [MeshBlock] reference column: max |p_c - face mean| / p_c = 1.59987e-05
+936: [HydroOptions] forcing: {const-gravity: {grav1: -9.8}}
+936: [MeshBlock] reference column: max |p_c - face mean| / p_c = 1.59987e-05
+936: PASS conservation box hllc weno5 VIC=0 float64 perturbation blocks=4 ranks=1 filter=1
+936: [HydroOptions] forcing: {const-gravity: {grav1: -9.8}}
+936: [HydroOptions] forcing: {const-gravity: {grav1: -9.8}}
+936: PASS conservation polar hllc weno5 VIC=0 float64 total blocks=4 ranks=1 filter=1
+936: [HydroOptions] forcing: {const-gravity: {grav1: -9.8}}
+936: [HydroOptions] forcing: {const-gravity: {grav1: -9.8}}
+936: PASS conservation sphere hllc weno5 VIC=0 float64 total blocks=6 ranks=1 filter=1
+936: [HydroOptions] forcing: {const-gravity: {grav1: -9.8}, diffusion: {nu_iso: 2., kappa_iso: 1., dynamic: false, temperature_inner: 0.0, temperature_outer: 0.0, wall_velocity: stress-free, implicit_radial: false}}
+936: [MeshBlock] reference column: max |p_c - face mean| / p_c = 1.59987e-05
+936: [MeshBlock] reference column: max |p_c - face mean| / p_c = 1.59987e-05
+936: [MeshBlock] reference column: max |p_c - face mean| / p_c = 1.59987e-05
+936: [MeshBlock] reference column: max |p_c - face mean| / p_c = 1.59987e-05
+936: [MeshBlock] reference column: max |p_c - face mean| / p_c = 1.59987e-05
+936: [MeshBlock] reference column: max |p_c - face mean| / p_c = 1.59987e-05
+936: [HydroOptions] forcing: {const-gravity: {grav1: -9.8}, diffusion: {nu_iso: 2., kappa_iso: 1., dynamic: false, temperature_inner: 0.0, temperature_outer: 0.0, wall_velocity: stress-free, implicit_radial: false}}
+936: [MeshBlock] reference column: max |p_c - face mean| / p_c = 1.59987e-05
+936: [MeshBlock] reference column: max |p_c - face mean| / p_c = 1.59987e-05
+936: [MeshBlock] reference column: max |p_c - face mean| / p_c = 1.59987e-05
+936: [MeshBlock] reference column: max |p_c - face mean| / p_c = 1.59987e-05
+936: [MeshBlock] reference column: max |p_c - face mean| / p_c = 1.59987e-05
+936: [MeshBlock] reference column: max |p_c - face mean| / p_c = 1.59987e-05
+936: PASS conservation sphere lmars wenoz VIC=9 float64 perturbation blocks=6 ranks=1 filter=1
+936: [HydroOptions] forcing: {const-gravity: {grav1: -9.8}, diffusion: {nu_iso: 2., kappa_iso: 1., dynamic: false, temperature_inner: 0.0, temperature_outer: 0.0, wall_velocity: stress-free, implicit_radial: false}}
+936: [MeshBlock] reference column: max |p_c - face mean| / p_c = 1.59987e-05
+936: [MeshBlock] reference column: max |p_c - face mean| / p_c = 1.59987e-05
+936: [MeshBlock] reference column: max |p_c - face mean| / p_c = 1.59987e-05
+936: [MeshBlock] reference column: max |p_c - face mean| / p_c = 1.59987e-05
+936: [MeshBlock] reference column: max |p_c - face mean| / p_c = 1.59987e-05
+936: [MeshBlock] reference column: max |p_c - face mean| / p_c = 1.59987e-05
+936: [HydroOptions] forcing: {const-gravity: {grav1: -9.8}, diffusion: {nu_iso: 2., kappa_iso: 1., dynamic: false, temperature_inner: 0.0, temperature_outer: 0.0, wall_velocity: stress-free, implicit_radial: false}}
+936: [MeshBlock] reference column: max |p_c - face mean| / p_c = 1.59987e-05
+936: [MeshBlock] reference column: max |p_c - face mean| / p_c = 1.59987e-05
+936: [MeshBlock] reference column: max |p_c - face mean| / p_c = 1.59987e-05
+936: [MeshBlock] reference column: max |p_c - face mean| / p_c = 1.59987e-05
+936: [MeshBlock] reference column: max |p_c - face mean| / p_c = 1.59987e-05
+936: [MeshBlock] reference column: max |p_c - face mean| / p_c = 1.59987e-05
+936: PASS conservation sphere hllc wenoz VIC=9 float64 perturbation blocks=6 ranks=1 filter=1
+936: [HydroOptions] forcing: {const-gravity: {grav1: -9.8}, diffusion: {nu_iso: 2., kappa_iso: 1., dynamic: false, temperature_inner: 0.0, temperature_outer: 0.0, wall_velocity: stress-free, implicit_radial: false}}
+936: [MeshBlock] reference column: max |p_c - face mean| / p_c = 1.59987e-05
+936: [MeshBlock] reference column: max |p_c - face mean| / p_c = 1.59987e-05
+936: [MeshBlock] reference column: max |p_c - face mean| / p_c = 1.59987e-05
+936: [MeshBlock] reference column: max |p_c - face mean| / p_c = 1.59987e-05
+936: [MeshBlock] reference column: max |p_c - face mean| / p_c = 1.59987e-05
+936: [MeshBlock] reference column: max |p_c - face mean| / p_c = 1.59987e-05
+936: [HydroOptions] forcing: {const-gravity: {grav1: -9.8}, diffusion: {nu_iso: 2., kappa_iso: 1., dynamic: false, temperature_inner: 0.0, temperature_outer: 0.0, wall_velocity: stress-free, implicit_radial: false}}
+936: [MeshBlock] reference column: max |p_c - face mean| / p_c = 1.59987e-05
+936: [MeshBlock] reference column: max |p_c - face mean| / p_c = 1.59987e-05
+936: [MeshBlock] reference column: max |p_c - face mean| / p_c = 1.59987e-05
+936: [MeshBlock] reference column: max |p_c - face mean| / p_c = 1.59987e-05
+936: [MeshBlock] reference column: max |p_c - face mean| / p_c = 1.59987e-05
+936: [MeshBlock] reference column: max |p_c - face mean| / p_c = 1.59987e-05
+936: PASS conservation sphere lmars wenoz VIC=9 float64 perturbation blocks=6 ranks=1 filter=1
+1/5 Test #936: test_acoustic_mesh_conservation.release ...................   Passed    4.13 sec
+test 944
+    Start 944: test_acoustic_filter_increment_rounding.release
+
+944: Test command: $WS/dev/snapy-main8a/build-cu/tests/test_acoustic_filter_increment.release "--case" "rounding"
+944: Working Directory: $WS/dev/snapy-main8a/build-cu/tests
+944: Environment variables: 
+944:  DEVICE=cpu
+944:  BACKEND=gloo
+944:  OMP_NUM_THREADS=1
+944: Test timeout computed to be: 180
+944: [HydroOptions] forcing: {const-gravity: {grav1: -9.8}, diffusion: {nu_iso: 2., kappa_iso: 1., dynamic: false, temperature_inner: 0.0, temperature_outer: 0.0, wall_velocity: stress-free, implicit_radial: false}}
+944: [[MeshBlock] [MeshBlock] reference column: max |p_c - face mean| / p_c = 1.59987e-05
+944: [reference column: max |p_c - face mean| / p_c = 1.59987e-05
+944: MeshBlock] reference column: max |p_c - face mean| / p_c = 1.59987e-05
+944: [MeshBlockMeshBlock] ] reference column: max |p_c - face mean| / p_c = 1.59987e-05
+944: reference column: max |p_c - face mean| / p_c = 1.59987e-05
+944: [MeshBlock] reference column: max |p_c - face mean| / p_c = 1.59987e-05
+944: [HydroOptions] forcing: {const-gravity: {grav1: -9.8}, diffusion: {nu_iso: 2., kappa_iso: 1., dynamic: false, temperature_inner: 0.0, temperature_outer: 0.0, wall_velocity: stress-free, implicit_radial: false}}
+944: [MeshBlock] reference column: max |p_c - face mean| / p_c = 1.59987e-05
+944: [MeshBlock] reference column: max |p_c - face mean| / p_c = 1.59987e-05
+944: [MeshBlock] reference column: max |p_c - face mean| / p_c = 1.59987e-05
+944: [MeshBlock] reference column: max |p_c - face mean| / p_c = 1.59987e-05
+944: [MeshBlock] reference column: max |p_c - face mean| / p_c = 1.59987e-05
+944: [MeshBlock] reference column: max |p_c - face mean| / p_c = 1.59987e-05
+944: cycle 1 max |dp| = 4.36557e-11 Pa
+944: cycle 2 max |dp| = 4.36557e-11 Pa
+944: cycle 3 max |dp| = 4.36557e-11 Pa
+944: cycle 4 max |dp| = 4.36557e-11 Pa
+944: cycle 5 max |dp| = 4.36557e-11 Pa
+2/5 Test #944: test_acoustic_filter_increment_rounding.release ...........   Passed    1.54 sec
+test 945
+    Start 945: test_acoustic_filter_increment_rounding_cuda.release
+
+945: Test command: $WS/dev/snapy-main8a/build-cu/tests/test_acoustic_filter_increment.release "--case" "rounding"
+945: Working Directory: $WS/dev/snapy-main8a/build-cu/tests
+945: Environment variables: 
+945:  DEVICE=cuda
+945:  BACKEND=gloo
+945:  OMP_NUM_THREADS=1
+945: Test timeout computed to be: 180
+945: [HydroOptions] forcing: {const-gravity: {grav1: -9.8}, diffusion: {nu_iso: 2., kappa_iso: 1., dynamic: false, temperature_inner: 0.0, temperature_outer: 0.0, wall_velocity: stress-free, implicit_radial: false}}
+945: [MeshBlock] reference column: max |p_c - face mean| / p_c = 1.59987e-05
+945: [MeshBlock] reference column: max |p_c - face mean| / p_c = 1.59987e-05
+945: [MeshBlock] reference column: max |p_c - face mean| / p_c = 1.59987e-05
+945: [MeshBlock] reference column: max |p_c - face mean| / p_c = 1.59987e-05
+945: [MeshBlock] reference column: max |p_c - face mean| / p_c = 1.59987e-05
+945: [MeshBlock] reference column: max |p_c - face mean| / p_c = 1.59987e-05
+945: [HydroOptions] forcing: {const-gravity: {grav1: -9.8}, diffusion: {nu_iso: 2., kappa_iso: 1., dynamic: false, temperature_inner: 0.0, temperature_outer: 0.0, wall_velocity: stress-free, implicit_radial: false}}
+945: [MeshBlock] reference column: max |p_c - face mean| / p_c = 1.59987e-05
+945: [MeshBlock] reference column: max |p_c - face mean| / p_c = 1.59987e-05
+945: [MeshBlock] reference column: max |p_c - face mean| / p_c = 1.59987e-05
+945: [MeshBlock] reference column: max |p_c - face mean| / p_c = 1.59987e-05
+945: [MeshBlock] reference column: max |p_c - face mean| / p_c = 1.59987e-05
+945: [MeshBlock] reference column: max |p_c - face mean| / p_c = 1.59987e-05
+945: cycle 1 max |dp| = 4.36557e-11 Pa
+945: cycle 2 max |dp| = 4.36557e-11 Pa
+945: cycle 3 max |dp| = 4.36557e-11 Pa
+945: cycle 4 max |dp| = 4.36557e-11 Pa
+945: cycle 5 max |dp| = 2.91038e-11 Pa
+3/5 Test #945: test_acoustic_filter_increment_rounding_cuda.release ......   Passed    5.16 sec
+test 946
+    Start 946: test_acoustic_filter_increment_trace_donor.release
+
+946: Test command: $WS/dev/snapy-main8a/build-cu/tests/test_acoustic_filter_increment.release "--case" "trace_donor"
+946: Working Directory: $WS/dev/snapy-main8a/build-cu/tests
+946: Environment variables: 
+946:  DEVICE=cpu
+946:  BACKEND=gloo
+946:  OMP_NUM_THREADS=1
+946: Test timeout computed to be: 180
+946: cpu FP64 available: no cloud 1, residue 0.995496
+946: cpu FP32 available: no cloud 1, residue 0.995496
+4/5 Test #946: test_acoustic_filter_increment_trace_donor.release ........   Passed    0.44 sec
+test 947
+    Start 947: test_acoustic_filter_increment_trace_donor_cuda.release
+
+947: Test command: $WS/dev/snapy-main8a/build-cu/tests/test_acoustic_filter_increment.release "--case" "trace_donor"
+947: Working Directory: $WS/dev/snapy-main8a/build-cu/tests
+947: Environment variables: 
+947:  DEVICE=cuda
+947:  BACKEND=gloo
+947:  OMP_NUM_THREADS=1
+947: Test timeout computed to be: 180
+947: cuda FP64 available: no cloud 1, residue 0.995496
+947: cuda FP32 available: no cloud 1, residue 0.995496
+5/5 Test #947: test_acoustic_filter_increment_trace_donor_cuda.release ...   Passed    0.78 sec
+
+The following tests passed:
+	test_acoustic_mesh_conservation.release
+	test_acoustic_filter_increment_rounding.release
+	test_acoustic_filter_increment_rounding_cuda.release
+	test_acoustic_filter_increment_trace_donor.release
+	test_acoustic_filter_increment_trace_donor_cuda.release
+
+100% tests passed, 0 tests failed out of 5
+
+Label Time Summary:
+cuda        =   5.94 sec*proc (2 tests)
+hydro       =  12.05 sec*proc (5 tests)
+parallel    =   6.11 sec*proc (3 tests)
+
+Total Test time (real) =  12.08 sec

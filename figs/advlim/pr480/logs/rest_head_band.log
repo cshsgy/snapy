@@ -1,0 +1,22 @@
+[HydroOptions] forcing:
+  const-gravity:
+    grav1: -9.80616
+step 20 dt 859.0 s, w rms m/s, all: 5.459e-10 2-2.5: 1.225e-10 2.5-4: 2.619e-10 4-6: 3.398e-10
+step 192 dt 859.0 s, w rms m/s, all: 2.273e-10 2-2.5: 7.468e-11 2.5-4: 7.175e-11 4-6: 1.186e-10
+step 300 dt 859.0 s, w rms m/s, all: 2.106e-10 2-2.5: 9.095e-11 2.5-4: 8.063e-11 4-6: 1.000e-10
+2-2.5 cells: 0.183 % per step over 192-300
+2.5-4 cells: 0.108 % per step over 192-300
+4-6 cells: -0.157 % per step over 192-300
+2-2.5 cell w = 9.095e-11 m/s, limit 1e-9
+PASS cpu band
+[HydroOptions] forcing:
+  const-gravity:
+    grav1: -9.80616
+step 20 dt 859.0 s, w rms m/s, all: 5.459e-10 2-2.5: 1.225e-10 2.5-4: 2.619e-10 4-6: 3.398e-10
+step 192 dt 859.0 s, w rms m/s, all: 2.273e-10 2-2.5: 7.468e-11 2.5-4: 7.175e-11 4-6: 1.186e-10
+step 300 dt 859.0 s, w rms m/s, all: 2.106e-10 2-2.5: 9.095e-11 2.5-4: 8.063e-11 4-6: 1.000e-10
+2-2.5 cells: 0.183 % per step over 192-300
+2.5-4 cells: 0.108 % per step over 192-300
+4-6 cells: -0.157 % per step over 192-300
+2-2.5 cell w = 9.095e-11 m/s, limit 1e-9
+PASS cuda band

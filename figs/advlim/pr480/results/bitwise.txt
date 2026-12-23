@@ -1,0 +1,4 @@
+BITWISE fob_n12_off_head.pt vs fob_n12_off_main.pt: cfg_same=True steps=30/30 identical first_diff_step=None max_abs_diff=0.000e+00 dt_identical=True final_sha_a=b329fc4b4a23 final_sha_b=b329fc4b4a23
+BITWISE fob_n48_off_head.pt vs fob_n48_off_main.pt: cfg_same=True steps=30/30 identical first_diff_step=None max_abs_diff=0.000e+00 dt_identical=True final_sha_a=d10c31055025 final_sha_b=d10c31055025
+BITWISE fob_n12_on_head.pt vs fob_n12_on_main.pt: cfg_same=True steps=30/30 DIFFERENT first_diff_step=1 max_abs_diff=3.135e-05 dt_identical=False final_sha_a=0031bf78ce74 final_sha_b=cbafdb9eb4e7
+BITWISE fob_n48_on_head.pt vs fob_n48_on_main.pt: cfg_same=True steps=30/30 DIFFERENT first_diff_step=1 max_abs_diff=3.211e-05 dt_identical=False final_sha_a=d01e1f1451f9 final_sha_b=0190f8ee2171
