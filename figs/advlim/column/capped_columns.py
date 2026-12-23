@@ -4,13 +4,13 @@ number of consecutive levels from the top (level 99) whose local N2 = g/T (dT/dz
 gas mixture, g = 22). Writes the histogram of cap depths, an index of every column with depth >= 7
 (j, i, lat, lon, depth, N2 just under the cap) and the full 100-level profiles of those columns
 (T, p, rho, N2, dT/dz, H2O, NH3, H2S, the five cloud fields) as a compressed npz.
-Usage: python capped_columns.py <nc> <out_prefix>"""
+Usage: python capped_columns.py <nc> <out_prefix> [N2 threshold, default 1e-5]"""
 import sys, json, os
 import numpy as np, netCDF4 as nc
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
 import analyze_advlim as al
-G = 22.0; THR = 1e-5; MIN_DEPTH = 7
-d = nc.Dataset(sys.argv[1]); out = sys.argv[2]
+G = 22.0; MIN_DEPTH = 7
+d = nc.Dataset(sys.argv[1]); out = sys.argv[2]; THR = float(sys.argv[3]) if len(sys.argv) > 3 else 1e-5
 x1 = np.asarray(d["x1"]); rho = np.asarray(d["rho"][0]); p = np.asarray(d["press"][0])
 lat = np.degrees(np.asarray(d["lat"][0])); lon = np.degrees(np.asarray(d["lon"][0]))
 gases = {g: np.asarray(d[g][0]) for g in al.GASES}; clouds = {c: np.asarray(d[c][0]) for c in al.CONDENSATES if c in d.variables}
