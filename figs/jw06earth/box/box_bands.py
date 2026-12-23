@@ -1,10 +1,12 @@
 """Band amplitudes and growth rates for the resting-column box runs (Xi 1797989766 fit rule).
 Per dump: 2-D FFT per level of the periodic 48x48 field (no window), P = |F|^2/N^4 so sum P =
 mean(f^2); bands at wavelengths 2-2.5, 2.5-4 and 4-6 cells; rms amplitude per band for the levels
-at or above 20 km (top nine) and the whole column, for w, T, p and horizontal wind.
+at or above 20 km (top nine) and the whole column, for w, T, p and horizontal wind (u2 and u3
+transformed separately, band powers added).
 Fit per Xi: per band, from the dump where the w rms first reaches 10x its early minimum until it
 first reaches 0.1 m/s; if a band never grows 10x, the second half of the run (flagged).
-Rate = exp(slope of ln(rms) vs step) - 1, in % per step.
+Rate = exp(slope of ln(rms) vs step) - 1, in % per step.  Where the rule's window runs past
+step 300, the fit ending at step 300 is reported alongside (w_end300).
 Usage: python box_bands.py <out_json> <run_dir> [<run_dir> ...]"""
 import glob, json, os, sys
 import numpy as np
@@ -20,7 +22,7 @@ def band_rms(face):
 
 def analyze(path):
     d = np.load(path); rho = d["rho"]; p = d["press"]   # (nx3, nx2, nx1) interior
-    fields = {"w": d["vel1"], "T": p / (rho * RD), "p": p, "uh": np.sqrt(d["vel2"] ** 2 + d["vel3"] ** 2)}
+    fields = {"w": d["vel1"], "T": p / (rho * RD), "p": p, "u2": d["vel2"], "u3": d["vel3"]}
     nk = rho.shape[2]; out = {"t": float(d["t"]), "cycle": int(d["cycle"]), "levels": {}}
     for name, f in fields.items():
         per = {b: [] for b in BANDS}
@@ -28,7 +30,16 @@ def analyze(path):
             r = band_rms(f[:, :, k])
             for b in BANDS: per[b].append(r[b])
         out["levels"][name] = per
+    # horizontal wind: u2 and u3 transformed separately, band powers added (not the FFT of the speed)
+    out["levels"]["uh"] = {b: [float(np.sqrt(a * a + c * c)) for a, c in zip(out["levels"]["u2"][b], out["levels"]["u3"][b])] for b in BANDS}
     return out
+
+def fit_fixed(cyc, a, start_step, end_step):
+    """log-linear fit of the positive values between two step numbers (inclusive)"""
+    a = np.asarray(a, float); cyc = np.asarray(cyc, float); m = (cyc >= start_step) & (cyc <= end_step) & (a > 0)
+    if m.sum() < 4: return {"rate_pct": None, "points": int(m.sum()), "start_step": start_step, "end_step": end_step}
+    slope = np.polyfit(cyc[m], np.log(a[m]), 1)[0]
+    return {"rate_pct": float(100 * (np.exp(slope) - 1)), "points": int(m.sum()), "start_step": int(start_step), "end_step": int(end_step)}
 
 def fit_xi(cyc, a, run_name, band):
     a = np.asarray(a, float); cyc = np.asarray(cyc, float); H = len(a); pos = a > 0
@@ -61,6 +72,8 @@ if __name__ == "__main__":
             for sname in ("ge20km", "all"):
                 wkey = f"w/{b}/{sname}"; fw = fit_xi(cyc, series[wkey], name, b)
                 rates[f"{b}/{sname}"] = {"w": fw}
+                if fw.get("rate_pct") is not None and fw.get("end_step", 0) > 300:   # Xi 1797993111: also the fit ending at step 300
+                    rates[f"{b}/{sname}"]["w_end300"] = fit_fixed(cyc, series[wkey], fw["start_step"], 300)
                 if fw.get("rate_pct") is not None:   # other fields over the same window
                     i0 = cyc.index(fw["start_step"]); i1 = cyc.index(fw["end_step"]) + 1
                     for fld in ("T", "p", "uh"):
