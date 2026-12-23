@@ -1,0 +1,126 @@
+[HydroOptions] forcing:
+  const-gravity:
+    grav1: -9.80616
+{"dt0": 858.9882118077555, "force_dt": null, "dynamics": {"acoustic-filter": true}, "integration": {"cfl": 1.5}, "noise_w": 0.0, "noise_T": 1e-07, "noise_mode": "T_fixed_p", "seed": 0, "device": "cuda"}
+STEP 20 t=17179.8 dt=858.988 bound=858.988 retries=0 wall=0.6 max|w|=6.550e-09
+STEP 40 t=34359.5 dt=858.988 bound=858.988 retries=0 wall=1.0 max|w|=2.099e-08
+STEP 60 t=51539.3 dt=858.988 bound=858.988 retries=0 wall=1.5 max|w|=6.037e-08
+STEP 80 t=68719.0 dt=858.988 bound=858.988 retries=0 wall=1.9 max|w|=1.721e-07
+STEP 100 t=85898.8 dt=858.988 bound=858.988 retries=0 wall=2.2 max|w|=4.489e-07
+STEP 120 t=103078.5 dt=858.988 bound=858.988 retries=0 wall=2.6 max|w|=1.815e-06
+STEP 140 t=120258.3 dt=858.988 bound=858.988 retries=0 wall=3.0 max|w|=7.681e-06
+STEP 160 t=137438.0 dt=858.988 bound=858.988 retries=0 wall=3.4 max|w|=2.372e-05
+STEP 180 t=154617.8 dt=858.987 bound=858.987 retries=0 wall=3.7 max|w|=8.269e-05
+STEP 200 t=171797.5 dt=858.986 bound=858.986 retries=0 wall=4.1 max|w|=3.130e-04
+STEP 220 t=188977.2 dt=858.983 bound=858.983 retries=0 wall=4.5 max|w|=1.369e-03
+STEP 240 t=206156.8 dt=858.975 bound=858.975 retries=0 wall=4.9 max|w|=3.351e-03
+STEP 260 t=223335.8 dt=858.920 bound=858.920 retries=0 wall=5.2 max|w|=1.757e-02
+STEP 280 t=240512.8 dt=858.660 bound=858.660 retries=0 wall=5.6 max|w|=8.443e-02
+STEP 300 t=257682.7 dt=858.459 bound=858.459 retries=0 wall=5.9 max|w|=1.603e-01
+[MeshBlock] Density/pressure at or within 0.1% of the floor, the VIC dry-gas clamp emptied a cell, the limiter patched one or found a NaN, or the saturation adjustment left a cell unadjusted, or the VIC solve rejected a singular/near-singular or nonfinite column. Redoing the step with smaller dt (causes: clamp).
+REDO cycle=319 t=273099.8 dt=835.417 retries=1
+[MeshBlock] Density/pressure at or within 0.1% of the floor, the VIC dry-gas clamp emptied a cell, the limiter patched one or found a NaN, or the saturation adjustment left a cell unadjusted, or the VIC solve rejected a singular/near-singular or nonfinite column. Redoing the step with smaller dt (causes: clamp).
+REDO cycle=320 t=273517.5 dt=838.860 retries=2
+STEP 320 t=273936.9 dt=419.430 bound=419.430 retries=2 wall=6.3 max|w|=9.396e-01
+[MeshBlock] Density/pressure at or within 0.1% of the floor, the VIC dry-gas clamp emptied a cell, the limiter patched one or found a NaN, or the saturation adjustment left a cell unadjusted, or the VIC solve rejected a singular/near-singular or nonfinite column. Redoing the step with smaller dt (causes: clamp).
+REDO cycle=323 t=275646.5 dt=829.550 retries=3
+[MeshBlock] Density/pressure at or within 0.1% of the floor, the VIC dry-gas clamp emptied a cell, the limiter patched one or found a NaN, or the saturation adjustment left a cell unadjusted, or the VIC solve rejected a singular/near-singular or nonfinite column. Redoing the step with smaller dt (causes: clamp).
+REDO cycle=324 t=276061.2 dt=821.471 retries=4
+[MeshBlock] Density/pressure at or within 0.1% of the floor, the VIC dry-gas clamp emptied a cell, the limiter patched one or found a NaN, or the saturation adjustment left a cell unadjusted, or the VIC solve rejected a singular/near-singular or nonfinite column. Redoing the step with smaller dt (causes: clamp).
+REDO cycle=325 t=276472.0 dt=826.889 retries=5
+[MeshBlock] Density/pressure at or within 0.1% of the floor, the VIC dry-gas clamp emptied a cell, the limiter patched one or found a NaN, or the saturation adjustment left a cell unadjusted, or the VIC solve rejected a singular/near-singular or nonfinite column. Redoing the step with smaller dt (causes: clamp).
+REDO cycle=326 t=276885.4 dt=845.697 retries=6
+[MeshBlock] Density/pressure at or within 0.1% of the floor, the VIC dry-gas clamp emptied a cell, the limiter patched one or found a NaN, or the saturation adjustment left a cell unadjusted, or the VIC solve rejected a singular/near-singular or nonfinite column. Redoing the step with smaller dt (causes: clamp).
+REDO cycle=328 t=278165.0 dt=839.191 retries=7
+[MeshBlock] Density/pressure at or within 0.1% of the floor, the VIC dry-gas clamp emptied a cell, the limiter patched one or found a NaN, or the saturation adjustment left a cell unadjusted, or the VIC solve rejected a singular/near-singular or nonfinite column. Redoing the step with smaller dt (causes: clamp).
+REDO cycle=329 t=278584.6 dt=821.922 retries=8
+[MeshBlock] Density/pressure at or within 0.1% of the floor, the VIC dry-gas clamp emptied a cell, the limiter patched one or found a NaN, or the saturation adjustment left a cell unadjusted, or the VIC solve rejected a singular/near-singular or nonfinite column. Redoing the step with smaller dt (causes: clamp).
+REDO cycle=330 t=278995.6 dt=814.726 retries=9
+[MeshBlock] Density/pressure at or within 0.1% of the floor, the VIC dry-gas clamp emptied a cell, the limiter patched one or found a NaN, or the saturation adjustment left a cell unadjusted, or the VIC solve rejected a singular/near-singular or nonfinite column. Redoing the step with smaller dt (causes: clamp).
+REDO cycle=331 t=279402.9 dt=820.621 retries=10
+[MeshBlock] Density/pressure at or within 0.1% of the floor, the VIC dry-gas clamp emptied a cell, the limiter patched one or found a NaN, or the saturation adjustment left a cell unadjusted, or the VIC solve rejected a singular/near-singular or nonfinite column. Redoing the step with smaller dt (causes: clamp).
+REDO cycle=332 t=279813.2 dt=839.406 retries=11
+[MeshBlock] Density/pressure at or within 0.1% of the floor, the VIC dry-gas clamp emptied a cell, the limiter patched one or found a NaN, or the saturation adjustment left a cell unadjusted, or the VIC solve rejected a singular/near-singular or nonfinite column. Redoing the step with smaller dt (causes: clamp).
+REDO cycle=333 t=280232.9 dt=856.495 retries=12
+[MeshBlock] Density/pressure at or within 0.1% of the floor, the VIC dry-gas clamp emptied a cell, the limiter patched one or found a NaN, or the saturation adjustment left a cell unadjusted, or the VIC solve rejected a singular/near-singular or nonfinite column. Redoing the step with smaller dt (causes: clamp).
+REDO cycle=335 t=281517.3 dt=807.233 retries=13
+[MeshBlock] Density/pressure at or within 0.1% of the floor, the VIC dry-gas clamp emptied a cell, the limiter patched one or found a NaN, or the saturation adjustment left a cell unadjusted, or the VIC solve rejected a singular/near-singular or nonfinite column. Redoing the step with smaller dt (causes: clamp).
+REDO cycle=336 t=281920.9 dt=792.911 retries=14
+[MeshBlock] Density/pressure at or within 0.1% of the floor, the VIC dry-gas clamp emptied a cell, the limiter patched one or found a NaN, or the saturation adjustment left a cell unadjusted, or the VIC solve rejected a singular/near-singular or nonfinite column. Redoing the step with smaller dt (causes: clamp).
+REDO cycle=337 t=282317.4 dt=725.156 retries=15
+[MeshBlock] Density/pressure at or within 0.1% of the floor, the VIC dry-gas clamp emptied a cell, the limiter patched one or found a NaN, or the saturation adjustment left a cell unadjusted, or the VIC solve rejected a singular/near-singular or nonfinite column. Redoing the step with smaller dt (causes: clamp).
+REDO cycle=338 t=282679.9 dt=827.188 retries=16
+[MeshBlock] Density/pressure at or within 0.1% of the floor, the VIC dry-gas clamp emptied a cell, the limiter patched one or found a NaN, or the saturation adjustment left a cell unadjusted, or the VIC solve rejected a singular/near-singular or nonfinite column. Redoing the step with smaller dt (causes: clamp).
+REDO cycle=339 t=283093.5 dt=851.651 retries=17
+STEP 340 t=284371.7 dt=852.355 bound=852.355 retries=17 wall=7.1 max|w|=1.289e+00
+[MeshBlock] Density/pressure at or within 0.1% of the floor, the VIC dry-gas clamp emptied a cell, the limiter patched one or found a NaN, or the saturation adjustment left a cell unadjusted, or the VIC solve rejected a singular/near-singular or nonfinite column. Redoing the step with smaller dt (causes: clamp).
+REDO cycle=341 t=284371.7 dt=798.353 retries=18
+[MeshBlock] Density/pressure at or within 0.1% of the floor, the VIC dry-gas clamp emptied a cell, the limiter patched one or found a NaN, or the saturation adjustment left a cell unadjusted, or the VIC solve rejected a singular/near-singular or nonfinite column. Redoing the step with smaller dt (causes: clamp).
+REDO cycle=342 t=284770.9 dt=672.523 retries=19
+[MeshBlock] Density/pressure at or within 0.1% of the floor, the VIC dry-gas clamp emptied a cell, the limiter patched one or found a NaN, or the saturation adjustment left a cell unadjusted, or the VIC solve rejected a singular/near-singular or nonfinite column. Redoing the step with smaller dt (causes: clamp).
+REDO cycle=343 t=285107.2 dt=646.671 retries=20
+[MeshBlock] Density/pressure at or within 0.1% of the floor, the VIC dry-gas clamp emptied a cell, the limiter patched one or found a NaN, or the saturation adjustment left a cell unadjusted, or the VIC solve rejected a singular/near-singular or nonfinite column. Redoing the step with smaller dt (causes: clamp).
+REDO cycle=344 t=285430.5 dt=702.167 retries=21
+[MeshBlock] Density/pressure at or within 0.1% of the floor, the VIC dry-gas clamp emptied a cell, the limiter patched one or found a NaN, or the saturation adjustment left a cell unadjusted, or the VIC solve rejected a singular/near-singular or nonfinite column. Redoing the step with smaller dt (causes: clamp).
+REDO cycle=345 t=285781.6 dt=837.550 retries=22
+[MeshBlock] Density/pressure at or within 0.1% of the floor, the VIC dry-gas clamp emptied a cell, the limiter patched one or found a NaN, or the saturation adjustment left a cell unadjusted, or the VIC solve rejected a singular/near-singular or nonfinite column. Redoing the step with smaller dt (causes: clamp).
+REDO cycle=346 t=286200.3 dt=849.581 retries=23
+[MeshBlock] Density/pressure at or within 0.1% of the floor, the VIC dry-gas clamp emptied a cell, the limiter patched one or found a NaN, or the saturation adjustment left a cell unadjusted, or the VIC solve rejected a singular/near-singular or nonfinite column. Redoing the step with smaller dt (causes: clamp).
+REDO cycle=347 t=286625.1 dt=829.802 retries=24
+[MeshBlock] Density/pressure at or within 0.1% of the floor, the VIC dry-gas clamp emptied a cell, the limiter patched one or found a NaN, or the saturation adjustment left a cell unadjusted, or the VIC solve rejected a singular/near-singular or nonfinite column. Redoing the step with smaller dt (causes: clamp).
+REDO cycle=348 t=287040.0 dt=797.647 retries=25
+[MeshBlock] Density/pressure at or within 0.1% of the floor, the VIC dry-gas clamp emptied a cell, the limiter patched one or found a NaN, or the saturation adjustment left a cell unadjusted, or the VIC solve rejected a singular/near-singular or nonfinite column. Redoing the step with smaller dt (causes: clamp).
+REDO cycle=349 t=287438.9 dt=633.195 retries=26
+[MeshBlock] Density/pressure at or within 0.1% of the floor, the VIC dry-gas clamp emptied a cell, the limiter patched one or found a NaN, or the saturation adjustment left a cell unadjusted, or the VIC solve rejected a singular/near-singular or nonfinite column. Redoing the step with smaller dt (causes: clamp).
+REDO cycle=350 t=287755.5 dt=572.908 retries=27
+[MeshBlock] Density/pressure at or within 0.1% of the floor, the VIC dry-gas clamp emptied a cell, the limiter patched one or found a NaN, or the saturation adjustment left a cell unadjusted, or the VIC solve rejected a singular/near-singular or nonfinite column. Redoing the step with smaller dt (causes: clamp).
+REDO cycle=351 t=288041.9 dt=572.182 retries=28
+[MeshBlock] Density/pressure at or within 0.1% of the floor, the VIC dry-gas clamp emptied a cell, the limiter patched one or found a NaN, or the saturation adjustment left a cell unadjusted, or the VIC solve rejected a singular/near-singular or nonfinite column. Redoing the step with smaller dt (causes: clamp).
+REDO cycle=352 t=288328.0 dt=626.913 retries=29
+[MeshBlock] Density/pressure at or within 0.1% of the floor, the VIC dry-gas clamp emptied a cell, the limiter patched one or found a NaN, or the saturation adjustment left a cell unadjusted, or the VIC solve rejected a singular/near-singular or nonfinite column. Redoing the step with smaller dt (causes: clamp).
+REDO cycle=353 t=288641.5 dt=783.990 retries=30
+[MeshBlock] Density/pressure at or within 0.1% of the floor, the VIC dry-gas clamp emptied a cell, the limiter patched one or found a NaN, or the saturation adjustment left a cell unadjusted, or the VIC solve rejected a singular/near-singular or nonfinite column. Redoing the step with smaller dt (causes: clamp).
+REDO cycle=354 t=289033.5 dt=843.064 retries=31
+[MeshBlock] Density/pressure at or within 0.1% of the floor, the VIC dry-gas clamp emptied a cell, the limiter patched one or found a NaN, or the saturation adjustment left a cell unadjusted, or the VIC solve rejected a singular/near-singular or nonfinite column. Redoing the step with smaller dt (causes: clamp).
+REDO cycle=355 t=289455.0 dt=826.395 retries=32
+[MeshBlock] Density/pressure at or within 0.1% of the floor, the VIC dry-gas clamp emptied a cell, the limiter patched one or found a NaN, or the saturation adjustment left a cell unadjusted, or the VIC solve rejected a singular/near-singular or nonfinite column. Redoing the step with smaller dt (causes: clamp).
+REDO cycle=356 t=289868.2 dt=796.335 retries=33
+[MeshBlock] Density/pressure at or within 0.1% of the floor, the VIC dry-gas clamp emptied a cell, the limiter patched one or found a NaN, or the saturation adjustment left a cell unadjusted, or the VIC solve rejected a singular/near-singular or nonfinite column. Redoing the step with smaller dt (causes: clamp).
+REDO cycle=357 t=290266.3 dt=589.009 retries=34
+[MeshBlock] Density/pressure at or within 0.1% of the floor, the VIC dry-gas clamp emptied a cell, the limiter patched one or found a NaN, or the saturation adjustment left a cell unadjusted, or the VIC solve rejected a singular/near-singular or nonfinite column. Redoing the step with smaller dt (causes: clamp).
+REDO cycle=358 t=290560.9 dt=516.777 retries=35
+[MeshBlock] Density/pressure at or within 0.1% of the floor, the VIC dry-gas clamp emptied a cell, the limiter patched one or found a NaN, or the saturation adjustment left a cell unadjusted, or the VIC solve rejected a singular/near-singular or nonfinite column. Redoing the step with smaller dt (causes: clamp).
+REDO cycle=359 t=290819.2 dt=523.773 retries=36
+[MeshBlock] Density/pressure at or within 0.1% of the floor, the VIC dry-gas clamp emptied a cell, the limiter patched one or found a NaN, or the saturation adjustment left a cell unadjusted, or the VIC solve rejected a singular/near-singular or nonfinite column. Redoing the step with smaller dt (causes: clamp).
+REDO cycle=360 t=291081.1 dt=566.377 retries=37
+STEP 360 t=291364.3 dt=283.188 bound=283.188 retries=37 wall=8.1 max|w|=1.694e+00
+[MeshBlock] Density/pressure at or within 0.1% of the floor, the VIC dry-gas clamp emptied a cell, the limiter patched one or found a NaN, or the saturation adjustment left a cell unadjusted, or the VIC solve rejected a singular/near-singular or nonfinite column. Redoing the step with smaller dt (causes: clamp).
+REDO cycle=361 t=291364.3 dt=678.594 retries=38
+[MeshBlock] Density/pressure at or within 0.1% of the floor, the VIC dry-gas clamp emptied a cell, the limiter patched one or found a NaN, or the saturation adjustment left a cell unadjusted, or the VIC solve rejected a singular/near-singular or nonfinite column. Redoing the step with smaller dt (causes: clamp).
+REDO cycle=362 t=291703.6 dt=835.894 retries=39
+[MeshBlock] Density/pressure at or within 0.1% of the floor, the VIC dry-gas clamp emptied a cell, the limiter patched one or found a NaN, or the saturation adjustment left a cell unadjusted, or the VIC solve rejected a singular/near-singular or nonfinite column. Redoing the step with smaller dt (causes: clamp).
+REDO cycle=363 t=292121.6 dt=830.232 retries=40
+[MeshBlock] Density/pressure at or within 0.1% of the floor, the VIC dry-gas clamp emptied a cell, the limiter patched one or found a NaN, or the saturation adjustment left a cell unadjusted, or the VIC solve rejected a singular/near-singular or nonfinite column. Redoing the step with smaller dt (causes: clamp).
+REDO cycle=364 t=292536.7 dt=795.149 retries=41
+[MeshBlock] Density/pressure at or within 0.1% of the floor, the VIC dry-gas clamp emptied a cell, the limiter patched one or found a NaN, or the saturation adjustment left a cell unadjusted, or the VIC solve rejected a singular/near-singular or nonfinite column. Redoing the step with smaller dt (causes: clamp).
+REDO cycle=365 t=292934.3 dt=581.107 retries=42
+[MeshBlock] Density/pressure at or within 0.1% of the floor, the VIC dry-gas clamp emptied a cell, the limiter patched one or found a NaN, or the saturation adjustment left a cell unadjusted, or the VIC solve rejected a singular/near-singular or nonfinite column. Redoing the step with smaller dt (causes: clamp).
+REDO cycle=366 t=293224.8 dt=493.866 retries=43
+[MeshBlock] Density/pressure at or within 0.1% of the floor, the VIC dry-gas clamp emptied a cell, the limiter patched one or found a NaN, or the saturation adjustment left a cell unadjusted, or the VIC solve rejected a singular/near-singular or nonfinite column. Redoing the step with smaller dt (causes: clamp).
+REDO cycle=367 t=293471.7 dt=480.955 retries=44
+[MeshBlock] Density/pressure at or within 0.1% of the floor, the VIC dry-gas clamp emptied a cell, the limiter patched one or found a NaN, or the saturation adjustment left a cell unadjusted, or the VIC solve rejected a singular/near-singular or nonfinite column. Redoing the step with smaller dt (causes: clamp).
+REDO cycle=368 t=293712.2 dt=481.449 retries=45
+[MeshBlock] Density/pressure at or within 0.1% of the floor, the VIC dry-gas clamp emptied a cell, the limiter patched one or found a NaN, or the saturation adjustment left a cell unadjusted, or the VIC solve rejected a singular/near-singular or nonfinite column. Redoing the step with smaller dt (causes: clamp).
+REDO cycle=369 t=293952.9 dt=516.606 retries=46
+[MeshBlock] Density/pressure at or within 0.1% of the floor, the VIC dry-gas clamp emptied a cell, the limiter patched one or found a NaN, or the saturation adjustment left a cell unadjusted, or the VIC solve rejected a singular/near-singular or nonfinite column. Redoing the step with smaller dt (causes: clamp).
+REDO cycle=370 t=294211.2 dt=601.420 retries=47
+[MeshBlock] Density/pressure at or within 0.1% of the floor, the VIC dry-gas clamp emptied a cell, the limiter patched one or found a NaN, or the saturation adjustment left a cell unadjusted, or the VIC solve rejected a singular/near-singular or nonfinite column. Redoing the step with smaller dt (causes: clamp).
+REDO cycle=371 t=294512.0 dt=823.836 retries=48
+[MeshBlock] Density/pressure at or within 0.1% of the floor, the VIC dry-gas clamp emptied a cell, the limiter patched one or found a NaN, or the saturation adjustment left a cell unadjusted, or the VIC solve rejected a singular/near-singular or nonfinite column. Redoing the step with smaller dt (causes: clamp).
+REDO cycle=372 t=294923.9 dt=828.269 retries=49
+[MeshBlock] Density/pressure at or within 0.1% of the floor, the VIC dry-gas clamp emptied a cell, the limiter patched one or found a NaN, or the saturation adjustment left a cell unadjusted, or the VIC solve rejected a singular/near-singular or nonfinite column. Redoing the step with smaller dt (causes: clamp).
+REDO cycle=373 t=295338.0 dt=793.852 retries=50
+[MeshBlock] Density/pressure at or within 0.1% of the floor, the VIC dry-gas clamp emptied a cell, the limiter patched one or found a NaN, or the saturation adjustment left a cell unadjusted, or the VIC solve rejected a singular/near-singular or nonfinite column. Redoing the step with smaller dt (causes: clamp).
+REDO cycle=374 t=295734.9 dt=574.775 retries=51
+ABORT
+{"steps": 373, "t_end": 295734.9321878933, "model_days": 3.4228580114339504, "wall_seconds": 8.821422403212637, "retries": 51, "dt0": 858.9882118077555, "force_dt": null}

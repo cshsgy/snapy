@@ -1,0 +1,29 @@
+[HydroOptions] forcing:
+  const-gravity:
+    grav1: -9.80616
+{"dt0": 858.9882118077555, "force_dt": 286.3275, "dynamics": {"acoustic-filter": true}, "integration": {"cfl": 1.5}, "noise_w": 0.0, "noise_T": 1e-07, "noise_mode": "T_fixed_p", "seed": 0, "device": "cuda"}
+STEP 60 t=17179.6 dt=286.327 bound=858.988 retries=0 wall=1.2 max|w|=5.212e-09
+STEP 120 t=34359.3 dt=286.327 bound=858.988 retries=0 wall=2.2 max|w|=6.812e-09
+STEP 180 t=51538.9 dt=286.327 bound=858.988 retries=0 wall=3.2 max|w|=8.905e-09
+STEP 240 t=68718.6 dt=286.327 bound=858.988 retries=0 wall=4.2 max|w|=1.244e-08
+STEP 300 t=85898.2 dt=286.327 bound=858.988 retries=0 wall=5.1 max|w|=1.905e-08
+STEP 360 t=103077.9 dt=286.327 bound=858.988 retries=0 wall=6.1 max|w|=4.785e-08
+STEP 420 t=120257.5 dt=286.327 bound=858.988 retries=0 wall=7.1 max|w|=6.334e-08
+STEP 480 t=137437.2 dt=286.327 bound=858.988 retries=0 wall=8.1 max|w|=1.104e-07
+STEP 540 t=154616.9 dt=286.327 bound=858.988 retries=0 wall=9.1 max|w|=2.257e-07
+STEP 600 t=171796.5 dt=286.327 bound=858.988 retries=0 wall=10.1 max|w|=4.147e-07
+STEP 660 t=188976.2 dt=286.327 bound=858.988 retries=0 wall=11.1 max|w|=8.617e-07
+STEP 720 t=206155.8 dt=286.327 bound=858.988 retries=0 wall=12.1 max|w|=1.588e-06
+STEP 780 t=223335.5 dt=286.327 bound=858.988 retries=0 wall=13.1 max|w|=2.332e-06
+STEP 840 t=240515.1 dt=286.327 bound=858.988 retries=0 wall=14.0 max|w|=3.917e-06
+STEP 900 t=257694.8 dt=286.327 bound=858.988 retries=0 wall=15.0 max|w|=6.934e-06
+STEP 960 t=274874.4 dt=286.327 bound=858.988 retries=0 wall=16.0 max|w|=1.410e-05
+STEP 1020 t=292054.1 dt=286.327 bound=858.987 retries=0 wall=17.0 max|w|=3.121e-05
+STEP 1080 t=309233.7 dt=286.327 bound=858.987 retries=0 wall=17.9 max|w|=5.393e-05
+STEP 1140 t=326413.4 dt=286.327 bound=858.987 retries=0 wall=18.9 max|w|=9.151e-05
+STEP 1200 t=343593.0 dt=286.327 bound=858.987 retries=0 wall=19.9 max|w|=1.961e-04
+STEP 1260 t=360772.7 dt=286.327 bound=858.986 retries=0 wall=20.9 max|w|=3.811e-04
+STEP 1320 t=377952.3 dt=286.327 bound=858.984 retries=0 wall=22.0 max|w|=7.495e-04
+STEP 1380 t=395132.0 dt=286.327 bound=858.981 retries=0 wall=23.1 max|w|=1.396e-03
+STEP 1440 t=412311.6 dt=286.327 bound=858.976 retries=0 wall=24.2 max|w|=2.445e-03
+{"steps": 1440, "t_end": 412311.6000000135, "model_days": 4.772125000000156, "wall_seconds": 24.16521564638242, "retries": 0, "dt0": 858.9882118077555, "force_dt": 286.3275}

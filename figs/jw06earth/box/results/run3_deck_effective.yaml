@@ -1,0 +1,64 @@
+boundary-condition:
+  external:
+    x1-inner: reflecting
+    x1-outer: reflecting
+    x2-inner: periodic
+    x2-outer: periodic
+    x3-inner: periodic
+    x3-outer: periodic
+distribute:
+  layout: slab
+  verbose: false
+dynamics:
+  acoustic-filter: true
+  anomaly: false
+  equation-of-state:
+    limiter: false
+    type: ideal-moist
+  perturbation-flux: false
+  precision: float64
+  reconstruct:
+    horizontal:
+      scale: false
+      shock: false
+      type: weno5
+    vertical:
+      scale: false
+      shock: false
+      type: weno5
+  riemann-solver:
+    type: hllc
+forcing:
+  const-gravity:
+    grav1: -9.80616
+geometry:
+  bounds:
+    x1max: 29887.0
+    x1min: 0.0
+    x2max: 9264000.0
+    x2min: 0.0
+    x3max: 9264000.0
+    x3min: 0.0
+  cells:
+    nghost: 3
+    nx1: 26
+    nx2: 48
+    nx3: 48
+  type: cartesian
+integration:
+  cfl: 1.5
+  execution: eager
+  execution-strict: false
+  implicit-scheme: 9
+  ncycle_out: 0
+  type: rk3
+reference-state:
+  Pref: 100000.0
+  Tref: 0.0
+species:
+- composition:
+    Ar: 0.01
+    N: 1.560014790041652
+    O: 0.4200039819342909
+  cv_R: 2.5
+  name: dry

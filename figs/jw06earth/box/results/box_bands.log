@@ -1,0 +1,24 @@
+== run1: 121 dumps, steps 0..1440
+  2cell/ge20km   w 0.048 %/step  window 720-1440 (61 pts) never 10x: second half  T 0.085  p -0.01  uh 0.061
+  2cell/all      w 0.015 %/step  window 720-1440 (61 pts) never 10x: second half  T 0.064  p -0.066  uh 0.027
+  3cell/ge20km   w 0.037 %/step  window 720-1440 (61 pts) never 10x: second half  T 0.094  p -0.002  uh 0.06
+  3cell/all      w 0.006 %/step  window 720-1440 (61 pts) never 10x: second half  T 0.076  p -0.072  uh 0.02
+  5cell/ge20km   w -0.075 %/step  window 720-1440 (61 pts) never 10x: second half  T 0.066  p -0.143  uh -0.006
+  5cell/all      w -0.089 %/step  window 720-1440 (61 pts) never 10x: second half  T 0.057  p -0.142  uh -0.014
+  w rms 4-6 cells >=20 km: first 0.000e+00 min 0.000e+00 last 9.132e-11
+== run2: 95 dumps, steps 0..373
+  2cell/ge20km   w 9.527 %/step  window 192-373 (47 pts)   T 8.723  p 9.91  uh 9.903
+  2cell/all      w 9.479 %/step  window 192-373 (47 pts)   T 8.713  p 8.261  uh 9.86
+  3cell/ge20km   w 6.706 %/step  window 56-308 (64 pts)   T 6.612  p 6.66  uh 6.695
+  3cell/all      w 6.717 %/step  window 56-312 (65 pts)   T 6.624  p 6.646  uh 6.68
+  5cell/ge20km   w 5.402 %/step  window 72-373 (77 pts)   T 5.379  p 5.402  uh 5.416
+  5cell/all      w 5.42 %/step  window 76-373 (76 pts)   T 5.373  p 5.394  uh 5.418
+  w rms 4-6 cells >=20 km: first 0.000e+00 min 0.000e+00 last 3.090e-02
+== run3: 121 dumps, steps 0..1440
+  2cell/ge20km   w 1.047 %/step  window 1128-1440 (27 pts)   T 1.087  p 1.048  uh 1.083
+  2cell/all      w 1.036 %/step  window 1224-1440 (19 pts)   T 1.04  p 0.989  uh 1.124
+  3cell/ge20km   w 1.053 %/step  window 312-1440 (95 pts)   T 1.048  p 1.057  uh 1.054
+  3cell/all      w 1.055 %/step  window 348-1440 (92 pts)   T 1.051  p 1.06  uh 1.055
+  5cell/ge20km   w 0.916 %/step  window 312-1440 (95 pts)   T 0.915  p 0.923  uh 0.907
+  5cell/all      w 0.925 %/step  window 420-1440 (86 pts)   T 0.933  p 0.934  uh 0.919
+  w rms 4-6 cells >=20 km: first 0.000e+00 min 0.000e+00 last 5.337e-05
