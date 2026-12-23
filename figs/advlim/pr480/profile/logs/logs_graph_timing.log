@@ -1,0 +1,6 @@
+GT_START 2026-12-23T21:04:14Z
+GT_RUN 6da3c4f0 r1 rc=0 {"steps": 139, "cycle_end": 3815, "t_start": 777727.1364654463, "t_end": 864127.1364654463, "model_days": 1.0, "wall_seconds": 10.903067640960217, "wa
+GT_RUN final r1 rc=0 {"steps": 139, "cycle_end": 3815, "t_start": 777727.1364654463, "t_end": 864127.1364654463, "model_days": 1.0, "wall_seconds": 10.463686167728156, "wa
+GT_RUN 6da3c4f0 r2 rc=0 {"steps": 139, "cycle_end": 3815, "t_start": 777727.1364654463, "t_end": 864127.1364654463, "model_days": 1.0, "wall_seconds": 10.373331380076706, "wa
+GT_RUN final r2 rc=0 {"steps": 139, "cycle_end": 3815, "t_start": 777727.1364654463, "t_end": 864127.1364654463, "model_days": 1.0, "wall_seconds": 9.332928827032447, "wal
+GT_DONE 2026-12-23T21:05:12Z

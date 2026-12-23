@@ -1,0 +1,44 @@
+6da3c4f0: run steps 3677..3688, profiled step = cycle 3686
+6da3c4f0: NVTX stage ranges for step 10: 3; kernels attributed 20394 of 295624 total in the run; per-stage GPU kernel ms: stage0 72.73, stage1 73.23, stage2 73.06; step total 219.01 ms
+final: run steps 3677..3688, profiled step = cycle 3686
+final: NVTX stage ranges for step 10: 3; kernels attributed 20268 of 294112 total in the run; per-stage GPU kernel ms: stage0 60.56, stage1 55.69, stage2 61.79; step total 178.04 ms
+
+kernel | 6da3c4f0 ms per step (launches) | final ms per step (launches) | diff
+snap::CudaColumns/vic_stage_run/VicLayout/VicParams<17,64> | 78.374 (36) | 0.000 (0) | -78.374
+elementwise_kernel | 24.393 (4176) | 21.548 (4176) | -2.846
+snap::CudaColumns/vic_stage_run/VicLayout/VicParams<18,64> | 0.000 (0) | 42.497 (18) | +42.497
+vectorized_elementwise_kernel | 18.422 (5178) | 18.747 (5124) | +0.324
+vectorized_elementwise_kernel/add | 15.960 (3420) | 14.719 (3420) | -1.241
+snap::CudaColumns/vic_stage_run/VicLayout/VicParams | 17.722 (72) | 7.496 (54) | -10.227
+elementwise_kernel/add | 10.899 (1494) | 6.455 (1440) | -4.444
+snap::CudaColumns/vic_stage_run/VicLayout/VicParams<18,128> | 0.000 (0) | 13.993 (18) | +13.993
+snap::CudaColumns/vic_stage_run/VicLayout/VicParams<13,128> | 6.735 (36) | 6.945 (36) | +0.210
+snap::hydro_ref_x | 5.708 (18) | 5.719 (18) | +0.011
+snap::reconstruct_cells/ReconstructCell/Scheme | 5.080 (126) | 5.283 (126) | +0.203
+elementwise_kernel/copy_ | 4.752 (1824) | 4.666 (1824) | -0.086
+reduce_kernel/MaxNanFunctor | 4.312 (72) | 4.254 (72) | -0.058
+reduce_kernel/sum_functor | 3.868 (234) | 3.710 (234) | -0.159
+snap::native/riemann_cuda_loop/RiemannKind/RiemannParams | 3.423 (54) | 3.233 (54) | -0.190
+elementwise_kernel/fill | 3.348 (576) | 3.128 (576) | -0.220
+_scatter_gather_elementwise_kernel/gather | 2.146 (342) | 2.094 (342) | -0.052
+snap::native/call_cs_matrix_vec_cuda | 1.806 (360) | 2.176 (360) | +0.370
+snap::native/call_coord_vec_raise_cuda | 2.295 (108) | 1.443 (108) | -0.851
+elementwise_kernel/where | 1.425 (252) | 1.477 (252) | +0.052
+snap::AcousticFilter | 1.133 (90) | 1.189 (90) | +0.055
+vectorized_elementwise_kernel/sqrt | 0.972 (216) | 0.957 (216) | -0.015
+index_elementwise_kernel/index | 0.939 (324) | 0.968 (324) | +0.030
+reduce_kernel | 0.822 (180) | 0.821 (180) | -0.001
+unrolled_elementwise_kernel/copy_ | 0.718 (252) | 0.674 (252) | -0.043
+/index | 0.629 (72) | 0.566 (72) | -0.064
+elementwise_kernel/div | 0.481 (18) | 0.518 (18) | +0.038
+unrolled_elementwise_kernel/add | 0.469 (216) | 0.369 (216) | -0.100
+tensor_kernel_scan_innermost_dim | 0.230 (36) | 0.446 (36) | +0.215
+index_elementwise_kernel/copy_ | 0.288 (72) | 0.300 (72) | +0.012
+
+launch-count differences:
+  snap::CudaColumns/vic_stage_run/VicLayout/VicParams<17,64>: 36 -> 0 launches, 78.374 -> 0.000 ms
+  snap::CudaColumns/vic_stage_run/VicLayout/VicParams<18,64>: 0 -> 18 launches, 0.000 -> 42.497 ms
+  vectorized_elementwise_kernel: 5178 -> 5124 launches, 18.422 -> 18.747 ms
+  snap::CudaColumns/vic_stage_run/VicLayout/VicParams: 72 -> 54 launches, 17.722 -> 7.496 ms
+  elementwise_kernel/add: 1494 -> 1440 launches, 10.899 -> 6.455 ms
+  snap::CudaColumns/vic_stage_run/VicLayout/VicParams<18,128>: 0 -> 18 launches, 0.000 -> 13.993 ms

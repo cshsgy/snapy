@@ -1,0 +1,12 @@
+PROF_START 2026-12-23T20:56:32Z nsys=NVIDIA Nsight Systems version 2026.3.2.476-263238834031v0
+PROF_PLAIN 6da3c4f0 rc=0 {"steps": 14, "cycle_end": 3690, "t_start": 777727.1364654463, "t_end": 786551.0616720228, "model_days": 0.10212876396500549, "wall_seconds": 1.7358397711068392
+PROF_NSYS 6da3c4f0 rc=0 16284503 bytes
+PROF_STATS 6da3c4f0 rc=0 $WS/aam/advlim470/pr480/prof/out/stats_6da3c4f0_cuda_gpu_kern_sum.csv $WS/aam/advlim470/pr480/prof/out/stats_6da3c4f0_nvtx_kern_sum.csv 
+PROF_FP32 6da3c4f0 rc=1 
+RuntimeError: dynamics: perturbation is refused: it needs a reference column (CANOE-77), set as dynamics/reference-column (pressure plus temperature or potential-temperature against height) or passed 
+PROF_PLAIN final rc=0 {"steps": 14, "cycle_end": 3690, "t_start": 777727.1364654463, "t_end": 786551.0616720228, "model_days": 0.10212876396500549, "wall_seconds": 1.7333735614083707
+PROF_NSYS final rc=0 16219821 bytes
+PROF_STATS final rc=0 $WS/aam/advlim470/pr480/prof/out/stats_final_cuda_gpu_kern_sum.csv $WS/aam/advlim470/pr480/prof/out/stats_final_nvtx_kern_sum.csv 
+PROF_FP32 final rc=1 
+RuntimeError: dynamics: perturbation is refused: it needs a reference column (CANOE-77), set as dynamics/reference-column (pressure plus temperature or potential-temperature against height) or passed 
+PROF_DONE 2026-12-23T20:57:17Z

@@ -1,0 +1,5 @@
+Generating SQLite file $WS/aam/advlim470/pr480/prof/out/nsys_6da3c4f0.sqlite from $WS/aam/advlim470/pr480/prof/out/nsys_6da3c4f0.nsys-rep
+Processing [$WS/aam/advlim470/pr480/prof/out/nsys_6da3c4f0.sqlite] with [/opt/nvidia/nsight-systems/2026.3.2/target-linux-x64/reports/nvtx_kern_sum.py] to [$WS/aam/advlim470/pr480/prof/out/stats_6da3c4f0_nvtx_kern_sum.csv]... PROCESSED
+
+Processing [$WS/aam/advlim470/pr480/prof/out/nsys_6da3c4f0.sqlite] with [/opt/nvidia/nsight-systems/2026.3.2/target-linux-x64/reports/cuda_gpu_kern_sum.py] to [$WS/aam/advlim470/pr480/prof/out/stats_6da3c4f0_cuda_gpu_kern_sum.csv]... PROCESSED
+

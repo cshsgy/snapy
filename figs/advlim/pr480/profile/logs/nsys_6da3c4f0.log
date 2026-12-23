@@ -1,0 +1,21 @@
+WARNING: The version of the system or its configuration does not allow enabling CPU profiling:
+- CPU IP/backtrace sampling will be disabled.
+- CPU context switch tracing will be disabled.
+Try the 'nsys status --environment' command to learn more.
+
+[HydroOptions] forcing:
+  const-gravity:
+    grav1: -9.80616
+  coriolis:
+    omega1: 7.29212e-05
+    traditional: true
+    type: xyz
+    omega2: 0.0
+    omega3: 0.0
+{"dt0": 630.9272921584665, "t0": 777727.1364654463, "cycle0": 3676, "bottom": 113, "dynamics": {"acoustic-filter": true}, "integration": {"implicit-scheme": 9, "cfl": 1.5}, "stages": 3, "device": "cuda", "restart": "$WS/aam/jw06earth/run_s9/state_d09.pt"}
+{"steps": 12, "cycle_end": 3688, "t_start": 777727.1364654463, "t_end": 785291.5852156896, "model_days": 0.08755149016485289, "wall_seconds": 2.1341435248032212, "wall_per_model_day": 24.37586751276065, "day_wall": [], "retries": 0, "dt0": 630.9272921584665, "peak_allocated_bytes": 1149540352}
+Collecting data...
+Generating '/tmp/nsys-sam/nsys-report-22d6.qdstrm'
+[1/1] [0%                          ] nsys_6da3c4f0.nsys-rep[1/1] [0%                          ] nsys_6da3c4f0.nsys-rep[1/1] [1%                          ] nsys_6da3c4f0.nsys-rep[1/1] [2%                          ] nsys_6da3c4f0.nsys-rep[1/1] [5%                          ] nsys_6da3c4f0.nsys-rep[1/1] [6%                          ] nsys_6da3c4f0.nsys-rep[1/1] [7%                          ] nsys_6da3c4f0.nsys-rep[1/1] [8%                          ] nsys_6da3c4f0.nsys-rep[1/1] [9%                          ] nsys_6da3c4f0.nsys-rep[1/1] [10%                         ] nsys_6da3c4f0.nsys-rep[1/1] [11%                         ] nsys_6da3c4f0.nsys-rep[1/1] [12%                         ] nsys_6da3c4f0.nsys-rep[1/1] [13%                         ] nsys_6da3c4f0.nsys-rep[1/1] [14%                         ] nsys_6da3c4f0.nsys-rep[1/1] [=15%                        ] nsys_6da3c4f0.nsys-rep[1/1] [=16%                        ] nsys_6da3c4f0.nsys-rep[1/1] [=17%                        ] nsys_6da3c4f0.nsys-rep[1/1] [==18%                       ] nsys_6da3c4f0.nsys-rep[1/1] [==19%                       ] nsys_6da3c4f0.nsys-rep[1/1] [==20%                       ] nsys_6da3c4f0.nsys-rep[1/1] [=======================93%  ] nsys_6da3c4f0.nsys-rep[1/1] [=======================96%  ] nsys_6da3c4f0.nsys-rep[1/1] [========================98% ] nsys_6da3c4f0.nsys-rep[1/1] [========================100%] nsys_6da3c4f0.nsys-rep[1/1] [========================100%] nsys_6da3c4f0.nsys-rep
+Generated:
+	$WS/aam/advlim470/pr480/prof/out/nsys_6da3c4f0.nsys-rep

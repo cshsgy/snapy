@@ -1,0 +1,19 @@
+[HydroOptions] forcing:
+  const-gravity:
+    grav1: -9.80616
+  coriolis:
+    omega1: 7.29212e-05
+    traditional: true
+    type: xyz
+    omega2: 0.0
+    omega3: 0.0
+Traceback (most recent call last):
+  File "$WS/aam/advlim470/pr480/prof/run_jw06_nvtx.py", line 222, in <module>
+    run(parser.parse_args())
+  File "$WS/aam/advlim470/pr480/prof/run_jw06_nvtx.py", line 119, in run
+    mesh, states, coords, bottom, t0, cycle0 = make(args, dyn_over, intg_over)
+                                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$WS/aam/advlim470/pr480/prof/run_jw06_nvtx.py", line 62, in make
+    mesh = snapy.Mesh(opts)
+           ^^^^^^^^^^^^^^^^
+RuntimeError: dynamics: perturbation is refused: it needs a reference column (CANOE-77), set as dynamics/reference-column (pressure plus temperature or potential-temperature against height) or passed by the problem setup; it is never sampled from the initial state
