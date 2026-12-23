@@ -1,0 +1,41 @@
+{"pkg": "$WS/aam/advlim470/pkg_470fix_cu", "steps": 20, "plain_s_per_step": 0.1235463532153517, "cuda_kernel_s_per_step": 0.21395286659999213}
+    67.84 ms  x  36  void at::native::elementwise_kernel<64, 1, snap::CudaColumns::columns<17, 64, snap::vic_st
+    14.74 ms  x3090  Memcpy DtoD (Device -> Device)
+    14.20 ms  x  36  void at::native::elementwise_kernel<128, 1, snap::CudaColumns::cells<13, snap::vic_stage_r
+    14.04 ms  x2826  void at::native::elementwise_kernel<128, 2, at::native::gpu_kernel_impl_nocast<at::native:
+    13.88 ms  x3324  void at::native::vectorized_elementwise_kernel<2, at::native::CUDAFunctor_add<double>, std
+     9.28 ms  x1494  void at::native::elementwise_kernel<128, 2, at::native::gpu_kernel_impl_nocast<at::native:
+     5.93 ms  x  36  void at::native::elementwise_kernel<128, 1, snap::CudaColumns::columns<13, 128, snap::vic_
+     5.64 ms  x  18  void snap::hydro_ref_x1_cuda_kernel<double>(double const*, double const*, double const*, d
+     4.88 ms  x 804  void at::native::elementwise_kernel<128, 2, at::native::gpu_kernel_impl_nocast<at::native:
+     4.84 ms  x 738  void at::native::vectorized_elementwise_kernel<2, at::native::BinaryFunctor<double, double
+     4.84 ms  x1686  void at::native::vectorized_elementwise_kernel<2, at::native::BinaryFunctor<double, double
+     4.53 ms  x1818  void at::native::elementwise_kernel<128, 2, at::native::gpu_kernel_impl_nocast<at::native:
+     4.23 ms  x  72  void at::native::reduce_kernel<512, 1, at::native::ReduceOp<double, at::native::func_wrapp
+     3.39 ms  x 216  void at::native::reduce_kernel<512, 1, at::native::ReduceOp<double, at::native::func_wrapp
+     3.06 ms  x 576  void at::native::elementwise_kernel<128, 2, at::native::gpu_kernel_impl_nocast<at::native:
+     3.06 ms  x  54  void snap::reconstruct_cells<snap::ReconstructCell<(snap::Scheme)6, double, false> >(snap:
+     2.67 ms  x 936  void at::native::vectorized_elementwise_kernel<2, at::native::AUnaryFunctor<double, double
+     2.54 ms  x  54  void at::native::elementwise_kernel<128, 1, snap::native::gpu_kernel<7, 128, snap::riemann
+     2.25 ms  x 114  void at::native::elementwise_kernel<128, 1, snap::native::gpu_kernel<3, 128, snap::call_co
+     2.08 ms  x 780  void at::native::vectorized_elementwise_kernel<2, at::native::FillFunctor<double>, std::ar
+     1.81 ms  x 306  void at::native::_scatter_gather_elementwise_kernel<128, 8, at::native::_cuda_scatter_gath
+     1.69 ms  x 360  void at::native::elementwise_kernel<128, 1, snap::native::gpu_kernel<12, 128, snap::call_c
+     1.41 ms  x 252  void at::native::elementwise_kernel<128, 2, at::native::gpu_kernel_impl_nocast<at::native:
+     1.23 ms  x  36  aten::min
+     1.23 ms  x  36  void at::native::reduce_kernel<512, 1, at::native::ReduceOp<double, at::native::func_wrapp
+     1.19 ms  x  90  __nv_static_48__1cdd5090_18_acoustic_filter_cu_7a1cd41e_2657270__ZN59_GLOBAL__N__1cdd5090_
+     1.13 ms  x 252  void at::native::vectorized_elementwise_kernel<2, at::native::BUnaryFunctor<double, double
+     1.06 ms  x 222  void at::native::vectorized_elementwise_kernel<2, at::native::sqrt_kernel_cuda(at::TensorI
+     0.94 ms  x 324  void at::native::index_elementwise_kernel<128, 4, at::native::flip_kernel_impl<at::native:
+     0.93 ms  x  54  void snap::reconstruct_cells<snap::ReconstructCell<(snap::Scheme)5, double, false> >(snap:
+     0.85 ms  x 144  void at::native::elementwise_kernel<128, 2, at::native::gpu_kernel_impl_nocast<at::native:
+     0.63 ms  x 144  void at::native::elementwise_kernel<128, 2, at::native::gpu_kernel_impl_nocast<at::native:
+     0.54 ms  x  18  void at::native::elementwise_kernel<256, 1, _INTERNAL_7bdc541c_17_coord_dispatch_cu_7a1cd4
+     0.53 ms  x  72  void at::native::(anonymous namespace)::indexSelectSmallIndex<double, long, unsigned int, 
+     0.51 ms  x  72  void at::native::elementwise_kernel<128, 4, at::native::gpu_kernel_impl_nocast<at::native:
+     0.45 ms  x 114  void at::native::reduce_kernel<512, 1, at::native::ReduceOp<bool, at::native::func_wrapper
+     0.44 ms  x 186  void at::native::unrolled_elementwise_kernel<at::native::direct_copy_kernel_cuda(at::Tenso
+     0.44 ms  x  18  __nv_static_41__ebaa2640_11_rk_stage_cu_7a1cd41e_2657333__ZN2at6native29vectorized_element
+     0.37 ms  x  72  void at::native::vectorized_elementwise_kernel<4, at::native::AUnaryFunctor<double, double
+     0.37 ms  x 216  void at::native::unrolled_elementwise_kernel<at::native::CUDAFunctor_add<double>, std::arr

@@ -1,0 +1,208 @@
+{
+ "pkg": "pkg_f12d_cu",
+ "steps": 20,
+ "plain_s_per_step": 0.1059803178999573,
+ "cuda_kernel_s_per_step": 0.13294944545000237,
+ "top": [
+  [
+   "void at::native::elementwise_kernel<64, 1, snap::CudaColumns::columns<17, 64, snap::vic_st",
+   0.03206437030000001,
+   18
+  ],
+  [
+   "void at::native::elementwise_kernel<128, 2, at::native::gpu_kernel_impl_nocast<at::native:",
+   0.009447981899998906,
+   2214
+  ],
+  [
+   "void at::native::vectorized_elementwise_kernel<2, at::native::CUDAFunctor_add<double>, std",
+   0.009386220449999523,
+   2676
+  ],
+  [
+   "Memcpy DtoD (Device -> Device)",
+   0.007654171000001116,
+   2550
+  ],
+  [
+   "void at::native::elementwise_kernel<128, 1, snap::CudaColumns::cells<13, snap::vic_stage_r",
+   0.006205616750000164,
+   18
+  ],
+  [
+   "void snap::hydro_ref_x1_cuda_kernel<double>(double const*, double const*, double const*, d",
+   0.005626533499999814,
+   18
+  ],
+  [
+   "void at::native::elementwise_kernel<128, 2, at::native::gpu_kernel_impl_nocast<at::native:",
+   0.00446462380000048,
+   1062
+  ],
+  [
+   "void at::native::vectorized_elementwise_kernel<2, at::native::BinaryFunctor<double, double",
+   0.004386381749999737,
+   1632
+  ],
+  [
+   "void at::native::elementwise_kernel<128, 2, at::native::gpu_kernel_impl_nocast<at::native:",
+   0.004247909850001209,
+   714
+  ],
+  [
+   "void at::native::elementwise_kernel<128, 2, at::native::gpu_kernel_impl_nocast<at::native:",
+   0.003926819399999486,
+   1728
+  ],
+  [
+   "void at::native::vectorized_elementwise_kernel<2, at::native::BinaryFunctor<double, double",
+   0.003795728050000781,
+   666
+  ],
+  [
+   "void snap::reconstruct_cells<snap::ReconstructCell<(snap::Scheme)6, double, false> >(snap:",
+   0.003240334700000312,
+   54
+  ],
+  [
+   "void at::native::elementwise_kernel<128, 1, snap::CudaColumns::columns<13, 128, snap::vic_",
+   0.002885176700000048,
+   18
+  ],
+  [
+   "void at::native::vectorized_elementwise_kernel<2, at::native::AUnaryFunctor<double, double",
+   0.0027269901000010074,
+   936
+  ],
+  [
+   "void at::native::elementwise_kernel<128, 1, snap::native::gpu_kernel<7, 128, snap::riemann",
+   0.002588060200000558,
+   54
+  ],
+  [
+   "void at::native::elementwise_kernel<128, 2, at::native::gpu_kernel_impl_nocast<at::native:",
+   0.0023067318499993923,
+   414
+  ],
+  [
+   "void at::native::reduce_kernel<512, 1, at::native::ReduceOp<double, at::native::func_wrapp",
+   0.0021303518499997715,
+   36
+  ],
+  [
+   "void at::native::reduce_kernel<512, 1, at::native::ReduceOp<double, at::native::func_wrapp",
+   0.0019801286000006146,
+   144
+  ],
+  [
+   "void at::native::elementwise_kernel<128, 1, snap::native::gpu_kernel<12, 128, snap::call_c",
+   0.0017151663500011368,
+   360
+  ],
+  [
+   "void at::native::_scatter_gather_elementwise_kernel<128, 8, at::native::_cuda_scatter_gath",
+   0.001477322899999825,
+   252
+  ],
+  [
+   "void at::native::vectorized_elementwise_kernel<2, at::native::FillFunctor<double>, std::ar",
+   0.0013287733000001156,
+   600
+  ],
+  [
+   "aten::min",
+   0.0012260508999999346,
+   36
+  ],
+  [
+   "void at::native::reduce_kernel<512, 1, at::native::ReduceOp<double, at::native::func_wrapp",
+   0.0012260508999999346,
+   36
+  ],
+  [
+   "__nv_static_48__8b512c7e_18_acoustic_filter_cu_226c6baa_1328118__ZN59_GLOBAL__N__8b512c7e_",
+   0.0011707341499997623,
+   90
+  ],
+  [
+   "void at::native::vectorized_elementwise_kernel<2, at::native::sqrt_kernel_cuda(at::TensorI",
+   0.0010537485000006838,
+   222
+  ],
+  [
+   "void snap::reconstruct_cells<snap::ReconstructCell<(snap::Scheme)5, double, false> >(snap:",
+   0.0010280363999996662,
+   54
+  ],
+  [
+   "void at::native::index_elementwise_kernel<128, 4, at::native::flip_kernel_impl<at::native:",
+   0.0008976046499990251,
+   324
+  ],
+  [
+   "void at::native::elementwise_kernel<128, 1, snap::native::gpu_kernel<3, 128, snap::call_co",
+   0.0008350238999996935,
+   78
+  ],
+  [
+   "void at::native::elementwise_kernel<128, 2, at::native::gpu_kernel_impl_nocast<at::native:",
+   0.0007722063499995973,
+   144
+  ],
+  [
+   "void at::native::vectorized_elementwise_kernel<2, at::native::BUnaryFunctor<double, double",
+   0.0007387839000000563,
+   198
+  ],
+  [
+   "void at::native::elementwise_kernel<256, 1, _INTERNAL_25793217_17_coord_dispatch_cu_226c6b",
+   0.0006001802500001011,
+   18
+  ],
+  [
+   "void at::native::elementwise_kernel<128, 2, at::native::gpu_kernel_impl_nocast<at::native:",
+   0.0005885172000006726,
+   126
+  ],
+  [
+   "void at::native::elementwise_kernel<128, 2, at::native::gpu_kernel_impl_nocast<at::native:",
+   0.000487142249999769,
+   72
+  ],
+  [
+   "void at::native::(anonymous namespace)::indexSelectSmallIndex<double, long, unsigned int, ",
+   0.00039878840000007014,
+   54
+  ],
+  [
+   "void at::native::unrolled_elementwise_kernel<at::native::direct_copy_kernel_cuda(at::Tenso",
+   0.00038119035000004224,
+   168
+  ],
+  [
+   "__nv_static_41__e50e5951_11_rk_stage_cu_226c6baa_1328108__ZN2at6native29vectorized_element",
+   0.0003343345500001775,
+   18
+  ],
+  [
+   "void at::native::elementwise_kernel<128, 2, at::native::gpu_kernel_impl_nocast<at::native:",
+   0.0003296788500003051,
+   36
+  ],
+  [
+   "void at::native::elementwise_kernel<128, 4, at::native::gpu_kernel_impl_nocast<at::native:",
+   0.0003115229000000379,
+   72
+  ],
+  [
+   "void at::native::unrolled_elementwise_kernel<at::native::CUDAFunctor_add<double>, std::arr",
+   0.00030328794999889613,
+   180
+  ],
+  [
+   "void at::native::elementwise_kernel<128, 2, at::native::gpu_kernel_impl_nocast<at::native:",
+   0.00028799845000019415,
+   54
+  ]
+ ]
+}
