@@ -1,0 +1,28 @@
+# Resting-column box test (Xi 1797980722.388159 / 1797989376): the A13 JW06 column at rest in a
+# doubly periodic Cartesian box with A13's levels and dynamics.  The driver (run_box.py) sets the
+# state from a13_day9_column.json plus small noise, and applies the per-case integration keys.
+reference-state: {Tref: 0., Pref: 100000.}
+species:
+  - name: dry
+    composition: {O: 0.4200039819342909, N: 1.560014790041652, Ar: 0.01}
+    cv_R: 2.5
+geometry:
+  type: cartesian
+  # dz = 29887/26 = 1149.5 m (A13); dx = dy = 193 km, the area-weighted mean of A13's surface cell widths
+  bounds: {x1min: 0., x1max: 29887., x2min: 0., x2max: 9264000., x3min: 0., x3max: 9264000.}
+  cells: {nx1: 26, nx2: 48, nx3: 48, nghost: 3}
+distribute: {layout: slab, verbose: false}
+dynamics:
+  precision: float64
+  anomaly: false
+  perturbation-flux: false
+  equation-of-state: {type: ideal-moist, limiter: false}
+  reconstruct:
+    vertical: {type: weno5, scale: false, shock: false}
+    horizontal: {type: weno5, scale: false, shock: false}
+  riemann-solver: {type: hllc}
+boundary-condition:
+  external: {x1-inner: reflecting, x1-outer: reflecting, x2-inner: periodic, x2-outer: periodic, x3-inner: periodic, x3-outer: periodic}
+integration: {type: rk3, cfl: 0.5, implicit-scheme: 9, ncycle_out: 0, execution: eager, execution-strict: false}
+forcing:
+  const-gravity: {grav1: -9.80616}

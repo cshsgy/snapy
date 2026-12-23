@@ -1,0 +1,13 @@
+SMOKE1 2026-12-23T01:39:19Z
+{"dt0": 286.32753615647147, "force_dt": null, "dynamics": {}, "integration": {}, "noise_w": 0.001, "noise_T": 0.001, "seed": 0, "device": "cuda"}
+STEP 1 t=286.3 dt=286.328 bound=286.328 retries=0 wall=0.3 max|w|=1.995e-03
+STEP 2 t=572.7 dt=286.327 bound=286.327 retries=0 wall=0.3 max|w|=8.157e-04
+{"steps": 2, "t_end": 572.6548957098627, "model_days": 0.006627950181827115, "wall_seconds": 0.3354614241980016, "retries": 0, "dt0": 286.32753615647147, "force_dt": null}
+SMOKE1_RC=0
+SMOKE2 2026-12-23T01:39:23Z
+{"dt0": 858.9826084694143, "force_dt": null, "dynamics": {"acoustic-filter": true}, "integration": {"cfl": 1.5}, "noise_w": 0.001, "noise_T": 0.001, "seed": 0, "device": "cuda"}
+STEP 1 t=859.0 dt=858.983 bound=858.983 retries=0 wall=0.3 max|w|=1.927e-03
+STEP 2 t=1718.0 dt=858.975 bound=858.975 retries=0 wall=0.3 max|w|=1.420e-03
+{"steps": 2, "t_end": 1717.9579460823188, "model_days": 0.019883772524100913, "wall_seconds": 0.34034331794828176, "retries": 0, "dt0": 858.9826084694143, "force_dt": null}
+SMOKE2_RC=0
+SMOKE_DONE 2026-12-23T01:39:27Z
