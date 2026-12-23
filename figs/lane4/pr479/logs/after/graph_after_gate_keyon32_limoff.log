@@ -1,0 +1,235 @@
+[HydroOptions] forcing:
+  const-gravity:
+    grav1: -9.8
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 7.13985e-05
+{
+ "arm": "keyon32",
+ "deck": "gate",
+ "limiter": "off",
+ "device": "cuda",
+ "steps": 20,
+ "execution": null,
+ "report_start": {
+  "captures": 0,
+  "cuts": 0,
+  "eager": 0,
+  "graphs": 0,
+  "host": 0,
+  "pools": 0,
+  "replays": 0,
+  "seam_captures": 0,
+  "seam_replays": 0
+ },
+ "per_step": [
+  {
+   "n": 1,
+   "ms": 153.1846523284912,
+   "captures": 3,
+   "replays": 3,
+   "eager": 0,
+   "graphs": 3
+  },
+  {
+   "n": 2,
+   "ms": 3.1740665435791016,
+   "captures": 3,
+   "replays": 6,
+   "eager": 0,
+   "graphs": 3
+  },
+  {
+   "n": 3,
+   "ms": 3.002166748046875,
+   "captures": 3,
+   "replays": 9,
+   "eager": 0,
+   "graphs": 3
+  },
+  {
+   "n": 4,
+   "ms": 2.943277359008789,
+   "captures": 3,
+   "replays": 12,
+   "eager": 0,
+   "graphs": 3
+  },
+  {
+   "n": 5,
+   "ms": 2.9692649841308594,
+   "captures": 3,
+   "replays": 15,
+   "eager": 0,
+   "graphs": 3
+  },
+  {
+   "n": 6,
+   "ms": 2.9807090759277344,
+   "captures": 3,
+   "replays": 18,
+   "eager": 0,
+   "graphs": 3
+  },
+  {
+   "n": 7,
+   "ms": 2.986431121826172,
+   "captures": 3,
+   "replays": 21,
+   "eager": 0,
+   "graphs": 3
+  },
+  {
+   "n": 8,
+   "ms": 2.9671192169189453,
+   "captures": 3,
+   "replays": 24,
+   "eager": 0,
+   "graphs": 3
+  },
+  {
+   "n": 9,
+   "ms": 2.9604434967041016,
+   "captures": 3,
+   "replays": 27,
+   "eager": 0,
+   "graphs": 3
+  },
+  {
+   "n": 10,
+   "ms": 2.9921531677246094,
+   "captures": 3,
+   "replays": 30,
+   "eager": 0,
+   "graphs": 3
+  },
+  {
+   "n": 11,
+   "ms": 2.9535293579101562,
+   "captures": 3,
+   "replays": 33,
+   "eager": 0,
+   "graphs": 3
+  },
+  {
+   "n": 12,
+   "ms": 2.9497146606445312,
+   "captures": 3,
+   "replays": 36,
+   "eager": 0,
+   "graphs": 3
+  },
+  {
+   "n": 13,
+   "ms": 2.9754638671875,
+   "captures": 3,
+   "replays": 39,
+   "eager": 0,
+   "graphs": 3
+  },
+  {
+   "n": 14,
+   "ms": 2.9926300048828125,
+   "captures": 3,
+   "replays": 42,
+   "eager": 0,
+   "graphs": 3
+  },
+  {
+   "n": 15,
+   "ms": 2.9382705688476562,
+   "captures": 3,
+   "replays": 45,
+   "eager": 0,
+   "graphs": 3
+  },
+  {
+   "n": 16,
+   "ms": 2.9807090759277344,
+   "captures": 3,
+   "replays": 48,
+   "eager": 0,
+   "graphs": 3
+  },
+  {
+   "n": 17,
+   "ms": 2.9921531677246094,
+   "captures": 3,
+   "replays": 51,
+   "eager": 0,
+   "graphs": 3
+  },
+  {
+   "n": 18,
+   "ms": 2.9401779174804688,
+   "captures": 3,
+   "replays": 54,
+   "eager": 0,
+   "graphs": 3
+  },
+  {
+   "n": 19,
+   "ms": 3.0057430267333984,
+   "captures": 3,
+   "replays": 57,
+   "eager": 0,
+   "graphs": 3
+  },
+  {
+   "n": 20,
+   "ms": 2.9747486114501953,
+   "captures": 3,
+   "replays": 60,
+   "eager": 0,
+   "graphs": 3
+  }
+ ],
+ "capability": {
+  "eager_fp64": false,
+  "eager_fp32": true,
+  "graph_fp64": false,
+  "graph_fp32": true,
+  "eager_reasons": [],
+  "segments": [
+   {
+    "index": 0,
+    "kind": "host-exchange",
+    "capturable": false,
+    "reads_host_dt": false,
+    "host": true,
+    "ops": [
+     "exchange"
+    ],
+    "reasons": []
+   },
+   {
+    "index": 1,
+    "kind": "compute",
+    "capturable": true,
+    "reads_host_dt": false,
+    "host": false,
+    "ops": [
+     "advance",
+     "forcing",
+     "combine",
+     "saturation",
+     "chemistry",
+     "boundaries"
+    ],
+    "reasons": []
+   }
+  ]
+ },
+ "report_end": {
+  "captures": 3,
+  "cuts": 0,
+  "eager": 0,
+  "graphs": 3,
+  "host": 60,
+  "pools": 1,
+  "replays": 60,
+  "seam_captures": 0,
+  "seam_replays": 0
+ },
+ "wall_s": 0.2480907440185547,
+ "ms_per_step_after_warmup": 2.9726664225260415
+}
+L4GRAPH_RESULT keyon32 gate off cuda captures 3 replays 60 graphs 3 ms/step 2.97

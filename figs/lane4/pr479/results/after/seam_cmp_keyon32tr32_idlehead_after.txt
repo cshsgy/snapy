@@ -1,0 +1,1 @@
+seam_idle_head_keyon32tr32.pt vs seam_after_keyon32tr32.pt: deck_same=True all_bitwise=True panel0: hydro_u =,scalar_s =,hydro_u_total =; panel1: hydro_u =,scalar_s =,hydro_u_total =; panel2: hydro_u =,scalar_s =,hydro_u_total =; panel3: hydro_u =,scalar_s =,hydro_u_total =; panel4: hydro_u =,scalar_s =,hydro_u_total =; panel5: hydro_u =,scalar_s =,hydro_u_total =

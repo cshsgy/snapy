@@ -1,0 +1,119 @@
+[HydroOptions] forcing:
+  const-gravity:
+    grav1: -9.8
+{
+ "arm": "keyoff64",
+ "deck_sha256": "433d3ff9581cba031e9847403b30f3535e33d0b491a8a1ef02015f12cedc2b16",
+ "steps": 10,
+ "execution": null,
+ "report_end": {
+  "captures": 18,
+  "cuts": 72,
+  "eager": 0,
+  "graphs": 18,
+  "host": 0,
+  "pools": 6,
+  "replays": 180,
+  "seam_captures": 3,
+  "seam_replays": 99
+ },
+ "per_step": [
+  {
+   "n": 1,
+   "dt": 1.857924640072565,
+   "ms": 562.8702640533447,
+   "captures": 18,
+   "replays": 18,
+   "eager": 0,
+   "graphs": 18
+  },
+  {
+   "n": 2,
+   "dt": 1.8573460008525204,
+   "ms": 17.847776412963867,
+   "captures": 18,
+   "replays": 36,
+   "eager": 0,
+   "graphs": 18
+  },
+  {
+   "n": 3,
+   "dt": 1.8568318433430113,
+   "ms": 17.643213272094727,
+   "captures": 18,
+   "replays": 54,
+   "eager": 0,
+   "graphs": 18
+  },
+  {
+   "n": 4,
+   "dt": 1.8564302524989673,
+   "ms": 17.40097999572754,
+   "captures": 18,
+   "replays": 72,
+   "eager": 0,
+   "graphs": 18
+  },
+  {
+   "n": 5,
+   "dt": 1.8561592117063652,
+   "ms": 17.59934425354004,
+   "captures": 18,
+   "replays": 90,
+   "eager": 0,
+   "graphs": 18
+  },
+  {
+   "n": 6,
+   "dt": 1.8560080751052546,
+   "ms": 20.384550094604492,
+   "captures": 18,
+   "replays": 108,
+   "eager": 0,
+   "graphs": 18
+  },
+  {
+   "n": 7,
+   "dt": 1.8559465716505903,
+   "ms": 15.358686447143555,
+   "captures": 18,
+   "replays": 126,
+   "eager": 0,
+   "graphs": 18
+  },
+  {
+   "n": 8,
+   "dt": 1.855937972519811,
+   "ms": 15.622854232788086,
+   "captures": 18,
+   "replays": 144,
+   "eager": 0,
+   "graphs": 18
+  },
+  {
+   "n": 9,
+   "dt": 1.8559525447752818,
+   "ms": 16.48569107055664,
+   "captures": 18,
+   "replays": 162,
+   "eager": 0,
+   "graphs": 18
+  },
+  {
+   "n": 10,
+   "dt": 1.8559775701068286,
+   "ms": 16.129493713378906,
+   "captures": 18,
+   "replays": 180,
+   "eager": 0,
+   "graphs": 18
+  }
+ ],
+ "hydro_u_dtype": "torch.float64",
+ "scalar_s_dtype": "torch.float64",
+ "ms_per_step_after_warmup": 16.997371401105607,
+ "wall_s": 0.804002046585083,
+ "negative_tracer_cells": 0,
+ "nan_cells": 0
+}
+L4SEAM_RESULT keyoff64 steps=10 captures 18 replays 180 eager 0 graphs 18 ms/step 17.00 neg 0 nan 0

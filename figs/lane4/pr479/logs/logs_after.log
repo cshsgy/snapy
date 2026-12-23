@@ -1,0 +1,179 @@
+AFTER_START 2026-12-23T17:56:38Z fix=bb91d9d0b86a4e9581142c22a889a22367a6a5d3
+AFTER_HEAD bb91d9d0b86a4e9581142c22a889a22367a6a5d3 tree a7aee2661dbab380220abd100c9fca0eb997cc10
+ docs/derivations/perturbation-form.md   |   5 +-
+ python/snapy/hydro.pyi                  |  10 +-
+ src/hydro/flux_register.cpp             |   5 +-
+ src/hydro/flux_register.hpp             |  22 ++--
+ src/layout/seam_register.cpp            |   9 +-
+ src/mesh/meshblock.cpp                  |   7 +-
+ src/mesh/meshblock.hpp                  |   1 +
+ src/mesh/meshblock_advance.cpp          |   5 +-
+ src/mesh/precision_policy.hpp           |  10 +-
+ src/options/hydro.yaml                  |   7 +-
+ src/scalar/scalar.cpp                   |   5 +-
+ tests/test_prescribed_after_sources.cpp | 205 ++++++++++++++++++++++++++++++++
+ 12 files changed, 259 insertions(+), 32 deletions(-)
+bb91d9d0 Jiachen Liu Correct the comments and docs on booking and tracer precision
+e509a6c1 Jiachen Liu Give the tracer flux register its own wall-booking buffer
+BUILD_CPU_after_EXIT=0 2026-12-23T18:01:50Z
+PIP_CPU_after_EXIT=0
+PKG_after_CPU_IMPORT_OK
+BUILD_CU_after_EXIT=0 2026-12-23T18:08:09Z
+PIP_CU_after_EXIT=0
+PKG_after_CU_IMPORT_OK True
+AFTER_BUILDS_DONE 2026-12-23T18:09:24Z
+RUN test_lane4_fix exit=0 key-on FP32: hydro_u torch.float32, scalar_s torch.float64, tracer register torch.float64, 10 steps: negative cell-stages 0, min s 0.000e+00 
+RUN gates_keyoff64_cpu exit=0 L4GATES_RESULT keyoff64 cpu PASS 
+RUN gates_dry_keyoff64_cpu exit=0 L4GATES_RESULT keyoff64 cpu PASS 
+RUN gates_keyoff64_cuda exit=0 L4GATES_RESULT keyoff64 cuda PASS 
+RUN gates_dry_keyoff64_cuda exit=0 L4GATES_RESULT keyoff64 cuda PASS 
+RUN bb_keyoff64_p_nb1_cpu exit=0 L4BB_RESULT keyoff64 cpu nb2=1 wind=+10 PASS 
+RUN bb_keyoff64_p_nb1_cuda exit=0 L4BB_RESULT keyoff64 cuda nb2=1 wind=+10 PASS 
+RUN gates_keyon32_cuda exit=0 L4GATES_RESULT keyon32 cuda FAIL 
+RUN gates_dry_keyon32_cuda exit=0 L4GATES_RESULT keyon32 cuda FAIL 
+AFTER_GATES_DONE 2026-12-23T18:10:01Z
+RUN gates_state_moist_keyoff64_cuda exit=0 L4GATES_RESULT keyoff64 cuda PASS 
+RUN gates_state_dry_keyoff64_cuda exit=0 L4GATES_RESULT keyoff64 cuda PASS 
+RUN gates_state_moist_keyon32_cuda exit=0 L4GATES_RESULT keyon32 cuda FAIL 
+RUN gates_state_dry_keyon32_cuda exit=0 L4GATES_RESULT keyon32 cuda FAIL 
+RUN gates_state_moist_keyon32tr32_cuda exit=0 L4GATES_RESULT keyon32tr32 cuda PASS 
+RUN gates_state_dry_keyon32tr32_cuda exit=0 L4GATES_RESULT keyon32tr32 cuda PASS 
+RUN gates_state_moist_keyon64_cuda exit=0 L4GATES_RESULT keyon64 cuda PASS 
+RUN gates_state_dry_keyon64_cuda exit=0 L4GATES_RESULT keyon64 cuda PASS 
+RUN straka_short_keyon32_cuda exit=0 
+RUN straka_short_keyon32tr32_cuda exit=0 
+RUN straka_short_keyon64_cuda exit=0 
+RUN straka_short_total64_cuda exit=0 
+RUN gates_state_moist_keyoff64_cpu exit=0 L4GATES_RESULT keyoff64 cpu PASS 
+RUN gates_state_dry_keyoff64_cpu exit=0 L4GATES_RESULT keyoff64 cpu PASS 
+RUN gates_state_moist_keyon32_cpu exit=0 L4GATES_RESULT keyon32 cpu FAIL 
+RUN gates_state_dry_keyon32_cpu exit=0 L4GATES_RESULT keyon32 cpu FAIL 
+RUN gates_state_moist_keyon32tr32_cpu exit=0 L4GATES_RESULT keyon32tr32 cpu PASS 
+RUN gates_state_dry_keyon32tr32_cpu exit=0 L4GATES_RESULT keyon32tr32 cpu PASS 
+RUN gates_state_moist_keyon64_cpu exit=0 L4GATES_RESULT keyon64 cpu PASS 
+RUN gates_state_dry_keyon64_cpu exit=0 L4GATES_RESULT keyon64 cpu PASS 
+RUN straka_short_keyon32_cpu exit=0 
+RUN straka_short_keyon32tr32_cpu exit=0 
+RUN straka_short_keyon64_cpu exit=0 
+RUN straka_short_total64_cpu exit=0 
+STATECMP gates_dry_keyoff64_cpu.pt identical
+STATECMP gates_dry_keyoff64_cuda.pt identical
+STATECMP gates_dry_keyon32_cpu.pt identical
+STATECMP gates_dry_keyon32_cuda.pt identical
+STATECMP gates_dry_keyon32tr32_cpu.pt identical
+STATECMP gates_dry_keyon32tr32_cuda.pt identical
+STATECMP gates_dry_keyon64_cpu.pt identical
+STATECMP gates_dry_keyon64_cuda.pt identical
+STATECMP gates_moist_keyoff64_cpu.pt identical
+STATECMP gates_moist_keyoff64_cuda.pt identical
+STATECMP gates_moist_keyon32_cpu.pt identical
+STATECMP gates_moist_keyon32_cuda.pt identical
+STATECMP gates_moist_keyon32tr32_cpu.pt identical
+STATECMP gates_moist_keyon32tr32_cuda.pt identical
+STATECMP gates_moist_keyon64_cpu.pt identical
+STATECMP gates_moist_keyon64_cuda.pt identical
+STATECMP straka_short_keyon32_cpu.pt identical
+STATECMP straka_short_keyon32_cuda.pt identical
+STATECMP straka_short_keyon32tr32_cpu.pt identical
+STATECMP straka_short_keyon32tr32_cuda.pt identical
+STATECMP straka_short_keyon64_cpu.pt identical
+STATECMP straka_short_keyon64_cuda.pt identical
+STATECMP straka_short_total64_cpu.pt identical
+STATECMP straka_short_total64_cuda.pt identical
+DECKSHA moist keyoff64 cpu same b86d3148da84
+DECKSHA moist keyon32 cpu same 56e52c504945
+DECKSHA moist keyon32tr32 cpu same 9e843eab7d90
+DECKSHA moist keyon64 cpu same 219cce7027ed
+DECKSHA moist keyoff64 cuda same b86d3148da84
+DECKSHA moist keyon32 cuda same 56e52c504945
+DECKSHA moist keyon32tr32 cuda same 9e843eab7d90
+DECKSHA moist keyon64 cuda same 219cce7027ed
+DECKSHA dry keyoff64 cpu same d1815b7c0df7
+DECKSHA dry keyon32 cpu same 5abdaa1dbe38
+DECKSHA dry keyon32tr32 cpu same 55b0d2170e19
+DECKSHA dry keyon64 cpu same e9fed7ddc942
+DECKSHA dry keyoff64 cuda same d1815b7c0df7
+DECKSHA dry keyon32 cuda same 5abdaa1dbe38
+DECKSHA dry keyon32tr32 cuda same 55b0d2170e19
+DECKSHA dry keyon64 cuda same e9fed7ddc942
+AFTER_STATES_DONE 2026-12-23T18:11:35Z
+RUN rr_where_fix_keyon32 exit=0 
+RUN rr_where_fix_keyon32_cuda exit=0 
+CTEST build-cu test_prescribed_after_sources names=test_prescribed_after_sources.release exit=0 4 lines
+1065: [ RUN      ] FluxRegister.keyed_hydro_wall_bookings_survive_the_tracer
+1065: [       OK ] FluxRegister.keyed_hydro_wall_bookings_survive_the_tracer (27 ms)
+1065: [ RUN      ] FluxRegister.keyed_tracer_wall_bookings_survive_the_hydro
+1065: [       OK ] FluxRegister.keyed_tracer_wall_bookings_survive_the_hydro (26 ms)
+1065: [ RUN      ] FluxRegister.keyed_tracer_wall_bookings_are_fp64
+1065: [       OK ] FluxRegister.keyed_tracer_wall_bookings_are_fp64 (25 ms)
+1065: [ RUN      ] FluxRegister.keyed_booking_buffers_stay_in_place
+1065: [       OK ] FluxRegister.keyed_booking_buffers_stay_in_place (24 ms)
+1065: [ RUN      ] FluxRegister.keyed_wall_bookings_on_cuda
+1065: hydro wall total   -6062.3495178222656 analytic -6062.3499999999995 relative error -7.954e-08
+1065: tracer stage rate  -866.04999999999995 analytic -866.05000000000007 relative error -1.110e-16
+1065: [       OK ] FluxRegister.keyed_wall_bookings_on_cuda (504 ms)
+1065: [----------] 10 tests from FluxRegister (745 ms total)
+1065: [==========] 10 tests from 1 test suite ran. (745 ms total)
+Total Test time (real) =   1.35 sec
+CTEST build-cpu test_prescribed_after_sources names=test_prescribed_after_sources.release exit=0 4 lines
+1059: [ RUN      ] FluxRegister.keyed_hydro_wall_bookings_survive_the_tracer
+1059: [       OK ] FluxRegister.keyed_hydro_wall_bookings_survive_the_tracer (33 ms)
+1059: [ RUN      ] FluxRegister.keyed_tracer_wall_bookings_survive_the_hydro
+1059: [       OK ] FluxRegister.keyed_tracer_wall_bookings_survive_the_hydro (32 ms)
+1059: [ RUN      ] FluxRegister.keyed_tracer_wall_bookings_are_fp64
+1059: [       OK ] FluxRegister.keyed_tracer_wall_bookings_are_fp64 (32 ms)
+1059: [ RUN      ] FluxRegister.keyed_booking_buffers_stay_in_place
+1059: [       OK ] FluxRegister.keyed_booking_buffers_stay_in_place (30 ms)
+1059: [ RUN      ] FluxRegister.keyed_wall_bookings_on_cuda
+1059: [  SKIPPED ] FluxRegister.keyed_wall_bookings_on_cuda (0 ms)
+1059: [----------] 10 tests from FluxRegister (188 ms total)
+1059: [==========] 10 tests from 1 test suite ran. (189 ms total)
+1059: [  SKIPPED ] FluxRegister.keyed_wall_bookings_on_cuda
+Total Test time (real) =   0.74 sec
+RUN graph_after_straka_keyon32_limoff exit=0 L4GRAPH_RESULT keyon32 straka off cuda captures 3 replays 60 graphs 3 ms/step 3.27 
+RUN graph_after_straka_keyon32tr32_limoff exit=0 L4GRAPH_RESULT keyon32tr32 straka off cuda captures 3 replays 60 graphs 3 ms/step 3.02 
+RUN graph_after_straka_keyon64_limoff exit=0 L4GRAPH_RESULT keyon64 straka off cuda captures 3 replays 60 graphs 3 ms/step 3.94 
+RUN graph_after_straka_keyoff64_limoff exit=0 L4GRAPH_RESULT keyoff64 straka off cuda captures 3 replays 60 graphs 3 ms/step 3.22 
+RUN graph_after_gate_keyon32_limoff exit=0 L4GRAPH_RESULT keyon32 gate off cuda captures 3 replays 60 graphs 3 ms/step 2.97 
+RUN seam_after_keyon32 exit=0 L4SEAM_RESULT keyon32 steps=10 captures 18 replays 180 eager 0 graphs 18 ms/step 22.69 neg 0 nan 0 
+RUN seam_after_keyon32tr32 exit=0 L4SEAM_RESULT keyon32tr32 steps=10 captures 18 replays 180 eager 0 graphs 18 ms/step 16.57 neg 0 nan 0 
+RUN seam_after_keyon64 exit=0 L4SEAM_RESULT keyon64 steps=10 captures 18 replays 180 eager 0 graphs 18 ms/step 16.49 neg 0 nan 0 
+RUN seam_after_keyoff64 exit=0 L4SEAM_RESULT keyoff64 steps=10 captures 18 replays 180 eager 0 graphs 18 ms/step 17.00 neg 0 nan 0 
+RUN seam_after_keyon32_run2 exit=0 L4SEAM_RESULT keyon32 steps=10 captures 18 replays 180 eager 0 graphs 18 ms/step 17.21 neg 0 nan 0 
+SEAMCMP keyon32 seam_before_keyon32.pt vs seam_after_keyon32.pt: deck_same=True all_bitwise=True panel0: hydro_u =,scalar_s =,hydro_u_to
+SEAMCMP keyon32tr32 seam_before_keyon32tr32.pt vs seam_after_keyon32tr32.pt: deck_same=True all_bitwise=True panel0: hydro_u =,scalar_s =,hy
+SEAMCMP keyon64 seam_before_keyon64.pt vs seam_after_keyon64.pt: deck_same=True all_bitwise=True panel0: hydro_u =,scalar_s =,hydro_u_to
+SEAMCMP keyoff64 seam_before_keyoff64.pt vs seam_after_keyoff64.pt: deck_same=True all_bitwise=True panel0: hydro_u =,scalar_s =,hydro_u_
+SEAMCMP idle-head keyon32 seam_idle_head_keyon32.pt vs seam_after_keyon32.pt: deck_same=True all_bitwise=True panel0: hydro_u =,scalar_s =,hydro_u
+SEAMCMP idle-head keyon32tr32 seam_idle_head_keyon32tr32.pt vs seam_after_keyon32tr32.pt: deck_same=True all_bitwise=True panel0: hydro_u =,scalar_s =
+SEAMCMP idle-head keyon64 seam_idle_head_keyon64.pt vs seam_after_keyon64.pt: deck_same=True all_bitwise=True panel0: hydro_u =,scalar_s =,hydro_u
+SEAMCMP idle-head keyoff64 seam_idle_head_keyoff64.pt vs seam_after_keyoff64.pt: deck_same=True all_bitwise=True panel0: hydro_u =,scalar_s =,hydro
+RUN seam_long_fix_keyon32_r1 exit=0 L4SEAM_RESULT keyon32 steps=50 captures 18 replays 900 eager 0 graphs 18 ms/step 18.33 neg 0 nan 0 
+RUN seam_long_mainagain_keyon32_r1 exit=0 L4SEAM_RESULT keyon32 steps=50 captures 18 replays 900 eager 0 graphs 18 ms/step 17.71 neg 0 nan 0 
+RUN seam_long_fix_keyon32_r2 exit=0 L4SEAM_RESULT keyon32 steps=50 captures 18 replays 900 eager 0 graphs 18 ms/step 16.59 neg 0 nan 0 
+RUN seam_long_mainagain_keyon32_r2 exit=0 L4SEAM_RESULT keyon32 steps=50 captures 18 replays 900 eager 0 graphs 18 ms/step 18.20 neg 0 nan 0 
+RUN seam_long_fix_keyon64_r1 exit=0 L4SEAM_RESULT keyon64 steps=50 captures 18 replays 900 eager 0 graphs 18 ms/step 19.24 neg 0 nan 0 
+RUN seam_long_mainagain_keyon64_r1 exit=0 L4SEAM_RESULT keyon64 steps=50 captures 18 replays 900 eager 0 graphs 18 ms/step 18.43 neg 0 nan 0 
+RUN seam_long_fix_keyon64_r2 exit=0 L4SEAM_RESULT keyon64 steps=50 captures 18 replays 900 eager 0 graphs 18 ms/step 17.60 neg 0 nan 0 
+RUN seam_long_mainagain_keyon64_r2 exit=0 L4SEAM_RESULT keyon64 steps=50 captures 18 replays 900 eager 0 graphs 18 ms/step 19.73 neg 0 nan 0 
+SEAMCMP keyon32 run1 vs run2 seam_after_keyon32.pt vs seam_after_keyon32_run2.pt: deck_same=True all_bitwise=True panel0: hydro_u =,scalar_s =,hydro_
+KEYOFF_JSON gates_keyoff64_cpu identical
+KEYOFF_JSON gates_keyoff64_cuda identical
+KEYOFF_JSON gates_dry_keyoff64_cpu identical
+KEYOFF_JSON gates_dry_keyoff64_cuda identical
+KEYOFF_JSON bb_keyoff64_p_nb1_cpu identical
+KEYOFF_JSON bb_keyoff64_p_nb1_cuda identical
+KEYOFF_STATE cpu identical
+KEYOFF_STATE cuda identical
+PROBE fixhead exit=0 PROBE_COMPILE_EXIT=0 PROBE_LINK_EXIT=0 PROBE_RUN_EXIT=0 
+PROBE_FIX FULL key=1 tracer=auto    limiter=0 F(hydro)=Float F(tracer)=Double booked[E]=-1999.9915771484375 expected=-2000 budget.boundary[E]=0.000e+00 tracer_booked=0.000e+00
+PROBE_FIX FULL key=1 tracer=auto    limiter=1 F(hydro)=Float F(tracer)=Double booked[E]=-1999.9915771484375 expected=-2000 budget.boundary[E]=0.000e+00 tracer_booked=0.000e+00
+PROBE_FIX MANUAL key=1 tracer=auto    step=0 F(hydro)=Float F(tracer)=Double batch=Float/Double amounts=Float/Double hydro[IDN]=-2666.6669921875 hydro[IPR]=-2666.6669921875 tracer=-2666.6666666666661 expected=-2666.6666666666665 err_h=-3.255e-04 err_s=4.547e-13 rel_s=-1.705e-16
+PROBE_FIX MANUAL key=1 tracer=auto    step=1 F(hydro)=Float F(tracer)=Double batch=Float/Double amounts=Float/Double hydro[IDN]=-2666.6669921875 hydro[IPR]=-2666.6669921875 tracer=-2666.6666666666661 expected=-2666.6666666666665 err_h=-3.255e-04 err_s=4.547e-13 rel_s=-1.705e-16
+PROBE_FIX MANUAL key=1 tracer=auto    step=2 F(hydro)=Float F(tracer)=Double batch=Float/Double amounts=Float/Double hydro[IDN]=-2666.6669921875 hydro[IPR]=-2666.6669921875 tracer=-2666.6666666666661 expected=-2666.6666666666665 err_h=-3.255e-04 err_s=4.547e-13 rel_s=-1.705e-16
+PROBE_MAIN FULL key=1 tracer=auto    limiter=0 F(hydro)=Float F(tracer)=Float booked[E]=-1999.9915771484375 expected=-2000 budget.boundary[E]=0.000e+00 tracer_booked=0.000e+00
+PROBE_MAIN FULL key=1 tracer=auto    limiter=1 F(hydro)=Float F(tracer)=Float booked[E]=-1999.9915771484375 expected=-2000 budget.boundary[E]=0.000e+00 tracer_booked=0.000e+00
+PROBE_MAIN MANUAL key=1 tracer=auto    step=0 F(hydro)=Float F(tracer)=Float batch=Float/Float amounts=Float/Float hydro[IDN]=-2666.6669921875 hydro[IPR]=-2666.6669921875 tracer=-2666.6669921875 expected=-2666.6666666666665 err_h=-3.255e-04 err_s=-3.255e-04 rel_s=1.221e-07
+PROBE_MAIN MANUAL key=1 tracer=auto    step=1 F(hydro)=Float F(tracer)=Float batch=Float/Float amounts=Float/Float hydro[IDN]=-2666.6669921875 hydro[IPR]=-2666.6669921875 tracer=-2666.6669921875 expected=-2666.6666666666665 err_h=-3.255e-04 err_s=-3.255e-04 rel_s=1.221e-07
+PROBE_MAIN MANUAL key=1 tracer=auto    step=2 F(hydro)=Float F(tracer)=Float batch=Float/Float amounts=Float/Float hydro[IDN]=-2666.6669921875 hydro[IPR]=-2666.6669921875 tracer=-2666.6669921875 expected=-2666.6666666666665 err_h=-3.255e-04 err_s=-3.255e-04 rel_s=1.221e-07
+AFTER_DONE 2026-12-23T18:13:26Z

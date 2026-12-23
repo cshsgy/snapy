@@ -1,0 +1,45 @@
+[HydroOptions] forcing:
+  const-gravity:
+    grav1: -9.8
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0032364
+Warning: Negative concentration for species 2 = -4.54305e-11.
+Setting it to zero.
+Warning: Negative concentration for species 2 = -3.64947e-10.
+Setting it to zero.
+Warning: Negative concentration for species 2 = -1.33528e-10.
+Setting it to zero.
+Warning: Negative concentration for species 2 = -1.14698e-10.
+Setting it to zero.
+Warning: Negative concentration for species 2 = -2.00989e-11.
+Setting it to zero.
+Warning: Negative concentration for species 2 = -4.54305e-11.
+Setting it to zero.
+Warning: Negative concentration for species 2 = -3.64947e-10.
+Setting it to zero.
+Warning: Negative concentration for species 2 = -1.33528e-10.
+Setting it to zero.
+Warning: Negative concentration for species 2 = -1.14698e-10.
+Setting it to zero.
+Warning: Negative concentration for species 2 = -2.00989e-11.
+Setting it to zero.
+Warning: Negative concentration for species 2 = -4.54305e-11.
+Setting it to zero.
+Warning: Negative concentration for species 2 = -3.64947e-10.
+Setting it to zero.
+Warning: Negative concentration for species 2 = -1.33528e-10.
+Setting it to zero.
+Warning: Negative concentration for species 2 = -1.14698e-10.
+Setting it to zero.
+Warning: Negative concentration for species 2 = -2.00989e-11.
+Setting it to zero.
+Warning: Negative concentration for species 2 = -4.54305e-11.
+Setting it to zero.
+Warning: Negative concentration for species 2 = -3.64947e-10.
+Setting it to zero.
+Warning: Negative concentration for species 2 = -1.33528e-10.
+Setting it to zero.
+Warning: Negative concentration for species 2 = -1.14698e-10.
+Setting it to zero.
+Warning: Negative concentration for species 2 = -2.00989e-11.
+Setting it to zero.
+key-on FP32: hydro_u torch.float32, scalar_s torch.float64, tracer register torch.float64, 10 steps: negative cell-stages 0, min s 0.000e+00

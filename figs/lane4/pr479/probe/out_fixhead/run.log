@@ -1,0 +1,74 @@
+[==========] Running 2 tests from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 2 tests from Probe
+[ RUN      ] Probe.full_stage
+[HydroOptions] forcing: {const-gravity: {grav1: -9.8}}
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 7.82179e-05
+DEV full key=1 tracer=none lim=0 hydro_u=cuda:0/Float scalar_s=-/- hydro_amounts=cuda:0/Float tracer_amounts=-/-
+FULL key=1 tracer=none    limiter=0 F(hydro)=Float F(tracer)=- booked[E]=-1999.9915771484375 expected=-2000 budget.boundary[E]=0.000e+00 tracer_booked=0.000e+00
+[HydroOptions] forcing: {const-gravity: {grav1: -9.8}}
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 7.82179e-05
+DEV full key=1 tracer=none lim=1 hydro_u=cuda:0/Float scalar_s=-/- hydro_amounts=cuda:0/Float tracer_amounts=-/-
+FULL key=1 tracer=none    limiter=1 F(hydro)=Float F(tracer)=- booked[E]=-1999.9915771484375 expected=-2000 budget.boundary[E]=0.000e+00 tracer_booked=0.000e+00
+[HydroOptions] forcing: {const-gravity: {grav1: -9.8}}
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 7.82179e-05
+DEV full key=1 tracer=auto lim=0 hydro_u=cuda:0/Float scalar_s=cuda:0/Double hydro_amounts=cuda:0/Float tracer_amounts=cuda:0/Double
+FULL key=1 tracer=auto    limiter=0 F(hydro)=Float F(tracer)=Double booked[E]=-1999.9915771484375 expected=-2000 budget.boundary[E]=0.000e+00 tracer_booked=0.000e+00
+[HydroOptions] forcing: {const-gravity: {grav1: -9.8}}
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 7.82179e-05
+[W1223 18:13:26.907184805 stage_executor.cpp:177] Warning: integration/execution: block 0 runs eager where it cannot be captured: the EOS limiter is on with passive scalars; capture allows it on a dry state only (function log_eager)
+DEV full key=1 tracer=auto lim=1 hydro_u=cuda:0/Float scalar_s=cuda:0/Double hydro_amounts=cuda:0/Float tracer_amounts=cuda:0/Double
+FULL key=1 tracer=auto    limiter=1 F(hydro)=Float F(tracer)=Double booked[E]=-1999.9915771484375 expected=-2000 budget.boundary[E]=0.000e+00 tracer_booked=0.000e+00
+[HydroOptions] forcing: {const-gravity: {grav1: -9.8}}
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 7.82179e-05
+DEV full key=1 tracer=float32 lim=0 hydro_u=cuda:0/Float scalar_s=cuda:0/Float hydro_amounts=cuda:0/Float tracer_amounts=cuda:0/Float
+FULL key=1 tracer=float32 limiter=0 F(hydro)=Float F(tracer)=Float booked[E]=-1999.9915771484375 expected=-2000 budget.boundary[E]=0.000e+00 tracer_booked=0.000e+00
+[HydroOptions] forcing: {const-gravity: {grav1: -9.8}}
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 7.82179e-05
+[W1223 18:13:26.974159453 stage_executor.cpp:177] Warning: integration/execution: block 0 runs eager where it cannot be captured: the EOS limiter is on with passive scalars; capture allows it on a dry state only (function log_eager)
+DEV full key=1 tracer=float32 lim=1 hydro_u=cuda:0/Float scalar_s=cuda:0/Float hydro_amounts=cuda:0/Float tracer_amounts=cuda:0/Float
+FULL key=1 tracer=float32 limiter=1 F(hydro)=Float F(tracer)=Float booked[E]=-1999.9915771484375 expected=-2000 budget.boundary[E]=0.000e+00 tracer_booked=0.000e+00
+[HydroOptions] forcing: {const-gravity: {grav1: -9.8}}
+DEV full key=0 tracer=none lim=0 hydro_u=cuda:0/Double scalar_s=-/- hydro_amounts=cuda:0/Double tracer_amounts=-/-
+FULL key=0 tracer=none    limiter=0 F(hydro)=Double F(tracer)=- booked[E]=-2000 expected=-2000 budget.boundary[E]=0.000e+00 tracer_booked=0.000e+00
+[HydroOptions] forcing: {const-gravity: {grav1: -9.8}}
+DEV full key=0 tracer=none lim=1 hydro_u=cuda:0/Double scalar_s=-/- hydro_amounts=cuda:0/Double tracer_amounts=-/-
+FULL key=0 tracer=none    limiter=1 F(hydro)=Double F(tracer)=- booked[E]=-2000 expected=-2000 budget.boundary[E]=0.000e+00 tracer_booked=0.000e+00
+[HydroOptions] forcing: {const-gravity: {grav1: -9.8}}
+DEV full key=0 tracer=auto lim=0 hydro_u=cuda:0/Double scalar_s=cuda:0/Double hydro_amounts=cuda:0/Double tracer_amounts=cuda:0/Double
+FULL key=0 tracer=auto    limiter=0 F(hydro)=Double F(tracer)=Double booked[E]=-2000 expected=-2000 budget.boundary[E]=0.000e+00 tracer_booked=0.000e+00
+[HydroOptions] forcing: {const-gravity: {grav1: -9.8}}
+[W1223 18:13:26.049376389 stage_executor.cpp:177] Warning: integration/execution: block 0 runs eager where it cannot be captured: the EOS limiter is on with passive scalars; capture allows it on a dry state only (function log_eager)
+DEV full key=0 tracer=auto lim=1 hydro_u=cuda:0/Double scalar_s=cuda:0/Double hydro_amounts=cuda:0/Double tracer_amounts=cuda:0/Double
+FULL key=0 tracer=auto    limiter=1 F(hydro)=Double F(tracer)=Double booked[E]=-2000 expected=-2000 budget.boundary[E]=0.000e+00 tracer_booked=0.000e+00
+[       OK ] Probe.full_stage (723 ms)
+[ RUN      ] Probe.block_registers_manual_stage
+[HydroOptions] forcing: {const-gravity: {grav1: -9.8}}
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 7.82179e-05
+DEV manual key=1 tracer=auto step=0 hydro_u=cuda:0/Float scalar_s=cuda:0/Double F1 hydro=cuda:0 tracer=cuda:0 hydro_amounts=cuda:0/Float tracer_amounts=cuda:0/Double
+MANUAL key=1 tracer=auto    step=0 F(hydro)=Float F(tracer)=Double batch=Float/Double amounts=Float/Double hydro[IDN]=-2666.6669921875 hydro[IPR]=-2666.6669921875 tracer=-2666.6666666666661 expected=-2666.6666666666665 err_h=-3.255e-04 err_s=4.547e-13 rel_s=-1.705e-16
+DEV manual key=1 tracer=auto step=1 hydro_u=cuda:0/Float scalar_s=cuda:0/Double F1 hydro=cuda:0 tracer=cuda:0 hydro_amounts=cuda:0/Float tracer_amounts=cuda:0/Double
+MANUAL key=1 tracer=auto    step=1 F(hydro)=Float F(tracer)=Double batch=Float/Double amounts=Float/Double hydro[IDN]=-2666.6669921875 hydro[IPR]=-2666.6669921875 tracer=-2666.6666666666661 expected=-2666.6666666666665 err_h=-3.255e-04 err_s=4.547e-13 rel_s=-1.705e-16
+DEV manual key=1 tracer=auto step=2 hydro_u=cuda:0/Float scalar_s=cuda:0/Double F1 hydro=cuda:0 tracer=cuda:0 hydro_amounts=cuda:0/Float tracer_amounts=cuda:0/Double
+MANUAL key=1 tracer=auto    step=2 F(hydro)=Float F(tracer)=Double batch=Float/Double amounts=Float/Double hydro[IDN]=-2666.6669921875 hydro[IPR]=-2666.6669921875 tracer=-2666.6666666666661 expected=-2666.6666666666665 err_h=-3.255e-04 err_s=4.547e-13 rel_s=-1.705e-16
+[HydroOptions] forcing: {const-gravity: {grav1: -9.8}}
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 7.82179e-05
+DEV manual key=1 tracer=float32 step=0 hydro_u=cuda:0/Float scalar_s=cuda:0/Float F1 hydro=cuda:0 tracer=cuda:0 hydro_amounts=cuda:0/Float tracer_amounts=cuda:0/Float
+MANUAL key=1 tracer=float32 step=0 F(hydro)=Float F(tracer)=Float batch=Float/Float amounts=Float/Float hydro[IDN]=-2666.6669921875 hydro[IPR]=-2666.6669921875 tracer=-2666.6669921875 expected=-2666.6666666666665 err_h=-3.255e-04 err_s=-3.255e-04 rel_s=1.221e-07
+DEV manual key=1 tracer=float32 step=1 hydro_u=cuda:0/Float scalar_s=cuda:0/Float F1 hydro=cuda:0 tracer=cuda:0 hydro_amounts=cuda:0/Float tracer_amounts=cuda:0/Float
+MANUAL key=1 tracer=float32 step=1 F(hydro)=Float F(tracer)=Float batch=Float/Float amounts=Float/Float hydro[IDN]=-2666.6669921875 hydro[IPR]=-2666.6669921875 tracer=-2666.6669921875 expected=-2666.6666666666665 err_h=-3.255e-04 err_s=-3.255e-04 rel_s=1.221e-07
+DEV manual key=1 tracer=float32 step=2 hydro_u=cuda:0/Float scalar_s=cuda:0/Float F1 hydro=cuda:0 tracer=cuda:0 hydro_amounts=cuda:0/Float tracer_amounts=cuda:0/Float
+MANUAL key=1 tracer=float32 step=2 F(hydro)=Float F(tracer)=Float batch=Float/Float amounts=Float/Float hydro[IDN]=-2666.6669921875 hydro[IPR]=-2666.6669921875 tracer=-2666.6669921875 expected=-2666.6666666666665 err_h=-3.255e-04 err_s=-3.255e-04 rel_s=1.221e-07
+[HydroOptions] forcing: {const-gravity: {grav1: -9.8}}
+DEV manual key=0 tracer=auto step=0 hydro_u=cuda:0/Double scalar_s=cuda:0/Double F1 hydro=cuda:0 tracer=cuda:0 hydro_amounts=cuda:0/Double tracer_amounts=cuda:0/Double
+MANUAL key=0 tracer=auto    step=0 F(hydro)=Double F(tracer)=Double batch=Double/Double amounts=Double/Double hydro[IDN]=-2666.6666666666661 hydro[IPR]=-2666.6666666666661 tracer=-2666.6666666666661 expected=-2666.6666666666665 err_h=4.547e-13 err_s=4.547e-13 rel_s=-1.705e-16
+DEV manual key=0 tracer=auto step=1 hydro_u=cuda:0/Double scalar_s=cuda:0/Double F1 hydro=cuda:0 tracer=cuda:0 hydro_amounts=cuda:0/Double tracer_amounts=cuda:0/Double
+MANUAL key=0 tracer=auto    step=1 F(hydro)=Double F(tracer)=Double batch=Double/Double amounts=Double/Double hydro[IDN]=-2666.6666666666661 hydro[IPR]=-2666.6666666666661 tracer=-2666.6666666666661 expected=-2666.6666666666665 err_h=4.547e-13 err_s=4.547e-13 rel_s=-1.705e-16
+DEV manual key=0 tracer=auto step=2 hydro_u=cuda:0/Double scalar_s=cuda:0/Double F1 hydro=cuda:0 tracer=cuda:0 hydro_amounts=cuda:0/Double tracer_amounts=cuda:0/Double
+MANUAL key=0 tracer=auto    step=2 F(hydro)=Double F(tracer)=Double batch=Double/Double amounts=Double/Double hydro[IDN]=-2666.6666666666661 hydro[IPR]=-2666.6666666666661 tracer=-2666.6666666666661 expected=-2666.6666666666665 err_h=4.547e-13 err_s=4.547e-13 rel_s=-1.705e-16
+[       OK ] Probe.block_registers_manual_stage (35 ms)
+[----------] 2 tests from Probe (759 ms total)
+
+[----------] Global test environment tear-down
+[==========] 2 tests from 1 test suite ran. (759 ms total)
+[  PASSED  ] 2 tests.

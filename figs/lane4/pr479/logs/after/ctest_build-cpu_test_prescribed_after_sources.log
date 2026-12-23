@@ -1,0 +1,96 @@
+Internal ctest changing into directory: $WS/dev/snapy-479/build-cpu
+UpdateCTestConfiguration  from :$WS/dev/snapy-479/build-cpu/DartConfiguration.tcl
+ Add coverage exclude regular expressions.
+UpdateCTestConfiguration  from :$WS/dev/snapy-479/build-cpu/DartConfiguration.tcl
+Test project $WS/dev/snapy-479/build-cpu
+Constructing a list of tests
+Done constructing a list of tests
+Updating test list for fixtures
+Added 0 tests to meet fixture requirements
+Checking test dependency graph...
+Checking test dependency graph end
+test 1059
+    Start 1059: test_prescribed_after_sources.release
+
+1059: Test command: $WS/dev/snapy-479/build-cpu/tests/test_prescribed_after_sources.release
+1059: Working Directory: $WS/dev/snapy-479/build-cpu/tests
+1059: Environment variable modifications: 
+1059:  SNAPY_BUILD_CUDA=set:0
+1059: Test timeout computed to be: 10000000
+1059: Running main() from $WS/dev/snapy-479/build-cpu/_deps/gtest-src/googletest/src/gtest_main.cc
+1059: [==========] Running 10 tests from 1 test suite.
+1059: [----------] Global test environment set-up.
+1059: [----------] 10 tests from FluxRegister
+1059: [ RUN      ] FluxRegister.a_source_post_on_the_walls_is_prescribed_again
+1059: [HydroOptions] forcing:
+1059:   const-gravity: {grav1: -9.8}
+1059: [       OK ] FluxRegister.a_source_post_on_the_walls_is_prescribed_again (21 ms)
+1059: [ RUN      ] FluxRegister.a_source_post_on_the_walls_does_not_reach_du
+1059: [HydroOptions] forcing:
+1059:   const-gravity: {grav1: -9.8}
+1059: [HydroOptions] forcing:
+1059:   const-gravity: {grav1: -9.8}
+1059: [       OK ] FluxRegister.a_source_post_on_the_walls_does_not_reach_du (16 ms)
+1059: [ RUN      ] FluxRegister.a_prescribed_wall_temperature_conducts_in_a_full_step
+1059: [HydroOptions] forcing:
+1059:   diffusion: {dynamic: true, nu_iso: 0., kappa_iso: 2., temperature_inner: 0.0, temperature_outer: 0.0, wall_velocity: stress-free, implicit_radial: false}
+1059: [HydroOptions] forcing:
+1059:   diffusion: {dynamic: true, nu_iso: 0., kappa_iso: 2., temperature_inner: 0.0, temperature_outer: 0.0, wall_velocity: stress-free, implicit_radial: false}
+1059: [       OK ] FluxRegister.a_prescribed_wall_temperature_conducts_in_a_full_step (16 ms)
+1059: [ RUN      ] FluxRegister.the_written_mark_follows_the_writers
+1059: [HydroOptions] forcing:
+1059:   const-gravity: {grav1: -9.8}
+1059: [       OK ] FluxRegister.the_written_mark_follows_the_writers (6 ms)
+1059: [ RUN      ] FluxRegister.keyed_hydro_wall_bookings_survive_the_tracer
+1059: [HydroOptions] forcing:
+1059:   const-gravity: {grav1: -9.8}
+1059: [MeshBlock] reference column: max |p_c - face mean| / p_c = 7.13985e-05
+1059: [HydroOptions] forcing:
+1059:   const-gravity: {grav1: -9.8}
+1059: [MeshBlock] reference column: max |p_c - face mean| / p_c = 7.13985e-05
+1059: [       OK ] FluxRegister.keyed_hydro_wall_bookings_survive_the_tracer (33 ms)
+1059: [ RUN      ] FluxRegister.keyed_tracer_wall_bookings_survive_the_hydro
+1059: [HydroOptions] forcing:
+1059:   const-gravity: {grav1: -9.8}
+1059: [MeshBlock] reference column: max |p_c - face mean| / p_c = 7.13985e-05
+1059: [HydroOptions] forcing:
+1059:   const-gravity: {grav1: -9.8}
+1059: [MeshBlock] reference column: max |p_c - face mean| / p_c = 7.13985e-05
+1059: [       OK ] FluxRegister.keyed_tracer_wall_bookings_survive_the_hydro (32 ms)
+1059: [ RUN      ] FluxRegister.keyed_tracer_wall_bookings_are_fp64
+1059: [HydroOptions] forcing:
+1059:   const-gravity: {grav1: -9.8}
+1059: [MeshBlock] reference column: max |p_c - face mean| / p_c = 7.13985e-05
+1059: [HydroOptions] forcing:
+1059:   const-gravity: {grav1: -9.8}
+1059: [MeshBlock] reference column: max |p_c - face mean| / p_c = 7.13985e-05
+1059: [       OK ] FluxRegister.keyed_tracer_wall_bookings_are_fp64 (32 ms)
+1059: [ RUN      ] FluxRegister.keyed_booking_buffers_stay_in_place
+1059: [HydroOptions] forcing:
+1059:   const-gravity: {grav1: -9.8}
+1059: [MeshBlock] reference column: max |p_c - face mean| / p_c = 7.13985e-05
+1059: [       OK ] FluxRegister.keyed_booking_buffers_stay_in_place (30 ms)
+1059: [ RUN      ] FluxRegister.keyed_wall_bookings_on_cuda
+1059: $WS/dev/snapy-479/tests/test_prescribed_after_sources.cpp:446: Skipped
+1059: CUDA is not available
+1059: [  SKIPPED ] FluxRegister.keyed_wall_bookings_on_cuda (0 ms)
+1059: [ RUN      ] FluxRegister.keyed_stages_are_captured_once_on_cuda
+1059: $WS/dev/snapy-479/tests/test_prescribed_after_sources.cpp:461: Skipped
+1059: CUDA is not available
+1059: [  SKIPPED ] FluxRegister.keyed_stages_are_captured_once_on_cuda (0 ms)
+1059: [----------] 10 tests from FluxRegister (188 ms total)
+1059: 
+1059: [----------] Global test environment tear-down
+1059: [==========] 10 tests from 1 test suite ran. (189 ms total)
+1059: [  PASSED  ] 8 tests.
+1059: [  SKIPPED ] 2 tests, listed below:
+1059: [  SKIPPED ] FluxRegister.keyed_wall_bookings_on_cuda
+1059: [  SKIPPED ] FluxRegister.keyed_stages_are_captured_once_on_cuda
+1/1 Test #1059: test_prescribed_after_sources.release ...   Passed    0.71 sec
+
+The following tests passed:
+	test_prescribed_after_sources.release
+
+100% tests passed, 0 tests failed out of 1
+
+Total Test time (real) =   0.74 sec

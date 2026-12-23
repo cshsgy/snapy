@@ -1,0 +1,13 @@
+ docs/derivations/perturbation-form.md   |   5 +-
+ python/snapy/hydro.pyi                  |  10 +-
+ src/hydro/flux_register.cpp             |   5 +-
+ src/hydro/flux_register.hpp             |  22 ++--
+ src/layout/seam_register.cpp            |   9 +-
+ src/mesh/meshblock.cpp                  |   7 +-
+ src/mesh/meshblock.hpp                  |   1 +
+ src/mesh/meshblock_advance.cpp          |   5 +-
+ src/mesh/precision_policy.hpp           |  10 +-
+ src/options/hydro.yaml                  |   7 +-
+ src/scalar/scalar.cpp                   |   5 +-
+ tests/test_prescribed_after_sources.cpp | 205 ++++++++++++++++++++++++++++++++
+ 12 files changed, 259 insertions(+), 32 deletions(-)

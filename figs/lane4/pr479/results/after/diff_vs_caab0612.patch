@@ -1,0 +1,496 @@
+diff --git a/docs/derivations/perturbation-form.md b/docs/derivations/perturbation-form.md
+index 6427056b..bb5f41d5 100644
+--- a/docs/derivations/perturbation-form.md
++++ b/docs/derivations/perturbation-form.md
+@@ -754,7 +754,10 @@ With `dynamics.perturbation: true` and `precision: float32`,
+ RK backups, primitives and flux register: every state row is FP32,
+ the grid masters and the reference are cast once into FP32 buffers,
+ the flux register books in the flux dtype, and an FP32 stage performs
+-no dtype conversion. The FP64 reference masters stay, read through
++no dtype conversion. (Since #448 and #479 this holds for hydro and for
++`tracer-precision: float32`. By default the tracer state, flux register
++and bookings are FP64, and the FP32 face values are converted when they
++enter that register.) The FP64 reference masters stay, read through
+ one-time cast caches. The lane 1 builder supplies the
+ cell reference and face pressures. Under A2 it derives x1 face
+ density or fallback face enthalpy only when a reader requires it.
+diff --git a/python/snapy/hydro.pyi b/python/snapy/hydro.pyi
+index 3c669823..a7679284 100644
+--- a/python/snapy/hydro.pyi
++++ b/python/snapy/hydro.pyi
+@@ -168,7 +168,8 @@ class HydroOptions:
+     def precision(self) -> str:
+         """Dynamics precision. float32 uses FP32 reconstruction and face fluxes
+         with FP64 conserved state, updates and hydrostatic reference on CPU
+-        and CUDA. Deck key `dynamics/precision`."""
++        and CUDA. With dynamics.perturbation the hydro state is FP32 too;
++        tracer-precision sets the tracers. Deck key `dynamics/precision`."""
+         ...
+ 
+     @overload
+@@ -177,9 +178,10 @@ class HydroOptions:
+     @overload
+     def tracer_precision(self) -> str:
+         """Tracer precision under dynamics.perturbation with precision:
+-        float32. auto keeps the tracer state and its stage tendency in FP64
+-        while hydro stays FP32; float32 opts back into plain FP32 tracers.
+-        Deck key `dynamics/tracer-precision`."""
++        float32. auto keeps the tracer state, its stage tendency, limited
++        face fluxes and wall bookings in FP64 while hydro stays FP32;
++        float32 opts back into plain FP32 tracers. Deck key
++        `dynamics/tracer-precision`."""
+         ...
+ 
+     @overload
+diff --git a/src/hydro/flux_register.cpp b/src/hydro/flux_register.cpp
+index 9906a470..cb731a12 100644
+--- a/src/hydro/flux_register.cpp
++++ b/src/hydro/flux_register.cpp
+@@ -471,7 +471,10 @@ void FluxRegister::reset(CoordinateImpl const* coord,
+   reset(nvar, {nc3, nc2, nc1}, {nc1 > 1, nc2 > 1, nc3 > 1},
+         kflux.value_or(policy.storage(Quantity::kFlux)), req);
+   _coord = coord;
+-  _book_wide = !policy.fp32_perturbation();
++  // a register held wider than the FP32 key's fluxes (the FP64 tracer rows)
++  // books, and keeps its amounts, in that wider dtype
++  _book_wide = !policy.fp32_perturbation() ||
++               kflux.value_or(torch::kFloat32) != torch::kFloat32;
+   _monitor.set_wide(_book_wide);
+ }
+ 
+diff --git a/src/hydro/flux_register.hpp b/src/hydro/flux_register.hpp
+index 51be0ae4..924e7b08 100644
+--- a/src/hydro/flux_register.hpp
++++ b/src/hydro/flux_register.hpp
+@@ -172,8 +172,8 @@ class RegisterMonitor {
+   std::vector<double> _w1;     // per stage, recorded at end_stage
+   std::vector<StepDt> _w2dt;   // per stage, recorded at end_stage
+   void place_amounts(torch::Device device);
+-  //! amounts in the wide dtype (default) or in float32 (the register books
+-  //! in its own dtype under the FP32 perturbation mode)
++  //! amounts in the wide dtype (default, and FP64 tracers) or in float32 (the
++  //! FP32 registers of the FP32 perturbation mode)
+   void set_wide(bool wide) { _wide = wide; }
+   void grow_slots_(int nstage);
+   void zero_attempt_();  // the device slots and pending masks, not the stages
+@@ -181,8 +181,9 @@ class RegisterMonitor {
+   friend class FluxRegister;
+ };
+ 
+-//! V3 S4: the prescribed-wall rates of one stage, hydro and scalar
+-//! registers, x1 to x3, booked in one batch at the stage's end
++//! V3 S4: the prescribed-wall rates of one stage of a register (MeshBlock
++//! gives the hydro and the scalar register a batch each, so a batch holds one
++//! dtype), x1 to x3, booked in one batch at the stage's end
+ //! (MeshBlock::stage_combine, before end_stage): the gathered wall planes
+ //! sit in one fixed device buffer, one slot per register and direction;
+ //! the flush is one product with the cached -area weights, one segment sum
+@@ -244,13 +245,13 @@ class WallBatch {
+ 
+ class FluxRegister {
+  public:
+-  //! the stage's wall batch, shared by the block's registers (MeshBlock)
++  //! the stage's wall batch, one per register of the block (MeshBlock)
+   void set_wall_batch(std::shared_ptr<WallBatch> batch) {
+     _wall_batch = std::move(batch);
+   }
+-  //! the dtype this register books amounts in for a tensor like t: wide,
+-  //! or t's own under the FP32 perturbation mode (a pusher into the wall
+-  //! batch uses it, so the batch keeps one buffer dtype)
++  //! the dtype this register books amounts in for a tensor like t: wide, or
++  //! t's own for an FP32 register of the FP32 perturbation mode (a pusher into
++  //! the wall batch uses it, so the batch keeps one buffer dtype)
+   torch::Dtype booking_dtype(torch::Tensor const& t) const {
+     return book_dtype(t);
+   }
+@@ -409,8 +410,9 @@ class FluxRegister {
+   //! device, laid out like the written faces and flattened: the wall planes'
+   //! and the whole field's, each built once
+   std::array<torch::Tensor, 3> _pwtflat, _oarea;
+-  //! the booking dtype: wide, or the register's own under the FP32
+-  //! perturbation mode (lane 2: no conversion inside a stage)
++  //! the booking dtype: wide (FP64 tracers included), or FP32 for the FP32
++  //! registers of the FP32 perturbation mode (lane 2: no conversion inside a
++  //! stage)
+   bool _book_wide = true;
+   torch::Dtype book_dtype(torch::Tensor const& t) const;
+   std::shared_ptr<WallBatch> _wall_batch;
+diff --git a/src/layout/seam_register.cpp b/src/layout/seam_register.cpp
+index 07749cb2..da19c600 100644
+--- a/src/layout/seam_register.cpp
++++ b/src/layout/seam_register.cpp
+@@ -207,10 +207,11 @@ void reconcile_panel_seams(FluxRegister& reg, MeshBlockImpl const* pmb,
+     rot.cart_to_face_rows_(momentum_rows(g), panel, grouped(op));
+     auto ix = strip_index(s.side);
+     auto& side = cache.sides[s.side];
+-    // the register's booking dtype: wide, or the FP32 state's under the
+-    // FP32 perturbation mode, whose other pushes into the shared wall batch
+-    // are FP32. A second dtype re-lays the batch's buffer out at every push,
+-    // its storage moves and every captured stage recaptures (lane 5)
++    // the register's booking dtype: wide, or the hydro flux's FP32 under the
++    // FP32 perturbation mode, as its other pushes into its wall batch (the
++    // tracers have a batch of their own). A second dtype re-lays a batch's
++    // buffer out at every push, its storage moves and every captured stage
++    // recaptures (lane 5)
+     auto wide = reg.booking_dtype(g);
+     // The batch reuses its weights by tensor identity. Refresh them when the
+     // area operands, strip bounds, device or register row count change.
+diff --git a/src/mesh/meshblock.cpp b/src/mesh/meshblock.cpp
+index b0098b16..92a6156c 100644
+--- a/src/mesh/meshblock.cpp
++++ b/src/mesh/meshblock.cpp
+@@ -225,10 +225,11 @@ void MeshBlockImpl::reset() {
+   // before the executor's save list is taken
+   phydro->flux_register().monitor().set_stage_count(
+       static_cast<int>(pintg->stages.size()));
+-  // V3 S4: one wall batch for the block's registers
++  // V3 S4: a wall batch per register, so that each batch holds one dtype
+   _wall_batch = std::make_shared<WallBatch>();
+   phydro->flux_register().set_wall_batch(_wall_batch);
+-  pscalar->freg.set_wall_batch(_wall_batch);
++  _scalar_wall_batch = std::make_shared<WallBatch>();
++  pscalar->freg.set_wall_batch(_scalar_wall_batch);
+   register_flux_storage();
+ 
+   //// ------- (10) stage executor (StageExecutor::mode) ------- ////
+@@ -619,6 +620,8 @@ void MeshBlockImpl::register_flux_storage() {
+                             pscalar->freg.monitor().count_storage());
+   if (_wall_batch && _wall_batch->storage().defined())
+     _state.register_storage("wall_batch", _wall_batch->storage());
++  if (_scalar_wall_batch && _scalar_wall_batch->storage().defined())
++    _state.register_storage("scalar_wall_batch", _scalar_wall_batch->storage());
+   // V3 C1: the implicit correction's step status, FP64-stage predicate and
+   // meters, written in every stage with the solve
+   if (phydro->picorr)
+diff --git a/src/mesh/meshblock.hpp b/src/mesh/meshblock.hpp
+index 111ec479..0f7128fe 100644
+--- a/src/mesh/meshblock.hpp
++++ b/src/mesh/meshblock.hpp
+@@ -427,6 +427,7 @@ class MeshBlockImpl : public torch::nn::Cloneable<MeshBlockImpl> {
+   //! V3 S4: the stage's prescribed-wall bookings of the hydro and
+   //! scalar registers, flushed once per stage in stage_combine
+   std::shared_ptr<WallBatch> _wall_batch;
++  std::shared_ptr<WallBatch> _scalar_wall_batch;
+ 
+   //! registers the flux register's tensors in _state (a moved one bumps
+   //! the store generation)
+diff --git a/src/mesh/meshblock_advance.cpp b/src/mesh/meshblock_advance.cpp
+index 1d48647d..c7a46255 100644
+--- a/src/mesh/meshblock_advance.cpp
++++ b/src/mesh/meshblock_advance.cpp
+@@ -155,6 +155,7 @@ void MeshBlockImpl::stage_advance(Variables& vars, StepDt dt, int stage) {
+ 
+   _state.adopt(vars);  // a rebound hydro_u/scalar_s is copied in
+   if (_wall_batch) _wall_batch->begin_stage();
++  if (_scalar_wall_batch) _scalar_wall_batch->begin_stage();
+   auto hydro_u = vars.at("hydro_u");
+   auto scalar_s =
+       vars.count("scalar_s") ? vars.at("scalar_s") : torch::Tensor();
+@@ -166,6 +167,7 @@ void MeshBlockImpl::stage_advance(Variables& vars, StepDt dt, int stage) {
+     // survive into the step
+     freg.begin_step();
+     if (_wall_batch) _wall_batch->clear();  // a rejected attempt's bookings
++    if (_scalar_wall_batch) _scalar_wall_batch->clear();
+     auto splits = phydro->sources.splits();
+     for (auto& s : splits) s->begin_split(hydro_u, dt, freg);
+     if (!splits.empty()) {
+@@ -360,8 +362,9 @@ void MeshBlockImpl::stage_combine(Variables& vars, StepDt dt, int stage) {
+   auto& fut_hydro_du = _stage_du;
+   auto& fut_scalar_ds = _stage_ds;
+ 
+-  // the stage's prescribed-wall rates, hydro and scalar, in one batch
++  // the stage's prescribed-wall rates, one batch per register
+   if (_wall_batch) _wall_batch->flush();
++  if (_scalar_wall_batch) _scalar_wall_batch->flush();
+   // the stage total is final: S_d <- w1 S_d + w2 dt T_d
+   freg.end_stage(dt);
+ 
+diff --git a/src/mesh/precision_policy.hpp b/src/mesh/precision_policy.hpp
+index ccabb020..d51f83d0 100644
+--- a/src/mesh/precision_policy.hpp
++++ b/src/mesh/precision_policy.hpp
+@@ -51,8 +51,9 @@ class PrecisionPolicy {
+     // perturbation in FP32, as are its backups, primitives and fluxes; the
+     // reference stays FP64 and is cast once at its readers (TensorCastCache).
+     // The tracer state is the exception (R2-1): it rides the total dry
+-    // density with no reference to cancel, so it and its stage tendency stay
+-    // wide; dynamics.tracer-precision: float32 opts back into FP32 tracers.
++    // density with no reference to cancel, so it, its stage tendency and its
++    // flux register (ScalarImpl::reset) stay wide;
++    // dynamics.tracer-precision: float32 opts back into FP32 tracers.
+     if (_fp32 && perturbation) {
+       for (auto q :
+            {Quantity::kHydroState, Quantity::kBackup, Quantity::kPrimitive})
+@@ -71,8 +72,9 @@ class PrecisionPolicy {
+   //! A blanket Module::to(dtype) would narrow the FP64 reference and phase
+   //! tables even when the configured perturbation state itself is FP64.
+   bool owns_dtypes() const { return _fp32 || _perturbation; }
+-  //! the FP32 perturbation mode: state, backups, primitives, fluxes and the
+-  //! register's booking all in FP32 (the reference and grid masters FP64)
++  //! the FP32 perturbation mode: the hydro state, backups, primitives, fluxes
++  //! and bookings in FP32, the tracers' in kScalarState's dtype (the reference
++  //! and grid masters FP64)
+   bool fp32_perturbation() const { return _fp32 && _perturbation; }
+   DtypeRow const& row(Quantity q) const { return _rows[static_cast<int>(q)]; }
+   torch::Dtype storage(Quantity q) const { return row(q).storage; }
+diff --git a/src/options/hydro.yaml b/src/options/hydro.yaml
+index 19a6231d..a9f44ed0 100644
+--- a/src/options/hydro.yaml
++++ b/src/options/hydro.yaml
+@@ -96,7 +96,7 @@ options:
+       well-balanced x1 fallback events into the monitor's face_floor.* and
+       riemann.* counters (V3 C5). Off: none of their masks is formed and the
+       counters read 0; the states are the same either way.
+-  - {name: precision, key: precision, type: string, default: float64, doc: "Dynamics precision. float32 uses FP32 reconstruction and face fluxes with FP64 conserved state, updates and hydrostatic reference on CPU and CUDA."}
++  - {name: precision, key: precision, type: string, default: float64, doc: "Dynamics precision. float32 uses FP32 reconstruction and face fluxes with FP64 conserved state, updates and hydrostatic reference on CPU and CUDA. With dynamics.perturbation the hydro state is FP32 too; tracer-precision sets the tracers."}
+   - name: tracer_precision
+     key: tracer-precision
+     type: string
+@@ -105,8 +105,9 @@ options:
+     error: ['"dynamics/tracer-precision must be auto or float32, got ''"', "$value", '"''"']
+     doc: >
+       Tracer precision under dynamics.perturbation with precision: float32.
+-      auto keeps the tracer state and its stage tendency in FP64 while hydro
+-      stays FP32; float32 opts back into plain FP32 tracers.
++      auto keeps the tracer state, its stage tendency, limited face fluxes and
++      wall bookings in FP64 while hydro stays FP32; float32 opts back into
++      plain FP32 tracers.
+   - name: phase_precision
+     key: phase-precision
+     type: string
+diff --git a/src/scalar/scalar.cpp b/src/scalar/scalar.cpp
+index b4c62d09..66bb7eeb 100644
+--- a/src/scalar/scalar.cpp
++++ b/src/scalar/scalar.cpp
+@@ -230,8 +230,9 @@ torch::Tensor ScalarImpl::forward(StepDt dt, torch::Tensor u,
+         .apply(freg, in, "scalar", "scalar.positivity.withhold");
+   }
+ 
+-  // the tendency keeps the tracer state's dtype (R2-1), so FP32 face fluxes
+-  // telescope in FP64 when the tracers are wide
++  // the tendency keeps the tracer state's dtype (R2-1), so the face fluxes,
++  // FP64 under the FP32 key and FP32 without it, telescope in FP64 when the
++  // tracers are wide
+   put(_div, pcoord->divergence_(_flux1, _flux2, _flux3, _div.scalar_type()));
+   auto ds = torch::zeros_like(_div);
+   auto dcells = ds.index(cells);  // the product in place, no temporary
+diff --git a/tests/test_prescribed_after_sources.cpp b/tests/test_prescribed_after_sources.cpp
+index 71cd3102..902143df 100644
+--- a/tests/test_prescribed_after_sources.cpp
++++ b/tests/test_prescribed_after_sources.cpp
+@@ -18,6 +18,8 @@
+ #include <snap/mesh/meshblock.hpp>
+ #include <tuple>
+ 
++#include "cuda_test_gate.hpp"
++
+ using namespace snap;
+ 
+ namespace {
+@@ -266,3 +268,206 @@ TEST(FluxRegister, the_written_mark_follows_the_writers) {
+   freg.replace(1, faces, torch::cat(rows, 0), SeamRule::mean);
+   EXPECT_TRUE(freg.written_since_prescribed(1));
+ }
++
++// Under the FP32 key the hydro fluxes are FP32 and the tracer fluxes FP64,
++// and both registers book their walls through the block's WallBatch storage.
++// Each register's bookings must survive the other's pushes, and no booking
++// buffer may move from stage to stage: a captured stage recaptures when one
++// does. The CUDA cases are skipped without a device.
++char const* kKeyedDeck = R"(
++reference-state: {Tref: 0., Pref: 1.e5}
++species:
++  - {name: dry, composition: {O: 0.42, N: 1.56, Ar: 0.01}, cv_R: 2.5}
++geometry:
++  type: cartesian
++  bounds: {x1min: 0., x1max: 6.4e3, x2min: 0., x2max: 1.7321e3, x3min: 0., x3max: 1.}
++  cells: {nx1: 32, nx2: 4, nx3: 1, nghost: 3}
++distribute: {layout: slab, nb2: 1, nb3: 1, verbose: false}
++dynamics:
++  perturbation: true
++  precision: float32
++  reference-column: {pressure: 1.e5, height: [0., 6.4e3],
++                     potential-temperature: [300., 312.]}
++  equation-of-state: {type: ideal-moist, density-floor: 1.e-10,
++                      pressure-floor: 1.e-10, limiter: false}
++  reconstruct:
++    vertical: {type: weno5, scale: false, shock: false}
++    horizontal: {type: weno5, scale: false, shock: false}
++  riemann-solver: {type: hllc}
++scalar: {nvar: 1, names: [dye]}
++boundary-condition:
++  external: {x1-inner: reflecting, x1-outer: reflecting, x2-inner: periodic,
++             x2-outer: periodic}
++integration: {type: rk3, cfl: 0.9, implicit-scheme: 0, nlim: -1, tlim: 1.e6,
++              ncycle_out: 0}
++forcing:
++  const-gravity: {grav1: -9.8}
++)";
++
++// the reference column at rest with a uniform tracer: every wall flux of the
++// deck itself is zero, so the walls book what a test posts there and no more
++MeshBlock keyed_column(Variables& vars, torch::Device device = torch::kCPU,
++                       std::string const& execution = "eager") {
++  char fname[] = "/tmp/test-prescribed-keyed-XXXXXX";
++  int fd = mkstemp(fname);
++  EXPECT_NE(fd, -1);
++  if (fd != -1) close(fd);
++  std::string deck = kKeyedDeck;
++  std::string const at = "ncycle_out: 0";
++  deck.replace(deck.find(at), at.size(), at + ", execution: " + execution);
++  std::ofstream(fname) << deck;
++  auto block = MeshBlock(MeshBlockOptionsImpl::from_yaml(fname));
++  std::remove(fname);
++  if (device.is_cuda())
++    block->to(device);
++  else
++    block->to(torch::kCPU, torch::kFloat64);
++  auto co = block->pcoord;
++  auto w = torch::zeros({block->phydro->peos->nvar(), co->options->nc3(),
++                         co->options->nc2(), co->options->nc1()},
++                        co->x1v.options().dtype(torch::kFloat64));
++  double const Rd = 8.314462618 / 29.e-3, cp = 3.5 * Rd;
++  auto exner = 1. - 9.8 * co->x1v.view({1, 1, -1}) / (cp * 300.);
++  w[IPR] = (1.e5 * exner.pow(cp / Rd)).expand_as(w[IPR]);
++  w[IDN] = w[IPR] / (Rd * 300. * exner);
++  vars["hydro_w"] = w;
++  vars["scalar_r"] = torch::full_like(w.narrow(0, 0, 1), 1.e-3);
++  block->initialize(vars);
++  return block;
++}
++
++struct KeyedBooking {
++  double hydro;                            // the booked step amount
++  double tracer;                           // the booked stage rate
++  double hydro_expected, tracer_expected;  // formed here in FP64
++  double hydro_quiet;                      // booked without the energy post
++};
++
++// Stage 0 in its parts. The energy post is a source's; no source reaches the
++// tracer register, and a wall without mass flux carries no tracer, so the
++// tracer flux is posted on the wall planes after the tracer forward and
++// prescribed away again, as the hydro register does with a source's post.
++// The tracer total is read as the booked stage rate: the block ends its stages
++// on the hydro register alone, so the tracer's amounts() is always zero.
++KeyedBooking keyed_booking(torch::Device device = torch::kCPU) {
++  double const flux = 0.1, dt = 0.7;  // 0.1 is not an FP32 number
++  auto run = [&](bool post) {
++    Variables vars;
++    auto block = keyed_column(vars, device);
++    EXPECT_EQ(vars.at("hydro_u").scalar_type(), torch::kFloat32);
++    EXPECT_EQ(vars.at("scalar_s").scalar_type(), torch::kFloat64);
++    if (post) block->phydro->sources.add(std::make_shared<WallPoster>());
++    block->stage_advance(vars, dt, 0);
++    auto co = block->pcoord;
++    if (post) {
++      auto& reg = block->pscalar->freg;
++      auto t = reg.total(1);
++      auto f = torch::zeros_like(t);
++      for (int p : {co->il(), co->iu() + 1}) f.select(-1, p).fill_(flux);
++      reg.add(1, "test.wall_tracer", {0}, f);
++      reg.apply_prescribed(1);
++    }
++    block->stage_combine(vars, dt, 0);
++    auto& hydro = block->phydro->flux_register().monitor();
++    auto& tracer = block->pscalar->freg.monitor();
++    int wall = tracer.amount_index("boundary.prescribed");
++    auto rate = tracer.amount_storage()[0][0][wall][0];
++    double area = 0.;
++    for (int p : {co->il(), co->iu() + 1})
++      area += co->face_area1()
++                  .select(-1, p)
++                  .to(torch::kFloat64)
++                  .sum()
++                  .item<double>();
++    double w2dt = block->pintg->stages[0].wght2() * dt;
++    return std::make_tuple(
++        hydro.amounts("boundary.prescribed")[IPR].item<double>(),
++        rate.item<double>(), -w2dt * area, -area * flux);
++  };
++  auto [h, t, he, te] = run(true);
++  auto quiet = std::get<0>(run(false));
++  return {h, t, he, te, quiet};
++}
++
++TEST(FluxRegister, keyed_hydro_wall_bookings_survive_the_tracer) {
++  auto b = keyed_booking();
++  EXPECT_NEAR(b.hydro - b.hydro_quiet, b.hydro_expected,
++              1.e-6 * std::abs(b.hydro_expected))
++      << "booked " << b.hydro << ", without the post " << b.hydro_quiet;
++}
++
++TEST(FluxRegister, keyed_tracer_wall_bookings_survive_the_hydro) {
++  auto b = keyed_booking();
++  EXPECT_NEAR(b.tracer, b.tracer_expected, 1.e-6 * std::abs(b.tracer_expected));
++}
++
++// neither the posted flux nor the total is an FP32 number, so an FP32 flux,
++// product, sum or rate shows
++TEST(FluxRegister, keyed_tracer_wall_bookings_are_fp64) {
++  auto b = keyed_booking();
++  double narrow = static_cast<float>(b.tracer_expected);
++  ASSERT_GT(std::abs(narrow / b.tracer_expected - 1.), 1.e-9);
++  EXPECT_NEAR(b.tracer, b.tracer_expected, 1.e-14 * std::abs(b.tracer_expected))
++      << "relative error " << b.tracer / b.tracer_expected - 1.
++      << "; the expected total rounded to FP32 is off by "
++      << narrow / b.tracer_expected - 1.;
++}
++
++// What a captured stage does at its start: hand the block's booking buffers to
++// the state store, whose generation is part of the graph key. The method is
++// private; an explicit instantiation may name it.
++namespace {
++void register_booking_storage(MeshBlockImpl& block);
++template <auto method>
++struct Reach {
++  friend void register_booking_storage(MeshBlockImpl& block) {
++    (block.*method)();
++  }
++};
++template struct Reach<&MeshBlockImpl::register_flux_storage>;
++}  // namespace
++
++// the CPU form of "no recapture", for one booking buffer or several: after
++// the first stage no registered buffer moves
++TEST(FluxRegister, keyed_booking_buffers_stay_in_place) {
++  Variables vars;
++  auto block = keyed_column(vars);
++  int settled = 0, nstage = block->pintg->stages.size();
++  for (int n = 0; n < 2 * nstage; ++n) {
++    block->forward(vars, 0.7, n % nstage);
++    register_booking_storage(*block);  // it holds the buffer until the next
++    if (n == 0) settled = block->state_generation();
++    EXPECT_EQ(block->state_generation(), settled)
++        << "a booking buffer was laid out again in stage " << n;
++  }
++}
++
++TEST(FluxRegister, keyed_wall_bookings_on_cuda) {
++  if (!snapy_cuda_test_enabled()) GTEST_SKIP() << "CUDA is not available";
++  auto b = keyed_booking(torch::Device(torch::kCUDA, 0));
++  double hydro = b.hydro - b.hydro_quiet;
++  std::printf(
++      "hydro wall total   %.17g analytic %.17g relative error %.3e\n"
++      "tracer stage rate  %.17g analytic %.17g relative error %.3e\n",
++      hydro, b.hydro_expected, hydro / b.hydro_expected - 1., b.tracer,
++      b.tracer_expected, b.tracer / b.tracer_expected - 1.);
++  EXPECT_NEAR(hydro, b.hydro_expected, 1.e-6 * std::abs(b.hydro_expected));
++  EXPECT_NEAR(b.tracer, b.tracer_expected,
++              1.e-14 * std::abs(b.tracer_expected));
++}
++
++// one capture per stage, replayed in every later step
++TEST(FluxRegister, keyed_stages_are_captured_once_on_cuda) {
++  if (!snapy_cuda_test_enabled()) GTEST_SKIP() << "CUDA is not available";
++  Variables vars;
++  auto block = keyed_column(vars, torch::Device(torch::kCUDA, 0), "cuda-graph");
++  int nstage = block->pintg->stages.size();
++  for (int n = 0; n < 4 * nstage; ++n) block->forward(vars, 0.7, n % nstage);
++  auto report = block->execution_report();
++  std::printf("captures %lld replays %lld eager %lld\n",
++              static_cast<long long>(report.at("captures")),
++              static_cast<long long>(report.at("replays")),
++              static_cast<long long>(report.at("eager")));
++  EXPECT_EQ(report.at("captures"), nstage);
++  EXPECT_EQ(report.at("eager"), 0);
++}

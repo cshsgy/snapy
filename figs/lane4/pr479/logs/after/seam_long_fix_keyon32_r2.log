@@ -1,0 +1,485 @@
+[HydroOptions] forcing:
+  const-gravity:
+    grav1: -9.8
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.00832917
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.00832917
+[[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.00832917
+MeshBlock] reference column: max |p_c - face mean| / p_c = 0.00832917
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.00832917
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.00832917
+{
+ "arm": "keyon32",
+ "deck_sha256": "9cb36edec4205429056fc2e31b63f8277c7aee58b358e532809d07b811ac2eea",
+ "steps": 50,
+ "execution": null,
+ "report_end": {
+  "captures": 18,
+  "cuts": 72,
+  "eager": 0,
+  "graphs": 18,
+  "host": 0,
+  "pools": 6,
+  "replays": 900,
+  "seam_captures": 3,
+  "seam_replays": 459
+ },
+ "per_step": [
+  {
+   "n": 1,
+   "dt": 1.8579246997833252,
+   "ms": 558.8552951812744,
+   "captures": 18,
+   "replays": 18,
+   "eager": 0,
+   "graphs": 18
+  },
+  {
+   "n": 2,
+   "dt": 1.8573423624038696,
+   "ms": 17.946720123291016,
+   "captures": 18,
+   "replays": 36,
+   "eager": 0,
+   "graphs": 18
+  },
+  {
+   "n": 3,
+   "dt": 1.8568236827850342,
+   "ms": 18.11981201171875,
+   "captures": 18,
+   "replays": 54,
+   "eager": 0,
+   "graphs": 18
+  },
+  {
+   "n": 4,
+   "dt": 1.856421947479248,
+   "ms": 17.066478729248047,
+   "captures": 18,
+   "replays": 72,
+   "eager": 0,
+   "graphs": 18
+  },
+  {
+   "n": 5,
+   "dt": 1.8561570644378662,
+   "ms": 16.677379608154297,
+   "captures": 18,
+   "replays": 90,
+   "eager": 0,
+   "graphs": 18
+  },
+  {
+   "n": 6,
+   "dt": 1.8560186624526978,
+   "ms": 16.92485809326172,
+   "captures": 18,
+   "replays": 108,
+   "eager": 0,
+   "graphs": 18
+  },
+  {
+   "n": 7,
+   "dt": 1.8559741973876953,
+   "ms": 16.89934730529785,
+   "captures": 18,
+   "replays": 126,
+   "eager": 0,
+   "graphs": 18
+  },
+  {
+   "n": 8,
+   "dt": 1.855983018875122,
+   "ms": 18.0509090423584,
+   "captures": 18,
+   "replays": 144,
+   "eager": 0,
+   "graphs": 18
+  },
+  {
+   "n": 9,
+   "dt": 1.8560104370117188,
+   "ms": 16.779661178588867,
+   "captures": 18,
+   "replays": 162,
+   "eager": 0,
+   "graphs": 18
+  },
+  {
+   "n": 10,
+   "dt": 1.8560408353805542,
+   "ms": 16.705036163330078,
+   "captures": 18,
+   "replays": 180,
+   "eager": 0,
+   "graphs": 18
+  },
+  {
+   "n": 11,
+   "dt": 1.8560808897018433,
+   "ms": 16.904592514038086,
+   "captures": 18,
+   "replays": 198,
+   "eager": 0,
+   "graphs": 18
+  },
+  {
+   "n": 12,
+   "dt": 1.8561570644378662,
+   "ms": 20.135164260864258,
+   "captures": 18,
+   "replays": 216,
+   "eager": 0,
+   "graphs": 18
+  },
+  {
+   "n": 13,
+   "dt": 1.8563039302825928,
+   "ms": 18.359661102294922,
+   "captures": 18,
+   "replays": 234,
+   "eager": 0,
+   "graphs": 18
+  },
+  {
+   "n": 14,
+   "dt": 1.8565521240234375,
+   "ms": 17.043113708496094,
+   "captures": 18,
+   "replays": 252,
+   "eager": 0,
+   "graphs": 18
+  },
+  {
+   "n": 15,
+   "dt": 1.8569144010543823,
+   "ms": 16.522645950317383,
+   "captures": 18,
+   "replays": 270,
+   "eager": 0,
+   "graphs": 18
+  },
+  {
+   "n": 16,
+   "dt": 1.8573782444000244,
+   "ms": 16.592979431152344,
+   "captures": 18,
+   "replays": 288,
+   "eager": 0,
+   "graphs": 18
+  },
+  {
+   "n": 17,
+   "dt": 1.8577717542648315,
+   "ms": 16.674041748046875,
+   "captures": 18,
+   "replays": 306,
+   "eager": 0,
+   "graphs": 18
+  },
+  {
+   "n": 18,
+   "dt": 1.8572343587875366,
+   "ms": 16.916513442993164,
+   "captures": 18,
+   "replays": 324,
+   "eager": 0,
+   "graphs": 18
+  },
+  {
+   "n": 19,
+   "dt": 1.856752634048462,
+   "ms": 16.86549186706543,
+   "captures": 18,
+   "replays": 342,
+   "eager": 0,
+   "graphs": 18
+  },
+  {
+   "n": 20,
+   "dt": 1.8563681840896606,
+   "ms": 17.03166961669922,
+   "captures": 18,
+   "replays": 360,
+   "eager": 0,
+   "graphs": 18
+  },
+  {
+   "n": 21,
+   "dt": 1.8561002016067505,
+   "ms": 17.320632934570312,
+   "captures": 18,
+   "replays": 378,
+   "eager": 0,
+   "graphs": 18
+  },
+  {
+   "n": 22,
+   "dt": 1.8559454679489136,
+   "ms": 16.21079444885254,
+   "captures": 18,
+   "replays": 396,
+   "eager": 0,
+   "graphs": 18
+  },
+  {
+   "n": 23,
+   "dt": 1.8558824062347412,
+   "ms": 15.761852264404297,
+   "captures": 18,
+   "replays": 414,
+   "eager": 0,
+   "graphs": 18
+  },
+  {
+   "n": 24,
+   "dt": 1.8558828830718994,
+   "ms": 15.557527542114258,
+   "captures": 18,
+   "replays": 432,
+   "eager": 0,
+   "graphs": 18
+  },
+  {
+   "n": 25,
+   "dt": 1.8559221029281616,
+   "ms": 15.279054641723633,
+   "captures": 18,
+   "replays": 450,
+   "eager": 0,
+   "graphs": 18
+  },
+  {
+   "n": 26,
+   "dt": 1.8559881448745728,
+   "ms": 15.691041946411133,
+   "captures": 18,
+   "replays": 468,
+   "eager": 0,
+   "graphs": 18
+  },
+  {
+   "n": 27,
+   "dt": 1.8560843467712402,
+   "ms": 15.050888061523438,
+   "captures": 18,
+   "replays": 486,
+   "eager": 0,
+   "graphs": 18
+  },
+  {
+   "n": 28,
+   "dt": 1.8562254905700684,
+   "ms": 15.094280242919922,
+   "captures": 18,
+   "replays": 504,
+   "eager": 0,
+   "graphs": 18
+  },
+  {
+   "n": 29,
+   "dt": 1.856432557106018,
+   "ms": 15.430927276611328,
+   "captures": 18,
+   "replays": 522,
+   "eager": 0,
+   "graphs": 18
+  },
+  {
+   "n": 30,
+   "dt": 1.8567208051681519,
+   "ms": 15.43736457824707,
+   "captures": 18,
+   "replays": 540,
+   "eager": 0,
+   "graphs": 18
+  },
+  {
+   "n": 31,
+   "dt": 1.857093095779419,
+   "ms": 15.165328979492188,
+   "captures": 18,
+   "replays": 558,
+   "eager": 0,
+   "graphs": 18
+  },
+  {
+   "n": 32,
+   "dt": 1.857535719871521,
+   "ms": 15.118837356567383,
+   "captures": 18,
+   "replays": 576,
+   "eager": 0,
+   "graphs": 18
+  },
+  {
+   "n": 33,
+   "dt": 1.8577566146850586,
+   "ms": 15.054464340209961,
+   "captures": 18,
+   "replays": 594,
+   "eager": 0,
+   "graphs": 18
+  },
+  {
+   "n": 34,
+   "dt": 1.857275128364563,
+   "ms": 15.164613723754883,
+   "captures": 18,
+   "replays": 612,
+   "eager": 0,
+   "graphs": 18
+  },
+  {
+   "n": 35,
+   "dt": 1.8568220138549805,
+   "ms": 15.062093734741211,
+   "captures": 18,
+   "replays": 630,
+   "eager": 0,
+   "graphs": 18
+  },
+  {
+   "n": 36,
+   "dt": 1.8564342260360718,
+   "ms": 15.244245529174805,
+   "captures": 18,
+   "replays": 648,
+   "eager": 0,
+   "graphs": 18
+  },
+  {
+   "n": 37,
+   "dt": 1.8561381101608276,
+   "ms": 15.146493911743164,
+   "captures": 18,
+   "replays": 666,
+   "eager": 0,
+   "graphs": 18
+  },
+  {
+   "n": 38,
+   "dt": 1.8559447526931763,
+   "ms": 19.451141357421875,
+   "captures": 18,
+   "replays": 684,
+   "eager": 0,
+   "graphs": 18
+  },
+  {
+   "n": 39,
+   "dt": 1.8558499813079834,
+   "ms": 16.6013240814209,
+   "captures": 18,
+   "replays": 702,
+   "eager": 0,
+   "graphs": 18
+  },
+  {
+   "n": 40,
+   "dt": 1.8558393716812134,
+   "ms": 15.175342559814453,
+   "captures": 18,
+   "replays": 720,
+   "eager": 0,
+   "graphs": 18
+  },
+  {
+   "n": 41,
+   "dt": 1.8558943271636963,
+   "ms": 14.931917190551758,
+   "captures": 18,
+   "replays": 738,
+   "eager": 0,
+   "graphs": 18
+  },
+  {
+   "n": 42,
+   "dt": 1.8559987545013428,
+   "ms": 15.21754264831543,
+   "captures": 18,
+   "replays": 756,
+   "eager": 0,
+   "graphs": 18
+  },
+  {
+   "n": 43,
+   "dt": 1.8561455011367798,
+   "ms": 16.184329986572266,
+   "captures": 18,
+   "replays": 774,
+   "eager": 0,
+   "graphs": 18
+  },
+  {
+   "n": 44,
+   "dt": 1.8563346862792969,
+   "ms": 15.30909538269043,
+   "captures": 18,
+   "replays": 792,
+   "eager": 0,
+   "graphs": 18
+  },
+  {
+   "n": 45,
+   "dt": 1.8565741777420044,
+   "ms": 14.987945556640625,
+   "captures": 18,
+   "replays": 810,
+   "eager": 0,
+   "graphs": 18
+  },
+  {
+   "n": 46,
+   "dt": 1.8568724393844604,
+   "ms": 17.533302307128906,
+   "captures": 18,
+   "replays": 828,
+   "eager": 0,
+   "graphs": 18
+  },
+  {
+   "n": 47,
+   "dt": 1.8572330474853516,
+   "ms": 20.04218101501465,
+   "captures": 18,
+   "replays": 846,
+   "eager": 0,
+   "graphs": 18
+  },
+  {
+   "n": 48,
+   "dt": 1.857649564743042,
+   "ms": 19.88387107849121,
+   "captures": 18,
+   "replays": 864,
+   "eager": 0,
+   "graphs": 18
+  },
+  {
+   "n": 49,
+   "dt": 1.8576022386550903,
+   "ms": 19.698381423950195,
+   "captures": 18,
+   "replays": 882,
+   "eager": 0,
+   "graphs": 18
+  },
+  {
+   "n": 50,
+   "dt": 1.8571356534957886,
+   "ms": 19.843101501464844,
+   "captures": 18,
+   "replays": 900,
+   "eager": 0,
+   "graphs": 18
+  }
+ ],
+ "hydro_u_dtype": "torch.float32",
+ "scalar_s_dtype": "torch.float64",
+ "ms_per_step_after_warmup": 16.591477901377576,
+ "wall_s": 1.6206474304199219,
+ "negative_tracer_cells": 0,
+ "nan_cells": 0
+}
+L4SEAM_RESULT keyon32 steps=50 captures 18 replays 900 eager 0 graphs 18 ms/step 16.59 neg 0 nan 0

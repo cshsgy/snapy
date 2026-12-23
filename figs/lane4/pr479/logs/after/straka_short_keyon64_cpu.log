@@ -1,0 +1,58 @@
+[HydroOptions] forcing:
+  const-gravity:
+    grav1: -9.8
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 1.89883e-05
+{
+ "arm": "keyon64",
+ "device": "cpu",
+ "deck_sha256": "1b9dc06ebc2d7057e127607e5fad86e84de35bee5048c2d58009ac69ede4e87d",
+ "tlim": 5.0,
+ "t_end": 5.0,
+ "steps": 20,
+ "last_step_clipped": true,
+ "dt_last": 0.07076176885219354,
+ "hydro_u_dtype": "torch.float64",
+ "scalar_s_dtype": "torch.float64",
+ "anomaly": true,
+ "initial_ratio_range": [
+  0.9843749999999999,
+  0.0,
+  0.0009980735811927486
+ ],
+ "inventory_rel_change": [
+  1.4452657892340504e-16,
+  1.2758645198135533e-16,
+  0.0
+ ],
+ "negative_cell_stages": 0,
+ "negative_min_s": 0.0,
+ "negative_first_step_stage": null,
+ "negatives_required_zero": false,
+ "negatives_pass": null,
+ "uniform_drift": {
+  "N1": {
+   "t": 0.25943602894433415,
+   "uniform_cell_drift": 4.440892098500626e-16,
+   "uniform_drift_vs_mean": 1.1102230246251565e-15,
+   "rule_D_0N": 0.055404467599735135,
+   "rule_D_1N": 0.05540244306092957,
+   "rule_limit": 7.105427357601002e-15,
+   "rule_headroom": 16.0,
+   "rule_pass": true,
+   "rule": "k(u64+u32 D) keyon32 / k u32 keyon32tr32 / k u64 FP64 arms; D at step ends over 0..N"
+  }
+ },
+ "uniform_drift_rule_pass": true,
+ "final_min_ratio": [
+  0.007812498073111313,
+  0.000999999999999998,
+  0.0
+ ],
+ "final_max_ratio": [
+  0.9921875543271947,
+  0.0010000000000000018,
+  0.0009983839588242201
+ ],
+ "wall_s": 1.2629477977752686
+}
+L4STRAKA_RESULT keyon64 cpu steps=20 t=5.000

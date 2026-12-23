@@ -109,4 +109,8 @@ def walk(x,y):
 for dev in ('cpu','cuda'):
     a=torch.load(f'$ST/bb_keyoff64_p_nb1_{dev}.pt',weights_only=False); b=torch.load(f'$Q/states/bb_keyoff64_p_nb1_{dev}_main29.pt',weights_only=False); print('KEYOFF_STATE',dev,'identical' if walk(a,b) else 'DIFFERENT')
 PY
+# --- Xinyue's probe (sha256 c68dfa2f) with the block on the GPU: fix head with -DCAND_C, main8a without (main8a already run: probe/out_main8a)
+$Q/probe/build_probe.sh $T/build-cu fixhead -DCAND_C > $Q/probe/logs_fixhead.log 2>&1; echo "PROBE fixhead exit=$? $(grep -E 'PROBE_(COMPILE|LINK|RUN)_EXIT' $Q/probe/logs_fixhead.log | tr '\n' ' ')"
+grep -E '^FULL key=1 tracer=auto|^MANUAL key=1 tracer=auto' $Q/probe/out_fixhead/run.log | sed 's/^/PROBE_FIX /'
+grep -E '^FULL key=1 tracer=auto|^MANUAL key=1 tracer=auto' $Q/probe/out_main8a/run.log | sed 's/^/PROBE_MAIN /'
 echo "AFTER_DONE $(date -u +%FT%TZ)"
