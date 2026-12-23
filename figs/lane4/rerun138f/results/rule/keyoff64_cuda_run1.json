@@ -1,0 +1,85 @@
+{
+ "arm": "keyoff64",
+ "device": "cuda",
+ "steps": 100,
+ "bound": 0.002,
+ "r0": 0.001,
+ "deck_sha256": "b86d3148da84a73e61fb03fcdd36a0cd889249ab4ea52f7d39bb06e97074c600",
+ "hydro_u_dtype": "torch.float64",
+ "scalar_s_dtype": "torch.float64",
+ "u_p": 1.1102230246251565e-16,
+ "k_p": 2,
+ "I0": [
+  8896.270720868048,
+  688.6525976159387
+ ],
+ "gates": {
+  "N1": {
+   "max_dep_ratio": 1.0,
+   "u32_times_dep_ratio": 5.960464477539063e-08,
+   "inventory_rel": [
+    0.0,
+    0.0
+   ],
+   "inventory_limit": 1.7763568394002505e-15,
+   "inventory_pass": true,
+   "uniform_drift": 4.440892098500626e-16,
+   "drift_limit": 7.105427357601002e-15,
+   "drift_pass": true,
+   "dt": 0.5186792433661485,
+   "rule_cell_drift": 4.440892098500626e-16,
+   "rule_D_0N": 0.0,
+   "rule_D_1N": 0.0,
+   "rule_limit_D0N": 7.105427357601002e-15,
+   "rule_limit_D1N": 7.105427357601002e-15,
+   "rule_headroom_D0N": 16.0,
+   "rule_pass_D0N": true,
+   "rule_pass_D1N": true
+  },
+  "N100": {
+   "max_dep_ratio": 1.0,
+   "u32_times_dep_ratio": 5.960464477539063e-08,
+   "inventory_rel": [
+    6.133995223231145e-16,
+    0.0
+   ],
+   "inventory_limit": 1.7763568394002505e-14,
+   "inventory_pass": true,
+   "uniform_drift": 4.3298697960381105e-15,
+   "drift_limit": 7.105427357601002e-14,
+   "drift_pass": true,
+   "dt": 0.5189550999876901,
+   "rule_cell_drift": 4.3298697960381105e-15,
+   "rule_D_0N": 0.0,
+   "rule_D_1N": 0.0,
+   "rule_limit_D0N": 7.105427357601002e-14,
+   "rule_limit_D1N": 7.105427357601002e-14,
+   "rule_headroom_D0N": 16.41025641025641,
+   "rule_pass_D0N": true,
+   "rule_pass_D1N": true
+  }
+ },
+ "rho_d_formed": "float64 = total_u(hydro_u.double()): FP64 departure + FP64 reference",
+ "rho_d_stored_departure_dtype": "torch.float64",
+ "total_u_state_dtype": "torch.float64",
+ "rho_d_fp32total_vs_fp64_rel": 0.0,
+ "bounds": {
+  "min_s": 0.0,
+  "negative_cells": 0,
+  "worst_excess_ulp": -1153643465849366.0,
+  "violations_over_k_ulp": 0,
+  "pass": true
+ },
+ "wall_s": 3.2904326915740967,
+ "anomaly": false,
+ "rule": {
+  "dry": false,
+  "inject_eps": 0.0,
+  "N0_offset_vs_input_r0": 0.0,
+  "N0_offset_vs_mean_r0": 0.0,
+  "D_step0": 0.0,
+  "pass_D0N": true,
+  "pass_D1N": true
+ },
+ "all_pass": true
+}

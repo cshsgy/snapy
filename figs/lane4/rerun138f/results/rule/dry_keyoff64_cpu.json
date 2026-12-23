@@ -1,0 +1,85 @@
+{
+ "arm": "keyoff64",
+ "device": "cpu",
+ "steps": 100,
+ "bound": 0.002,
+ "r0": 0.001,
+ "deck_sha256": "d1815b7c0df753d0fd4b54310fd1d06a6a8534033781aaa93ee2089b4ed4fd76",
+ "hydro_u_dtype": "torch.float64",
+ "scalar_s_dtype": "torch.float64",
+ "u_p": 1.1102230246251565e-16,
+ "k_p": 2,
+ "I0": [
+  8950.4425974096,
+  695.0641278118525
+ ],
+ "gates": {
+  "N1": {
+   "max_dep_ratio": 1.0,
+   "u32_times_dep_ratio": 5.960464477539063e-08,
+   "inventory_rel": [
+    2.0322898937671541e-16,
+    1.6356309176754122e-16
+   ],
+   "inventory_limit": 1.7763568394002505e-15,
+   "inventory_pass": true,
+   "uniform_drift": 4.440892098500626e-16,
+   "drift_limit": 7.105427357601002e-15,
+   "drift_pass": true,
+   "dt": 0.5191329052716261,
+   "rule_cell_drift": 4.440892098500626e-16,
+   "rule_D_0N": 0.0,
+   "rule_D_1N": 0.0,
+   "rule_limit_D0N": 7.105427357601002e-15,
+   "rule_limit_D1N": 7.105427357601002e-15,
+   "rule_headroom_D0N": 16.0,
+   "rule_pass_D0N": true,
+   "rule_pass_D1N": true
+  },
+  "N100": {
+   "max_dep_ratio": 1.0,
+   "u32_times_dep_ratio": 5.960464477539063e-08,
+   "inventory_rel": [
+    2.0322898937671541e-16,
+    1.6356309176754122e-16
+   ],
+   "inventory_limit": 1.7763568394002505e-14,
+   "inventory_pass": true,
+   "uniform_drift": 3.9968028886505635e-15,
+   "drift_limit": 7.105427357601002e-14,
+   "drift_pass": true,
+   "dt": 0.519486493685649,
+   "rule_cell_drift": 3.9968028886505635e-15,
+   "rule_D_0N": 0.0,
+   "rule_D_1N": 0.0,
+   "rule_limit_D0N": 7.105427357601002e-14,
+   "rule_limit_D1N": 7.105427357601002e-14,
+   "rule_headroom_D0N": 17.77777777777778,
+   "rule_pass_D0N": true,
+   "rule_pass_D1N": true
+  }
+ },
+ "rho_d_formed": "float64 = total_u(hydro_u.double()): FP64 departure + FP64 reference",
+ "rho_d_stored_departure_dtype": "torch.float64",
+ "total_u_state_dtype": "torch.float64",
+ "rho_d_fp32total_vs_fp64_rel": 0.0,
+ "bounds": {
+  "min_s": 0.0,
+  "negative_cells": 0,
+  "worst_excess_ulp": -1166487813759657.0,
+  "violations_over_k_ulp": 0,
+  "pass": true
+ },
+ "wall_s": 0.8616154193878174,
+ "anomaly": false,
+ "rule": {
+  "dry": true,
+  "inject_eps": 0.0,
+  "N0_offset_vs_input_r0": 0.0,
+  "N0_offset_vs_mean_r0": 0.0,
+  "D_step0": 0.0,
+  "pass_D0N": true,
+  "pass_D1N": true
+ },
+ "all_pass": true
+}

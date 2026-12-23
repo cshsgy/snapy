@@ -1,0 +1,85 @@
+{
+ "arm": "keyon32",
+ "device": "cpu",
+ "steps": 100,
+ "bound": 0.002,
+ "r0": 0.001,
+ "deck_sha256": "5abdaa1dbe389fd70afc014271ecfc9d532970bb9af2ad78155c9d3ad2bd3e6b",
+ "hydro_u_dtype": "torch.float32",
+ "scalar_s_dtype": "torch.float64",
+ "u_p": 1.1102230246251565e-16,
+ "k_p": 2,
+ "I0": [
+  8950.4425974096,
+  695.0641278118525
+ ],
+ "gates": {
+  "N1": {
+   "max_dep_ratio": 0.012141926409782846,
+   "u32_times_dep_ratio": 7.237152105440405e-10,
+   "inventory_rel": [
+    2.0322898937671541e-16,
+    1.6356309176754122e-16
+   ],
+   "inventory_limit": 1.7763568394002505e-15,
+   "inventory_pass": true,
+   "uniform_drift": 1.9164969389251496e-08,
+   "drift_limit": 7.105427357601002e-15,
+   "drift_pass": false,
+   "dt": 0.5191329181194305,
+   "rule_cell_drift": 1.9342966339763734e-08,
+   "rule_D_0N": 0.012401333297484227,
+   "rule_D_1N": 0.012141926409782846,
+   "rule_limit_D0N": 4.73073393254447e-08,
+   "rule_limit_D1N": 4.631778058024595e-08,
+   "rule_headroom_D0N": 2.4457127461465946,
+   "rule_pass_D0N": true,
+   "rule_pass_D1N": true
+  },
+  "N100": {
+   "max_dep_ratio": 0.007729680356127027,
+   "u32_times_dep_ratio": 4.6072485185426636e-10,
+   "inventory_rel": [
+    2.0322898937671541e-16,
+    1.6356309176754122e-16
+   ],
+   "inventory_limit": 1.7763568394002505e-14,
+   "inventory_pass": true,
+   "uniform_drift": 4.050802864252745e-07,
+   "drift_limit": 7.105427357601002e-14,
+   "drift_pass": false,
+   "dt": 0.5194868087768555,
+   "rule_cell_drift": 4.0525828337578673e-07,
+   "rule_D_0N": 0.012401333297484227,
+   "rule_D_1N": 0.012141926409782846,
+   "rule_limit_D0N": 4.73073393254447e-07,
+   "rule_limit_D1N": 4.631778058024595e-07,
+   "rule_headroom_D0N": 1.1673379981619694,
+   "rule_pass_D0N": true,
+   "rule_pass_D1N": true
+  }
+ },
+ "rho_d_formed": "float64 = total_u(hydro_u.double()): FP64 departure + FP64 reference",
+ "rho_d_stored_departure_dtype": "torch.float32",
+ "total_u_state_dtype": "torch.float32",
+ "rho_d_fp32total_vs_fp64_rel": 9.24988751580784e-08,
+ "bounds": {
+  "min_s": -7.667462415389437e-16,
+  "negative_cells": 1017,
+  "worst_excess_ulp": -1166490781249456.5,
+  "violations_over_k_ulp": 0,
+  "pass": false
+ },
+ "wall_s": 1.0857691764831543,
+ "anomaly": true,
+ "rule": {
+  "dry": true,
+  "inject_eps": 0.0001,
+  "N0_offset_vs_input_r0": 3.4393954351230605e-10,
+  "N0_offset_vs_mean_r0": 3.3802183274644904e-10,
+  "D_step0": 0.012401333297484227,
+  "pass_D0N": true,
+  "pass_D1N": true
+ },
+ "all_pass": false
+}
