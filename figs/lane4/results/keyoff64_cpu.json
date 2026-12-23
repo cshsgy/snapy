@@ -1,0 +1,60 @@
+{
+ "arm": "keyoff64",
+ "device": "cpu",
+ "steps": 100,
+ "bound": 0.002,
+ "r0": 0.001,
+ "deck_sha256": "b86d3148da84a73e61fb03fcdd36a0cd889249ab4ea52f7d39bb06e97074c600",
+ "hydro_u_dtype": "torch.float64",
+ "scalar_s_dtype": "torch.float64",
+ "u_p": 1.1102230246251565e-16,
+ "k_p": 2,
+ "I0": [
+  8896.270720868048,
+  688.652597615939
+ ],
+ "gates": {
+  "N1": {
+   "max_dep_ratio": 1.0,
+   "u32_times_dep_ratio": 5.960464477539063e-08,
+   "inventory_rel": [
+    2.0446650744103815e-16,
+    1.6508590560057552e-16
+   ],
+   "inventory_limit": 1.7763568394002505e-15,
+   "inventory_pass": true,
+   "uniform_drift": 2.220446049250313e-16,
+   "drift_limit": 7.105427357601002e-15,
+   "drift_pass": true,
+   "dt": 0.5186792433661485
+  },
+  "N100": {
+   "max_dep_ratio": 1.0,
+   "u32_times_dep_ratio": 5.960464477539063e-08,
+   "inventory_rel": [
+    4.089330148820763e-16,
+    1.6508590560057552e-16
+   ],
+   "inventory_limit": 1.7763568394002505e-14,
+   "inventory_pass": true,
+   "uniform_drift": 4.440892098500626e-15,
+   "drift_limit": 7.105427357601002e-14,
+   "drift_pass": true,
+   "dt": 0.5189550999876903
+  }
+ },
+ "rho_d_formed": "float64 = total_u(hydro_u.double()): FP64 departure + FP64 reference",
+ "rho_d_stored_departure_dtype": "torch.float64",
+ "total_u_state_dtype": "torch.float64",
+ "rho_d_fp32total_vs_fp64_rel": 0.0,
+ "bounds": {
+  "min_s": 0.0,
+  "negative_cells": 0,
+  "worst_excess_ulp": -1153643465849366.0,
+  "violations_over_k_ulp": 0,
+  "pass": true
+ },
+ "wall_s": 2.118588447570801,
+ "anomaly": false,
+ "all_pass": true
+}
