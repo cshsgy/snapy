@@ -65,3 +65,11 @@ The JW06 deck refuses dynamics.perturbation ("needs a reference column"), so the
 
 ## Files
 prof_480.sh (profile chain), graph_timing.sh + graph_timing2.sh (cuda-graph timing), run_jw06_nvtx.py (driver copy), analyze_sqlite.py, profile_tables.txt, graph_timing_table.txt, out/stats_<head>_*.csv (nsys stats), logs/. The .nsys-rep and .sqlite files (16 MB each) are kept locally.
+
+## 5. Step-to-step variation (Xi 1798060113): all 12 profiled steps, summed kernel ms per step split into the column-solve/assembly kernels (snap::CudaColumns instantiations) and everything else (analyze_steps.py, steps_table.txt)
+| | 6da3c4f0 mean of steps 3-12 (sd) | final mean of steps 3-12 (sd) | drop |
+|---|---|---|---|
+| total | 219.9 (2.0) | 181.9 (3.9) | 38.0 |
+| column solve + assembly | 101.1 (1.8) | 74.2 (3.1) | 26.9 |
+| everything else | 118.7 (2.3) | 107.7 (1.2) | 11.0 |
+The "everything else" drop is present in every one of the 12 steps (7 to 15 ms, never positive), so it is not step-to-step variation: it is the elementwise work around the removed second assembly (54 fewer launches per step: elementwise add 1494 -> 1440, vectorized elementwise 5178 -> 5124, each a few ms). Step 10 alone (the table in section 2) sits within the spread: total -41.0, solve/assembly -31.9, rest -9.1. For the PR text: about 27 ms of the drop is the column solve and assembly, about 11 ms the surrounding elementwise kernels, 38 ms in total per filtered step (summed over the six block streams).
