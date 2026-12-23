@@ -1,0 +1,17 @@
+[HydroOptions] forcing:
+  const-gravity:
+    grav1: -9.80616
+torch 2.10.0+cu128 device cuda execution eager filter False scale 1e+31
+reasons to run eager: none
+step 1 dt 1.5708562286272942e-05 redo 0 finite True retried per stage [139, 140, 135] sha256 1ecbd5f69afd0ecd
+step 2 dt 1.567138238235806e-05 redo 0 finite True retried per stage [133, 136, 130] sha256 fab0dcc0f6619e49
+step 3 dt 1.567501363072818e-05 redo 0 finite True retried per stage [123, 137, 116] sha256 0fd82f7e951f0fc5
+step 4 dt 1.5693035186439019e-05 redo 0 finite True retried per stage [107, 138, 105] sha256 7485962d99df841a
+step 5 dt 1.5725804184771769e-05 redo 0 finite True retried per stage [102, 130, 106] sha256 5eff9b5116c5ce57
+step 6 dt 1.5735428987946614e-05 redo 0 finite True retried per stage [97, 128, 100] sha256 bfa59e05deae9550
+step 7 dt 1.5742296394731149e-05 redo 0 finite True retried per stage [79, 115, 66] sha256 46bde2dec90144e2
+step 8 dt 1.5749478434606885e-05 redo 0 finite True retried per stage [50, 111, 57] sha256 807208a8cf537c3c
+step 9 dt 1.5749084730874048e-05 redo 0 finite True retried per stage [37, 103, 42] sha256 0b78355bd6e81abc
+step 10 dt 1.5743041508859634e-05 redo 0 finite True retried per stage [28, 86, 31] sha256 3575a78bd5ba19dc
+retried columns in total 3007 of 4320
+execution report {'captures': 0, 'cuts': 0, 'eager': 30, 'graphs': 0, 'host': 0, 'pools': 0, 'replays': 0, 'seam_captures': 0, 'seam_replays': 0}
