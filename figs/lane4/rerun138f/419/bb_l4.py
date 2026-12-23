@@ -156,8 +156,11 @@ pulse_I0_blocks = block_inventory(1)
 
 worst_excess_ulp, min_s, bound_viol, neg_cells = -math.inf, math.inf, 0, 0
 report, first, t0 = {}, {}, time.time()
+t_phys = 0.0                                                   # elapsed model time (sum of accepted dt)
+r_max_over_b_step0 = float((s_all()[1] / rho_all()).max() / a.bound)  # pulse peak at step 0, in units of b
 for n in range(1, a.steps + 1):
     dt = mesh.max_time_step(states)
+    t_phys += float(dt)
     for st in range(nst):
         mesh.forward(states, dt, st)
         if n == 1 and st == 0:
@@ -274,13 +277,14 @@ for n in range(1, a.steps + 1):
                            "rule_pass_D0N": cell_drift <= lim, "rule_pass_D1N": cell_drift <= lim1,
                            "pulse_block_inventory": block_inventory(1),
                            "pulse_fraction_downwind": (block_inventory(1)[1 if a.wind > 0 else 0] / sum(block_inventory(1))) if a.nb2 == 2 else None,
-                           "dt": float(dt)}
+                           "dt": float(dt), "time_s": t_phys, "distance_m": abs(a.wind) * t_phys}
 hits = int(sum(int(b.buffer("scalar.positivity_hits").sum()) for b in blocks))
 res = {"arm": a.arm, "device": a.device, "steps": a.steps, "bound": a.bound, "r0": a.r0, "wind": a.wind,
        "nb2": a.nb2, "nblocks": len(blocks), "deck_sha256": deck_sha,
        "hydro_u_dtype": str(states[0]["hydro_u"].dtype), "scalar_s_dtype": str(tdt), "u_p": u_p, "k_p": k_p,
        "u_p_basis": "u_p = unit roundoff of the tracer dtype (inventories, lost == gained, bounds); the face-ratio check uses u_face = roundoff of the face-flux dtype",
-       "I0": I0, "pulse_centre_x2": xc, "face_x2": XB, "first_transfer": first, "gates": report,
+       "I0": I0, "pulse_centre_x2": xc, "face_x2": XB, "pulse_r_max_over_b_step0": r_max_over_b_step0,
+       "first_transfer": first, "gates": report,
        "bounds": {"min_s": min_s, "negative_cells": neg_cells, "worst_excess_ulp": worst_excess_ulp,
                   "violations_over_k_ulp": bound_viol, "positivity_hits": hits,
                   "pass": neg_cells == 0 and bound_viol == 0},
