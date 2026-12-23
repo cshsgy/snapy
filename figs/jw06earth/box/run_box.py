@@ -2,8 +2,8 @@
 mean column (a13_day9_column.json: p, rho per level, interpolated in height) at rest, plus FP64
 white noise: --noise-w m/s in the vertical velocity and --noise-T K in temperature (applied to p
 at fixed rho), fixed seed.  Cases: --dynamics / --integration JSON overrides as in
-run_jw06_trial.py; --force-dt <s> takes every step at that value instead of the CFL bound (case 3:
-deck cfl 1.5 with the filter, step of the cfl 0.5 run).  Hourly primitive dumps (prim_hNNNN.npz:
+run_jw06_trial.py; --column <json> picks the start column; --force-dt <s> takes every step at that value instead of the CFL bound (case 3:
+deck cfl 1.5 with the filter, step of the cfl 0.5 run).  Primitive dumps every --dump-every steps (prim_sNNNNN.npz:
 rho, press, vel1, vel2, vel3 on the interior, plus T), steps.csv, summary.json."""
 import argparse, json, math, os, sys, tempfile, time
 from pathlib import Path
@@ -20,7 +20,7 @@ def make(args, dyn_over, intg_over):
     with tempfile.NamedTemporaryFile("w", suffix=".yaml") as deck:
         yaml.safe_dump(cfg, deck); deck.flush()
         opts = snapy.MeshOptions.from_yaml(deck.name); mesh = snapy.Mesh(opts)
-    col = json.load(open(HERE / "a13_day9_column.json")); zc = np.array(col["z_m"]); pc = np.array(col["p"]); rc = np.array(col["rho"])
+    col = json.load(open(args.column)); zc = np.array(col["z_m"]); pc = np.array(col["p"]); rc = np.array(col["rho"])
     if len(mesh.blocks) != 1: raise RuntimeError(f"expected one block, got {len(mesh.blocks)}")
     block = mesh.blocks[0]; block.to(device); coord = block.module("coord")
     x1v = coord.buffer("x1v").double().cpu().numpy()
@@ -55,9 +55,9 @@ def run(args):
     def dump(tag):
         w = prim(block, states[0])[:, g:-g, g:-g, g:-g].cpu().numpy()
         np.savez(out / f"prim_{tag}.npz", t=elapsed, cycle=cycle, retries=retries, rho=w[snapy.kIDN], press=w[snapy.kIPR], vel1=w[snapy.kIV1], vel2=w[snapy.kIV2], vel3=w[snapy.kIV3], T=w[snapy.kIPR] / (w[snapy.kIDN] * RD))
-    start = time.perf_counter(); next_hour = 0.0; steps = 0
+    start = time.perf_counter(); steps = 0
     while steps < args.max_steps and elapsed < args.days * 86400 - 1e-6:
-        if elapsed >= next_hour - 1e-6: dump(f"h{int(round(elapsed / 3600)):04d}"); next_hour += args.dump_hours * 3600
+        if steps % args.dump_every == 0: dump(f"s{steps:05d}")
         bound = mesh.max_time_step(states); step = args.force_dt if args.force_dt else bound
         if not math.isfinite(step) or step <= 0: raise RuntimeError(f"invalid timestep {step}")
         if args.force_dt and args.force_dt > bound * 1.0001: raise RuntimeError(f"forced step {args.force_dt} exceeds the bound {bound}")
@@ -72,7 +72,7 @@ def run(args):
         if steps % args.flush_every == 0:
             log.flush(); w = prim(block, states[0])[:, g:-g, g:-g, g:-g]
             print(f"STEP {cycle} t={elapsed:.1f} dt={step:.3f} bound={bound:.3f} retries={retries} wall={wall:.1f} max|w|={w[snapy.kIV1].abs().max().item():.3e}", flush=True)
-    log.flush(); dump(f"h{int(round(elapsed / 3600)):04d}_final")
+    log.flush(); dump(f"s{steps:05d}_final")
     if args.device == "cuda": torch.cuda.synchronize()
     wall = time.perf_counter() - start
     summary = dict(steps=steps, t_end=elapsed, model_days=elapsed / 86400, wall_seconds=wall, retries=retries, dt0=dt0, force_dt=args.force_dt)
@@ -84,5 +84,5 @@ if __name__ == "__main__":
     ap.add_argument("--dynamics"); ap.add_argument("--integration"); ap.add_argument("--force-dt", type=float)
     ap.add_argument("--noise-w", type=float, default=1e-3); ap.add_argument("--noise-T", type=float, default=1e-3); ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--days", type=float, default=100.0); ap.add_argument("--max-steps", type=int, default=10**9); ap.add_argument("--max-retries", type=int, default=50)
-    ap.add_argument("--dump-hours", type=float, default=1.0); ap.add_argument("--flush-every", type=int, default=20)
+    ap.add_argument("--dump-every", type=int, default=12); ap.add_argument("--column", default=str(HERE / "a13_day9_column_lin.json")); ap.add_argument("--flush-every", type=int, default=20)
     run(ap.parse_args())

@@ -1,0 +1,56 @@
+BALANCE a13_day9_column 2026-12-23T01:41:39Z
+STEP 1 t=286.3 dt=286.329 bound=286.329 retries=0 wall=0.3 max|w|=2.946e-04
+STEP 2 t=572.7 dt=286.329 bound=286.329 retries=0 wall=0.3 max|w|=7.279e-05
+STEP 3 t=859.0 dt=286.329 bound=286.329 retries=0 wall=0.3 max|w|=1.551e-05
+STEP 4 t=1145.3 dt=286.329 bound=286.329 retries=0 wall=0.4 max|w|=4.136e-06
+STEP 5 t=1431.6 dt=286.329 bound=286.329 retries=0 wall=0.4 max|w|=2.247e-06
+STEP 6 t=1718.0 dt=286.329 bound=286.329 retries=0 wall=0.4 max|w|=8.909e-07
+STEP 7 t=2004.3 dt=286.329 bound=286.329 retries=0 wall=0.4 max|w|=4.748e-07
+STEP 8 t=2290.6 dt=286.329 bound=286.329 retries=0 wall=0.4 max|w|=2.237e-07
+STEP 9 t=2577.0 dt=286.329 bound=286.329 retries=0 wall=0.5 max|w|=1.120e-07
+STEP 10 t=2863.3 dt=286.329 bound=286.329 retries=0 wall=0.5 max|w|=6.294e-08
+STEP 11 t=3149.6 dt=286.329 bound=286.329 retries=0 wall=0.5 max|w|=2.973e-08
+STEP 12 t=3436.0 dt=286.329 bound=286.329 retries=0 wall=0.5 max|w|=1.630e-08
+{"steps": 12, "t_end": 3435.950607082791, "model_days": 0.03976794684123601, "wall_seconds": 0.5267084613442421, "retries": 0, "dt0": 286.32940412271694, "force_dt": null}
+BALANCE_RC=0
+BALANCE a13_day9_column_exp 2026-12-23T01:41:43Z
+STEP 1 t=285.3 dt=285.326 bound=285.326 retries=0 wall=0.3 max|w|=2.189e-02
+STEP 2 t=570.7 dt=285.327 bound=285.327 retries=0 wall=0.3 max|w|=7.683e-03
+STEP 3 t=856.0 dt=285.327 bound=285.327 retries=0 wall=0.3 max|w|=1.397e-03
+STEP 4 t=1141.3 dt=285.327 bound=285.327 retries=0 wall=0.4 max|w|=6.714e-04
+STEP 5 t=1426.6 dt=285.327 bound=285.327 retries=0 wall=0.4 max|w|=4.274e-04
+STEP 6 t=1712.0 dt=285.327 bound=285.327 retries=0 wall=0.4 max|w|=1.794e-04
+STEP 7 t=1997.3 dt=285.327 bound=285.327 retries=0 wall=0.4 max|w|=1.056e-04
+STEP 8 t=2282.6 dt=285.327 bound=285.327 retries=0 wall=0.4 max|w|=5.197e-05
+STEP 9 t=2567.9 dt=285.327 bound=285.327 retries=0 wall=0.5 max|w|=2.877e-05
+STEP 10 t=2853.3 dt=285.327 bound=285.327 retries=0 wall=0.5 max|w|=1.902e-05
+STEP 11 t=3138.6 dt=285.327 bound=285.327 retries=0 wall=0.5 max|w|=9.591e-06
+STEP 12 t=3423.9 dt=285.327 bound=285.327 retries=0 wall=0.5 max|w|=4.210e-06
+{"steps": 12, "t_end": 3423.9273029177793, "model_days": 0.039628788228215035, "wall_seconds": 0.526848653331399, "retries": 0, "dt0": 285.3257641912369, "force_dt": null}
+BALANCE_RC=0
+BALANCE a13_day9_column_lin 2026-12-23T01:41:47Z
+STEP 1 t=285.3 dt=285.326 bound=285.326 retries=0 wall=0.3 max|w|=9.463e-02
+STEP 2 t=570.7 dt=285.365 bound=285.365 retries=0 wall=0.3 max|w|=2.227e-02
+STEP 3 t=856.1 dt=285.375 bound=285.375 retries=0 wall=0.4 max|w|=5.752e-03
+STEP 4 t=1141.4 dt=285.376 bound=285.376 retries=0 wall=0.4 max|w|=1.543e-03
+STEP 5 t=1426.8 dt=285.376 bound=285.376 retries=0 wall=0.4 max|w|=7.636e-04
+STEP 6 t=1712.2 dt=285.376 bound=285.376 retries=0 wall=0.4 max|w|=3.304e-04
+STEP 7 t=1997.6 dt=285.376 bound=285.376 retries=0 wall=0.4 max|w|=1.948e-04
+STEP 8 t=2282.9 dt=285.376 bound=285.376 retries=0 wall=0.4 max|w|=9.084e-05
+STEP 9 t=2568.3 dt=285.376 bound=285.376 retries=0 wall=0.5 max|w|=4.932e-05
+STEP 10 t=2853.7 dt=285.376 bound=285.376 retries=0 wall=0.5 max|w|=2.780e-05
+STEP 11 t=3139.1 dt=285.376 bound=285.376 retries=0 wall=0.5 max|w|=1.342e-05
+STEP 12 t=3424.4 dt=285.376 bound=285.376 retries=0 wall=0.5 max|w|=7.149e-06
+{"steps": 12, "t_end": 3424.447005202962, "model_days": 0.039634803300960204, "wall_seconds": 0.5329114319756627, "retries": 0, "dt0": 285.3257641912368, "force_dt": null}
+BALANCE_RC=0
+STRENGTH nofilter 2026-12-23T01:41:51Z
+    if args.force_dt and args.force_dt > bound * 1.0001: raise RuntimeError(f"forced step {args.force_dt} exceeds the bound {bound}")
+RuntimeError: forced step 286.3275 exceeds the bound 285.3239157988422
+STRENGTH_RC=1
+STRENGTH cfl15 2026-12-23T01:41:54Z
+json.decoder.JSONDecodeError: Expecting ':' delimiter: line 1 column 19 (char 18)
+STRENGTH_RC=1
+STRENGTH cfl18 2026-12-23T01:41:57Z
+json.decoder.JSONDecodeError: Expecting ':' delimiter: line 1 column 19 (char 18)
+STRENGTH_RC=1
+BALANCE_SMOKE_DONE 2026-12-23T01:42:00Z

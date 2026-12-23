@@ -1,0 +1,25 @@
+STRENGTH nofilter 2026-12-23T01:42:46Z
+STEP 1 t=286.0 dt=286.000 bound=286.328 retries=0 wall=0.4 max|w|=1.995e-03
+STEP 2 t=572.0 dt=286.000 bound=286.327 retries=0 wall=0.4 max|w|=8.155e-04
+STEP 3 t=858.0 dt=286.000 bound=286.327 retries=0 wall=0.5 max|w|=4.382e-04
+{"steps": 3, "t_end": 858.0, "model_days": 0.009930555555555555, "wall_seconds": 0.4640202163718641, "retries": 0, "dt0": 286.32753615647147, "force_dt": 286.0}
+STRENGTH_RC=0
+STRENGTH cfl15 2026-12-23T01:42:52Z
+STEP 1 t=286.0 dt=286.000 bound=858.983 retries=0 wall=0.3 max|w|=2.133e-03
+STEP 2 t=572.0 dt=286.000 bound=858.980 retries=0 wall=0.4 max|w|=1.460e-03
+STEP 3 t=858.0 dt=286.000 bound=858.979 retries=0 wall=0.4 max|w|=1.132e-03
+{"steps": 3, "t_end": 858.0, "model_days": 0.009930555555555555, "wall_seconds": 0.39974237186834216, "retries": 0, "dt0": 858.9826084694143, "force_dt": 286.0}
+STRENGTH_RC=0
+STRENGTH cfl18 2026-12-23T01:42:56Z
+STEP 1 t=286.0 dt=286.000 bound=1030.779 retries=0 wall=0.3 max|w|=2.242e-03
+STEP 2 t=572.0 dt=286.000 bound=1030.776 retries=0 wall=0.4 max|w|=1.739e-03
+STEP 3 t=858.0 dt=286.000 bound=1030.773 retries=0 wall=0.4 max|w|=1.499e-03
+{"steps": 3, "t_end": 858.0, "model_days": 0.009930555555555555, "wall_seconds": 0.3907962632365525, "retries": 0, "dt0": 1030.7791301632974, "force_dt": 286.0}
+STRENGTH_RC=0
+STRENGTH cfl15full 2026-12-23T01:42:59Z
+STEP 1 t=859.0 dt=858.983 bound=858.983 retries=0 wall=0.3 max|w|=1.927e-03
+STEP 2 t=1718.0 dt=858.975 bound=858.975 retries=0 wall=0.3 max|w|=1.420e-03
+STEP 3 t=2576.9 dt=858.973 bound=858.973 retries=0 wall=0.3 max|w|=1.120e-03
+{"steps": 3, "t_end": 2576.9310346184657, "model_days": 0.029825590678454465, "wall_seconds": 0.34617905458435416, "retries": 0, "dt0": 858.9826084694143, "force_dt": null}
+STRENGTH_RC=0
+STRENGTH_SMOKE_DONE 2026-12-23T01:43:03Z
