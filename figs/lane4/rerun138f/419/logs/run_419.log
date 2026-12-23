@@ -1,0 +1,78 @@
+RUN419_START 2026-12-23T12:09:21Z head=138f74f991b47b7ffe1ac7147d79e92575bf5ac5 script_sha256=568396137051090b
+RUN keyoff64_p_nb2_cpu exit=0 L4BB_RESULT keyoff64 cpu nb2=2 wind=+10 PASS
+RUN keyoff64_p_nb1_cpu exit=0 L4BB_RESULT keyoff64 cpu nb2=1 wind=+10 PASS
+RUN keyoff64_m_nb2_cpu exit=0 L4BB_RESULT keyoff64 cpu nb2=2 wind=-10 PASS
+RUN keyoff64_m_nb1_cpu exit=0 L4BB_RESULT keyoff64 cpu nb2=1 wind=-10 PASS
+RUN keyon32_p_nb2_cpu exit=0 L4BB_RESULT keyon32 cpu nb2=2 wind=+10 PASS
+RUN keyon32_p_nb1_cpu exit=0 L4BB_RESULT keyon32 cpu nb2=1 wind=+10 PASS
+RUN keyon32_m_nb2_cpu exit=0 L4BB_RESULT keyon32 cpu nb2=2 wind=-10 PASS
+RUN keyon32_m_nb1_cpu exit=0 L4BB_RESULT keyon32 cpu nb2=1 wind=-10 PASS
+RUN keyon32tr32_p_nb2_cpu exit=0 L4BB_RESULT keyon32tr32 cpu nb2=2 wind=+10 PASS
+RUN keyon32tr32_p_nb1_cpu exit=0 L4BB_RESULT keyon32tr32 cpu nb2=1 wind=+10 PASS
+RUN keyon32tr32_m_nb2_cpu exit=0 L4BB_RESULT keyon32tr32 cpu nb2=2 wind=-10 PASS
+RUN keyon32tr32_m_nb1_cpu exit=0 L4BB_RESULT keyon32tr32 cpu nb2=1 wind=-10 PASS
+RUN419_CPU_DONE 2026-12-23T12:09:58Z
+RUN keyoff64_p_nb2_cuda_run1 exit=0 L4BB_RESULT keyoff64 cuda nb2=2 wind=+10 PASS
+RUN keyoff64_p_nb1_cuda_run1 exit=0 L4BB_RESULT keyoff64 cuda nb2=1 wind=+10 PASS
+RUN keyoff64_m_nb2_cuda_run1 exit=0 L4BB_RESULT keyoff64 cuda nb2=2 wind=-10 PASS
+RUN keyoff64_m_nb1_cuda_run1 exit=0 L4BB_RESULT keyoff64 cuda nb2=1 wind=-10 PASS
+RUN keyon32_p_nb2_cuda_run1 exit=0 L4BB_RESULT keyon32 cuda nb2=2 wind=+10 PASS
+RUN keyon32_p_nb1_cuda_run1 exit=0 L4BB_RESULT keyon32 cuda nb2=1 wind=+10 PASS
+RUN keyon32_m_nb2_cuda_run1 exit=0 L4BB_RESULT keyon32 cuda nb2=2 wind=-10 PASS
+RUN keyon32_m_nb1_cuda_run1 exit=0 L4BB_RESULT keyon32 cuda nb2=1 wind=-10 PASS
+RUN keyon32tr32_p_nb2_cuda_run1 exit=0 L4BB_RESULT keyon32tr32 cuda nb2=2 wind=+10 PASS
+RUN keyon32tr32_p_nb1_cuda_run1 exit=0 L4BB_RESULT keyon32tr32 cuda nb2=1 wind=+10 PASS
+RUN keyon32tr32_m_nb2_cuda_run1 exit=0 L4BB_RESULT keyon32tr32 cuda nb2=2 wind=-10 PASS
+RUN keyon32tr32_m_nb1_cuda_run1 exit=0 L4BB_RESULT keyon32tr32 cuda nb2=1 wind=-10 PASS
+RUN keyoff64_p_nb2_cuda_run2 exit=0 L4BB_RESULT keyoff64 cuda nb2=2 wind=+10 PASS
+RUN keyoff64_p_nb1_cuda_run2 exit=0 L4BB_RESULT keyoff64 cuda nb2=1 wind=+10 PASS
+RUN keyoff64_m_nb2_cuda_run2 exit=0 L4BB_RESULT keyoff64 cuda nb2=2 wind=-10 PASS
+RUN keyoff64_m_nb1_cuda_run2 exit=0 L4BB_RESULT keyoff64 cuda nb2=1 wind=-10 PASS
+RUN keyon32_p_nb2_cuda_run2 exit=0 L4BB_RESULT keyon32 cuda nb2=2 wind=+10 PASS
+RUN keyon32_p_nb1_cuda_run2 exit=0 L4BB_RESULT keyon32 cuda nb2=1 wind=+10 PASS
+RUN keyon32_m_nb2_cuda_run2 exit=0 L4BB_RESULT keyon32 cuda nb2=2 wind=-10 PASS
+RUN keyon32_m_nb1_cuda_run2 exit=0 L4BB_RESULT keyon32 cuda nb2=1 wind=-10 PASS
+RUN keyon32tr32_p_nb2_cuda_run2 exit=0 L4BB_RESULT keyon32tr32 cuda nb2=2 wind=+10 PASS
+RUN keyon32tr32_p_nb1_cuda_run2 exit=0 L4BB_RESULT keyon32tr32 cuda nb2=1 wind=+10 PASS
+RUN keyon32tr32_m_nb2_cuda_run2 exit=0 L4BB_RESULT keyon32tr32 cuda nb2=2 wind=-10 PASS
+RUN keyon32tr32_m_nb1_cuda_run2 exit=0 L4BB_RESULT keyon32tr32 cuda nb2=1 wind=-10 PASS
+RUN419_CUDA_DONE 2026-12-23T12:12:02Z
+COMPARE_EXIT=0
+keyoff64     wind p cpu        nb2 vs nb1: scalar_s 0.000e+00 hydro_u 0.000e+00 rho_d 0.000e+00 bitwise=True
+keyoff64     wind p cuda_run1  nb2 vs nb1: scalar_s 0.000e+00 hydro_u 0.000e+00 rho_d 0.000e+00 bitwise=True
+keyoff64     wind p cuda_run2  nb2 vs nb1: scalar_s 0.000e+00 hydro_u 0.000e+00 rho_d 0.000e+00 bitwise=True
+keyoff64     wind p nb2 cuda run1 vs run2: bitwise=True max 0.000e+00
+keyoff64     wind p nb1 cuda run1 vs run2: bitwise=True max 0.000e+00
+keyoff64     wind m cpu        nb2 vs nb1: scalar_s 0.000e+00 hydro_u 0.000e+00 rho_d 0.000e+00 bitwise=True
+keyoff64     wind m cuda_run1  nb2 vs nb1: scalar_s 0.000e+00 hydro_u 0.000e+00 rho_d 0.000e+00 bitwise=True
+keyoff64     wind m cuda_run2  nb2 vs nb1: scalar_s 0.000e+00 hydro_u 0.000e+00 rho_d 0.000e+00 bitwise=True
+keyoff64     wind m nb2 cuda run1 vs run2: bitwise=True max 0.000e+00
+keyoff64     wind m nb1 cuda run1 vs run2: bitwise=True max 0.000e+00
+keyon32      wind p cpu        nb2 vs nb1: scalar_s 0.000e+00 hydro_u 0.000e+00 rho_d 0.000e+00 bitwise=True
+keyon32      wind p cuda_run1  nb2 vs nb1: scalar_s 0.000e+00 hydro_u 0.000e+00 rho_d 0.000e+00 bitwise=True
+keyon32      wind p cuda_run2  nb2 vs nb1: scalar_s 0.000e+00 hydro_u 0.000e+00 rho_d 0.000e+00 bitwise=True
+keyon32      wind p nb2 cuda run1 vs run2: bitwise=True max 0.000e+00
+keyon32      wind p nb1 cuda run1 vs run2: bitwise=True max 0.000e+00
+keyon32      wind m cpu        nb2 vs nb1: scalar_s 0.000e+00 hydro_u 0.000e+00 rho_d 0.000e+00 bitwise=True
+keyon32      wind m cuda_run1  nb2 vs nb1: scalar_s 0.000e+00 hydro_u 0.000e+00 rho_d 0.000e+00 bitwise=True
+keyon32      wind m cuda_run2  nb2 vs nb1: scalar_s 0.000e+00 hydro_u 0.000e+00 rho_d 0.000e+00 bitwise=True
+keyon32      wind m nb2 cuda run1 vs run2: bitwise=True max 0.000e+00
+keyon32      wind m nb1 cuda run1 vs run2: bitwise=True max 0.000e+00
+keyon32tr32  wind p cpu        nb2 vs nb1: scalar_s 0.000e+00 hydro_u 0.000e+00 rho_d 0.000e+00 bitwise=True
+keyon32tr32  wind p cuda_run1  nb2 vs nb1: scalar_s 0.000e+00 hydro_u 0.000e+00 rho_d 0.000e+00 bitwise=True
+keyon32tr32  wind p cuda_run2  nb2 vs nb1: scalar_s 0.000e+00 hydro_u 0.000e+00 rho_d 0.000e+00 bitwise=True
+keyon32tr32  wind p nb2 cuda run1 vs run2: bitwise=True max 0.000e+00
+keyon32tr32  wind p nb1 cuda run1 vs run2: bitwise=True max 0.000e+00
+keyon32tr32  wind m cpu        nb2 vs nb1: scalar_s 0.000e+00 hydro_u 0.000e+00 rho_d 0.000e+00 bitwise=True
+keyon32tr32  wind m cuda_run1  nb2 vs nb1: scalar_s 0.000e+00 hydro_u 0.000e+00 rho_d 0.000e+00 bitwise=True
+keyon32tr32  wind m cuda_run2  nb2 vs nb1: scalar_s 0.000e+00 hydro_u 0.000e+00 rho_d 0.000e+00 bitwise=True
+keyon32tr32  wind m nb2 cuda run1 vs run2: bitwise=True max 0.000e+00
+keyon32tr32  wind m nb1 cuda run1 vs run2: bitwise=True max 0.000e+00
+--- mirror +u2 vs -u2 (nb2=2), per-row pulse flux / donor-cell flux and |pulse flux|
+keyoff64     cpu        |pulse flux| +u2 vs -u2 max rel diff 0.000e+00 (limit 2.22e-16, pass=True); donor-cell ratio max |diff| 0.0
+keyoff64     cuda_run1  |pulse flux| +u2 vs -u2 max rel diff 0.000e+00 (limit 2.22e-16, pass=True); donor-cell ratio max |diff| 0.0
+keyon32      cpu        |pulse flux| +u2 vs -u2 max rel diff 0.000e+00 (limit 4.77e-07, pass=True); donor-cell ratio max |diff| 0.0
+keyon32      cuda_run1  |pulse flux| +u2 vs -u2 max rel diff 1.893e-07 (limit 4.77e-07, pass=True); donor-cell ratio max |diff| 4.618623000718358e-08
+keyon32tr32  cpu        |pulse flux| +u2 vs -u2 max rel diff 0.000e+00 (limit 4.77e-07, pass=True); donor-cell ratio max |diff| 0.0
+keyon32tr32  cuda_run1  |pulse flux| +u2 vs -u2 max rel diff 1.893e-07 (limit 4.77e-07, pass=True); donor-cell ratio max |diff| 4.618623039576164e-08
+RUN419_DONE 2026-12-23T12:12:04Z

@@ -1,0 +1,220 @@
+{
+ "keyoff64_p_cpu_nb2_vs_nb1": {
+  "scalar_s": 0.0,
+  "hydro_u": 0.0,
+  "rho_d": 0.0,
+  "bitwise": true
+ },
+ "keyoff64_p_cuda_run1_nb2_vs_nb1": {
+  "scalar_s": 0.0,
+  "hydro_u": 0.0,
+  "rho_d": 0.0,
+  "bitwise": true
+ },
+ "keyoff64_p_cuda_run2_nb2_vs_nb1": {
+  "scalar_s": 0.0,
+  "hydro_u": 0.0,
+  "rho_d": 0.0,
+  "bitwise": true
+ },
+ "keyoff64_p_nb2_cuda_run1_vs_run2": {
+  "scalar_s": 0.0,
+  "hydro_u": 0.0,
+  "rho_d": 0.0,
+  "bitwise": true
+ },
+ "keyoff64_p_nb1_cuda_run1_vs_run2": {
+  "scalar_s": 0.0,
+  "hydro_u": 0.0,
+  "rho_d": 0.0,
+  "bitwise": true
+ },
+ "keyoff64_m_cpu_nb2_vs_nb1": {
+  "scalar_s": 0.0,
+  "hydro_u": 0.0,
+  "rho_d": 0.0,
+  "bitwise": true
+ },
+ "keyoff64_m_cuda_run1_nb2_vs_nb1": {
+  "scalar_s": 0.0,
+  "hydro_u": 0.0,
+  "rho_d": 0.0,
+  "bitwise": true
+ },
+ "keyoff64_m_cuda_run2_nb2_vs_nb1": {
+  "scalar_s": 0.0,
+  "hydro_u": 0.0,
+  "rho_d": 0.0,
+  "bitwise": true
+ },
+ "keyoff64_m_nb2_cuda_run1_vs_run2": {
+  "scalar_s": 0.0,
+  "hydro_u": 0.0,
+  "rho_d": 0.0,
+  "bitwise": true
+ },
+ "keyoff64_m_nb1_cuda_run1_vs_run2": {
+  "scalar_s": 0.0,
+  "hydro_u": 0.0,
+  "rho_d": 0.0,
+  "bitwise": true
+ },
+ "keyon32_p_cpu_nb2_vs_nb1": {
+  "scalar_s": 0.0,
+  "hydro_u": 0.0,
+  "rho_d": 0.0,
+  "bitwise": true
+ },
+ "keyon32_p_cuda_run1_nb2_vs_nb1": {
+  "scalar_s": 0.0,
+  "hydro_u": 0.0,
+  "rho_d": 0.0,
+  "bitwise": true
+ },
+ "keyon32_p_cuda_run2_nb2_vs_nb1": {
+  "scalar_s": 0.0,
+  "hydro_u": 0.0,
+  "rho_d": 0.0,
+  "bitwise": true
+ },
+ "keyon32_p_nb2_cuda_run1_vs_run2": {
+  "scalar_s": 0.0,
+  "hydro_u": 0.0,
+  "rho_d": 0.0,
+  "bitwise": true
+ },
+ "keyon32_p_nb1_cuda_run1_vs_run2": {
+  "scalar_s": 0.0,
+  "hydro_u": 0.0,
+  "rho_d": 0.0,
+  "bitwise": true
+ },
+ "keyon32_m_cpu_nb2_vs_nb1": {
+  "scalar_s": 0.0,
+  "hydro_u": 0.0,
+  "rho_d": 0.0,
+  "bitwise": true
+ },
+ "keyon32_m_cuda_run1_nb2_vs_nb1": {
+  "scalar_s": 0.0,
+  "hydro_u": 0.0,
+  "rho_d": 0.0,
+  "bitwise": true
+ },
+ "keyon32_m_cuda_run2_nb2_vs_nb1": {
+  "scalar_s": 0.0,
+  "hydro_u": 0.0,
+  "rho_d": 0.0,
+  "bitwise": true
+ },
+ "keyon32_m_nb2_cuda_run1_vs_run2": {
+  "scalar_s": 0.0,
+  "hydro_u": 0.0,
+  "rho_d": 0.0,
+  "bitwise": true
+ },
+ "keyon32_m_nb1_cuda_run1_vs_run2": {
+  "scalar_s": 0.0,
+  "hydro_u": 0.0,
+  "rho_d": 0.0,
+  "bitwise": true
+ },
+ "keyon32tr32_p_cpu_nb2_vs_nb1": {
+  "scalar_s": 0.0,
+  "hydro_u": 0.0,
+  "rho_d": 0.0,
+  "bitwise": true
+ },
+ "keyon32tr32_p_cuda_run1_nb2_vs_nb1": {
+  "scalar_s": 0.0,
+  "hydro_u": 0.0,
+  "rho_d": 0.0,
+  "bitwise": true
+ },
+ "keyon32tr32_p_cuda_run2_nb2_vs_nb1": {
+  "scalar_s": 0.0,
+  "hydro_u": 0.0,
+  "rho_d": 0.0,
+  "bitwise": true
+ },
+ "keyon32tr32_p_nb2_cuda_run1_vs_run2": {
+  "scalar_s": 0.0,
+  "hydro_u": 0.0,
+  "rho_d": 0.0,
+  "bitwise": true
+ },
+ "keyon32tr32_p_nb1_cuda_run1_vs_run2": {
+  "scalar_s": 0.0,
+  "hydro_u": 0.0,
+  "rho_d": 0.0,
+  "bitwise": true
+ },
+ "keyon32tr32_m_cpu_nb2_vs_nb1": {
+  "scalar_s": 0.0,
+  "hydro_u": 0.0,
+  "rho_d": 0.0,
+  "bitwise": true
+ },
+ "keyon32tr32_m_cuda_run1_nb2_vs_nb1": {
+  "scalar_s": 0.0,
+  "hydro_u": 0.0,
+  "rho_d": 0.0,
+  "bitwise": true
+ },
+ "keyon32tr32_m_cuda_run2_nb2_vs_nb1": {
+  "scalar_s": 0.0,
+  "hydro_u": 0.0,
+  "rho_d": 0.0,
+  "bitwise": true
+ },
+ "keyon32tr32_m_nb2_cuda_run1_vs_run2": {
+  "scalar_s": 0.0,
+  "hydro_u": 0.0,
+  "rho_d": 0.0,
+  "bitwise": true
+ },
+ "keyon32tr32_m_nb1_cuda_run1_vs_run2": {
+  "scalar_s": 0.0,
+  "hydro_u": 0.0,
+  "rho_d": 0.0,
+  "bitwise": true
+ },
+ "mirror": {
+  "keyoff64_cpu": {
+   "pulse_flux_abs_max_rel_diff": 0.0,
+   "donor_cell_ratio_max_abs_diff": 0.0,
+   "limit_k_face_u_face": 2.220446049250313e-16,
+   "pass": true
+  },
+  "keyoff64_cuda_run1": {
+   "pulse_flux_abs_max_rel_diff": 0.0,
+   "donor_cell_ratio_max_abs_diff": 0.0,
+   "limit_k_face_u_face": 2.220446049250313e-16,
+   "pass": true
+  },
+  "keyon32_cpu": {
+   "pulse_flux_abs_max_rel_diff": 0.0,
+   "donor_cell_ratio_max_abs_diff": 0.0,
+   "limit_k_face_u_face": 4.76837158203125e-07,
+   "pass": true
+  },
+  "keyon32_cuda_run1": {
+   "pulse_flux_abs_max_rel_diff": 1.89273450246219e-07,
+   "donor_cell_ratio_max_abs_diff": 4.618623000718358e-08,
+   "limit_k_face_u_face": 4.76837158203125e-07,
+   "pass": true
+  },
+  "keyon32tr32_cpu": {
+   "pulse_flux_abs_max_rel_diff": 0.0,
+   "donor_cell_ratio_max_abs_diff": 0.0,
+   "limit_k_face_u_face": 4.76837158203125e-07,
+   "pass": true
+  },
+  "keyon32tr32_cuda_run1": {
+   "pulse_flux_abs_max_rel_diff": 1.89273450246219e-07,
+   "donor_cell_ratio_max_abs_diff": 4.618623039576164e-08,
+   "limit_k_face_u_face": 4.76837158203125e-07,
+   "pass": true
+  }
+ }
+}
