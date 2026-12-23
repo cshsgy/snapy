@@ -16,5 +16,12 @@
   "1-2": 0.27336516203703703,
   "3-6": 0.21694155092592593,
   ">=7": 0.041015625
+ },
+ "definition": {
+  "stable_level": "local N2 = g/T (dT/dz + g/cp) > 1e-5 s^-2, centred difference over 3 km levels, cp of the column gas mixture, g = 22",
+  "cap_depth": "number of consecutive levels from the top (level 99) that are stable; >=7 levels = at least 21 km",
+  "levels_93_99_lapse": "linear fit of T(z) over levels 93-99 per column; N2 from that slope",
+  "columns": 13824,
+  "source": "day-6 start dump of the A12 record (dev6a / dev6g32 start)"
  }
 }
