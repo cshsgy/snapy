@@ -1,0 +1,15 @@
+# JW06 C48 FP64 scheme 9, acoustic filter cfl 1.5, restart state_d09, 1 model day (139 steps), L40S alone, kintera 2.7.8; wall excludes start-up/output (driver JSON wall_seconds)
+# session A (R480T, 18:50-18:52Z): base=6da3c4f0 then reuse=386c65a3, 3 alternating pairs
+# session B (R480T3, 18:54-18:56Z): main 8ae4aab0 / base 6da3c4f0 / reuse 386c65a3, 3 alternating triples
+A base    steps=139 retries=0 s/day median 13.943 range 13.859-14.122  ms/step median 100.31 range 99.70-101.60  per-repeat s/day 14.122 13.859 13.943
+A reuse   steps=139 retries=0 s/day median 14.049 range 13.959-14.092  ms/step median 101.07 range 100.42-101.38  per-repeat s/day 14.092 14.049 13.959
+B main    steps=139 retries=0 s/day median 11.940 range 11.935-12.150  ms/step median 85.90 range 85.87-87.41  per-repeat s/day 11.935 11.940 12.150
+B base3   steps=139 retries=0 s/day median 14.183 range 14.105-14.205  ms/step median 102.04 range 101.47-102.19  per-repeat s/day 14.183 14.205 14.105
+B reuse3  steps=139 retries=0 s/day median 14.127 range 13.721-14.269  ms/step median 101.63 range 98.71-102.65  per-repeat s/day 14.269 14.127 13.721
+# paired (same repeat index) reuse saving vs base, s/day and %:
+  A pair 1: +0.030 s (+0.21 %)
+  A pair 2: -0.190 s (-1.37 %)
+  A pair 3: -0.016 s (-0.12 %)
+  B triple 1: reuse-vs-base -0.086 s (-0.60 %); base/main 1.188; reuse/main 1.195
+  B triple 2: reuse-vs-base +0.078 s (+0.55 %); base/main 1.190; reuse/main 1.183
+  B triple 3: reuse-vs-base +0.384 s (+2.72 %); base/main 1.161; reuse/main 1.129

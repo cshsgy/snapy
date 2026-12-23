@@ -1,0 +1,6 @@
+GRAPHBASE_START 2026-12-23T18:20:15Z head=6da3c4f010f3ac762d2070fc83c06e2d144e5d6d
+RUN graph_head_on exit=0 FILTERGRAPH filter=on cfl=1.5 exec=cuda-graph steps=20 redo=0 captures 0 replays 0 eager 60 graphs 0 host 0 ms/step 21.84
+RUN graph_main_on exit=0 FILTERGRAPH filter=on cfl=1.5 exec=cuda-graph steps=20 redo=0 captures 0 replays 0 eager 60 graphs 0 host 0 ms/step 15.69
+RUN graph_head_off exit=0 FILTERGRAPH filter=off cfl=0.5 exec=cuda-graph steps=20 redo=0 captures 3 replays 60 eager 0 graphs 3 host 0 ms/step 10.42
+RUN graph_main_off exit=0 FILTERGRAPH filter=off cfl=0.5 exec=cuda-graph steps=20 redo=0 captures 3 replays 60 eager 0 graphs 3 host 0 ms/step 10.43
+GRAPHBASE_DONE 2026-12-23T18:20:27Z

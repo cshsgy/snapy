@@ -1,0 +1,49 @@
+R480R_START 2026-12-23T18:31:38Z sha=386c65a37b5614f5a148531ba709af950930e415
+R480R_HEAD 386c65a37b5614f5a148531ba709af950930e415 tree 0f413064f69bc9a9d2fa0ea869fe968822ea94b9
+ src/implicit/forward_sweep_impl.h  |  88 +++++++++++++++++++++----
+ src/implicit/implicit_dispatch.hpp |   7 +-
+ src/implicit/implicit_hydro.cpp    |  52 ++++++++++++---
+ src/implicit/implicit_hydro.hpp    |   9 +++
+ src/implicit/vic_kernels.h         |  61 +++++++++++++++--
+ tests/test_lu_failure.cpp          | 130 +++++++++++++++++++++++++++++++++++++
+ 6 files changed, 318 insertions(+), 29 deletions(-)
+R480R_BUILD_CU_EXIT=0 2026-12-23T18:40:19Z
+R480R_PIP_EXIT=0
+R480R_IMPORT_OK True
+R480R_BUILD_DONE 2026-12-23T18:41:33Z
+RUN sphere_reuse_on_graph exit=0 L4SEAM_RESULT keyon64 steps=10 captures 18 replays 180 eager 0 graphs 18 ms/step 29.24 neg 0 nan 0 
+RUN sphere_reuse_on_eager exit=0 L4SEAM_RESULT keyon64 steps=10 captures 0 replays 0 eager 180 graphs 0 ms/step 116.79 neg 0 nan 0 
+RUN sphere_reuse_off_graph exit=0 L4SEAM_RESULT keyon64 steps=10 captures 18 replays 180 eager 0 graphs 18 ms/step 19.85 neg 0 nan 0 
+R480R_CMP reuse: cuda-graph vs eager, filter on: bitwise identical; panel0: hydro_u 0.000e+00 (rel 0.00e+00) scalar_s 0.000e+00 total 0.000e+00; panel1: hydro_u 0.000e+00 (rel 0.00e+00) scalar_s 0.000e+00 total 0.000e+00; panel2: hydro_u 0.000e+00 (rel 0.00e+00) scalar_s 0.000e+00 total 0.000e+00; panel3: hydro_u 0.000e+00 (rel 0.00e+00) scalar_s 0.000e+00 total 0.000e+00; panel4: hydro_u 0.000e+00 (rel 0.00e+00) scalar_s 0.000e+00 total 0.000e+00; panel5: hydro_u 0.000e+00 (rel 0.00e+00) scalar_s 0.000e+00 total 0.000e+00
+R480R_CMP reuse vs 6da3c4f0, cuda-graph, filter on (round-off allowed): DIFFERENT; panel0: hydro_u 3.041e-10 (rel 1.76e-14) scalar_s 7.466e-15 total 3.492e-10; panel1: hydro_u 3.150e-10 (rel 1.82e-14) scalar_s 3.997e-15 total 3.201e-10; panel2: hydro_u 3.092e-10 (rel 1.79e-14) scalar_s 3.553e-15 total 3.492e-10; panel3: hydro_u 4.699e-10 (rel 2.74e-14) scalar_s 9.770e-15 total 4.657e-10; panel4: hydro_u 2.870e-10 (rel 1.66e-14) scalar_s 5.551e-15 total 2.910e-10; panel5: hydro_u 4.704e-10 (rel 2.74e-14) scalar_s 7.494e-15 total 4.948e-10
+R480R_CMP reuse vs 6da3c4f0, filter off (bitwise expected): bitwise identical; panel0: hydro_u 0.000e+00 (rel 0.00e+00) scalar_s 0.000e+00 total 0.000e+00; panel1: hydro_u 0.000e+00 (rel 0.00e+00) scalar_s 0.000e+00 total 0.000e+00; panel2: hydro_u 0.000e+00 (rel 0.00e+00) scalar_s 0.000e+00 total 0.000e+00; panel3: hydro_u 0.000e+00 (rel 0.00e+00) scalar_s 0.000e+00 total 0.000e+00; panel4: hydro_u 0.000e+00 (rel 0.00e+00) scalar_s 0.000e+00 total 0.000e+00; panel5: hydro_u 0.000e+00 (rel 0.00e+00) scalar_s 0.000e+00 total 0.000e+00
+RUN fob_n48_on_reuse exit=0 FOB_RESULT n=48 filter=on cfl=1.5 device=cuda column=True steps=30 redo=0 dt_last=858.988 max|w|=2.933e-09 final_sha=d01e1f1451f934ac 
+R480R_BITWISE fob_n48_on_reuse.pt vs fob_n48_on_head.pt: cfg_same=True steps=30/30 identical first_diff_step=None max_abs_diff=0.000e+00 dt_identical=True final_sha_a=d01e1f1451f9 final_sha_b=d01e1f1451f9
+RUN fob_n12_on_reuse exit=0 FOB_RESULT n=12 filter=on cfl=1.5 device=cuda column=False steps=30 redo=0 dt_last=913.426 max|w|=1.749e-09 final_sha=0031bf78ce7461e2 
+R480R_BITWISE fob_n12_on_reuse.pt vs fob_n12_on_head.pt: cfg_same=True steps=30/30 identical first_diff_step=None max_abs_diff=0.000e+00 dt_identical=True final_sha_a=0031bf78ce74 final_sha_b=0031bf78ce74
+RUN fob_n48_off_reuse exit=0 FOB_RESULT n=48 filter=off cfl=0.5 device=cuda column=True steps=30 redo=0 dt_last=286.329 max|w|=4.424e-09 final_sha=d10c310550251bb3 
+R480R_BITWISE fob_n48_off_reuse.pt vs fob_n48_off_main.pt: cfg_same=True steps=30/30 identical first_diff_step=None max_abs_diff=0.000e+00 dt_identical=True final_sha_a=d10c31055025 final_sha_b=d10c31055025
+RUN rest_reuse_rest exit=0 PASS cpu rest W(200) / W(20) = 0.3068, limit 2 PASS cuda rest 
+RUN rest_reuse_band exit=0 PASS cpu band 2-2.5 cell w = 9.095e-11 m/s, limit 1e-9 PASS cuda band 
+RUN rest_reuse_quiet exit=0 PASS cpu quiet 2-2.5 cell w = 9.330e-11 m/s, limit 1e-9 PASS cuda quiet 
+R480R_DEVICES rest: PASS cpu rest PASS cuda rest 
+R480R_DEVICES band: PASS cpu band PASS cuda band 
+R480R_DEVICES quiet: PASS cpu quiet PASS cuda quiet 
+R480R_CTEST exit=0 100% tests passed, 0 tests failed out of 9
+1/9 Test #936: test_acoustic_mesh_conservation.release ...................   Passed    4.13 sec
+2/9 Test #942: test_acoustic_filter_increment.release ....................   Passed    0.79 sec
+3/9 Test #944: test_acoustic_filter_increment_rounding.release ...........   Passed    1.61 sec
+4/9 Test #945: test_acoustic_filter_increment_rounding_cuda.release ......   Passed    5.06 sec
+5/9 Test #946: test_acoustic_filter_increment_trace_cloud.release ........   Passed    1.56 sec
+6/9 Test #947: test_acoustic_filter_increment_trace_cloud_cuda.release ...   Passed    4.92 sec
+7/9 Test #948: test_acoustic_filter_increment_trace_donor.release ........   Passed    0.43 sec
+8/9 Test #949: test_acoustic_filter_increment_trace_donor_cuda.release ...   Passed    0.78 sec
+9/9 Test #981: test_lu_failure.release ...................................   Passed    1.35 sec
+R480R_CHECKS_DONE 2026-12-23T18:48:16Z
+R480R_TIME base_filt15_r1 rc=1 
+R480R_TIME reuse_filt15_r1 rc=1 
+R480R_TIME base_filt15_r2 rc=1 
+R480R_TIME reuse_filt15_r2 rc=1 
+R480R_TIME base_filt15_r3 rc=1 
+R480R_TIME reuse_filt15_r3 rc=1 
+R480R_DONE 2026-12-23T18:48:28Z

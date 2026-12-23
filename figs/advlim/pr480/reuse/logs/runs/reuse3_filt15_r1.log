@@ -1,0 +1,18 @@
+[HydroOptions] forcing:
+  const-gravity:
+    grav1: -9.80616
+  coriolis:
+    omega1: 7.29212e-05
+    traditional: true
+    type: xyz
+    omega2: 0.0
+    omega3: 0.0
+{"dt0": 630.9272921584665, "t0": 777727.1364654463, "cycle0": 3676, "bottom": 113, "dynamics": {"acoustic-filter": true}, "integration": {"implicit-scheme": 9, "cfl": 1.5}, "stages": 3, "device": "cuda", "restart": "$WS/aam/jw06earth/run_s9/state_d09.pt"}
+STEP 3696 t=790329.7 dt=629.742 bound=629.742 retries=0 wall=2.3
+STEP 3716 t=802901.4 dt=627.157 bound=627.157 retries=0 wall=4.3
+STEP 3736 t=815419.7 dt=624.797 bound=624.797 retries=0 wall=6.3
+STEP 3756 t=827885.7 dt=621.974 bound=621.974 retries=0 wall=8.3
+STEP 3776 t=840304.5 dt=620.070 bound=620.070 retries=0 wall=10.3
+STEP 3796 t=852696.5 dt=619.556 bound=619.556 retries=0 wall=12.2
+DAY 1 t=864127.1 wall=14.1 retries=0
+{"steps": 139, "cycle_end": 3815, "t_start": 777727.1364654463, "t_end": 864127.1364654463, "model_days": 1.0, "wall_seconds": 14.26862236019224, "wall_per_model_day": 14.26862236019224, "day_wall": [[1, 14.120688633061945]], "retries": 0, "dt0": 630.9272921584665, "peak_allocated_bytes": 1212490240}

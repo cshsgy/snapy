@@ -1,0 +1,139 @@
+{
+ "filter": "on",
+ "cfl": 1.5,
+ "execution": "cuda-graph",
+ "n": 48,
+ "steps": 8,
+ "redo": 0,
+ "per_step": [
+  {
+   "captures": 0,
+   "cuts": 0,
+   "eager": 3,
+   "graphs": 0,
+   "host": 0,
+   "pools": 0,
+   "replays": 0,
+   "seam_captures": 0,
+   "seam_replays": 0
+  },
+  {
+   "captures": 0,
+   "cuts": 0,
+   "eager": 6,
+   "graphs": 0,
+   "host": 0,
+   "pools": 0,
+   "replays": 0,
+   "seam_captures": 0,
+   "seam_replays": 0
+  },
+  {
+   "captures": 0,
+   "cuts": 0,
+   "eager": 9,
+   "graphs": 0,
+   "host": 0,
+   "pools": 0,
+   "replays": 0,
+   "seam_captures": 0,
+   "seam_replays": 0
+  },
+  {
+   "captures": 0,
+   "cuts": 0,
+   "eager": 12,
+   "graphs": 0,
+   "host": 0,
+   "pools": 0,
+   "replays": 0,
+   "seam_captures": 0,
+   "seam_replays": 0
+  },
+  {
+   "captures": 0,
+   "cuts": 0,
+   "eager": 15,
+   "graphs": 0,
+   "host": 0,
+   "pools": 0,
+   "replays": 0,
+   "seam_captures": 0,
+   "seam_replays": 0
+  },
+  {
+   "captures": 0,
+   "cuts": 0,
+   "eager": 18,
+   "graphs": 0,
+   "host": 0,
+   "pools": 0,
+   "replays": 0,
+   "seam_captures": 0,
+   "seam_replays": 0
+  },
+  {
+   "captures": 0,
+   "cuts": 0,
+   "eager": 21,
+   "graphs": 0,
+   "host": 0,
+   "pools": 0,
+   "replays": 0,
+   "seam_captures": 0,
+   "seam_replays": 0
+  },
+  {
+   "captures": 0,
+   "cuts": 0,
+   "eager": 24,
+   "graphs": 0,
+   "host": 0,
+   "pools": 0,
+   "replays": 0,
+   "seam_captures": 0,
+   "seam_replays": 0
+  }
+ ],
+ "report_end": {
+  "captures": 0,
+  "cuts": 0,
+  "eager": 24,
+  "graphs": 0,
+  "host": 0,
+  "pools": 0,
+  "replays": 0,
+  "seam_captures": 0,
+  "seam_replays": 0
+ },
+ "ms_per_step_after_warmup": 22.151390711466473,
+ "capability": {
+  "eager_fp64": true,
+  "eager_fp32": false,
+  "graph_fp64": false,
+  "graph_fp32": false,
+  "eager_reasons": [
+   "acoustic-filter capture requires a local cubed sphere"
+  ],
+  "segments": [
+   {
+    "index": 0,
+    "kind": "compute",
+    "capturable": false,
+    "reads_host_dt": false,
+    "host": false,
+    "ops": [
+     "advance",
+     "forcing",
+     "combine",
+     "saturation",
+     "chemistry",
+     "boundaries"
+    ],
+    "reasons": [
+     "acoustic-filter capture requires a local cubed sphere"
+    ]
+   }
+  ]
+ }
+}

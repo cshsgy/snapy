@@ -1,0 +1,7 @@
+ src/implicit/forward_sweep_impl.h  |  88 +++++++++++++++++++++----
+ src/implicit/implicit_dispatch.hpp |   7 +-
+ src/implicit/implicit_hydro.cpp    |  52 ++++++++++++---
+ src/implicit/implicit_hydro.hpp    |   9 +++
+ src/implicit/vic_kernels.h         |  61 +++++++++++++++--
+ tests/test_lu_failure.cpp          | 130 +++++++++++++++++++++++++++++++++++++
+ 6 files changed, 318 insertions(+), 29 deletions(-)

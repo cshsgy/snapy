@@ -1,0 +1,115 @@
+{
+ "arm": "keyon32",
+ "deck_sha256": "2b123c8c68452aef550b02c942a296ed8b247f500cc9b4c98369b8e50193daf1",
+ "steps": 10,
+ "execution": "cuda-graph",
+ "report_end": {
+  "captures": 18,
+  "cuts": 144,
+  "eager": 0,
+  "graphs": 18,
+  "host": 0,
+  "pools": 6,
+  "replays": 180,
+  "seam_captures": 3,
+  "seam_replays": 99
+ },
+ "per_step": [
+  {
+   "n": 1,
+   "dt": 1987.8352661132812,
+   "ms": 923.7394332885742,
+   "captures": 18,
+   "replays": 18,
+   "eager": 0,
+   "graphs": 18
+  },
+  {
+   "n": 2,
+   "dt": 1987.2987670898438,
+   "ms": 28.351545333862305,
+   "captures": 18,
+   "replays": 36,
+   "eager": 0,
+   "graphs": 18
+  },
+  {
+   "n": 3,
+   "dt": 1986.9688110351562,
+   "ms": 27.739286422729492,
+   "captures": 18,
+   "replays": 54,
+   "eager": 0,
+   "graphs": 18
+  },
+  {
+   "n": 4,
+   "dt": 1986.7245483398438,
+   "ms": 27.15468406677246,
+   "captures": 18,
+   "replays": 72,
+   "eager": 0,
+   "graphs": 18
+  },
+  {
+   "n": 5,
+   "dt": 1986.51123046875,
+   "ms": 27.321815490722656,
+   "captures": 18,
+   "replays": 90,
+   "eager": 0,
+   "graphs": 18
+  },
+  {
+   "n": 6,
+   "dt": 1986.3065185546875,
+   "ms": 27.312278747558594,
+   "captures": 18,
+   "replays": 108,
+   "eager": 0,
+   "graphs": 18
+  },
+  {
+   "n": 7,
+   "dt": 1986.1030883789062,
+   "ms": 27.544736862182617,
+   "captures": 18,
+   "replays": 126,
+   "eager": 0,
+   "graphs": 18
+  },
+  {
+   "n": 8,
+   "dt": 1985.8994750976562,
+   "ms": 27.6796817779541,
+   "captures": 18,
+   "replays": 144,
+   "eager": 0,
+   "graphs": 18
+  },
+  {
+   "n": 9,
+   "dt": 1985.6954956054688,
+   "ms": 27.33755111694336,
+   "captures": 18,
+   "replays": 162,
+   "eager": 0,
+   "graphs": 18
+  },
+  {
+   "n": 10,
+   "dt": 1985.4911499023438,
+   "ms": 27.324914932250977,
+   "captures": 18,
+   "replays": 180,
+   "eager": 0,
+   "graphs": 18
+  }
+ ],
+ "hydro_u_dtype": "torch.float32",
+ "scalar_s_dtype": "torch.float64",
+ "ms_per_step_after_warmup": 27.382237570626394,
+ "wall_s": 1.236283779144287,
+ "negative_tracer_cells": 0,
+ "nan_cells": 0
+}

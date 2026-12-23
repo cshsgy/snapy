@@ -1,0 +1,6 @@
+SPHEREBASE_START 2026-12-23T18:21:34Z head=6da3c4f010f3ac762d2070fc83c06e2d144e5d6d
+RUN sphere_head_on_keyon64 exit=0 L4SEAM_RESULT keyon64 steps=10 captures 18 replays 180 eager 0 graphs 18 ms/step 29.49 neg 0 nan 0
+RUN sphere_main_on_keyon64 exit=0 L4SEAM_RESULT keyon64 steps=10 captures 18 replays 180 eager 0 graphs 18 ms/step 31.95 neg 0 nan 0
+RUN sphere_head_off_keyon64 exit=0 L4SEAM_RESULT keyon64 steps=10 captures 18 replays 180 eager 0 graphs 18 ms/step 22.33 neg 0 nan 0
+RUN sphere_main_off_keyon64 exit=0 L4SEAM_RESULT keyon64 steps=10 captures 18 replays 180 eager 0 graphs 18 ms/step 22.16 neg 0 nan 0
+SPHEREBASE_DONE 2026-12-23T18:21:49Z

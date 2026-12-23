@@ -1,0 +1,242 @@
+{
+ "filter": "on",
+ "cfl": 1.5,
+ "execution": "cuda-graph",
+ "n": 48,
+ "steps": 20,
+ "redo": 0,
+ "per_step": [
+  {
+   "captures": 0,
+   "cuts": 0,
+   "eager": 3,
+   "graphs": 0,
+   "host": 0,
+   "pools": 0,
+   "replays": 0,
+   "seam_captures": 0,
+   "seam_replays": 0
+  },
+  {
+   "captures": 0,
+   "cuts": 0,
+   "eager": 6,
+   "graphs": 0,
+   "host": 0,
+   "pools": 0,
+   "replays": 0,
+   "seam_captures": 0,
+   "seam_replays": 0
+  },
+  {
+   "captures": 0,
+   "cuts": 0,
+   "eager": 9,
+   "graphs": 0,
+   "host": 0,
+   "pools": 0,
+   "replays": 0,
+   "seam_captures": 0,
+   "seam_replays": 0
+  },
+  {
+   "captures": 0,
+   "cuts": 0,
+   "eager": 12,
+   "graphs": 0,
+   "host": 0,
+   "pools": 0,
+   "replays": 0,
+   "seam_captures": 0,
+   "seam_replays": 0
+  },
+  {
+   "captures": 0,
+   "cuts": 0,
+   "eager": 15,
+   "graphs": 0,
+   "host": 0,
+   "pools": 0,
+   "replays": 0,
+   "seam_captures": 0,
+   "seam_replays": 0
+  },
+  {
+   "captures": 0,
+   "cuts": 0,
+   "eager": 18,
+   "graphs": 0,
+   "host": 0,
+   "pools": 0,
+   "replays": 0,
+   "seam_captures": 0,
+   "seam_replays": 0
+  },
+  {
+   "captures": 0,
+   "cuts": 0,
+   "eager": 21,
+   "graphs": 0,
+   "host": 0,
+   "pools": 0,
+   "replays": 0,
+   "seam_captures": 0,
+   "seam_replays": 0
+  },
+  {
+   "captures": 0,
+   "cuts": 0,
+   "eager": 24,
+   "graphs": 0,
+   "host": 0,
+   "pools": 0,
+   "replays": 0,
+   "seam_captures": 0,
+   "seam_replays": 0
+  },
+  {
+   "captures": 0,
+   "cuts": 0,
+   "eager": 27,
+   "graphs": 0,
+   "host": 0,
+   "pools": 0,
+   "replays": 0,
+   "seam_captures": 0,
+   "seam_replays": 0
+  },
+  {
+   "captures": 0,
+   "cuts": 0,
+   "eager": 30,
+   "graphs": 0,
+   "host": 0,
+   "pools": 0,
+   "replays": 0,
+   "seam_captures": 0,
+   "seam_replays": 0
+  },
+  {
+   "captures": 0,
+   "cuts": 0,
+   "eager": 33,
+   "graphs": 0,
+   "host": 0,
+   "pools": 0,
+   "replays": 0,
+   "seam_captures": 0,
+   "seam_replays": 0
+  },
+  {
+   "captures": 0,
+   "cuts": 0,
+   "eager": 36,
+   "graphs": 0,
+   "host": 0,
+   "pools": 0,
+   "replays": 0,
+   "seam_captures": 0,
+   "seam_replays": 0
+  },
+  {
+   "captures": 0,
+   "cuts": 0,
+   "eager": 39,
+   "graphs": 0,
+   "host": 0,
+   "pools": 0,
+   "replays": 0,
+   "seam_captures": 0,
+   "seam_replays": 0
+  },
+  {
+   "captures": 0,
+   "cuts": 0,
+   "eager": 42,
+   "graphs": 0,
+   "host": 0,
+   "pools": 0,
+   "replays": 0,
+   "seam_captures": 0,
+   "seam_replays": 0
+  },
+  {
+   "captures": 0,
+   "cuts": 0,
+   "eager": 45,
+   "graphs": 0,
+   "host": 0,
+   "pools": 0,
+   "replays": 0,
+   "seam_captures": 0,
+   "seam_replays": 0
+  },
+  {
+   "captures": 0,
+   "cuts": 0,
+   "eager": 48,
+   "graphs": 0,
+   "host": 0,
+   "pools": 0,
+   "replays": 0,
+   "seam_captures": 0,
+   "seam_replays": 0
+  },
+  {
+   "captures": 0,
+   "cuts": 0,
+   "eager": 51,
+   "graphs": 0,
+   "host": 0,
+   "pools": 0,
+   "replays": 0,
+   "seam_captures": 0,
+   "seam_replays": 0
+  },
+  {
+   "captures": 0,
+   "cuts": 0,
+   "eager": 54,
+   "graphs": 0,
+   "host": 0,
+   "pools": 0,
+   "replays": 0,
+   "seam_captures": 0,
+   "seam_replays": 0
+  },
+  {
+   "captures": 0,
+   "cuts": 0,
+   "eager": 57,
+   "graphs": 0,
+   "host": 0,
+   "pools": 0,
+   "replays": 0,
+   "seam_captures": 0,
+   "seam_replays": 0
+  },
+  {
+   "captures": 0,
+   "cuts": 0,
+   "eager": 60,
+   "graphs": 0,
+   "host": 0,
+   "pools": 0,
+   "replays": 0,
+   "seam_captures": 0,
+   "seam_replays": 0
+  }
+ ],
+ "report_end": {
+  "captures": 0,
+  "cuts": 0,
+  "eager": 60,
+  "graphs": 0,
+  "host": 0,
+  "pools": 0,
+  "replays": 0,
+  "seam_captures": 0,
+  "seam_replays": 0
+ },
+ "ms_per_step_after_warmup": 15.686130523681639
+}
