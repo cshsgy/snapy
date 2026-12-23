@@ -1,0 +1,2863 @@
+UpdateCTestConfiguration  from :$WS/dev/snapy-480/build-cu/DartConfiguration.tcl
+ Add coverage exclude regular expressions.
+UpdateCTestConfiguration  from :$WS/dev/snapy-480/build-cu/DartConfiguration.tcl
+Test project $WS/dev/snapy-480/build-cu
+Constructing a list of tests
+Done constructing a list of tests
+Updating test list for fixtures
+Added 0 tests to meet fixture requirements
+Checking test dependency graph...
+Checking test dependency graph end
+test 1225
+      Start 1225: test_acoustic_sphere_rest_python
+
+1225: Test command: $WS/.venv/bin/python "$WS/dev/snapy-480/tests/test_acoustic_sphere.py" "--case" "rest"
+1225: Working Directory: $WS/dev/snapy-480/build-cu/tests
+1225: Test timeout computed to be: 300
+1225: [HydroOptions] forcing:
+1225:   const-gravity:
+1225:     grav1: -9.8
+1225: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1225: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1225: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1225: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1225: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1225: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1225: [HydroOptions] forcing:
+1225:   const-gravity:
+1225:     grav1: -9.8
+1225: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1225: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1225: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1225: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1225: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1225: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1225: PASS cpu float32 hllc weno5 VIC=0 rest
+1225: [HydroOptions] forcing:
+1225:   const-gravity:
+1225:     grav1: -9.8
+1225: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1225: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1225: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1225: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1225: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1225: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1225: [HydroOptions] forcing:
+1225:   const-gravity:
+1225:     grav1: -9.8
+1225: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1225: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1225: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1225: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1225: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1225: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1225: PASS cpu float64 hllc weno5 VIC=0 rest
+1225: [HydroOptions] forcing:
+1225:   const-gravity:
+1225:     grav1: -9.8
+1225: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1225: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1225: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1225: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1225: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1225: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1225: [HydroOptions] forcing:
+1225:   const-gravity:
+1225:     grav1: -9.8
+1225: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1225: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1225: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1225: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1225: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1225: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1225: PASS cpu float32 hllc wenoz VIC=0 rest
+1225: [HydroOptions] forcing:
+1225:   const-gravity:
+1225:     grav1: -9.8
+1225: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1225: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1225: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1225: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1225: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1225: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1225: [HydroOptions] forcing:
+1225:   const-gravity:
+1225:     grav1: -9.8
+1225: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1225: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1225: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1225: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1225: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1225: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1225: PASS cpu float64 hllc wenoz VIC=0 rest
+1225: [HydroOptions] forcing:
+1225:   const-gravity:
+1225:     grav1: -9.8
+1225: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1225: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1225: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1225: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1225: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1225: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1225: [HydroOptions] forcing:
+1225:   const-gravity:
+1225:     grav1: -9.8
+1225: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1225: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1225: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1225: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1225: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1225: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1225: PASS cpu float32 lmars weno5 VIC=0 rest
+1225: [HydroOptions] forcing:
+1225:   const-gravity:
+1225:     grav1: -9.8
+1225: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1225: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1225: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1225: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1225: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1225: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1225: [HydroOptions] forcing:
+1225:   const-gravity:
+1225:     grav1: -9.8
+1225: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1225: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1225: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1225: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1225: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1225: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1225: PASS cpu float64 lmars weno5 VIC=0 rest
+1225: [HydroOptions] forcing:
+1225:   const-gravity:
+1225:     grav1: -9.8
+1225: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1225: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1225: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1225: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1225: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1225: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1225: [HydroOptions] forcing:
+1225:   const-gravity:
+1225:     grav1: -9.8
+1225: [MeshBlock[[] reference column: max |p_c - face mean| / p_c = 0.0210607
+1225: MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1225: [[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1225: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1225: MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1225: MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1225: PASS cpu float32 lmars wenoz VIC=0 rest
+1225: [HydroOptions] forcing:
+1225:   const-gravity:
+1225:     grav1: -9.8
+1225: [[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1225: [[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1225: MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1225: MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1225: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1225: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1225: [HydroOptions] forcing:
+1225:   const-gravity:
+1225:     grav1: -9.8
+1225: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1225: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1225: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1225: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1225: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1225: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1225: PASS cpu float64 lmars wenoz VIC=0 rest
+1225: [HydroOptions] forcing:
+1225:   const-gravity:
+1225:     grav1: -9.8
+1225: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1225: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1225: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1225: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1225: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1225: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1225: [HydroOptions] forcing:
+1225:   const-gravity:
+1225:     grav1: -9.8
+1225: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1225: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1225: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1225: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1225: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1225: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1225: PASS cpu float32 hllc wenoz VIC=9 rest
+1225: [HydroOptions] forcing:
+1225:   const-gravity:
+1225:     grav1: -9.8
+1225: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1225: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1225: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1225: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1225: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1225: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1225: [HydroOptions] forcing:
+1225:   const-gravity:
+1225:     grav1: -9.8
+1225: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1225: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1225: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1225: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1225: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1225: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1225: PASS cpu float64 hllc wenoz VIC=9 rest
+1225: [HydroOptions] forcing:
+1225:   const-gravity:
+1225:     grav1: -9.8
+1225: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1225: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1225: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1225: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1225: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1225: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1225: [HydroOptions] forcing:
+1225:   const-gravity:
+1225:     grav1: -9.8
+1225: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1225: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1225: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1225: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1225: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1225: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1225: PASS cpu float32 lmars weno5 VIC=1 rest
+1225: [HydroOptions] forcing:
+1225:   const-gravity:
+1225:     grav1: -9.8
+1225: [[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1225: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1225: MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1225: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1225: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1225: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1225: [HydroOptions] forcing:
+1225:   const-gravity:
+1225:     grav1: -9.8
+1225: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1225: [MeshBlock] [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1225: reference column: max |p_c - face mean| / p_c = 0.0210607
+1225: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1225: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1225: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1225: PASS cpu float64 lmars weno5 VIC=1 rest
+1225: [HydroOptions] forcing:
+1225:   const-gravity:
+1225:     grav1: -9.8
+1225: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1225: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1225: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1225: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1225: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1225: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1225: [HydroOptions] forcing:
+1225:   const-gravity:
+1225:     grav1: -9.8
+1225: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1225: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1225: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1225: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1225: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1225: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1225: PASS cuda float32 hllc weno5 VIC=0 rest
+1225: [HydroOptions] forcing:
+1225:   const-gravity:
+1225:     grav1: -9.8
+1225: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1225: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1225: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1225: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1225: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1225: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1225: [HydroOptions] forcing:
+1225:   const-gravity:
+1225:     grav1: -9.8
+1225: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1225: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1225: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1225: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1225: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1225: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1225: PASS cuda float64 hllc weno5 VIC=0 rest
+1225: [HydroOptions] forcing:
+1225:   const-gravity:
+1225:     grav1: -9.8
+1225: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1225: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1225: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1225: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1225: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1225: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1225: [HydroOptions] forcing:
+1225:   const-gravity:
+1225:     grav1: -9.8
+1225: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1225: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1225: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1225: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1225: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1225: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1225: PASS cuda float32 hllc wenoz VIC=0 rest
+1225: [HydroOptions] forcing:
+1225:   const-gravity:
+1225:     grav1: -9.8
+1225: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1225: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1225: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1225: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1225: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1225: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1225: [HydroOptions] forcing:
+1225:   const-gravity:
+1225:     grav1: -9.8
+1225: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1225: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1225: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1225: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1225: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1225: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1225: PASS cuda float64 hllc wenoz VIC=0 rest
+1225: [HydroOptions] forcing:
+1225:   const-gravity:
+1225:     grav1: -9.8
+1225: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1225: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1225: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1225: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1225: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1225: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1225: [HydroOptions] forcing:
+1225:   const-gravity:
+1225:     grav1: -9.8
+1225: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1225: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1225: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1225: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1225: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1225: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1225: PASS cuda float32 lmars weno5 VIC=0 rest
+1225: [HydroOptions] forcing:
+1225:   const-gravity:
+1225:     grav1: -9.8
+1225: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1225: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1225: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1225: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1225: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1225: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1225: [HydroOptions] forcing:
+1225:   const-gravity:
+1225:     grav1: -9.8
+1225: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1225: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1225: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1225: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1225: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1225: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1225: PASS cuda float64 lmars weno5 VIC=0 rest
+1225: [HydroOptions] forcing:
+1225:   const-gravity:
+1225:     grav1: -9.8
+1225: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1225: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1225: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1225: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1225: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1225: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1225: [HydroOptions] forcing:
+1225:   const-gravity:
+1225:     grav1: -9.8
+1225: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1225: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1225: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1225: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1225: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1225: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1225: PASS cuda float32 lmars wenoz VIC=0 rest
+1225: [HydroOptions] forcing:
+1225:   const-gravity:
+1225:     grav1: -9.8
+1225: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1225: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1225: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1225: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1225: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1225: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1225: [HydroOptions] forcing:
+1225:   const-gravity:
+1225:     grav1: -9.8
+1225: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1225: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1225: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1225: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1225: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1225: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1225: PASS cuda float64 lmars wenoz VIC=0 rest
+1225: [HydroOptions] forcing:
+1225:   const-gravity:
+1225:     grav1: -9.8
+1225: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1225: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1225: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1225: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1225: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1225: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1225: [HydroOptions] forcing:
+1225:   const-gravity:
+1225:     grav1: -9.8
+1225: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1225: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1225: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1225: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1225: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1225: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1225: PASS cuda float32 hllc wenoz VIC=9 rest
+1225: [HydroOptions] forcing:
+1225:   const-gravity:
+1225:     grav1: -9.8
+1225: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1225: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1225: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1225: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1225: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1225: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1225: [HydroOptions] forcing:
+1225:   const-gravity:
+1225:     grav1: -9.8
+1225: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1225: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1225: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1225: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1225: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1225: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1225: PASS cuda float64 hllc wenoz VIC=9 rest
+1225: [HydroOptions] forcing:
+1225:   const-gravity:
+1225:     grav1: -9.8
+1225: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1225: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1225: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1225: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1225: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1225: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1225: [HydroOptions] forcing:
+1225:   const-gravity:
+1225:     grav1: -9.8
+1225: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1225: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1225: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1225: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1225: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1225: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1225: PASS cuda float32 lmars weno5 VIC=1 rest
+1225: [HydroOptions] forcing:
+1225:   const-gravity:
+1225:     grav1: -9.8
+1225: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1225: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1225: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1225: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1225: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1225: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1225: [HydroOptions] forcing:
+1225:   const-gravity:
+1225:     grav1: -9.8
+1225: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1225: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1225: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1225: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1225: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1225: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1225: PASS cuda float64 lmars weno5 VIC=1 rest
+ 1/12 Test #1225: test_acoustic_sphere_rest_python ..............   Passed   10.31 sec
+test 1226
+      Start 1226: test_acoustic_sphere_pulse_python
+
+1226: Test command: $WS/.venv/bin/python "$WS/dev/snapy-480/tests/test_acoustic_sphere.py" "--case" "pulse"
+1226: Working Directory: $WS/dev/snapy-480/build-cu/tests
+1226: Test timeout computed to be: 300
+1226: [HydroOptions] forcing:
+1226:   const-gravity:
+1226:     grav1: -9.8
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [HydroOptions] forcing:
+1226:   const-gravity:
+1226:     grav1: -9.8
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [HydroOptions] forcing:
+1226:   const-gravity:
+1226:     grav1: -9.8
+1226: [[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [HydroOptions] forcing:
+1226:   const-gravity:
+1226:     grav1: -9.8
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: PASS cpu float32 hllc weno5 VIC=0 pulse
+1226: [HydroOptions] forcing:
+1226:   const-gravity:
+1226:     grav1: -9.8
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [HydroOptions] forcing:
+1226:   const-gravity:
+1226:     grav1: -9.8
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [HydroOptions] forcing:
+1226:   const-gravity:
+1226:     grav1: -9.8
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [HydroOptions] forcing:
+1226:   const-gravity:
+1226:     grav1: -9.8
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: PASS cpu float64 hllc weno5 VIC=0 pulse
+1226: [HydroOptions] forcing:
+1226:   const-gravity:
+1226:     grav1: -9.8
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [HydroOptions] forcing:
+1226:   const-gravity:
+1226:     grav1: -9.8
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [HydroOptions] forcing:
+1226:   const-gravity:
+1226:     grav1: -9.8
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [HydroOptions] forcing:
+1226:   const-gravity:
+1226:     grav1: -9.8
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: PASS cpu float32 hllc wenoz VIC=0 pulse
+1226: [HydroOptions] forcing:
+1226:   const-gravity:
+1226:     grav1: -9.8
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [HydroOptions] forcing:
+1226:   const-gravity:
+1226:     grav1: -9.8
+1226: [[[MeshBlock] MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [HydroOptions] forcing:
+1226:   const-gravity:
+1226:     grav1: -9.8
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [[[MeshBlock] MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [HydroOptions] forcing:
+1226:   const-gravity:
+1226:     grav1: -9.8
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: PASS cpu float64 hllc wenoz VIC=0 pulse
+1226: [HydroOptions] forcing:
+1226:   const-gravity:
+1226:     grav1: -9.8
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [HydroOptions] forcing:
+1226:   const-gravity:
+1226:     grav1: -9.8
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [HydroOptions] forcing:
+1226:   const-gravity:
+1226:     grav1: -9.8
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [HydroOptions] forcing:
+1226:   const-gravity:
+1226:     grav1: -9.8
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: PASS cpu float32 lmars weno5 VIC=0 pulse
+1226: [HydroOptions] forcing:
+1226:   const-gravity:
+1226:     grav1: -9.8
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [HydroOptions] forcing:
+1226:   const-gravity:
+1226:     grav1: -9.8
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [HydroOptions] forcing:
+1226:   const-gravity:
+1226:     grav1: -9.8
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [HydroOptions] forcing:
+1226:   const-gravity:
+1226:     grav1: -9.8
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: PASS cpu float64 lmars weno5 VIC=0 pulse
+1226: [HydroOptions] forcing:
+1226:   const-gravity:
+1226:     grav1: -9.8
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [HydroOptions] forcing:
+1226:   const-gravity:
+1226:     grav1: -9.8
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [[MeshBlock[] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [HydroOptions] forcing:
+1226:   const-gravity:
+1226:     grav1: -9.8
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [HydroOptions] forcing:
+1226:   const-gravity:
+1226:     grav1: -9.8
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: PASS cpu float32 lmars wenoz VIC=0 pulse
+1226: [HydroOptions] forcing:
+1226:   const-gravity:
+1226:     grav1: -9.8
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [HydroOptions] forcing:
+1226:   const-gravity:
+1226:     grav1: -9.8
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [HydroOptions] forcing:
+1226:   const-gravity:
+1226:     grav1: -9.8
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [HydroOptions] forcing:
+1226:   const-gravity:
+1226:     grav1: -9.8
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: PASS cpu float64 lmars wenoz VIC=0 pulse
+1226: [HydroOptions] forcing:
+1226:   const-gravity:
+1226:     grav1: -9.8
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [HydroOptions] forcing:
+1226:   const-gravity:
+1226:     grav1: -9.8
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [HydroOptions] forcing:
+1226:   const-gravity:
+1226:     grav1: -9.8
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [HydroOptions] forcing:
+1226:   const-gravity:
+1226:     grav1: -9.8
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: PASS cpu float32 hllc wenoz VIC=9 pulse
+1226: [HydroOptions] forcing:
+1226:   const-gravity:
+1226:     grav1: -9.8
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [HydroOptions] forcing:
+1226:   const-gravity:
+1226:     grav1: -9.8
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [HydroOptions] forcing:
+1226:   const-gravity:
+1226:     grav1: -9.8
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [HydroOptions] forcing:
+1226:   const-gravity:
+1226:     grav1: -9.8
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: PASS cpu float64 hllc wenoz VIC=9 pulse
+1226: [HydroOptions] forcing:
+1226:   const-gravity:
+1226:     grav1: -9.8
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [HydroOptions] forcing:
+1226:   const-gravity:
+1226:     grav1: -9.8
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [HydroOptions] forcing:
+1226:   const-gravity:
+1226:     grav1: -9.8
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [HydroOptions] forcing:
+1226:   const-gravity:
+1226:     grav1: -9.8
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: PASS cpu float32 lmars weno5 VIC=1 pulse
+1226: [HydroOptions] forcing:
+1226:   const-gravity:
+1226:     grav1: -9.8
+1226: [[[MeshBlock] MeshBlock[reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: MeshBlock[] ] MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [HydroOptions] forcing:
+1226:   const-gravity:
+1226:     grav1: -9.8
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [HydroOptions] forcing:
+1226:   const-gravity:
+1226:     grav1: -9.8
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [HydroOptions] forcing:
+1226:   const-gravity:
+1226:     grav1: -9.8
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: PASS cpu float64 lmars weno5 VIC=1 pulse
+1226: [HydroOptions] forcing:
+1226:   const-gravity:
+1226:     grav1: -9.8
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [HydroOptions] forcing:
+1226:   const-gravity:
+1226:     grav1: -9.8
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [HydroOptions] forcing:
+1226:   const-gravity:
+1226:     grav1: -9.8
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [HydroOptions] forcing:
+1226:   const-gravity:
+1226:     grav1: -9.8
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: PASS cuda float32 hllc weno5 VIC=0 pulse
+1226: [HydroOptions] forcing:
+1226:   const-gravity:
+1226:     grav1: -9.8
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [HydroOptions] forcing:
+1226:   const-gravity:
+1226:     grav1: -9.8
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [HydroOptions] forcing:
+1226:   const-gravity:
+1226:     grav1: -9.8
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [HydroOptions] forcing:
+1226:   const-gravity:
+1226:     grav1: -9.8
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: PASS cuda float64 hllc weno5 VIC=0 pulse
+1226: [HydroOptions] forcing:
+1226:   const-gravity:
+1226:     grav1: -9.8
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [HydroOptions] forcing:
+1226:   const-gravity:
+1226:     grav1: -9.8
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [HydroOptions] forcing:
+1226:   const-gravity:
+1226:     grav1: -9.8
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [HydroOptions] forcing:
+1226:   const-gravity:
+1226:     grav1: -9.8
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: PASS cuda float32 hllc wenoz VIC=0 pulse
+1226: [HydroOptions] forcing:
+1226:   const-gravity:
+1226:     grav1: -9.8
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [HydroOptions] forcing:
+1226:   const-gravity:
+1226:     grav1: -9.8
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [HydroOptions] forcing:
+1226:   const-gravity:
+1226:     grav1: -9.8
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [HydroOptions] forcing:
+1226:   const-gravity:
+1226:     grav1: -9.8
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: PASS cuda float64 hllc wenoz VIC=0 pulse
+1226: [HydroOptions] forcing:
+1226:   const-gravity:
+1226:     grav1: -9.8
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [HydroOptions] forcing:
+1226:   const-gravity:
+1226:     grav1: -9.8
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [HydroOptions] forcing:
+1226:   const-gravity:
+1226:     grav1: -9.8
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [HydroOptions] forcing:
+1226:   const-gravity:
+1226:     grav1: -9.8
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: PASS cuda float32 lmars weno5 VIC=0 pulse
+1226: [HydroOptions] forcing:
+1226:   const-gravity:
+1226:     grav1: -9.8
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [HydroOptions] forcing:
+1226:   const-gravity:
+1226:     grav1: -9.8
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [HydroOptions] forcing:
+1226:   const-gravity:
+1226:     grav1: -9.8
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [HydroOptions] forcing:
+1226:   const-gravity:
+1226:     grav1: -9.8
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: PASS cuda float64 lmars weno5 VIC=0 pulse
+1226: [HydroOptions] forcing:
+1226:   const-gravity:
+1226:     grav1: -9.8
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [HydroOptions] forcing:
+1226:   const-gravity:
+1226:     grav1: -9.8
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [HydroOptions] forcing:
+1226:   const-gravity:
+1226:     grav1: -9.8
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [HydroOptions] forcing:
+1226:   const-gravity:
+1226:     grav1: -9.8
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: PASS cuda float32 lmars wenoz VIC=0 pulse
+1226: [HydroOptions] forcing:
+1226:   const-gravity:
+1226:     grav1: -9.8
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [HydroOptions] forcing:
+1226:   const-gravity:
+1226:     grav1: -9.8
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [HydroOptions] forcing:
+1226:   const-gravity:
+1226:     grav1: -9.8
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [HydroOptions] forcing:
+1226:   const-gravity:
+1226:     grav1: -9.8
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: PASS cuda float64 lmars wenoz VIC=0 pulse
+1226: [HydroOptions] forcing:
+1226:   const-gravity:
+1226:     grav1: -9.8
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [HydroOptions] forcing:
+1226:   const-gravity:
+1226:     grav1: -9.8
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [HydroOptions] forcing:
+1226:   const-gravity:
+1226:     grav1: -9.8
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [HydroOptions] forcing:
+1226:   const-gravity:
+1226:     grav1: -9.8
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: PASS cuda float32 hllc wenoz VIC=9 pulse
+1226: [HydroOptions] forcing:
+1226:   const-gravity:
+1226:     grav1: -9.8
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [HydroOptions] forcing:
+1226:   const-gravity:
+1226:     grav1: -9.8
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [HydroOptions] forcing:
+1226:   const-gravity:
+1226:     grav1: -9.8
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [HydroOptions] forcing:
+1226:   const-gravity:
+1226:     grav1: -9.8
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: PASS cuda float64 hllc wenoz VIC=9 pulse
+1226: [HydroOptions] forcing:
+1226:   const-gravity:
+1226:     grav1: -9.8
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [HydroOptions] forcing:
+1226:   const-gravity:
+1226:     grav1: -9.8
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [HydroOptions] forcing:
+1226:   const-gravity:
+1226:     grav1: -9.8
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [HydroOptions] forcing:
+1226:   const-gravity:
+1226:     grav1: -9.8
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: PASS cuda float32 lmars weno5 VIC=1 pulse
+1226: [HydroOptions] forcing:
+1226:   const-gravity:
+1226:     grav1: -9.8
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [HydroOptions] forcing:
+1226:   const-gravity:
+1226:     grav1: -9.8
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [HydroOptions] forcing:
+1226:   const-gravity:
+1226:     grav1: -9.8
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [HydroOptions] forcing:
+1226:   const-gravity:
+1226:     grav1: -9.8
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1226: PASS cuda float64 lmars weno5 VIC=1 pulse
+ 2/12 Test #1226: test_acoustic_sphere_pulse_python .............   Passed   16.97 sec
+test 1227
+      Start 1227: test_acoustic_sphere_coupled_python
+
+1227: Test command: $WS/.venv/bin/python "$WS/dev/snapy-480/tests/test_acoustic_sphere.py" "--case" "coupled"
+1227: Working Directory: $WS/dev/snapy-480/build-cu/tests
+1227: Test timeout computed to be: 300
+1227: [HydroOptions] forcing:
+1227:   const-gravity:
+1227:     grav1: -9.8
+1227:   diffusion:
+1227:     kappa_iso: 1.0
+1227:     nu_iso: 2.0
+1227:     dynamic: false
+1227:     temperature_inner: 0.0
+1227:     temperature_outer: 0.0
+1227:     wall_velocity: stress-free
+1227:     implicit_radial: false
+1227: [[MeshBlock] [MeshBlockMeshBlock] reference column: max |p_c - face mean| / p_c = 0.021035
+1227: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.021035
+1227: ] reference column: max |p_c - face mean| / p_c = 0.021035
+1227: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.021035
+1227: [MeshBlockreference column: max |p_c - face mean| / p_c = 0.021035
+1227: ] reference column: max |p_c - face mean| / p_c = 0.021035
+1227: PASS cpu float32 coupled moist six-panel budgets
+1227: [HydroOptions] forcing:
+1227:   const-gravity:
+1227:     grav1: -9.8
+1227:   diffusion:
+1227:     kappa_iso: 1.0
+1227:     nu_iso: 2.0
+1227:     dynamic: false
+1227:     temperature_inner: 0.0
+1227:     temperature_outer: 0.0
+1227:     wall_velocity: stress-free
+1227:     implicit_radial: false
+1227: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.021035
+1227: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.021035
+1227: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.021035
+1227: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.021035
+1227: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.021035
+1227: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.021035
+1227: PASS cpu float64 coupled moist six-panel budgets
+1227: [HydroOptions] forcing:
+1227:   const-gravity:
+1227:     grav1: -9.8
+1227:   diffusion:
+1227:     kappa_iso: 1.0
+1227:     nu_iso: 2.0
+1227:     dynamic: false
+1227:     temperature_inner: 0.0
+1227:     temperature_outer: 0.0
+1227:     wall_velocity: stress-free
+1227:     implicit_radial: false
+1227: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.021035
+1227: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.021035
+1227: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.021035
+1227: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.021035
+1227: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.021035
+1227: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.021035
+1227: PASS cuda float32 coupled moist six-panel budgets
+1227: [HydroOptions] forcing:
+1227:   const-gravity:
+1227:     grav1: -9.8
+1227:   diffusion:
+1227:     kappa_iso: 1.0
+1227:     nu_iso: 2.0
+1227:     dynamic: false
+1227:     temperature_inner: 0.0
+1227:     temperature_outer: 0.0
+1227:     wall_velocity: stress-free
+1227:     implicit_radial: false
+1227: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.021035
+1227: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.021035
+1227: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.021035
+1227: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.021035
+1227: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.021035
+1227: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.021035
+1227: PASS cuda float64 coupled moist six-panel budgets
+ 3/12 Test #1227: test_acoustic_sphere_coupled_python ...........   Passed    5.91 sec
+test 1228
+      Start 1228: test_acoustic_sphere_vic_precision_python
+
+1228: Test command: $WS/.venv/bin/python "$WS/dev/snapy-480/tests/test_acoustic_sphere.py" "--case" "vic_precision"
+1228: Working Directory: $WS/dev/snapy-480/build-cu/tests
+1228: Test timeout computed to be: 300
+1228: [HydroOptions] forcing:
+1228:   const-gravity:
+1228:     grav1: -9.8
+1228: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1228: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1228: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1228: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1228: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1228: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1228: [HydroOptions] forcing:
+1228:   const-gravity:
+1228:     grav1: -9.8
+1228: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1228: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1228: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1228: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1228: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1228: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1228: [HydroOptions] forcing:
+1228:   const-gravity:
+1228:     grav1: -9.8
+1228: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1228: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1228: [[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1228: MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1228: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1228: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1228: [HydroOptions] forcing:
+1228:   const-gravity:
+1228:     grav1: -9.8
+1228: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1228: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1228: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1228: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1228: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1228: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1228: PASS cpu VIC=1 auto matches FP64 with filter off
+1228: [HydroOptions] forcing:
+1228:   const-gravity:
+1228:     grav1: -9.8
+1228: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1228: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1228: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1228: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1228: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1228: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1228: [HydroOptions] forcing:
+1228:   const-gravity:
+1228:     grav1: -9.8
+1228: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1228: [[[MeshBlock[[] MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1228: MeshBlockMeshBlock] MeshBlockreference column: max |p_c - face mean| / p_c = 0.0210607
+1228: reference column: max |p_c - face mean| / p_c = 0.0210607
+1228: ] reference column: max |p_c - face mean| / p_c = 0.0210607
+1228: ] reference column: max |p_c - face mean| / p_c = 0.0210607
+1228: [HydroOptions] forcing:
+1228:   const-gravity:
+1228:     grav1: -9.8
+1228: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1228: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1228: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1228: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1228: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1228: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1228: [HydroOptions] forcing:
+1228:   const-gravity:
+1228:     grav1: -9.8
+1228: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1228: [MeshBlock[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1228: ] reference column: max |p_c - face mean| / p_c = 0.0210607
+1228: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1228: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1228: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1228: PASS cpu VIC=9 auto matches FP64 with filter off
+1228: [HydroOptions] forcing:
+1228:   const-gravity:
+1228:     grav1: -9.8
+1228: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1228: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1228: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1228: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1228: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1228: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1228: [HydroOptions] forcing:
+1228:   const-gravity:
+1228:     grav1: -9.8
+1228: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1228: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1228: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1228: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1228: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1228: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1228: [HydroOptions] forcing:
+1228:   const-gravity:
+1228:     grav1: -9.8
+1228: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1228: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1228: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1228: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1228: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1228: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1228: [HydroOptions] forcing:
+1228:   const-gravity:
+1228:     grav1: -9.8
+1228: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1228: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1228: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1228: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1228: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1228: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1228: PASS cuda VIC=1 auto matches FP64 with filter off
+1228: [HydroOptions] forcing:
+1228:   const-gravity:
+1228:     grav1: -9.8
+1228: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1228: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1228: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1228: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1228: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1228: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1228: [HydroOptions] forcing:
+1228:   const-gravity:
+1228:     grav1: -9.8
+1228: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1228: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1228: [MeshBlock[MeshBlock] ] reference column: max |p_c - face mean| / p_c = 0.0210607
+1228: reference column: max |p_c - face mean| / p_c = 0.0210607
+1228: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1228: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1228: [HydroOptions] forcing:
+1228:   const-gravity:
+1228:     grav1: -9.8
+1228: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1228: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1228: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1228: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1228: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1228: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1228: [HydroOptions] forcing:
+1228:   const-gravity:
+1228:     grav1: -9.8
+1228: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1228: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1228: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1228: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1228: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1228: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1228: PASS cuda VIC=9 auto matches FP64 with filter off
+ 4/12 Test #1228: test_acoustic_sphere_vic_precision_python .....   Passed    5.02 sec
+test 1229
+      Start 1229: test_acoustic_sphere_corner_momentum_python
+
+1229: Test command: $WS/.venv/bin/python "$WS/dev/snapy-480/tests/test_acoustic_sphere.py" "--case" "corner_momentum"
+1229: Working Directory: $WS/dev/snapy-480/build-cu/tests
+1229: Test timeout computed to be: 300
+1229: [HydroOptions] forcing:
+1229:   const-gravity:
+1229:     grav1: -22.0
+1229: [MeshBlock] reference column: max |p_c - face mean| / p_c = 9.76298e-05
+1229: [MeshBlock] reference column: max |p_c - face mean| / p_c = 9.76298e-05
+1229: [MeshBlock] reference column: max |p_c - face mean| / p_c = 9.76298e-05
+1229: [MeshBlock] reference column: max |p_c - face mean| / p_c = 9.76298e-05
+1229: [MeshBlock] reference column: max |p_c - face mean| / p_c = 9.76298e-05
+1229: [MeshBlock] reference column: max |p_c - face mean| / p_c = 9.76298e-05
+1229: [HydroOptions] forcing:
+1229:   const-gravity:
+1229:     grav1: -22.0
+1229: [MeshBlock] reference column: max |p_c - face mean| / p_c = 9.76298e-05
+1229: [MeshBlock] reference column: max |p_c - face mean| / p_c = 9.76298e-05
+1229: [MeshBlock] reference column: max |p_c - face mean| / p_c = 9.76298e-05
+1229: [MeshBlock] reference column: max |p_c - face mean| / p_c = 9.76298e-05
+1229: [MeshBlock] reference column: max |p_c - face mean| / p_c = 9.76298e-05
+1229: [MeshBlock] reference column: max |p_c - face mean| / p_c = 9.76298e-05
+1229: PASS cpu C24 CFL 1.5 corner momentum RMS 0.001269 -> 0.0006364
+1229: [HydroOptions] forcing:
+1229:   const-gravity:
+1229:     grav1: -22.0
+1229: [MeshBlock] reference column: max |p_c - face mean| / p_c = 9.76298e-05
+1229: [MeshBlock] reference column: max |p_c - face mean| / p_c = 9.76298e-05
+1229: [MeshBlock] reference column: max |p_c - face mean| / p_c = 9.76298e-05
+1229: [MeshBlock] [MeshBlock] reference column: max |p_c - face mean| / p_c = 9.76298e-05
+1229: reference column: max |p_c - face mean| / p_c = 9.76298e-05
+1229: [MeshBlock] reference column: max |p_c - face mean| / p_c = 9.76298e-05
+1229: [HydroOptions] forcing:
+1229:   const-gravity:
+1229:     grav1: -22.0
+1229: [MeshBlock] reference column: max |p_c - face mean| / p_c = 9.76298e-05
+1229: [MeshBlock] reference column: max |p_c - face mean| / p_c = 9.76298e-05
+1229: [MeshBlock] reference column: max |p_c - face mean| / p_c = 9.76298e-05
+1229: [MeshBlock] reference column: max |p_c - face mean| / p_c = 9.76298e-05
+1229: [MeshBlock] reference column: max |p_c - face mean| / p_c = 9.76298e-05
+1229: [MeshBlock] reference column: max |p_c - face mean| / p_c = 9.76298e-05
+1229: PASS cpu C24 CFL 1.7 corner momentum RMS 0.001269 -> 0.0005974
+1229: [HydroOptions] forcing:
+1229:   const-gravity:
+1229:     grav1: -22.0
+1229: [MeshBlock] reference column: max |p_c - face mean| / p_c = 9.76298e-05
+1229: [MeshBlock] reference column: max |p_c - face mean| / p_c = 9.76298e-05
+1229: [MeshBlock] reference column: max |p_c - face mean| / p_c = 9.76298e-05
+1229: [MeshBlock] reference column: max |p_c - face mean| / p_c = 9.76298e-05
+1229: [MeshBlock] reference column: max |p_c - face mean| / p_c = 9.76298e-05
+1229: [MeshBlock] reference column: max |p_c - face mean| / p_c = 9.76298e-05
+1229: [HydroOptions] forcing:
+1229:   const-gravity:
+1229:     grav1: -22.0
+1229: [MeshBlock] reference column: max |p_c - face mean| / p_c = 9.76298e-05
+1229: [MeshBlock] reference column: max |p_c - face mean| / p_c = 9.76298e-05
+1229: [MeshBlock] reference column: max |p_c - face mean| / p_c = 9.76298e-05
+1229: [MeshBlock] reference column: max |p_c - face mean| / p_c = 9.76298e-05
+1229: [MeshBlock] reference column: max |p_c - face mean| / p_c = 9.76298e-05
+1229: [MeshBlock] reference column: max |p_c - face mean| / p_c = 9.76298e-05
+1229: PASS cuda C24 CFL 1.5 corner momentum RMS 0.001269 -> 0.0006364
+1229: [HydroOptions] forcing:
+1229:   const-gravity:
+1229:     grav1: -22.0
+1229: [MeshBlock] reference column: max |p_c - face mean| / p_c = 9.76298e-05
+1229: [MeshBlock] reference column: max |p_c - face mean| / p_c = 9.76298e-05
+1229: [MeshBlock] reference column: max |p_c - face mean| / p_c = 9.76298e-05
+1229: [MeshBlock] reference column: max |p_c - face mean| / p_c = 9.76298e-05
+1229: [MeshBlock] reference column: max |p_c - face mean| / p_c = 9.76298e-05
+1229: [MeshBlock] reference column: max |p_c - face mean| / p_c = 9.76298e-05
+1229: [HydroOptions] forcing:
+1229:   const-gravity:
+1229:     grav1: -22.0
+1229: [MeshBlock] reference column: max |p_c - face mean| / p_c = 9.76298e-05
+1229: [MeshBlock] reference column: max |p_c - face mean| / p_c = 9.76298e-05
+1229: [MeshBlock] reference column: max |p_c - face mean| / p_c = 9.76298e-05
+1229: [MeshBlock] reference column: max |p_c - face mean| / p_c = 9.76298e-05
+1229: [MeshBlock] reference column: max |p_c - face mean| / p_c = 9.76298e-05
+1229: [MeshBlock] reference column: max |p_c - face mean| / p_c = 9.76298e-05
+1229: PASS cuda C24 CFL 1.7 corner momentum RMS 0.001269 -> 0.0005974
+ 5/12 Test #1229: test_acoustic_sphere_corner_momentum_python ...   Passed   14.76 sec
+test 1230
+      Start 1230: test_acoustic_sphere_graph_python
+
+1230: Test command: $WS/.venv/bin/python "$WS/dev/snapy-480/tests/test_acoustic_sphere.py" "--case" "graph"
+1230: Working Directory: $WS/dev/snapy-480/build-cu/tests
+1230: Test timeout computed to be: 300
+1230: [HydroOptions] forcing:
+1230:   const-gravity:
+1230:     grav1: -9.8
+1230: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1230: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1230: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1230: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1230: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1230: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1230: [HydroOptions] forcing:
+1230:   const-gravity:
+1230:     grav1: -9.8
+1230: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1230: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1230: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1230: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1230: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1230: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1230: [HydroOptions] forcing:
+1230:   const-gravity:
+1230:     grav1: -9.8
+1230: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1230: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1230: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1230: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1230: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1230: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1230: [HydroOptions] forcing:
+1230:   const-gravity:
+1230:     grav1: -9.8
+1230: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1230: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1230: [[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1230: MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1230: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1230: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1230: [HydroOptions] forcing:
+1230:   const-gravity:
+1230:     grav1: -9.8
+1230: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1230: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1230: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1230: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1230: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1230: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1230: [HydroOptions] forcing:
+1230:   const-gravity:
+1230:     grav1: -9.8
+1230: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1230: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1230: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1230: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1230: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1230: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1230: PASS filtered graph ('hllc', 0, 1, 'float32', True) {'captures': 18, 'cuts': 108, 'eager': 0, 'graphs': 18, 'host': 0, 'pools': 6, 'replays': 72, 'seam_captures': 1, 'seam_replays': 15}
+1230: [HydroOptions] forcing:
+1230:   const-gravity:
+1230:     grav1: -9.8
+1230: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1230: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1230: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1230: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1230: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1230: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1230: [HydroOptions] forcing:
+1230:   const-gravity:
+1230:     grav1: -9.8
+1230: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1230: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1230: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1230: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1230: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1230: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1230: [HydroOptions] forcing:
+1230:   const-gravity:
+1230:     grav1: -9.8
+1230: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1230: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1230: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1230: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1230: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1230: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1230: [HydroOptions] forcing:
+1230:   const-gravity:
+1230:     grav1: -9.8
+1230: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1230: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1230: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1230: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1230: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1230: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1230: [HydroOptions] forcing:
+1230:   const-gravity:
+1230:     grav1: -9.8
+1230: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1230: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1230: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1230: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1230: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1230: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1230: [HydroOptions] forcing:
+1230:   const-gravity:
+1230:     grav1: -9.8
+1230: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1230: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1230: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1230: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1230: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1230: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1230: PASS filtered graph ('lmars', 1, 1, 'float32', True) {'captures': 18, 'cuts': 108, 'eager': 0, 'graphs': 18, 'host': 0, 'pools': 6, 'replays': 72, 'seam_captures': 3, 'seam_replays': 45}
+1230: [HydroOptions] forcing:
+1230:   const-gravity:
+1230:     grav1: -9.8
+1230: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1230: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1230: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1230: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1230: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1230: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1230: [HydroOptions] forcing:
+1230:   const-gravity:
+1230:     grav1: -9.8
+1230: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1230: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1230: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1230: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1230: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1230: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1230: [HydroOptions] forcing:
+1230:   const-gravity:
+1230:     grav1: -9.8
+1230: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1230: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1230: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1230: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1230: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1230: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1230: [HydroOptions] forcing:
+1230:   const-gravity:
+1230:     grav1: -9.8
+1230: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1230: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1230: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1230: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1230: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1230: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1230: [HydroOptions] forcing:
+1230:   const-gravity:
+1230:     grav1: -9.8
+1230: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1230: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1230: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1230: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1230: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1230: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1230: [HydroOptions] forcing:
+1230:   const-gravity:
+1230:     grav1: -9.8
+1230: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1230: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1230: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1230: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1230: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1230: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1230: PASS filtered graph ('hllc', 9, 1, 'float32', True) {'captures': 18, 'cuts': 108, 'eager': 0, 'graphs': 18, 'host': 0, 'pools': 6, 'replays': 72, 'seam_captures': 5, 'seam_replays': 75}
+1230: [HydroOptions] forcing:
+1230:   const-gravity:
+1230:     grav1: -9.8
+1230: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1230: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1230: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1230: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1230: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1230: [MeshBlock] [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1230: reference column: max |p_c - face mean| / p_c = 0.0210607
+1230: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1230: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1230: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1230: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1230: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1230: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1230: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1230: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1230: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1230: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1230: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1230: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1230: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1230: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1230: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1230: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1230: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1230: [HydroOptions] forcing:
+1230:   const-gravity:
+1230:     grav1: -9.8
+1230: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1230: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1230: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1230: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1230: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1230: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1230: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1230: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1230: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1230: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1230: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1230: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1230: [MeshBlock] [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1230: reference column: max |p_c - face mean| / p_c = 0.0210607
+1230: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1230: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1230: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1230: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1230: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1230: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1230: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1230: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1230: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1230: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1230: [HydroOptions] forcing:
+1230:   const-gravity:
+1230:     grav1: -9.8
+1230: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1230: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1230: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1230: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1230: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1230: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1230: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1230: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1230: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1230: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1230: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1230: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1230: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1230: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1230: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1230: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1230: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1230: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1230: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1230: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1230: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1230: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1230: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1230: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1230: [HydroOptions] forcing:
+1230:   const-gravity:
+1230:     grav1: -9.8
+1230: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1230: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1230: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1230: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1230: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1230: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1230: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1230: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1230: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1230: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1230: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1230: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1230: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1230: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1230: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1230: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1230: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1230: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1230: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1230: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1230: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1230: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1230: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1230: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1230: [HydroOptions] forcing:
+1230:   const-gravity:
+1230:     grav1: -9.8
+1230: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1230: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1230: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1230: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1230: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1230: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1230: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1230: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1230: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1230: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1230: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1230: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1230: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1230: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1230: [[MeshBlock] MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1230: reference column: max |p_c - face mean| / p_c = 0.0210607
+1230: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1230: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1230: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1230: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1230: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1230: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1230: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1230: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1230: [HydroOptions] forcing:
+1230:   const-gravity:
+1230:     grav1: -9.8
+1230: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1230: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1230: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1230: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1230: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1230: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1230: [MeshBlock] [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1230: reference column: max |p_c - face mean| / p_c = 0.0210607
+1230: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1230: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1230: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1230: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1230: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1230: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1230: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1230: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1230: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1230: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1230: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1230: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1230: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1230: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1230: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1230: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1230: PASS filtered graph ('hllc', 0, 2, 'float32', True) {'captures': 72, 'cuts': 432, 'eager': 0, 'graphs': 72, 'host': 0, 'pools': 24, 'replays': 288, 'seam_captures': 7, 'seam_replays': 105}
+1230: [HydroOptions] forcing:
+1230:   const-gravity:
+1230:     grav1: -9.8
+1230: [HydroOptions] forcing:
+1230:   const-gravity:
+1230:     grav1: -9.8
+1230: [HydroOptions] forcing:
+1230:   const-gravity:
+1230:     grav1: -9.8
+1230: PASS filtered graph ('hllc', 0, 1, 'float64', False) {'captures': 18, 'cuts': 108, 'eager': 0, 'graphs': 18, 'host': 0, 'pools': 6, 'replays': 72, 'seam_captures': 9, 'seam_replays': 135}
+1230: [HydroOptions] forcing:
+1230:   const-gravity:
+1230:     grav1: -9.8
+1230: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1230: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1230: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1230: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1230: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1230: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1230: [HydroOptions] forcing:
+1230:   const-gravity:
+1230:     grav1: -9.8
+1230: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1230: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1230: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1230: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1230: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1230: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1230: [HydroOptions] forcing:
+1230:   const-gravity:
+1230:     grav1: -9.8
+1230: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1230: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1230: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1230: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1230: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1230: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1230: [HydroOptions] forcing:
+1230:   const-gravity:
+1230:     grav1: -9.8
+1230: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1230: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1230: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1230: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1230: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1230: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1230: [HydroOptions] forcing:
+1230:   const-gravity:
+1230:     grav1: -9.8
+1230: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1230: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1230: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1230: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1230: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1230: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1230: [HydroOptions] forcing:
+1230:   const-gravity:
+1230:     grav1: -9.8
+1230: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1230: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1230: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1230: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1230: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1230: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+1230: PASS filtered graph ('lmars', 9, 1, 'float64', True) {'captures': 18, 'cuts': 108, 'eager': 0, 'graphs': 18, 'host': 0, 'pools': 6, 'replays': 72, 'seam_captures': 11, 'seam_replays': 165}
+ 6/12 Test #1230: test_acoustic_sphere_graph_python .............   Passed   17.40 sec
+test 1231
+      Start 1231: test_pert_tracer_walls_python
+
+1231: Test command: $WS/.venv/bin/python "$WS/dev/snapy-480/tests/test_acoustic_coupling.py" "--case" "tracer_walls"
+1231: Working Directory: $WS/dev/snapy-480/build-cu/tests
+1231: Test timeout computed to be: 120
+1231: [HydroOptions] forcing:
+1231:   const-gravity:
+1231:     grav1: -9.8
+1231: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0032364
+1231: PASS cpu float32 reflecting walls with filtering off
+1231: [HydroOptions] forcing:
+1231:   const-gravity:
+1231:     grav1: -9.8
+1231: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0032364
+1231: PASS cpu float64 reflecting walls with filtering off
+1231: [HydroOptions] forcing:
+1231:   const-gravity:
+1231:     grav1: -9.8
+1231: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0032364
+1231: PASS cuda float32 reflecting walls with filtering off
+1231: [HydroOptions] forcing:
+1231:   const-gravity:
+1231:     grav1: -9.8
+1231: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0032364
+1231: PASS cuda float64 reflecting walls with filtering off
+ 7/12 Test #1231: test_pert_tracer_walls_python .................   Passed    3.20 sec
+test 1232
+      Start 1232: test_acoustic_coupling_python
+
+1232: Test command: $WS/.venv/bin/python "$WS/dev/snapy-480/tests/test_acoustic_coupling.py"
+1232: Working Directory: $WS/dev/snapy-480/build-cu/tests
+1232: Test timeout computed to be: 300
+1232: RUN cpu cfl_limit
+1232: [HydroOptions] forcing:
+1232:   const-gravity:
+1232:     grav1: -9.8
+1232: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0032364
+1232: [HydroOptions] forcing:
+1232:   const-gravity:
+1232:     grav1: -9.8
+1232: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0032364
+1232: PASS cpu cfl_limit
+1232: RUN cpu diffusion_limit
+1232: [HydroOptions] forcing:
+1232:   const-gravity:
+1232:     grav1: -9.8
+1232:   diffusion:
+1232:     kappa_iso: 100.0
+1232:     nu_iso: 50000.0
+1232:     dynamic: false
+1232:     temperature_inner: 0.0
+1232:     temperature_outer: 0.0
+1232:     wall_velocity: stress-free
+1232:     implicit_radial: false
+1232: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0032364
+1232: [HydroOptions] forcing:
+1232:   const-gravity:
+1232:     grav1: -9.8
+1232:   diffusion:
+1232:     kappa_iso: 100.0
+1232:     nu_iso: 50000.0
+1232:     dynamic: false
+1232:     temperature_inner: 0.0
+1232:     temperature_outer: 0.0
+1232:     wall_velocity: stress-free
+1232:     implicit_radial: false
+1232: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0032364
+1232: PASS cpu diffusion_limit
+1232: RUN cpu constant_settling_limit
+1232: [HydroOptions] forcing:
+1232:   const-gravity:
+1232:     grav1: -9.8
+1232: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0032364
+1232: [HydroOptions] forcing:
+1232:   const-gravity:
+1232:     grav1: -9.8
+1232: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0032364
+1232: PASS cpu constant_settling_limit
+1232: RUN cpu stokes_limit
+1232: [HydroOptions] forcing:
+1232:   const-gravity:
+1232:     grav1: -9.8
+1232: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0032364
+1232: [HydroOptions] forcing:
+1232:   const-gravity:
+1232:     grav1: -9.8
+1232: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0032364
+1232: PASS cpu stokes_limit
+1232: RUN cpu tracer_transfer
+1232: [HydroOptions] forcing:
+1232:   const-gravity:
+1232:     grav1: -9.8
+1232: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0032364
+1232: [HydroOptions] forcing:
+1232:   const-gravity:
+1232:     grav1: -9.8
+1232: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0032364
+1232: PASS cpu tracer_transfer
+1232: RUN cpu partial_vic
+1232: [HydroOptions] forcing:
+1232:   const-gravity:
+1232:     grav1: -9.8
+1232: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0032364
+1232: [HydroOptions] forcing:
+1232:   const-gravity:
+1232:     grav1: -9.8
+1232: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0032364
+1232: [HydroOptions] forcing:
+1232:   const-gravity:
+1232:     grav1: -9.8
+1232: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0032364
+1232: PASS cpu partial_vic
+1232: RUN cpu diffusion
+1232: [HydroOptions] forcing:
+1232:   const-gravity:
+1232:     grav1: -9.8
+1232:   diffusion:
+1232:     kappa_iso: 100.0
+1232:     nu_iso: 100.0
+1232:     dynamic: false
+1232:     temperature_inner: 0.0
+1232:     temperature_outer: 0.0
+1232:     wall_velocity: stress-free
+1232:     implicit_radial: false
+1232: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0032364
+1232: [HydroOptions] forcing:
+1232:   const-gravity:
+1232:     grav1: -9.8
+1232:   diffusion:
+1232:     kappa_iso: 100.0
+1232:     nu_iso: 100.0
+1232:     dynamic: false
+1232:     temperature_inner: 0.0
+1232:     temperature_outer: 0.0
+1232:     wall_velocity: stress-free
+1232:     implicit_radial: false
+1232: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0032364
+1232: [HydroOptions] forcing:
+1232:   const-gravity:
+1232:     grav1: -9.8
+1232: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0032364
+1232: PASS cpu diffusion
+1232: RUN cpu sedimentation
+1232: [HydroOptions] forcing:
+1232:   const-gravity:
+1232:     grav1: -9.8
+1232: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0032364
+1232: [HydroOptions] forcing:
+1232:   const-gravity:
+1232:     grav1: -9.8
+1232: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0032364
+1232: [HydroOptions] forcing:
+1232:   const-gravity:
+1232:     grav1: -9.8
+1232: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0032364
+1232: PASS cpu sedimentation
+1232: RUN cpu coupled_stage
+1232: [HydroOptions] forcing:
+1232:   const-gravity:
+1232:     grav1: -9.8
+1232:   diffusion:
+1232:     kappa_iso: 100.0
+1232:     nu_iso: 100.0
+1232:     dynamic: false
+1232:     temperature_inner: 0.0
+1232:     temperature_outer: 0.0
+1232:     wall_velocity: stress-free
+1232:     implicit_radial: false
+1232: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0032364
+1232: [HydroOptions] forcing:
+1232:   const-gravity:
+1232:     grav1: -9.8
+1232:   diffusion:
+1232:     kappa_iso: 100.0
+1232:     nu_iso: 100.0
+1232:     dynamic: false
+1232:     temperature_inner: 0.0
+1232:     temperature_outer: 0.0
+1232:     wall_velocity: stress-free
+1232:     implicit_radial: false
+1232: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0032364
+1232: [HydroOptions] forcing:
+1232:   const-gravity:
+1232:     grav1: -9.8
+1232: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0032364
+1232: PASS cpu coupled_stage
+1232: RUN cpu wide_vic
+1232: [HydroOptions] forcing:
+1232:   const-gravity:
+1232:     grav1: -9.8
+1232:   diffusion:
+1232:     kappa_iso: 100.0
+1232:     nu_iso: 100.0
+1232:     dynamic: false
+1232:     temperature_inner: 0.0
+1232:     temperature_outer: 0.0
+1232:     wall_velocity: stress-free
+1232:     implicit_radial: false
+1232: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0032364
+1232: PASS cpu wide_vic
+1232: RUN cpu bypass_2d
+1232: [HydroOptions] forcing:
+1232:   const-gravity:
+1232:     grav1: -9.8
+1232:   diffusion:
+1232:     kappa_iso: 100.0
+1232:     nu_iso: 100.0
+1232:     dynamic: false
+1232:     temperature_inner: 0.0
+1232:     temperature_outer: 0.0
+1232:     wall_velocity: stress-free
+1232:     implicit_radial: false
+1232: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0032364
+1232: [HydroOptions] forcing:
+1232:   const-gravity:
+1232:     grav1: -9.8
+1232:   diffusion:
+1232:     kappa_iso: 100.0
+1232:     nu_iso: 100.0
+1232:     dynamic: false
+1232:     temperature_inner: 0.0
+1232:     temperature_outer: 0.0
+1232:     wall_velocity: stress-free
+1232:     implicit_radial: false
+1232: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0032364
+1232: [HydroOptions] forcing:
+1232:   const-gravity:
+1232:     grav1: -9.8
+1232:   diffusion:
+1232:     kappa_iso: 100.0
+1232:     nu_iso: 100.0
+1232:     dynamic: false
+1232:     temperature_inner: 0.0
+1232:     temperature_outer: 0.0
+1232:     wall_velocity: stress-free
+1232:     implicit_radial: false
+1232: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0032364
+1232: [HydroOptions] forcing:
+1232:   const-gravity:
+1232:     grav1: -9.8
+1232:   diffusion:
+1232:     kappa_iso: 100.0
+1232:     nu_iso: 100.0
+1232:     dynamic: false
+1232:     temperature_inner: 0.0
+1232:     temperature_outer: 0.0
+1232:     wall_velocity: stress-free
+1232:     implicit_radial: false
+1232: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0032364
+1232: [HydroOptions] forcing:
+1232:   const-gravity:
+1232:     grav1: -9.8
+1232:   diffusion:
+1232:     kappa_iso: 100.0
+1232:     nu_iso: 100.0
+1232:     dynamic: false
+1232:     temperature_inner: 0.0
+1232:     temperature_outer: 0.0
+1232:     wall_velocity: stress-free
+1232:     implicit_radial: false
+1232: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0032364
+1232: [HydroOptions] forcing:
+1232:   const-gravity:
+1232:     grav1: -9.8
+1232:   diffusion:
+1232:     kappa_iso: 100.0
+1232:     nu_iso: 100.0
+1232:     dynamic: false
+1232:     temperature_inner: 0.0
+1232:     temperature_outer: 0.0
+1232:     wall_velocity: stress-free
+1232:     implicit_radial: false
+1232: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0032364
+1232: PASS cpu bypass_2d
+1232: RUN cpu adaptive_vic1_cfl1.2
+1232: [HydroOptions] forcing:
+1232:   const-gravity:
+1232:     grav1: -9.8
+1232:   diffusion:
+1232:     kappa_iso: 100.0
+1232:     nu_iso: 100.0
+1232:     dynamic: false
+1232:     temperature_inner: 0.0
+1232:     temperature_outer: 0.0
+1232:     wall_velocity: stress-free
+1232:     implicit_radial: false
+1232: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0032364
+1232: cpu VIC=1 CFL=1.2 20 steps max relative drift=3.29e-08 uniform ratio error=6.53e-07
+1232: PASS cpu adaptive_vic1_cfl1.2
+1232: RUN cpu adaptive_vic1_cfl1.7
+1232: [HydroOptions] forcing:
+1232:   const-gravity:
+1232:     grav1: -9.8
+1232:   diffusion:
+1232:     kappa_iso: 100.0
+1232:     nu_iso: 100.0
+1232:     dynamic: false
+1232:     temperature_inner: 0.0
+1232:     temperature_outer: 0.0
+1232:     wall_velocity: stress-free
+1232:     implicit_radial: false
+1232: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0032364
+1232: cpu VIC=1 CFL=1.7 20 steps max relative drift=1.98e-08 uniform ratio error=5.66e-07
+1232: PASS cpu adaptive_vic1_cfl1.7
+1232: RUN cpu adaptive_vic9_cfl1.2
+1232: [HydroOptions] forcing:
+1232:   const-gravity:
+1232:     grav1: -9.8
+1232:   diffusion:
+1232:     kappa_iso: 100.0
+1232:     nu_iso: 100.0
+1232:     dynamic: false
+1232:     temperature_inner: 0.0
+1232:     temperature_outer: 0.0
+1232:     wall_velocity: stress-free
+1232:     implicit_radial: false
+1232: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0032364
+1232: cpu VIC=9 CFL=1.2 20 steps max relative drift=1.59e-08 uniform ratio error=1.04e-06
+1232: PASS cpu adaptive_vic9_cfl1.2
+1232: RUN cpu adaptive_vic9_cfl1.7
+1232: [HydroOptions] forcing:
+1232:   const-gravity:
+1232:     grav1: -9.8
+1232:   diffusion:
+1232:     kappa_iso: 100.0
+1232:     nu_iso: 100.0
+1232:     dynamic: false
+1232:     temperature_inner: 0.0
+1232:     temperature_outer: 0.0
+1232:     wall_velocity: stress-free
+1232:     implicit_radial: false
+1232: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0032364
+1232: cpu VIC=9 CFL=1.7 20 steps max relative drift=2.49e-08 uniform ratio error=4.42e-07
+1232: PASS cpu adaptive_vic9_cfl1.7
+1232: RUN cuda cfl_limit
+1232: [HydroOptions] forcing:
+1232:   const-gravity:
+1232:     grav1: -9.8
+1232: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0032364
+1232: [HydroOptions] forcing:
+1232:   const-gravity:
+1232:     grav1: -9.8
+1232: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0032364
+1232: PASS cuda cfl_limit
+1232: RUN cuda diffusion_limit
+1232: [HydroOptions] forcing:
+1232:   const-gravity:
+1232:     grav1: -9.8
+1232:   diffusion:
+1232:     kappa_iso: 100.0
+1232:     nu_iso: 50000.0
+1232:     dynamic: false
+1232:     temperature_inner: 0.0
+1232:     temperature_outer: 0.0
+1232:     wall_velocity: stress-free
+1232:     implicit_radial: false
+1232: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0032364
+1232: [HydroOptions] forcing:
+1232:   const-gravity:
+1232:     grav1: -9.8
+1232:   diffusion:
+1232:     kappa_iso: 100.0
+1232:     nu_iso: 50000.0
+1232:     dynamic: false
+1232:     temperature_inner: 0.0
+1232:     temperature_outer: 0.0
+1232:     wall_velocity: stress-free
+1232:     implicit_radial: false
+1232: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0032364
+1232: PASS cuda diffusion_limit
+1232: RUN cuda constant_settling_limit
+1232: [HydroOptions] forcing:
+1232:   const-gravity:
+1232:     grav1: -9.8
+1232: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0032364
+1232: [HydroOptions] forcing:
+1232:   const-gravity:
+1232:     grav1: -9.8
+1232: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0032364
+1232: PASS cuda constant_settling_limit
+1232: RUN cuda stokes_limit
+1232: [HydroOptions] forcing:
+1232:   const-gravity:
+1232:     grav1: -9.8
+1232: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0032364
+1232: [HydroOptions] forcing:
+1232:   const-gravity:
+1232:     grav1: -9.8
+1232: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0032364
+1232: PASS cuda stokes_limit
+1232: RUN cuda tracer_transfer
+1232: [HydroOptions] forcing:
+1232:   const-gravity:
+1232:     grav1: -9.8
+1232: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0032364
+1232: [HydroOptions] forcing:
+1232:   const-gravity:
+1232:     grav1: -9.8
+1232: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0032364
+1232: PASS cuda tracer_transfer
+1232: RUN cuda partial_vic
+1232: [HydroOptions] forcing:
+1232:   const-gravity:
+1232:     grav1: -9.8
+1232: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0032364
+1232: [HydroOptions] forcing:
+1232:   const-gravity:
+1232:     grav1: -9.8
+1232: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0032364
+1232: [HydroOptions] forcing:
+1232:   const-gravity:
+1232:     grav1: -9.8
+1232: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0032364
+1232: PASS cuda partial_vic
+1232: RUN cuda diffusion
+1232: [HydroOptions] forcing:
+1232:   const-gravity:
+1232:     grav1: -9.8
+1232:   diffusion:
+1232:     kappa_iso: 100.0
+1232:     nu_iso: 100.0
+1232:     dynamic: false
+1232:     temperature_inner: 0.0
+1232:     temperature_outer: 0.0
+1232:     wall_velocity: stress-free
+1232:     implicit_radial: false
+1232: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0032364
+1232: [HydroOptions] forcing:
+1232:   const-gravity:
+1232:     grav1: -9.8
+1232:   diffusion:
+1232:     kappa_iso: 100.0
+1232:     nu_iso: 100.0
+1232:     dynamic: false
+1232:     temperature_inner: 0.0
+1232:     temperature_outer: 0.0
+1232:     wall_velocity: stress-free
+1232:     implicit_radial: false
+1232: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0032364
+1232: [HydroOptions] forcing:
+1232:   const-gravity:
+1232:     grav1: -9.8
+1232: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0032364
+1232: PASS cuda diffusion
+1232: RUN cuda sedimentation
+1232: [HydroOptions] forcing:
+1232:   const-gravity:
+1232:     grav1: -9.8
+1232: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0032364
+1232: [HydroOptions] forcing:
+1232:   const-gravity:
+1232:     grav1: -9.8
+1232: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0032364
+1232: [HydroOptions] forcing:
+1232:   const-gravity:
+1232:     grav1: -9.8
+1232: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0032364
+1232: PASS cuda sedimentation
+1232: RUN cuda coupled_stage
+1232: [HydroOptions] forcing:
+1232:   const-gravity:
+1232:     grav1: -9.8
+1232:   diffusion:
+1232:     kappa_iso: 100.0
+1232:     nu_iso: 100.0
+1232:     dynamic: false
+1232:     temperature_inner: 0.0
+1232:     temperature_outer: 0.0
+1232:     wall_velocity: stress-free
+1232:     implicit_radial: false
+1232: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0032364
+1232: [HydroOptions] forcing:
+1232:   const-gravity:
+1232:     grav1: -9.8
+1232:   diffusion:
+1232:     kappa_iso: 100.0
+1232:     nu_iso: 100.0
+1232:     dynamic: false
+1232:     temperature_inner: 0.0
+1232:     temperature_outer: 0.0
+1232:     wall_velocity: stress-free
+1232:     implicit_radial: false
+1232: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0032364
+1232: [HydroOptions] forcing:
+1232:   const-gravity:
+1232:     grav1: -9.8
+1232: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0032364
+1232: PASS cuda coupled_stage
+1232: RUN cuda wide_vic
+1232: [HydroOptions] forcing:
+1232:   const-gravity:
+1232:     grav1: -9.8
+1232:   diffusion:
+1232:     kappa_iso: 100.0
+1232:     nu_iso: 100.0
+1232:     dynamic: false
+1232:     temperature_inner: 0.0
+1232:     temperature_outer: 0.0
+1232:     wall_velocity: stress-free
+1232:     implicit_radial: false
+1232: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0032364
+1232: PASS cuda wide_vic
+1232: RUN cuda bypass_2d
+1232: [HydroOptions] forcing:
+1232:   const-gravity:
+1232:     grav1: -9.8
+1232:   diffusion:
+1232:     kappa_iso: 100.0
+1232:     nu_iso: 100.0
+1232:     dynamic: false
+1232:     temperature_inner: 0.0
+1232:     temperature_outer: 0.0
+1232:     wall_velocity: stress-free
+1232:     implicit_radial: false
+1232: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0032364
+1232: [HydroOptions] forcing:
+1232:   const-gravity:
+1232:     grav1: -9.8
+1232:   diffusion:
+1232:     kappa_iso: 100.0
+1232:     nu_iso: 100.0
+1232:     dynamic: false
+1232:     temperature_inner: 0.0
+1232:     temperature_outer: 0.0
+1232:     wall_velocity: stress-free
+1232:     implicit_radial: false
+1232: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0032364
+1232: [HydroOptions] forcing:
+1232:   const-gravity:
+1232:     grav1: -9.8
+1232:   diffusion:
+1232:     kappa_iso: 100.0
+1232:     nu_iso: 100.0
+1232:     dynamic: false
+1232:     temperature_inner: 0.0
+1232:     temperature_outer: 0.0
+1232:     wall_velocity: stress-free
+1232:     implicit_radial: false
+1232: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0032364
+1232: [HydroOptions] forcing:
+1232:   const-gravity:
+1232:     grav1: -9.8
+1232:   diffusion:
+1232:     kappa_iso: 100.0
+1232:     nu_iso: 100.0
+1232:     dynamic: false
+1232:     temperature_inner: 0.0
+1232:     temperature_outer: 0.0
+1232:     wall_velocity: stress-free
+1232:     implicit_radial: false
+1232: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0032364
+1232: [HydroOptions] forcing:
+1232:   const-gravity:
+1232:     grav1: -9.8
+1232:   diffusion:
+1232:     kappa_iso: 100.0
+1232:     nu_iso: 100.0
+1232:     dynamic: false
+1232:     temperature_inner: 0.0
+1232:     temperature_outer: 0.0
+1232:     wall_velocity: stress-free
+1232:     implicit_radial: false
+1232: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0032364
+1232: [HydroOptions] forcing:
+1232:   const-gravity:
+1232:     grav1: -9.8
+1232:   diffusion:
+1232:     kappa_iso: 100.0
+1232:     nu_iso: 100.0
+1232:     dynamic: false
+1232:     temperature_inner: 0.0
+1232:     temperature_outer: 0.0
+1232:     wall_velocity: stress-free
+1232:     implicit_radial: false
+1232: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0032364
+1232: PASS cuda bypass_2d
+1232: RUN cuda adaptive_vic1_cfl1.2
+1232: [HydroOptions] forcing:
+1232:   const-gravity:
+1232:     grav1: -9.8
+1232:   diffusion:
+1232:     kappa_iso: 100.0
+1232:     nu_iso: 100.0
+1232:     dynamic: false
+1232:     temperature_inner: 0.0
+1232:     temperature_outer: 0.0
+1232:     wall_velocity: stress-free
+1232:     implicit_radial: false
+1232: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0032364
+1232: cuda VIC=1 CFL=1.2 20 steps max relative drift=2.07e-08 uniform ratio error=3.46e-07
+1232: PASS cuda adaptive_vic1_cfl1.2
+1232: RUN cuda adaptive_vic1_cfl1.7
+1232: [HydroOptions] forcing:
+1232:   const-gravity:
+1232:     grav1: -9.8
+1232:   diffusion:
+1232:     kappa_iso: 100.0
+1232:     nu_iso: 100.0
+1232:     dynamic: false
+1232:     temperature_inner: 0.0
+1232:     temperature_outer: 0.0
+1232:     wall_velocity: stress-free
+1232:     implicit_radial: false
+1232: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0032364
+1232: cuda VIC=1 CFL=1.7 20 steps max relative drift=4.19e-08 uniform ratio error=4.69e-07
+1232: PASS cuda adaptive_vic1_cfl1.7
+1232: RUN cuda adaptive_vic9_cfl1.2
+1232: [HydroOptions] forcing:
+1232:   const-gravity:
+1232:     grav1: -9.8
+1232:   diffusion:
+1232:     kappa_iso: 100.0
+1232:     nu_iso: 100.0
+1232:     dynamic: false
+1232:     temperature_inner: 0.0
+1232:     temperature_outer: 0.0
+1232:     wall_velocity: stress-free
+1232:     implicit_radial: false
+1232: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0032364
+1232: cuda VIC=9 CFL=1.2 20 steps max relative drift=2.01e-08 uniform ratio error=3.54e-07
+1232: PASS cuda adaptive_vic9_cfl1.2
+1232: RUN cuda adaptive_vic9_cfl1.7
+1232: [HydroOptions] forcing:
+1232:   const-gravity:
+1232:     grav1: -9.8
+1232:   diffusion:
+1232:     kappa_iso: 100.0
+1232:     nu_iso: 100.0
+1232:     dynamic: false
+1232:     temperature_inner: 0.0
+1232:     temperature_outer: 0.0
+1232:     wall_velocity: stress-free
+1232:     implicit_radial: false
+1232: [MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0032364
+1232: cuda VIC=9 CFL=1.7 20 steps max relative drift=3.18e-08 uniform ratio error=5.26e-07
+1232: PASS cuda adaptive_vic9_cfl1.7
+ 8/12 Test #1232: test_acoustic_coupling_python .................   Passed   17.32 sec
+test 1233
+      Start 1233: test_acoustic_filter_rest_rest_python
+
+1233: Test command: $WS/.venv/bin/python "$WS/dev/snapy-480/tests/test_acoustic_filter_rest.py" "--case" "rest"
+1233: Working Directory: $WS/dev/snapy-480/build-cu/tests
+1233: Test timeout computed to be: 900
+1233: [HydroOptions] forcing:
+1233:   const-gravity:
+1233:     grav1: -9.80616
+1233: step 20 dt 913.4 s, w rms m/s, all: 4.933e-10 2-2.5: 1.430e-10 2.5-4: 2.245e-10 4-6: 5.168e-10
+1233: step 200 dt 913.4 s, w rms m/s, all: 1.513e-10 2-2.5: 5.214e-11 2.5-4: 4.744e-11 4-6: 6.581e-11
+1233: W(200) / W(20) = 0.3068, limit 2
+1233: PASS cpu rest
+1233: [HydroOptions] forcing:
+1233:   const-gravity:
+1233:     grav1: -9.80616
+1233: step 20 dt 913.4 s, w rms m/s, all: 4.933e-10 2-2.5: 1.430e-10 2.5-4: 2.245e-10 4-6: 5.168e-10
+1233: step 200 dt 913.4 s, w rms m/s, all: 1.513e-10 2-2.5: 5.213e-11 2.5-4: 4.744e-11 4-6: 6.581e-11
+1233: W(200) / W(20) = 0.3068, limit 2
+1233: PASS cuda rest
+ 9/12 Test #1233: test_acoustic_filter_rest_rest_python .........   Passed   15.79 sec
+test 1234
+      Start 1234: test_acoustic_filter_rest_band_python
+
+1234: Test command: $WS/.venv/bin/python "$WS/dev/snapy-480/tests/test_acoustic_filter_rest.py" "--case" "band"
+1234: Working Directory: $WS/dev/snapy-480/build-cu/tests
+1234: Test timeout computed to be: 900
+1234: [HydroOptions] forcing:
+1234:   const-gravity:
+1234:     grav1: -9.80616
+1234: step 20 dt 859.0 s, w rms m/s, all: 5.459e-10 2-2.5: 1.225e-10 2.5-4: 2.619e-10 4-6: 3.398e-10
+1234: step 192 dt 859.0 s, w rms m/s, all: 2.273e-10 2-2.5: 7.468e-11 2.5-4: 7.175e-11 4-6: 1.186e-10
+1234: step 300 dt 859.0 s, w rms m/s, all: 2.106e-10 2-2.5: 9.095e-11 2.5-4: 8.063e-11 4-6: 1.000e-10
+1234: 2-2.5 cells: 0.183 % per step over 192-300
+1234: 2.5-4 cells: 0.108 % per step over 192-300
+1234: 4-6 cells: -0.157 % per step over 192-300
+1234: 2-2.5 cell w = 9.095e-11 m/s, limit 1e-9
+1234: PASS cpu band
+1234: [HydroOptions] forcing:
+1234:   const-gravity:
+1234:     grav1: -9.80616
+1234: step 20 dt 859.0 s, w rms m/s, all: 5.459e-10 2-2.5: 1.225e-10 2.5-4: 2.619e-10 4-6: 3.398e-10
+1234: step 192 dt 859.0 s, w rms m/s, all: 2.273e-10 2-2.5: 7.468e-11 2.5-4: 7.175e-11 4-6: 1.186e-10
+1234: step 300 dt 859.0 s, w rms m/s, all: 2.106e-10 2-2.5: 9.095e-11 2.5-4: 8.063e-11 4-6: 1.000e-10
+1234: 2-2.5 cells: 0.183 % per step over 192-300
+1234: 2.5-4 cells: 0.108 % per step over 192-300
+1234: 4-6 cells: -0.157 % per step over 192-300
+1234: 2-2.5 cell w = 9.095e-11 m/s, limit 1e-9
+1234: PASS cuda band
+10/12 Test #1234: test_acoustic_filter_rest_band_python .........   Passed  171.51 sec
+test 1235
+      Start 1235: test_acoustic_filter_rest_quiet_python
+
+1235: Test command: $WS/.venv/bin/python "$WS/dev/snapy-480/tests/test_acoustic_filter_rest.py" "--case" "quiet"
+1235: Working Directory: $WS/dev/snapy-480/build-cu/tests
+1235: Test timeout computed to be: 900
+1235: [HydroOptions] forcing:
+1235:   const-gravity:
+1235:     grav1: -9.80616
+1235: step 20 dt 859.0 s, w rms m/s, all: 1.945e-10 2-2.5: 1.225e-10 2.5-4: 9.427e-14 4-6: 5.488e-14
+1235: step 192 dt 859.0 s, w rms m/s, all: 7.253e-11 2-2.5: 7.468e-11 2.5-4: 6.796e-14 4-6: 6.436e-14
+1235: step 318 dt 859.0 s, w rms m/s, all: 7.071e-11 2-2.5: 9.330e-11 2.5-4: 6.656e-14 4-6: 1.148e-13
+1235: 2-2.5 cells: 0.177 % per step over 192-318
+1235: 2.5-4 cells: -0.017 % per step over 192-318
+1235: 4-6 cells: 0.460 % per step over 192-318
+1235: 2-2.5 cell w = 9.330e-11 m/s, limit 1e-9
+1235: PASS cpu quiet
+1235: [HydroOptions] forcing:
+1235:   const-gravity:
+1235:     grav1: -9.80616
+1235: step 20 dt 859.0 s, w rms m/s, all: 1.945e-10 2-2.5: 1.225e-10 2.5-4: 9.373e-14 4-6: 5.430e-14
+1235: step 192 dt 859.0 s, w rms m/s, all: 7.253e-11 2-2.5: 7.468e-11 2.5-4: 6.794e-14 4-6: 6.516e-14
+1235: step 318 dt 859.0 s, w rms m/s, all: 7.071e-11 2-2.5: 9.330e-11 2.5-4: 6.655e-14 4-6: 1.142e-13
+1235: 2-2.5 cells: 0.177 % per step over 192-318
+1235: 2.5-4 cells: -0.016 % per step over 192-318
+1235: 4-6 cells: 0.446 % per step over 192-318
+1235: 2-2.5 cell w = 9.330e-11 m/s, limit 1e-9
+1235: PASS cuda quiet
+11/12 Test #1235: test_acoustic_filter_rest_quiet_python ........   Passed  179.64 sec
+test 1236
+      Start 1236: test_acoustic_filter_rest_thin_python
+
+1236: Test command: $WS/.venv/bin/python "$WS/dev/snapy-480/tests/test_acoustic_filter_rest.py" "--case" "thin"
+1236: Working Directory: $WS/dev/snapy-480/build-cu/tests
+1236: Test timeout computed to be: 900
+1236: [HydroOptions] forcing:
+1236:   const-gravity:
+1236:     grav1: -9.80616
+1236: step 40 dt 9.7 s, w rms m/s, all: 6.980e-09 2-2.5: 2.660e-09 2.5-4: 3.442e-09 4-6: 3.585e-09
+1236: step 100 dt 9.7 s, w rms m/s, all: 5.235e-09 2-2.5: 2.181e-09 2.5-4: 2.068e-09 4-6: 2.834e-09
+1236: step 200 dt 9.7 s, w rms m/s, all: 4.012e-09 2-2.5: 1.481e-09 2.5-4: 1.302e-09 4-6: 1.192e-09
+1236: cfl 1.7: W(200) / W(40) = 0.575, limit 1
+1236: [HydroOptions] forcing:
+1236:   const-gravity:
+1236:     grav1: -9.80616
+1236: step 40 dt 10.2 s, w rms m/s, all: 8.036e-09 2-2.5: 5.000e-09 2.5-4: 3.368e-09 4-6: 3.474e-09
+1236: step 100 dt 10.2 s, w rms m/s, all: 9.363e-07 2-2.5: 9.362e-07 2.5-4: 2.032e-09 4-6: 2.618e-09
+1236: steps of cfl 1.8 length: 2-2.5 cells grow 9.1 % per step
+1236: PASS cpu thin
+1236: [HydroOptions] forcing:
+1236:   const-gravity:
+1236:     grav1: -9.80616
+1236: step 40 dt 9.7 s, w rms m/s, all: 6.980e-09 2-2.5: 2.660e-09 2.5-4: 3.442e-09 4-6: 3.585e-09
+1236: step 100 dt 9.7 s, w rms m/s, all: 5.235e-09 2-2.5: 2.181e-09 2.5-4: 2.068e-09 4-6: 2.834e-09
+1236: step 200 dt 9.7 s, w rms m/s, all: 4.012e-09 2-2.5: 1.481e-09 2.5-4: 1.302e-09 4-6: 1.192e-09
+1236: cfl 1.7: W(200) / W(40) = 0.575, limit 1
+1236: [HydroOptions] forcing:
+1236:   const-gravity:
+1236:     grav1: -9.80616
+1236: step 40 dt 10.2 s, w rms m/s, all: 8.036e-09 2-2.5: 4.999e-09 2.5-4: 3.368e-09 4-6: 3.474e-09
+1236: step 100 dt 10.2 s, w rms m/s, all: 9.362e-07 2-2.5: 9.362e-07 2.5-4: 2.032e-09 4-6: 2.618e-09
+1236: steps of cfl 1.8 length: 2-2.5 cells grow 9.1 % per step
+1236: PASS cuda thin
+12/12 Test #1236: test_acoustic_filter_rest_thin_python .........   Passed   23.54 sec
+
+The following tests passed:
+	test_acoustic_sphere_rest_python
+	test_acoustic_sphere_pulse_python
+	test_acoustic_sphere_coupled_python
+	test_acoustic_sphere_vic_precision_python
+	test_acoustic_sphere_corner_momentum_python
+	test_acoustic_sphere_graph_python
+	test_pert_tracer_walls_python
+	test_acoustic_coupling_python
+	test_acoustic_filter_rest_rest_python
+	test_acoustic_filter_rest_band_python
+	test_acoustic_filter_rest_quiet_python
+	test_acoustic_filter_rest_thin_python
+
+100% tests passed, 0 tests failed out of 12
+
+Label Time Summary:
+cuda            =  17.40 sec*proc (1 test)
+hydro           = 478.19 sec*proc (11 tests)
+implicit        = 390.49 sec*proc (4 tests)
+perturbation    =  90.90 sec*proc (8 tests)
+python          = 481.39 sec*proc (12 tests)
+scalar          =   3.20 sec*proc (1 test)
+
+Total Test time (real) = 481.43 sec

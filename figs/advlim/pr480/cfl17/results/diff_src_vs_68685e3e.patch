@@ -1,0 +1,35 @@
+diff --git a/src/hydro/acoustic_filter.cpp b/src/hydro/acoustic_filter.cpp
+index 5b978ab2..14204fad 100644
+--- a/src/hydro/acoustic_filter.cpp
++++ b/src/hydro/acoustic_filter.cpp
+@@ -331,6 +331,9 @@ void HydroImpl::filter_acoustic_increment(const Tensor &w_in, Tensor &du,
+   bool sphere = co->type() == "gnomonic-equiangle";
+   double cfl = pmb->pintg->options->cfl();
+   double start = box ? .7 : .9;
++  constexpr double kMaxCfl = 1.7;  // the largest configured CFL accepted
++  // Sets the filter strength, which is full at this CFL. It is not a limit.
++  constexpr double kFullStrengthCfl = 1.8;
+   bool horizontal_only = static_cast<bool>(picorr);
+   bool polar = co->type() == "spherical-polar";
+   auto *moist = dynamic_cast<IdealMoistImpl *>(peos.get());
+@@ -353,8 +356,9 @@ void HydroImpl::filter_acoustic_increment(const Tensor &w_in, Tensor &du,
+       ng >= 3 && nz >= 3 && (nx == 1 || nx >= 3) && (ny == 1 || ny >= 3),
+       "acoustic-filter requires three halo cells and at least three "
+       "owned cells per active direction");
+-  TORCH_CHECK(cfl > 0. && cfl <= 1.8 && pmb->options->intg()->type() == "rk3",
+-              "acoustic-filter requires RK3 and a configured CFL in (0, 1.8]");
++  TORCH_CHECK(
++      cfl > 0. && cfl <= kMaxCfl && pmb->options->intg()->type() == "rk3",
++      "acoustic-filter requires RK3 and a configured CFL in (0, 1.7]");
+   if (cfl <= start || (horizontal_only && nx == 1 && ny == 1)) return;
+ 
+   auto w = w_in.contiguous();
+@@ -420,7 +424,7 @@ void HydroImpl::filter_acoustic_increment(const Tensor &w_in, Tensor &du,
+   packet[nv + 1].copy_(coord->cell_volume_as(w));
+   packet[nv + 2].copy_(-g * (coord->x1v - co->global_x1min()));
+   double rate = (1. - (start / cfl) * (start / cfl)) /
+-                (1. - (start / 1.8) * (start / 1.8));
++                (1. - (start / kFullStrengthCfl) * (start / kFullStrengthCfl));
+   auto run = [&](auto strength) {
+     using Real = decltype(strength);
+     using Op = AcousticFilter<Real>;

@@ -1,0 +1,9 @@
+ docs/derivations/acoustic_cases.py  |  2 +-
+ docs/user_guide/acoustic_filter.rst | 75 +++++++++++++++++++++++++------------
+ src/hydro/acoustic_filter.cpp       | 10 +++--
+ tests/CMakeLists.txt                |  2 +-
+ tests/test_acoustic_coupling.py     | 20 ++++++++--
+ tests/test_acoustic_filter_rest.py  | 43 ++++++++++++++++-----
+ tests/test_acoustic_mesh.cpp        |  2 +-
+ tests/test_acoustic_sphere.py       |  6 +--
+ 8 files changed, 115 insertions(+), 45 deletions(-)

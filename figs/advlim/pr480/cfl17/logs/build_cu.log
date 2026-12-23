@@ -1,0 +1,399 @@
+-- 
+-- [32m==== snapy configure begin ====[m
+-- Build Type = Release
+-- 
+-- Include $WS/dev/snapy-480/cmake/macros/macro_add_package.cmake
+-- Include $WS/dev/snapy-480/cmake/macros/macro_set_if_empty.cmake
+-- Include $WS/dev/snapy-480/cmake/macros/macro_setup_cuda_test.cmake
+-- Include $WS/dev/snapy-480/cmake/macros/macro_setup_parallel_test.cmake
+-- Include $WS/dev/snapy-480/cmake/macros/macro_setup_problem.cmake
+-- Include $WS/dev/snapy-480/cmake/macros/macro_setup_test.cmake
+-- [34msnapy-1. Set up project compiler flags ...[m
+-- Include $WS/dev/snapy-480/cmake/compilers.cmake
+-- [34msnapy-2. Setting up project parameters ...[m
+-- Include $WS/dev/snapy-480/cmake/parameters.cmake
+-- [34msnapy-3. Setting up system libraries ...[m
+-- [33mUsing cached library fmt-12.1.0.tar.gz[m
+-- {fmt} version: 12.1.0
+-- Build type: Release
+-- [33mUsing cached library gtest-v1.13.0.tar.gz[m
+-- [33mUsing cached library yaml-cpp-0.8.0.tar.gz[m
+-- [33mUsing cached library eigen-3.4.0.tar.gz[m
+-- Performing Test COMPILER_SUPPORT_std=cpp03
+-- Performing Test COMPILER_SUPPORT_std=cpp03 - Success
+-- Standard libraries to link to explicitly: none
+-- Could NOT find CHOLMOD (missing: CHOLMOD_INCLUDES CHOLMOD_LIBRARIES) 
+-- Could NOT find UMFPACK (missing: UMFPACK_INCLUDES UMFPACK_LIBRARIES) 
+-- Could NOT find KLU (missing: KLU_INCLUDES KLU_LIBRARIES) 
+-- Could NOT find SuperLU (missing: SUPERLU_INCLUDES SUPERLU_LIBRARIES SUPERLU_VERSION_OK) (Required is at least version "4.0")
+-- Checking for one of the modules 'hwloc'
+-- A version of Pastix has been found but pastix_nompi.h does not exist in the include directory. Because Eigen tests require a version without MPI, we disable the Pastix backend.
+-- Could NOT find SPQR (missing: SPQR_INCLUDES SPQR_LIBRARIES) 
+-- Found unsuitable Qt version "" from NOTFOUND
+-- Could NOT find Boost (missing: Boost_INCLUDE_DIR) (Required is at least version "1.53.0")
+-- Could NOT find GoogleHash (missing: GOOGLEHASH_INCLUDES GOOGLEHASH_COMPILE) 
+-- Could NOT find Adolc (missing: ADOLC_INCLUDES ADOLC_LIBRARIES) 
+-- Could NOT find MPFR (missing: MPFR_INCLUDES MPFR_LIBRARIES MPFR_VERSION_OK) (Required is at least version "1.0.0")
+-- Could NOT find FFTW (missing: FFTW_INCLUDES FFTW_LIBRARIES) 
+-- Found unsuitable Qt version "" from NOTFOUND
+-- Qt4 not found, so disabling the mandelbrot and opengl demos
+-- Could NOT find CHOLMOD (missing: CHOLMOD_INCLUDES CHOLMOD_LIBRARIES) 
+-- Could NOT find UMFPACK (missing: UMFPACK_INCLUDES UMFPACK_LIBRARIES) 
+-- Could NOT find KLU (missing: KLU_INCLUDES KLU_LIBRARIES) 
+-- Could NOT find SuperLU (missing: SUPERLU_INCLUDES SUPERLU_LIBRARIES SUPERLU_VERSION_OK) (Required is at least version "4.0")
+-- Checking for one of the modules 'hwloc'
+-- A version of Pastix has been found but pastix_nompi.h does not exist in the include directory. Because Eigen tests require a version without MPI, we disable the Pastix backend.
+-- ************************************************************
+-- ***    Eigen's unit tests configuration summary          ***
+-- ************************************************************
+-- 
+-- Build type:        Release
+-- Build site:        <host>
+-- Build string:      linux-6.8.0-1066-aws-_-11.4.0-sse2-64bit
+-- Enabled backends:  
+-- Disabled backends: CHOLMOD,  UMFPACK,  KLU,  SuperLU,  PaStiX,  METIS,  SPQR,  Qt4 support,  Boost.Multiprecision,  GoogleHash,  Adolc,  MPFR C++,  fftw,  OpenGL, 
+-- Default order:     Column-major
+-- Maximal matrix/vector size: 320
+-- SSE2:              Using architecture defaults
+-- SSE3:              Using architecture defaults
+-- SSSE3:             Using architecture defaults
+-- SSE4.1:            Using architecture defaults
+-- SSE4.2:            Using architecture defaults
+-- AVX:               Using architecture defaults
+-- AVX2:              Using architecture defaults
+-- FMA:               Using architecture defaults
+-- AVX512:            Using architecture defaults
+-- AVX512DQ:          Using architecture defaults
+-- Altivec:           Using architecture defaults
+-- VSX:               Using architecture defaults
+-- MIPS MSA:          Using architecture defaults
+-- ARM NEON:          Using architecture defaults
+-- ARMv8 NEON:        Using architecture defaults
+-- S390X ZVECTOR:     Using architecture defaults
+-- C++11:             OFF
+-- SYCL:              OFF
+-- CUDA:              OFF
+-- HIP:               OFF
+-- 
+CXX:               /usr/bin/c++
+ CXX_VERSION:       c++ (Ubuntu 11.4.0-1ubuntu1~22.04.5) 11.4.0
+ CXX_FLAGS:          -std=c++03 -pedantic -Wall -Wextra -Wundef -Wcast-align -Wchar-subscripts -Wnon-virtual-dtor -Wunused-local-typedefs -Wpointer-arith -Wwrite-strings -Wformat-security -Wlogical-op -Wenum-conversion -Wdouble-promotion -Wshadow -Wno-psabi -Wno-variadic-macros -Wno-long-long -fno-check-new -fno-common -fstrict-aliasing -ansi
+ Sparse lib flags:   
+
+-- ************************************************************
+-- 
+-- Configured Eigen 3.4.0
+-- 
+-- Available targets (use: make TARGET):
+-- ---------+--------------------------------------------------------------
+-- Target   |   Description
+-- ---------+--------------------------------------------------------------
+-- install  | Install Eigen. Headers will be installed to:
+--          |     <CMAKE_INSTALL_PREFIX>/<INCLUDE_INSTALL_DIR>
+--          |   Using the following values:
+--          |     CMAKE_INSTALL_PREFIX: /usr/local
+--          |     INCLUDE_INSTALL_DIR:  include/eigen3
+--          |   Change the install location of Eigen headers using:
+--          |     cmake . -DCMAKE_INSTALL_PREFIX=yourprefix
+--          |   Or:
+--          |     cmake . -DINCLUDE_INSTALL_DIR=yourdir
+-- doc      | Generate the API documentation, requires Doxygen & LaTeX
+-- check    | Build and run the unit-tests. Read this page:
+--          |   http://eigen.tuxfamily.org/index.php?title=Tests
+-- blas     | Build BLAS library (not the same thing as Eigen)
+-- uninstall| Remove files installed by the install target
+-- ---------+--------------------------------------------------------------
+-- 
+-- [34msnapy-4. Setting up project libraries ...[m
+-- [34msnapy-5. Setting up unit tests ...[m
+CMake Warning at tests/CMakeLists.txt:1018 (message):
+  SNAPY_TEST_PYTHONPATH is unset: the *_python ctests will import the
+  installed snapy, not this tree.  Their verdicts do not constrain this
+  branch.
+
+
+-- [34msnapy-6. Setting up examples ...[m
+-- Configuring done (20.7s)
+-- Generating done (2.4s)
+-- Build files have been written to: $WS/dev/snapy-480/build-cu
+[  0%] Built target test_acoustic_filter
+[  0%] Built target fmt
+[  0%] Built target gtest
+[  0%] Built target gtest_main
+[  0%] Built target gmock
+[  5%] Built target yaml-cpp
+[  5%] Built target gmock_main
+[  5%] Built target yaml-cpp-read
+[  5%] Built target yaml-cpp-parse
+[  5%] Built target yaml-cpp-sandbox
+[  5%] Built target snap_cuda_release
+[  5%] Building CXX object src/CMakeFiles/snap_release.dir/hydro/acoustic_filter.cpp.o
+[  5%] Linking CXX shared library ../lib/libsnap_release.so
+[ 35%] Built target snap_release
+[ 35%] Linking CXX executable test_implicit_face_work_jacobian.release
+[ 35%] Linking CXX executable test_vic_partial_tangential.release
+[ 35%] Linking CXX executable test_rk_stage_dtypes.release
+[ 35%] Linking CXX executable test_eos_io_core.release
+[ 35%] Linking CXX executable test_pressure_scan_x1.release
+[ 35%] Linking CXX executable test_shallow_water_limiter.release
+[ 35%] Linking CXX executable test_fp32_typed_constants.release
+[ 35%] Linking CXX executable test_acoustic_filter_increment.release
+[ 35%] Linking CXX executable test_eos.release
+[ 35%] Linking CXX executable test_precision_policy.release
+[ 35%] Linking CXX executable test_implicit_cfl.release
+[ 35%] Linking CXX executable test_moist_mixture_temp_alias.release
+[ 35%] Linking CXX executable test_aneos_metric.release
+[ 35%] Linking CXX executable test_split_reference.release
+[ 35%] Linking CXX executable test_radiating_boundary.release
+[ 35%] Linking CXX executable test_rk_stage_eager.release
+[ 35%] Linking CXX executable test_aneos_gamma.release
+[ 35%] Building CXX object tests/CMakeFiles/test_acoustic_mesh.release.dir/test_acoustic_mesh.cpp.o
+[ 35%] Linking CXX executable test_ideal_gas_cons2prim_layout.release
+[ 35%] Linking CXX executable test_state_store.release
+[ 35%] Built target test_implicit_face_work_jacobian.release
+[ 35%] Built target test_vic_partial_tangential.release
+[ 35%] Built target test_acoustic_filter_increment.release
+[ 35%] Built target test_rk_stage_dtypes.release
+[ 35%] Linking CXX executable test_plm.release
+[ 35%] Linking CXX executable test_weno.release
+[ 35%] Built target test_pressure_scan_x1.release
+[ 35%] Built target test_shallow_water_limiter.release
+[ 35%] Built target test_precision_policy.release
+[ 35%] Built target test_eos.release
+[ 35%] Built target test_eos_io_core.release
+[ 35%] Built target test_split_reference.release
+[ 35%] Built target test_state_store.release
+[ 35%] Linking CXX executable test_x1_coeffs.release
+[ 35%] Linking CXX executable test_x1_dim_guard.release
+[ 35%] Linking CXX executable test_dry_flux_covariance.release
+[ 35%] Linking CXX executable test_weno5_cuda_line.release
+[ 35%] Built target test_implicit_cfl.release
+[ 35%] Linking CXX executable test_x1_qmax_guard.release
+[ 35%] Linking CXX executable test_x1_stretched_refusal.release
+[ 35%] Linking CXX executable test_hydro_ref_x1_rf_wall.release
+[ 35%] Linking CXX executable test_uniform_module_tree.release
+[ 35%] Linking CXX executable test_riemann.release
+[ 35%] Linking CXX executable test_species_sum_cuda.release
+[ 35%] Built target test_moist_mixture_temp_alias.release
+[ 35%] Built target test_rk_stage_eager.release
+[ 35%] Built target test_aneos_metric.release
+[ 35%] Built target test_fp32_typed_constants.release
+[ 35%] Built target test_aneos_gamma.release
+[ 35%] Built target test_ideal_gas_cons2prim_layout.release
+[ 35%] Built target test_radiating_boundary.release
+[ 41%] Linking CXX executable test_scalar.release
+[ 41%] Linking CXX executable test_backward_substitution.release
+[ 41%] Linking CXX executable test_eb_geometry.release
+[ 41%] Linking CXX executable test_weighted_srd.release
+[ 41%] Linking CXX executable test_redo_causes.release
+[ 41%] Linking CXX executable test_lu_failure.release
+[ 41%] Linking CXX executable test_eb_transport.release
+[ 41%] Built target test_x1_coeffs.release
+[ 47%] Built target test_weno.release
+[ 47%] Built target test_x1_dim_guard.release
+[ 47%] Built target test_x1_stretched_refusal.release
+[ 47%] Built target test_uniform_module_tree.release
+[ 47%] Linking CXX executable test_eb_sphere_transport.release
+[ 47%] Built target test_plm.release
+[ 47%] Built target test_riemann.release
+[ 47%] Linking CXX executable test_eb_sphere_rotation.release
+[ 47%] Linking CXX executable test_eb_vic.release
+[ 47%] Built target test_x1_qmax_guard.release
+[ 47%] Built target test_species_sum_cuda.release
+[ 47%] Linking CXX executable test_cubed_sphere_exchange.release
+[ 47%] Linking CXX executable test_coordinate.release
+[ 47%] Linking CXX executable test_cubed_sphere_seams.release
+[ 47%] Linking CXX executable test_eb_sphere_slope.release
+[ 47%] Built target test_dry_flux_covariance.release
+[ 47%] Built target test_weno5_cuda_line.release
+[ 52%] Linking CXX executable test_eb_sphere_cfl_warning.release
+[ 52%] Built target test_hydro_ref_x1_rf_wall.release
+[ 52%] Linking CXX executable test_eb_sphere_limiter.release
+[ 52%] Built target test_eb_geometry.release
+[ 52%] Built target test_lu_failure.release
+[ 52%] Built target test_scalar.release
+[ 52%] Linking CXX executable test_panel_rotation.release
+[ 52%] Linking CXX executable test_cp5_nghost.release
+[ 52%] Linking CXX executable test_stretched_x1.release
+[ 52%] Built target test_backward_substitution.release
+[ 52%] Linking CXX executable test_deck_x1_wiring.release
+[ 52%] Linking CXX executable test_radial_face_moments.release
+[ 52%] Linking CXX executable test_stretched_x1_ref.release
+[ 52%] Built target test_weighted_srd.release
+[ 52%] Built target test_eb_transport.release
+[ 52%] Built target test_redo_causes.release
+[ 52%] Linking CXX executable test_hydrostatic.release
+[ 52%] Linking CXX executable test_hydro_options.release
+[ 52%] Linking CXX executable test_cycle_diagnostics.release
+[ 52%] Linking CXX executable test_options_defaults.release
+[ 52%] Built target test_eb_sphere_rotation.release
+[ 52%] Built target test_eb_vic.release
+[ 52%] Built target test_eb_sphere_slope.release
+[ 52%] Built target test_coordinate.release
+[ 52%] Linking CXX executable test_input_report.release
+[ 52%] Linking CXX executable test_flux_positivity_carry.release
+[ 52%] Built target test_cubed_sphere_seams.release
+[ 52%] Built target test_eb_sphere_cfl_warning.release
+[ 52%] Linking CXX executable test_yaml_keys.release
+[ 52%] Linking CXX executable test_options_table.release
+[ 52%] Built target test_eb_sphere_transport.release
+[ 58%] Built target test_cubed_sphere_exchange.release
+[ 58%] Linking CXX executable test_sedimentation_guards.release
+[ 58%] Built target test_cp5_nghost.release
+[ 64%] Built target test_stretched_x1.release
+[ 64%] Linking CXX executable test_uranus_cycle1_abort.release
+[ 64%] Linking CXX executable test_sedimentation_cutcell.release
+[ 64%] Built target test_deck_x1_wiring.release
+[ 64%] Linking CXX executable test_balance_column.release
+[ 64%] Linking CXX executable test_hydro_ref_x1.release
+[ 70%] Linking CXX executable test_pref_local_seam.release
+[ 70%] Built target test_eb_sphere_limiter.release
+[ 70%] Linking CXX executable test_gravity_work_cache_to.release
+[ 70%] Built target test_panel_rotation.release
+[ 76%] Built target test_hydrostatic.release
+[ 76%] Built target test_radial_face_moments.release
+[ 76%] Built target test_cycle_diagnostics.release
+[ 76%] Linking CXX executable test_gravity_work_rows.release
+[ 76%] Linking CXX executable test_x1_seam_split.release
+[ 76%] Built target test_hydro_options.release
+[ 76%] Built target test_stretched_x1_ref.release
+[ 76%] Linking CXX executable test_x1_seam_split_mp.release
+[ 76%] Linking CXX executable test_wb_wall_corner.release
+[ 76%] Linking CXX executable test_face_floor.release
+[ 76%] Linking CXX executable test_wb_ref_wall.release
+[ 76%] Linking CXX executable test_netcdf_utils.release
+[ 76%] Built target test_options_defaults.release
+[ 76%] Linking CXX executable test_combine_parts.release
+[ 76%] Built target test_flux_positivity_carry.release
+[ 76%] Linking CXX executable test_restart_bundle.release
+[ 76%] Built target test_yaml_keys.release
+[ 76%] Built target test_input_report.release
+[ 76%] Built target test_hydro_ref_x1.release
+[ 76%] Linking CXX executable test_budget.release
+[ 76%] Built target test_pref_local_seam.release
+[ 76%] Built target test_sedimentation_cutcell.release
+[ 76%] Linking CXX executable test_user_output.release
+[ 76%] Linking CXX executable test_output_stream.release
+[ 76%] Built target test_options_table.release
+[ 76%] Built target test_uranus_cycle1_abort.release
+[ 76%] Built target test_gravity_work_cache_to.release
+[ 76%] Linking CXX executable test_diffusion.release
+[ 76%] Built target test_sedimentation_guards.release
+[ 76%] Linking CXX executable test_process_group.release
+[ 76%] Built target test_gravity_work_rows.release
+[ 76%] Built target test_balance_column.release
+[ 76%] Linking CXX executable test_diffusion_cubed_sphere.release
+[ 76%] Linking CXX executable test_diffusion_moist.release
+[ 76%] Linking CXX executable test_diffusion_cubed_sphere_two_gpu.release
+[ 76%] Linking CXX executable test_diffusion_x1_scale.release
+[ 76%] Built target test_x1_seam_split_mp.release
+[ 76%] Linking CXX executable test_condensate_conservation.release
+[ 76%] Built target test_wb_wall_corner.release
+[ 76%] Linking CXX executable test_parentless_cloud.release
+[ 82%] Built target test_netcdf_utils.release
+[ 82%] Built target test_wb_ref_wall.release
+[ 88%] Linking CXX executable test_fix_vapor_volume.release
+[ 88%] Built target test_x1_seam_split.release
+[ 88%] Linking CXX executable test_reference_column.release
+[ 88%] Linking CXX executable test_check_redo_vapor_deficit.release
+[ 88%] Linking CXX executable test_fix_vapor_deficit.release
+[ 88%] Linking CXX executable test_perturbation_moist.release
+[ 88%] Built target test_face_floor.release
+[ 88%] Built target test_combine_parts.release
+[ 88%] Linking CXX executable test_prescribed_after_sources.release
+[ 88%] Linking CXX executable test_flux_register.release
+[ 88%] Built target test_restart_bundle.release
+[ 88%] Built target test_budget.release
+[ 88%] Built target test_output_stream.release
+[ 88%] Built target test_process_group.release
+[ 88%] Built target test_diffusion.release
+[ 88%] Linking CXX executable test_species_face_clamp.release
+[ 88%] Linking CXX executable test_global_phase.release
+[ 88%] Linking CXX executable test_parentless_cloud_nb1.release
+[ 88%] Built target test_diffusion_moist.release
+[ 88%] Linking CXX executable test_global_phase_closure.release
+[ 88%] Linking CXX executable test_mesh_executor.release
+[ 88%] Built target test_condensate_conservation.release
+[ 88%] Built target test_diffusion_cubed_sphere_two_gpu.release
+[ 88%] Built target test_diffusion_x1_scale.release
+[ 88%] Built target test_user_output.release
+[ 88%] Linking CXX executable test_mesh_disagree.release
+[ 88%] Linking CXX executable test_mesh_capture.release
+[ 88%] Linking CXX executable test_mesh_worker_streams.release
+[ 88%] Built target test_fix_vapor_volume.release
+[ 88%] Linking CXX executable test_graph_monitor_amounts.release
+[ 88%] Built target test_parentless_cloud.release
+[ 88%] Linking CXX executable test_stage_schedule.release
+[ 88%] Built target test_diffusion_cubed_sphere.release
+[ 88%] Built target test_fix_vapor_deficit.release
+[ 88%] Linking CXX executable test_stage_segments.release
+[ 88%] Built target test_perturbation_moist.release
+[ 88%] Linking CXX executable test_vapor_column_nb1.release
+[ 88%] Linking CXX executable test_wall_saturation.release
+[ 88%] Linking CXX executable test_cloud_parent_slots.release
+[ 88%] Linking CXX executable test_two_cards_species.release
+[ 88%] Built target test_check_redo_vapor_deficit.release
+[ 88%] Built target test_reference_column.release
+[ 88%] Linking CXX executable test_source_registry.release
+[ 88%] Linking CXX executable test_forcing.release
+[ 88%] Built target test_flux_register.release
+[ 88%] Built target test_prescribed_after_sources.release
+[ 88%] Linking CXX executable test_axial_momentum.release
+[ 88%] Built target test_global_phase.release
+[ 88%] Linking CXX executable test_conservation_budget.release
+[ 88%] Built target test_parentless_cloud_nb1.release
+[ 88%] Built target test_species_face_clamp.release
+[ 88%] Linking CXX executable test_exchange.release
+[ 88%] Built target test_mesh_capture.release
+[ 88%] Linking CXX executable test_output_barrier.release
+[ 88%] Built target test_stage_schedule.release
+[ 88%] Built target test_mesh_disagree.release
+[ 88%] Built target test_graph_monitor_amounts.release
+[ 88%] Linking CXX executable test_check_redo_parallel.release
+[ 88%] Built target test_mesh_worker_streams.release
+[ 88%] Linking CXX executable test_cycle_diagnostics_parallel.release
+[ 88%] Built target test_global_phase_closure.release
+[ 88%] Built target test_mesh_executor.release
+[ 88%] Linking CXX executable test_parentless_cloud_nb1_mp.release
+[ 88%] Linking CXX executable test_sedimentation_cubed_seam.release
+[ 88%] Linking CXX executable ../bin/shock.release
+[ 88%] Linking CXX executable test_mesh_multi_block.release
+[ 88%] Built target test_cloud_parent_slots.release
+[ 88%] Linking CXX executable ../bin/double_mach.release
+[ 88%] Built target test_vapor_column_nb1.release
+[ 88%] Linking CXX executable ../bin/straka.release
+[ 88%] Linking CXX executable ../bin/bryan.release
+[ 88%] Built target test_stage_segments.release
+[ 88%] Built target test_two_cards_species.release
+[ 88%] Built target test_wall_saturation.release
+[ 88%] Built target test_source_registry.release
+[ 88%] Linking CXX executable ../bin/jupiter_evap_precip_1d.release
+[ 88%] Built target test_forcing.release
+[ 88%] Linking CXX executable ../bin/run_hydro.release
+[ 88%] Linking CXX executable ../bin/spherical_convection.release
+[ 88%] Linking CXX executable ../bin/planar_convection.release
+[ 88%] Linking CXX executable ../bin/cubed_sphere_convection.release
+[ 88%] Linking CXX executable ../bin/shallow_xy.release
+[ 88%] Built target test_conservation_budget.release
+[ 94%] Built target test_axial_momentum.release
+[ 94%] Linking CXX executable ../bin/shallow_splash.release
+[ 94%] Built target test_output_barrier.release
+[ 94%] Built target test_cycle_diagnostics_parallel.release
+[ 94%] Built target test_check_redo_parallel.release
+[ 94%] Built target shock.release
+[ 94%] Built target test_exchange.release
+[ 94%] Built target test_sedimentation_cubed_seam.release
+[ 94%] Built target double_mach.release
+[ 94%] Built target test_parentless_cloud_nb1_mp.release
+[ 94%] Built target bryan.release
+[ 94%] Built target test_mesh_multi_block.release
+[ 94%] Built target straka.release
+[100%] Built target run_hydro.release
+[100%] Built target jupiter_evap_precip_1d.release
+[100%] Built target spherical_convection.release
+[100%] Built target shallow_xy.release
+[100%] Built target planar_convection.release
+[100%] Built target cubed_sphere_convection.release
+[100%] Built target shallow_splash.release
+[100%] Linking CXX executable test_acoustic_mesh.release
+[100%] Built target test_acoustic_mesh.release
