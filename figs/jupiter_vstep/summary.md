@@ -22,17 +22,20 @@
 | f15_sedon_adv1.25 | 170 | 508 (479-546) | settle: 170 | 1759 / 1372 / 1373 / 508 | 2.00 | shared card; identical step sequence to adv1 |
 | f15_sedon_adv1.5 | 170 | 508 (479-546) | settle: 170 | 2111 / 1372 / 1373 / 508 | 2.00 | shared card; identical |
 | f15_sedon_adv2 | 170 | 508 (479-546) | settle: 170 | 2814 / 1372 / 1373 / 508 | 2.00 | shared card; identical |
-| f15_sedoff_adv1 | 65 | 1371 (1136-1373) | x1: 29 (cycles 0-28, 31), x2: 36 | 1393 / 1372 / 1373 / - | 1.99 | shared card (119 measured) |
+| f15_sedoff_adv1 | 65 | 1371 (1136-1373) | x1: 29 (cycles 0-28, 31), x2: 36 | 1393 / 1372 / 1373 / - | 1.99 | **54.9** (card empty, clean rerun; 119 on the shared card) |
 | f15_sedoff_adv1.25 | 63 | 1372 (1371-1373) | x2: 63 | 1732 / 1372 / 1373 / - | 1.99 | shared card (117) |
 | f15_sedoff_adv1.5 | 63 | 1372 (1371-1373) | x2: 63 | 2079 / 1372 / 1373 / - | 1.99 | shared card (119) |
-| f15_sedoff_adv2 | 63 | 1372 (1371-1373) | x2: 63 | 2772 / 1372 / 1373 / - | 1.99 | shared card (117) |
+| f15_sedoff_adv2 | 63 | 1372 (1371-1373) | x2: 63 | 2772 / 1372 / 1373 / - | 1.99 | **53.7** (card empty, clean rerun; 117 on the shared card) |
 
-"Shared card": another GPU job (not mine) was on the L40S during the run, so the wall time is not a clean measurement; the step sequence and the binding terms do not depend on it. A clean-card rerun of two settling-off arms is queued and the numbers will be added when it completes.
+"Shared card": another GPU job (not mine) was on the L40S during the run, so the wall time is not a clean measurement; the step sequence and the binding terms do not depend on it.
+
+**Clean-card rerun (17:25-17:26Z 12-24, `run_jv_clean.sh`, `runs_clean/`):** `f15_sedoff_adv1` and `f15_sedoff_adv2` were rerun with no other process on the card before or after each run (occupancy logged in `logs_run_jv_clean.log`). Every DIAG line (cycle, dt, binding term, block/cell, the four bounds) is identical to the shared-card run, 65/65 and 63/63 steps. Wall per simulated day: **54.9 s** (adv1, 65 steps, 0.85 s/step) and **53.7 s** (adv2, 63 steps, 0.85 s/step), against 149.7 s for the control (210 steps, 0.71 s/step) and 149.6 s for the native-settling filter arm (170 steps, 0.88 s/step). The shared-card figures (117-119 s) were about 2.2x too high. The 1.25/1.5 arms were not rerun: their step sequence is identical to adv2.
 
 ## Reading
 
 1. **Settling on, filter at cfl 1.5: the settling cap binds every step**, at 480-545 s (0.7 x crossing time). The acoustic bound (1372 s) and the vertical advection bound (1330-1680 s at advection_cfl 1) are two and a half times larger. Raising `implicit-advection-cfl` to 1.25, 1.5 or 2 changes nothing: the four arms produce the identical step sequence (mean dt 508.8 s, 170 steps). Last step that held: all of them; nothing broke, because the advection bound never became the minimum.
 2. **The gain of the filter at 1.5 over the control is small while native settling is on:** the step grows from 412 s to 509 s (x1.24), and the wall time per simulated day is unchanged (149.6 vs 149.7 s) because the filtered step costs more per step (the second column solve).
+   With settling out of the bound (next item) the day costs 54-55 s on a clean card, i.e. 2.7x less than either, at 0.85 s per step.
 3. **Settling off: the acoustic limit of #480 binds.** At advection_cfl 1 the vertical advection bound is the minimum for the first 29 steps (dt 1136-1370 s while max|u1| is 2.2 m/s) and then the acoustic bound takes over as the wind weakens; mean dt 1345 s. From advection_cfl 1.25 upward the acoustic bound (1372 s at cfl 1.5) binds every step and the advection setting is irrelevant: the realised vertical Courant number |u1| dt/dz stays at or below 1.0 because the step cannot grow past 1372 s. No failure through advection_cfl 2 over the day; "the step it reaches" is 1372 s, set by cfl 1.5.
 4. So on this deck, at the #480 limit, the vertical advection bound is not what limits the step: it is the settling cap (x2.7 below the acoustic step) and, once settling is lifted, the acoustic cfl 1.5 limit itself. Vertical advection would become the binding term only if the acoustic limit were raised above about 1.5 x 1372/1330, i.e. at cfl ~1.55 for this wind; with stronger developed winds (max|u1| 3 m/s gives 1000 s) it would bind at cfl 1.5 already.
 

@@ -1,0 +1,5 @@
+arm | steps | retries | dt median (min-max) s | binding term counts | dt_x1 / dt_x2 / dt_x3 / dt_settle medians | max|u1| end | s wall per simday | end t (simday) | notes
+f15_sedoff_adv1 | 65 | 0 | 1371 (1136-1373) | {'x1': 29, 'x2': 36} | 1393 / 1372 / 1373 / nan | 1.99 | 54.85046727 | 1.00 | no REDO
+    SUMMARY steps=65 retries=0 t_end=87440.05622 sim_s=87440.05622 wall_s=55.51074007 wall_per_simday=54.85046727 mean_dt=1345.231634
+f15_sedoff_adv2 | 63 | 0 | 1372 (1371-1373) | {'x2': 63} | 2772 / 1372 / 1373 / nan | 1.99 | 53.73134052 | 0.98 | no REDO
+    SUMMARY steps=63 retries=0 t_end=86455.73861 sim_s=86455.73861 wall_s=53.76600383 wall_per_simday=53.73134052 mean_dt=1372.313311
