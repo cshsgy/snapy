@@ -1,0 +1,135 @@
+R480F_START 2026-12-24T14:43:27Z sha=25cf393161ed04293b9b7a38a080fefe824c6519
+R480F_COAUTHOR_LINES 0
+R480F_DIFF_VS_448bf7d8:
+ src/hydro/acoustic_filter.cpp      |  7 +++++--
+ tests/test_acoustic_coupling.py    | 16 +++++++++-------
+ tests/test_acoustic_filter_rest.py | 12 ++++++------
+ tests/test_acoustic_mesh.cpp       |  2 +-
+ tests/test_acoustic_sphere.py      |  7 +++----
+ 5 files changed, 24 insertions(+), 20 deletions(-)
+R480F_SRC_VS_68685e3e:
+ src/hydro/acoustic_filter.cpp | 13 ++++++++++---
+ 1 file changed, 10 insertions(+), 3 deletions(-)
+R480F_ASPECT_CHECK_IN_SRC 25cf393161ed04293b9b7a38a080fefe824c6519:src/hydro/acoustic_filter.cpp:1
+R480F_HEAD 25cf393161ed04293b9b7a38a080fefe824c6519 tree b5b914e17df5debbe9ff593dcbf5bc488b7aac00
+R480F_SRCDIFF lines=38 sha256=76cffa8431c49ebc
+R480F_BUILD_CU_EXIT=0 2026-12-24T14:44:33Z
+R480F_PIP_EXIT=0
+R480F_IMPORT_OK True
+R480F_BUILD_DONE 2026-12-24T14:46:11Z
+RUN sph64_on_graph exit=0 
+RUN sph64_on_eager exit=0 
+R480F_CMP cuda-graph filter on: 25cf393161ed04293b9b7a38a080fefe824c6519 vs 68685e3e (must be zero): bitwise identical max|diff| 0.000e+00
+R480F_CMP eager filter on: 25cf393161ed04293b9b7a38a080fefe824c6519 vs 68685e3e (must be zero): bitwise identical max|diff| 0.000e+00
+R480F_CMP 25cf393161ed04293b9b7a38a080fefe824c6519: cuda-graph vs eager (must be zero): bitwise identical max|diff| 0.000e+00
+R480F_CTEST exit=0 The following tests passed:
+100% tests passed, 0 tests failed out of 28
+R480F_CT  1/28 Test  #935: test_acoustic_mesh.release ................................   Passed    3.30 sec
+R480F_CT  2/28 Test  #936: test_acoustic_mesh_conservation.release ...................   Passed    5.20 sec
+R480F_CT  3/28 Test  #937: test_acoustic_mesh_seam.release ...........................   Passed    1.37 sec
+R480F_CT  4/28 Test  #938: test_acoustic_mesh_bypass_3d.release ......................   Passed    0.80 sec
+R480F_CT  5/28 Test  #939: test_acoustic_mesh_horizontal_vic.release .................   Passed    1.41 sec
+R480F_CT  6/28 Test  #940: test_acoustic_mesh_mp_partition.release ...................   Passed   12.04 sec
+R480F_CT  7/28 Test  #941: test_acoustic_mesh_mp_seam.release ........................   Passed    4.15 sec
+R480F_CT  8/28 Test  #942: test_acoustic_filter_increment.release ....................   Passed    1.14 sec
+R480F_CT  9/28 Test  #943: test_acoustic_filter_increment_mp.release .................   Passed    3.12 sec
+R480F_CT 10/28 Test  #944: test_acoustic_filter_increment_rounding.release ...........   Passed    2.20 sec
+R480F_CT 11/28 Test  #945: test_acoustic_filter_increment_rounding_cuda.release ......   Passed    6.26 sec
+R480F_CT 12/28 Test  #946: test_acoustic_filter_increment_trace_cloud.release ........   Passed    2.05 sec
+R480F_CT 13/28 Test  #947: test_acoustic_filter_increment_trace_cloud_cuda.release ...   Passed    5.81 sec
+R480F_CT 14/28 Test  #948: test_acoustic_filter_increment_trace_donor.release ........   Passed    0.48 sec
+R480F_CT 15/28 Test  #949: test_acoustic_filter_increment_trace_donor_cuda.release ...   Passed    0.85 sec
+R480F_CT 16/28 Test  #981: test_lu_failure.release ...................................   Passed    1.39 sec
+R480F_CT 17/28 Test #1225: test_acoustic_sphere_rest_python ..........................   Passed   12.48 sec
+R480F_CT 18/28 Test #1226: test_acoustic_sphere_pulse_python .........................   Passed   20.38 sec
+R480F_CT 19/28 Test #1227: test_acoustic_sphere_coupled_python .......................   Passed    6.68 sec
+R480F_CT 20/28 Test #1228: test_acoustic_sphere_vic_precision_python .................   Passed    5.54 sec
+R480F_CT 21/28 Test #1229: test_acoustic_sphere_corner_momentum_python ...............   Passed   12.33 sec
+R480F_CT 22/28 Test #1230: test_acoustic_sphere_graph_python .........................   Passed   19.72 sec
+R480F_CT 23/28 Test #1231: test_pert_tracer_walls_python .............................   Passed    3.64 sec
+R480F_CT 24/28 Test #1232: test_acoustic_coupling_python .............................   Passed   17.89 sec
+R480F_CT 25/28 Test #1233: test_acoustic_filter_rest_rest_python .....................   Passed   21.19 sec
+R480F_CT 26/28 Test #1234: test_acoustic_filter_rest_band_python .....................   Passed  207.57 sec
+R480F_CT 27/28 Test #1235: test_acoustic_filter_rest_quiet_python ....................   Passed  212.87 sec
+R480F_CT 28/28 Test #1236: test_acoustic_filter_rest_thin_python .....................   Passed   36.39 sec
+R480F_PY 1225: PASS cpu float32 hllc weno5 VIC=0 rest
+R480F_PY 1225: PASS cpu float64 hllc weno5 VIC=0 rest
+R480F_PY 1225: PASS cpu float32 hllc wenoz VIC=0 rest
+R480F_PY 1225: PASS cpu float64 hllc wenoz VIC=0 rest
+R480F_PY 1225: PASS cpu float32 lmars weno5 VIC=0 rest
+R480F_PY 1225: PASS cpu float64 lmars weno5 VIC=0 rest
+R480F_PY 1225: PASS cpu float32 lmars wenoz VIC=0 rest
+R480F_PY 1225: PASS cpu float64 lmars wenoz VIC=0 rest
+R480F_PY 1225: PASS cpu float32 hllc wenoz VIC=9 rest
+R480F_PY 1225: PASS cpu float64 hllc wenoz VIC=9 rest
+R480F_PY 1225: PASS cpu float32 lmars weno5 VIC=1 rest
+R480F_PY 1225: PASS cpu float64 lmars weno5 VIC=1 rest
+R480F_PY 1225: PASS cuda float32 hllc weno5 VIC=0 rest
+R480F_PY 1225: PASS cuda float64 hllc weno5 VIC=0 rest
+R480F_PY 1225: PASS cuda float32 hllc wenoz VIC=0 rest
+R480F_PY 1225: PASS cuda float64 hllc wenoz VIC=0 rest
+R480F_PY 1225: PASS cuda float32 lmars weno5 VIC=0 rest
+R480F_PY 1225: PASS cuda float64 lmars weno5 VIC=0 rest
+R480F_PY 1225: PASS cuda float32 lmars wenoz VIC=0 rest
+R480F_PY 1225: PASS cuda float64 lmars wenoz VIC=0 rest
+R480F_PY 1225: PASS cuda float32 hllc wenoz VIC=9 rest
+R480F_PY 1225: PASS cuda float64 hllc wenoz VIC=9 rest
+R480F_PY 1225: PASS cuda float32 lmars weno5 VIC=1 rest
+R480F_PY 1225: PASS cuda float64 lmars weno5 VIC=1 rest
+R480F_PY 1226: PASS cpu float32 hllc weno5 VIC=0 pulse
+R480F_PY 1226: PASS cpu float64 hllc weno5 VIC=0 pulse
+R480F_PY 1226: PASS cpu float32 hllc wenoz VIC=0 pulse
+R480F_PY 1226: PASS cpu float64 hllc wenoz VIC=0 pulse
+R480F_PY 1226: PASS cpu float32 lmars weno5 VIC=0 pulse
+R480F_PY 1226: PASS cpu float64 lmars weno5 VIC=0 pulse
+R480F_PY 1226: PASS cpu float32 lmars wenoz VIC=0 pulse
+R480F_PY 1226: PASS cpu float64 lmars wenoz VIC=0 pulse
+R480F_PY 1226: PASS cpu float32 hllc wenoz VIC=9 pulse
+R480F_PY 1226: PASS cpu float64 hllc wenoz VIC=9 pulse
+R480F_PY 1226: PASS cpu float32 lmars weno5 VIC=1 pulse
+R480F_PY 1226: PASS cpu float64 lmars weno5 VIC=1 pulse
+R480F_PY 1226: PASS cuda float32 hllc weno5 VIC=0 pulse
+R480F_PY 1226: PASS cuda float64 hllc weno5 VIC=0 pulse
+R480F_PY 1226: PASS cuda float32 hllc wenoz VIC=0 pulse
+R480F_PY 1226: PASS cuda float64 hllc wenoz VIC=0 pulse
+R480F_PY 1226: PASS cuda float32 lmars weno5 VIC=0 pulse
+R480F_PY 1226: PASS cuda float64 lmars weno5 VIC=0 pulse
+R480F_PY 1226: PASS cuda float32 lmars wenoz VIC=0 pulse
+R480F_PY 1226: PASS cuda float64 lmars wenoz VIC=0 pulse
+R480F_PY 1226: PASS cuda float32 hllc wenoz VIC=9 pulse
+R480F_PY 1226: PASS cuda float64 hllc wenoz VIC=9 pulse
+R480F_PY 1226: PASS cuda float32 lmars weno5 VIC=1 pulse
+R480F_PY 1226: PASS cuda float64 lmars weno5 VIC=1 pulse
+R480F_PY 1227: PASS cpu float32 coupled moist six-panel budgets
+R480F_PY 1227: PASS cpu float64 coupled moist six-panel budgets
+R480F_PY 1227: PASS cuda float32 coupled moist six-panel budgets
+R480F_PY 1227: PASS cuda float64 coupled moist six-panel budgets
+R480F_PY 1228: PASS cpu VIC=1 auto matches FP64 with filter off
+R480F_PY 1228: PASS cpu VIC=9 auto matches FP64 with filter off
+R480F_PY 1228: PASS cuda VIC=1 auto matches FP64 with filter off
+R480F_PY 1228: PASS cuda VIC=9 auto matches FP64 with filter off
+R480F_PY 1229: PASS cpu C24 CFL 1.5 corner momentum RMS 0.001269 -> 0.0005981
+R480F_PY 1229: PASS cuda C24 CFL 1.5 corner momentum RMS 0.001269 -> 0.0005981
+R480F_PY 1231: PASS cpu float32 reflecting walls with filtering off
+R480F_PY 1231: PASS cpu float64 reflecting walls with filtering off
+R480F_PY 1231: PASS cuda float32 reflecting walls with filtering off
+R480F_PY 1231: PASS cuda float64 reflecting walls with filtering off
+R480F_PY 1232: PASS cpu cfl_limit
+R480F_PY 1232: PASS cpu diffusion_limit
+R480F_PY 1232: PASS cpu constant_settling_limit
+R480F_PY 1232: PASS cpu stokes_limit
+R480F_PY 1232: PASS cpu tracer_transfer
+R480F_PY 1232: PASS cpu partial_vic
+R480F_PY 1232: PASS cpu diffusion
+R480F_PY 1232: PASS cpu sedimentation
+R480F_PY 1232: PASS cpu coupled_stage
+R480F_PY 1232: PASS cpu wide_vic
+R480F_PY 1232: PASS cpu bypass_2d
+R480F_PY 1232: PASS cpu adaptive_vic1_cfl1.2
+R480F_PY 1232: PASS cpu adaptive_vic1_cfl1.5
+R480F_PY 1232: PASS cpu adaptive_vic9_cfl1.2
+R480F_PY 1232: PASS cpu adaptive_vic9_cfl1.5
+R480F_PY 1232: PASS cuda cfl_limit
+R480F_PY 1232: PASS cuda diffusion_limit
+R480F_PY 1232: PASS cuda constant_settling_limit
+R480F_DONE 2026-12-24T14:56:52Z

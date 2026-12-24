@@ -1,0 +1,73 @@
+# Raw bitwise comparison of the saved six-panel sphere states (filter on, cfl 1.5, FP64 key, 10 steps), 25cf3931 vs 68685e3e.
+# Per block (panel) and tensor: torch.equal, max |a-b| in float64, and a sha256 prefix of each tensor's bytes. File sha256 of each .pt is given too.
+# The .pt files differ as files when a run writes a different metadata timestamp, so the tensor digests are the check, not the file digests.
+
+== cuda-graph filter on: 25cf3931 vs 68685e3e
+   A = states/cfl15/sphere_cfl15_on_keyon64.pt  sha256 0719d5c247c61768b2212ec9ab15b6067d5dba92c88e34870dbfb4538e5f6d9a
+   B = states/final/sphere_final_on_keyon64.pt  sha256 f9bd6f04ddb8dd56c61937e1da149480a61959b7fe67d868c0e81258e9f79216
+   block0 hydro_u        shape (5, 22, 22, 14) dtype torch.float64  equal=True max|diff|=0.000e+00 shaA=d327fe45d20f2640 shaB=d327fe45d20f2640
+   block0 scalar_s       shape (2, 22, 22, 14) dtype torch.float64  equal=True max|diff|=0.000e+00 shaA=ffc3f544eb7cb3c7 shaB=ffc3f544eb7cb3c7
+   block0 hydro_u_total  shape (5, 22, 22, 14) dtype torch.float64  equal=True max|diff|=0.000e+00 shaA=af1cdb51407e7690 shaB=af1cdb51407e7690
+   block1 hydro_u        shape (5, 22, 22, 14) dtype torch.float64  equal=True max|diff|=0.000e+00 shaA=554fb3e3c1a0d8e8 shaB=554fb3e3c1a0d8e8
+   block1 scalar_s       shape (2, 22, 22, 14) dtype torch.float64  equal=True max|diff|=0.000e+00 shaA=43c8e3ce9dd2cf41 shaB=43c8e3ce9dd2cf41
+   block1 hydro_u_total  shape (5, 22, 22, 14) dtype torch.float64  equal=True max|diff|=0.000e+00 shaA=5fb0a940f943b09e shaB=5fb0a940f943b09e
+   block2 hydro_u        shape (5, 22, 22, 14) dtype torch.float64  equal=True max|diff|=0.000e+00 shaA=c758e261488984bf shaB=c758e261488984bf
+   block2 scalar_s       shape (2, 22, 22, 14) dtype torch.float64  equal=True max|diff|=0.000e+00 shaA=a9514819169cec7f shaB=a9514819169cec7f
+   block2 hydro_u_total  shape (5, 22, 22, 14) dtype torch.float64  equal=True max|diff|=0.000e+00 shaA=143bff93bb9c59b6 shaB=143bff93bb9c59b6
+   block3 hydro_u        shape (5, 22, 22, 14) dtype torch.float64  equal=True max|diff|=0.000e+00 shaA=ba23ec9c62460e4f shaB=ba23ec9c62460e4f
+   block3 scalar_s       shape (2, 22, 22, 14) dtype torch.float64  equal=True max|diff|=0.000e+00 shaA=87962ffeeefd42cb shaB=87962ffeeefd42cb
+   block3 hydro_u_total  shape (5, 22, 22, 14) dtype torch.float64  equal=True max|diff|=0.000e+00 shaA=cb928426bc6c469e shaB=cb928426bc6c469e
+   block4 hydro_u        shape (5, 22, 22, 14) dtype torch.float64  equal=True max|diff|=0.000e+00 shaA=f907aaff33346472 shaB=f907aaff33346472
+   block4 scalar_s       shape (2, 22, 22, 14) dtype torch.float64  equal=True max|diff|=0.000e+00 shaA=527eef674ecf26b1 shaB=527eef674ecf26b1
+   block4 hydro_u_total  shape (5, 22, 22, 14) dtype torch.float64  equal=True max|diff|=0.000e+00 shaA=24e0d2fe0d99f30f shaB=24e0d2fe0d99f30f
+   block5 hydro_u        shape (5, 22, 22, 14) dtype torch.float64  equal=True max|diff|=0.000e+00 shaA=ca964d5187e93c42 shaB=ca964d5187e93c42
+   block5 scalar_s       shape (2, 22, 22, 14) dtype torch.float64  equal=True max|diff|=0.000e+00 shaA=c058cb0bd5230c4f shaB=c058cb0bd5230c4f
+   block5 hydro_u_total  shape (5, 22, 22, 14) dtype torch.float64  equal=True max|diff|=0.000e+00 shaA=4ed10a7b435cd969 shaB=4ed10a7b435cd969
+   RESULT cuda-graph filter on: 25cf3931 vs 68685e3e: bitwise identical max|diff| 0.000e+00
+
+== eager filter on: 25cf3931 vs 68685e3e
+   A = states/cfl15/sphere_cfl15_on_keyon64_eager.pt  sha256 4b93b7feee2f53e849d44b058baca4dae9b007a4238ed11e7406feb7762b9296
+   B = states/final/sphere_final_on_keyon64_eager.pt  sha256 873a814df3b09a44fee90ce75d3453a15f81aecca3c4887dc31fe418e2523374
+   block0 hydro_u        shape (5, 22, 22, 14) dtype torch.float64  equal=True max|diff|=0.000e+00 shaA=d327fe45d20f2640 shaB=d327fe45d20f2640
+   block0 scalar_s       shape (2, 22, 22, 14) dtype torch.float64  equal=True max|diff|=0.000e+00 shaA=ffc3f544eb7cb3c7 shaB=ffc3f544eb7cb3c7
+   block0 hydro_u_total  shape (5, 22, 22, 14) dtype torch.float64  equal=True max|diff|=0.000e+00 shaA=af1cdb51407e7690 shaB=af1cdb51407e7690
+   block1 hydro_u        shape (5, 22, 22, 14) dtype torch.float64  equal=True max|diff|=0.000e+00 shaA=554fb3e3c1a0d8e8 shaB=554fb3e3c1a0d8e8
+   block1 scalar_s       shape (2, 22, 22, 14) dtype torch.float64  equal=True max|diff|=0.000e+00 shaA=43c8e3ce9dd2cf41 shaB=43c8e3ce9dd2cf41
+   block1 hydro_u_total  shape (5, 22, 22, 14) dtype torch.float64  equal=True max|diff|=0.000e+00 shaA=5fb0a940f943b09e shaB=5fb0a940f943b09e
+   block2 hydro_u        shape (5, 22, 22, 14) dtype torch.float64  equal=True max|diff|=0.000e+00 shaA=c758e261488984bf shaB=c758e261488984bf
+   block2 scalar_s       shape (2, 22, 22, 14) dtype torch.float64  equal=True max|diff|=0.000e+00 shaA=a9514819169cec7f shaB=a9514819169cec7f
+   block2 hydro_u_total  shape (5, 22, 22, 14) dtype torch.float64  equal=True max|diff|=0.000e+00 shaA=143bff93bb9c59b6 shaB=143bff93bb9c59b6
+   block3 hydro_u        shape (5, 22, 22, 14) dtype torch.float64  equal=True max|diff|=0.000e+00 shaA=ba23ec9c62460e4f shaB=ba23ec9c62460e4f
+   block3 scalar_s       shape (2, 22, 22, 14) dtype torch.float64  equal=True max|diff|=0.000e+00 shaA=87962ffeeefd42cb shaB=87962ffeeefd42cb
+   block3 hydro_u_total  shape (5, 22, 22, 14) dtype torch.float64  equal=True max|diff|=0.000e+00 shaA=cb928426bc6c469e shaB=cb928426bc6c469e
+   block4 hydro_u        shape (5, 22, 22, 14) dtype torch.float64  equal=True max|diff|=0.000e+00 shaA=f907aaff33346472 shaB=f907aaff33346472
+   block4 scalar_s       shape (2, 22, 22, 14) dtype torch.float64  equal=True max|diff|=0.000e+00 shaA=527eef674ecf26b1 shaB=527eef674ecf26b1
+   block4 hydro_u_total  shape (5, 22, 22, 14) dtype torch.float64  equal=True max|diff|=0.000e+00 shaA=24e0d2fe0d99f30f shaB=24e0d2fe0d99f30f
+   block5 hydro_u        shape (5, 22, 22, 14) dtype torch.float64  equal=True max|diff|=0.000e+00 shaA=ca964d5187e93c42 shaB=ca964d5187e93c42
+   block5 scalar_s       shape (2, 22, 22, 14) dtype torch.float64  equal=True max|diff|=0.000e+00 shaA=c058cb0bd5230c4f shaB=c058cb0bd5230c4f
+   block5 hydro_u_total  shape (5, 22, 22, 14) dtype torch.float64  equal=True max|diff|=0.000e+00 shaA=4ed10a7b435cd969 shaB=4ed10a7b435cd969
+   RESULT eager filter on: 25cf3931 vs 68685e3e: bitwise identical max|diff| 0.000e+00
+
+== 25cf3931: cuda-graph vs eager
+   A = states/cfl15/sphere_cfl15_on_keyon64.pt  sha256 0719d5c247c61768b2212ec9ab15b6067d5dba92c88e34870dbfb4538e5f6d9a
+   B = states/cfl15/sphere_cfl15_on_keyon64_eager.pt  sha256 4b93b7feee2f53e849d44b058baca4dae9b007a4238ed11e7406feb7762b9296
+   block0 hydro_u        shape (5, 22, 22, 14) dtype torch.float64  equal=True max|diff|=0.000e+00 shaA=d327fe45d20f2640 shaB=d327fe45d20f2640
+   block0 scalar_s       shape (2, 22, 22, 14) dtype torch.float64  equal=True max|diff|=0.000e+00 shaA=ffc3f544eb7cb3c7 shaB=ffc3f544eb7cb3c7
+   block0 hydro_u_total  shape (5, 22, 22, 14) dtype torch.float64  equal=True max|diff|=0.000e+00 shaA=af1cdb51407e7690 shaB=af1cdb51407e7690
+   block1 hydro_u        shape (5, 22, 22, 14) dtype torch.float64  equal=True max|diff|=0.000e+00 shaA=554fb3e3c1a0d8e8 shaB=554fb3e3c1a0d8e8
+   block1 scalar_s       shape (2, 22, 22, 14) dtype torch.float64  equal=True max|diff|=0.000e+00 shaA=43c8e3ce9dd2cf41 shaB=43c8e3ce9dd2cf41
+   block1 hydro_u_total  shape (5, 22, 22, 14) dtype torch.float64  equal=True max|diff|=0.000e+00 shaA=5fb0a940f943b09e shaB=5fb0a940f943b09e
+   block2 hydro_u        shape (5, 22, 22, 14) dtype torch.float64  equal=True max|diff|=0.000e+00 shaA=c758e261488984bf shaB=c758e261488984bf
+   block2 scalar_s       shape (2, 22, 22, 14) dtype torch.float64  equal=True max|diff|=0.000e+00 shaA=a9514819169cec7f shaB=a9514819169cec7f
+   block2 hydro_u_total  shape (5, 22, 22, 14) dtype torch.float64  equal=True max|diff|=0.000e+00 shaA=143bff93bb9c59b6 shaB=143bff93bb9c59b6
+   block3 hydro_u        shape (5, 22, 22, 14) dtype torch.float64  equal=True max|diff|=0.000e+00 shaA=ba23ec9c62460e4f shaB=ba23ec9c62460e4f
+   block3 scalar_s       shape (2, 22, 22, 14) dtype torch.float64  equal=True max|diff|=0.000e+00 shaA=87962ffeeefd42cb shaB=87962ffeeefd42cb
+   block3 hydro_u_total  shape (5, 22, 22, 14) dtype torch.float64  equal=True max|diff|=0.000e+00 shaA=cb928426bc6c469e shaB=cb928426bc6c469e
+   block4 hydro_u        shape (5, 22, 22, 14) dtype torch.float64  equal=True max|diff|=0.000e+00 shaA=f907aaff33346472 shaB=f907aaff33346472
+   block4 scalar_s       shape (2, 22, 22, 14) dtype torch.float64  equal=True max|diff|=0.000e+00 shaA=527eef674ecf26b1 shaB=527eef674ecf26b1
+   block4 hydro_u_total  shape (5, 22, 22, 14) dtype torch.float64  equal=True max|diff|=0.000e+00 shaA=24e0d2fe0d99f30f shaB=24e0d2fe0d99f30f
+   block5 hydro_u        shape (5, 22, 22, 14) dtype torch.float64  equal=True max|diff|=0.000e+00 shaA=ca964d5187e93c42 shaB=ca964d5187e93c42
+   block5 scalar_s       shape (2, 22, 22, 14) dtype torch.float64  equal=True max|diff|=0.000e+00 shaA=c058cb0bd5230c4f shaB=c058cb0bd5230c4f
+   block5 hydro_u_total  shape (5, 22, 22, 14) dtype torch.float64  equal=True max|diff|=0.000e+00 shaA=4ed10a7b435cd969 shaB=4ed10a7b435cd969
+   RESULT 25cf3931: cuda-graph vs eager: bitwise identical max|diff| 0.000e+00
+
