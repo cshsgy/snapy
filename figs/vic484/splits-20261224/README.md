@@ -6,3 +6,5 @@ Diagnostic tree and package as in `../README.md` (`ebd8d2ac` + `c30dc092` + the 
 - `clamp_s412.md`, `clamp_s550.md`, `clamp_c75.md`, `clamp_c76.md`: the three-way split of the solve's density column (requested transfer, clamped dry transfer, clamp part, whether the clamp acted; the solve's booked clamp work for the energy row); `analyze_clamp.py`.
 - `split_off_c75.md`, `split_off_c76.md`, `compare_c75_c76.md`: cycles 75 and 76.
 - `swap/`: `swap_stages.py` runs stage 0 at dt0 and stages 1-2 at dt12 (`run_swap.sh`: 412/412, 550/550, 412/550, 550/412), net change per stage and the whole step.
+
+Correction (23:16Z): the first clamp tables took the donor dry fraction from the hydro_w saved with the dump, which at the last stage is post-saturation; with the dry fraction from the conserved state entering each stage the request equals the applied transfer to 3e-16 at every face and stage of all four steps: the clamp never acted. The tables here are the corrected ones.

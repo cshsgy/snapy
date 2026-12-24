@@ -5,6 +5,9 @@ solve density = div(q)/V, rest = div(request)/V, clamp part = solve - rest, all 
 from the gw_solve1 dumps (max over the stage's six blocks).  python analyze_clamp.py <dumpdir> <fluxdir> <cycle> <dt> <b> <k> <j>"""
 import sys, glob, torch
 ng = 3; dd, fd, cycle, dt, b, k, j = sys.argv[1], sys.argv[2], int(sys.argv[3]), float(sys.argv[4]), int(sys.argv[5]), int(sys.argv[6]), int(sys.argv[7])
+start = sys.argv[8]  # the saved state the step starts from: the donor's dry fraction comes from the conserved state ENTERING each stage
+# (dry density over dry plus species densities), not from the hydro_w saved with the dump, which at the last stage is post-saturation
+st = torch.load(start, map_location="cpu", weights_only=True); uin = [st[b]["hydro_u"].double()[:, ng + k, ng + j, :]]
 W = [1.0, 0.25, 2 / 3]
 def jload(f):
     m = torch.jit.load(f, map_location="cpu"); out = []
@@ -18,17 +21,17 @@ for s in range(3):
     w = D["hydro_w"].double()[:, ng + k, ng + j, :]; mc = D["icorr.mass_corr"].double()[:, ng + k, ng + j, :]; K = D["K_vic_mass_dry_1"].double()[0, ng + k, ng + j, :]
     A = D["coord.area1"].double()[ng + k, ng + j, :] if s == 0 else A; V = D["coord.volume"].double()[ng + k, ng + j, :] if s == 0 else V
     corr = D["icorr.corr"].double()[0, ng + k, ng + j, :]
-    ysum = w[5:].sum(0)  # species mass fractions of the total
+    u = uin[s]; uin.append(D["hydro_u"].double()[:, ng + k, ng + j, :]); fdry_col = u[0] / (u[0] + u[5:].sum(0))
     req, cl, acted = {}, {}, {}
     for f in range(ng + 54, ng + 62):
-        M = float(mc[1, f]); donor = f - 1 if M > 0 else f; fdry = 1.0 - float(ysum[donor])
+        M = float(mc[1, f]); donor = f - 1 if M > 0 else f; fdry = float(fdry_col[donor])
         req[f] = M * fdry; cl[f] = float(K[f] * A[f] * dt)
         acted[f] = abs(cl[f] - req[f]) > 1e-9 * max(abs(req[f]), 1.0)
     print(f"\n### stage {s}: faces (mass/step, kg)")
     print("| face | M requested | donor dry fraction | dry request | clamped dry transfer | difference | clamp acted | donor emptied flag |"); print("|---|---|---|---|---|---|---|---|")
     for f in range(ng + 55, ng + 62):
         M = float(mc[1, f]); donor = f - 1 if M > 0 else f
-        print(f"| {f - ng} | {M:+.4e} | {1 - float(ysum[donor]):.5f} | {req[f]:+.4e} | {cl[f]:+.4e} | {cl[f] - req[f]:+.2e} | {'YES' if acted[f] else 'no'} | {float(mc[2, donor]):g} |")
+        print(f"| {f - ng} | {M:+.4e} | {float(fdry_col[donor]):.5f} | {req[f]:+.4e} | {cl[f]:+.4e} | {cl[f] - req[f]:+.2e} | {'YES' if acted[f] else 'no'} | {float(mc[2, donor]):g} |")
     print(f"\n### stage {s}: cells, density (kg/m3, stage weight {W[s]:.3f} applied)")
     print("| level | solve W*corr(dry) | from clamped transfers | from requested transfers (rest) | clamp part | clamp acted on a face of the cell |"); print("|---|---|---|---|---|---|")
     for L in range(55, 61):
