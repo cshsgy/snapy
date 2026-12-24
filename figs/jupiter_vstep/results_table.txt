@@ -1,0 +1,19 @@
+arm | steps | retries | dt median (min-max) s | binding term counts | dt_x1 / dt_x2 / dt_x3 / dt_settle medians | max|u1| end | s wall per simday | end t (simday) | notes
+ctl045 | 210 | 0 | 412 (412-412) | {'x2': 210} | 1539 / 412 / 412 / nan | 1.87 | 149.6759148 | 1.00 | no REDO
+    SUMMARY steps=210 retries=0 t_end=86478.59997 sim_s=86478.59997 wall_s=149.8120782 wall_per_simday=149.6759148 mean_dt=411.802857
+f15_sedon_adv1 | 170 | 0 | 508 (479-546) | {'settle': 170} | 1407 / 1372 / 1373 / 508 | 2.00 | 149.6357541 | 1.00 | no REDO
+    SUMMARY steps=170 retries=0 t_end=86495.40647 sim_s=86495.40647 wall_s=149.8009881 wall_per_simday=149.6357541 mean_dt=508.7965087
+f15_sedon_adv1.25 | 170 | 0 | 508 (479-546) | {'settle': 170} | 1759 / 1372 / 1373 / 508 | 2.00 | 158.7260571 | 1.00 | no REDO
+    SUMMARY steps=170 retries=0 t_end=86495.40647 sim_s=86495.40647 wall_s=158.901329 wall_per_simday=158.7260571 mean_dt=508.7965087
+f15_sedon_adv1.5 | 170 | 0 | 508 (479-546) | {'settle': 170} | 2111 / 1372 / 1373 / 508 | 2.00 | 196.2834292 | 1.00 | no REDO
+    SUMMARY steps=170 retries=0 t_end=86495.40647 sim_s=86495.40647 wall_s=196.5001735 wall_per_simday=196.2834292 mean_dt=508.7965087
+f15_sedon_adv2 | 170 | 0 | 508 (479-546) | {'settle': 170} | 2814 / 1372 / 1373 / 508 | 2.00 | 342.8102303 | 1.00 | no REDO
+    SUMMARY steps=170 retries=0 t_end=86495.40647 sim_s=86495.40647 wall_s=343.1887756 wall_per_simday=342.8102303 mean_dt=508.7965087
+f15_sedoff_adv1 | 65 | 0 | 1371 (1136-1373) | {'x1': 29, 'x2': 36} | 1393 / 1372 / 1373 / nan | 1.99 | 118.942974 | 1.00 | no REDO
+    SUMMARY steps=65 retries=0 t_end=87440.05622 sim_s=87440.05622 wall_s=120.3747723 wall_per_simday=118.942974 mean_dt=1345.231634
+f15_sedoff_adv1.25 | 63 | 0 | 1372 (1371-1373) | {'x2': 63} | 1732 / 1372 / 1373 / nan | 1.99 | 117.3075537 | 0.98 | no REDO
+    SUMMARY steps=63 retries=0 t_end=86455.73861 sim_s=86455.73861 wall_s=117.3832315 wall_per_simday=117.3075537 mean_dt=1372.313311
+f15_sedoff_adv1.5 | 63 | 0 | 1372 (1371-1373) | {'x2': 63} | 2079 / 1372 / 1373 / nan | 1.99 | 118.5629563 | 0.98 | no REDO
+    SUMMARY steps=63 retries=0 t_end=86455.73861 sim_s=86455.73861 wall_s=118.639444 wall_per_simday=118.5629563 mean_dt=1372.313311
+f15_sedoff_adv2 | 63 | 0 | 1372 (1371-1373) | {'x2': 63} | 2772 / 1372 / 1373 / nan | 1.99 | 117.2828891 | 0.98 | no REDO
+    SUMMARY steps=63 retries=0 t_end=86455.73861 sim_s=86455.73861 wall_s=117.3585509 wall_per_simday=117.2828891 mean_dt=1372.313311

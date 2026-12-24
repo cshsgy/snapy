@@ -1,0 +1,146 @@
+[HydroOptions] forcing:
+  const-gravity: {grav1: -22.0}
+Running on CUDA 0
+blocks=6
+column: Ts=600 Ps=1e+07 levels=100 T[il]=597.545 T[iu]=111.29 p[iu]=27538.5
+chemistry=off
+[NetcdfOutput] netcdf output requested but this build has NETCDF=OFF: nothing is written
+cfl=1.5 filter=1 scheme=9 vsed_max=0 diag_every=1
+DIAG cycle=0 t=0 dt=1329.864221 bound=x1 block=4 panel=4 kji=(39,46,77) dt_x1=1329.864221 dt_x2=1373.164164 dt_x3=1373.564031 dt_settle=inf retries=0
+cycle=0 redo=0 time=0.00000000000000e+00 dt=1.32986422108605e+03 mass0=2.71354963770880e+22 masst=2.79067060189634e+22 ke=5.15289290931332e+23 energy=1.25210220137246e+29 pe=4.29713929113983e+31 run-to-date: thetamin=1.00000000000000e+00 thetasevere=0 vicclamp=0.00000000000000e+00
+MAXU cycle=1 maxu1=2.180563053 maxvh=180.7625936 dt=1329.864221 dt_adv1=1375.791448
+DIAG cycle=1 t=1329.864221 dt=1373.095903 bound=x2 block=1 panel=1 kji=(47,23,0) dt_x1=1375.791448 dt_x2=1373.095903 dt_x3=1373.497791 dt_settle=inf retries=0
+MAXU cycle=2 maxu1=2.218701951 maxvh=181.5256094 dt=1373.095903 dt_adv1=1352.141958
+DIAG cycle=2 t=2702.960124 dt=1352.141958 bound=x1 block=4 panel=4 kji=(39,46,77) dt_x1=1352.141958 dt_x2=1373.040621 dt_x3=1373.447709 dt_settle=inf retries=0
+MAXU cycle=3 maxu1=2.23246883 maxvh=181.9040836 dt=1352.141958 dt_adv1=1343.803756
+DIAG cycle=3 t=4055.102082 dt=1343.803756 bound=x1 block=4 panel=4 kji=(39,46,76) dt_x1=1343.803756 dt_x2=1372.999703 dt_x3=1373.414975 dt_settle=inf retries=0
+MAXU cycle=4 maxu1=2.23172462 maxvh=181.9271626 dt=1343.803756 dt_adv1=1344.251873
+DIAG cycle=4 t=5398.905838 dt=1344.251873 bound=x1 block=4 panel=4 kji=(39,46,76) dt_x1=1344.251873 dt_x2=1372.960992 dt_x3=1373.385644 dt_settle=inf retries=0
+MAXU cycle=5 maxu1=2.222891147 maxvh=181.6318754 dt=1344.251873 dt_adv1=1349.59375
+DIAG cycle=5 t=6743.157711 dt=1349.59375 bound=x1 block=4 panel=4 kji=(39,46,76) dt_x1=1349.59375 dt_x2=1372.918941 dt_x3=1373.350628 dt_settle=inf retries=0
+MAXU cycle=6 maxu1=2.236051809 maxvh=181.0506276 dt=1349.59375 dt_adv1=1341.650488
+DIAG cycle=6 t=8092.751461 dt=1341.650488 bound=x1 block=4 panel=4 kji=(39,46,64) dt_x1=1341.650488 dt_x2=1372.874898 dt_x3=1373.315582 dt_settle=inf retries=0
+MAXU cycle=7 maxu1=2.200786087 maxvh=181.1404735 dt=1341.650488 dt_adv1=1363.149294
+DIAG cycle=7 t=9434.401949 dt=1363.149294 bound=x1 block=1 panel=1 kji=(46,5,80) dt_x1=1363.149294 dt_x2=1372.833634 dt_x3=1373.282298 dt_settle=inf retries=0
+MAXU cycle=8 maxu1=2.228026795 maxvh=181.1416851 dt=1363.149294 dt_adv1=1346.482909
+DIAG cycle=8 t=10797.55124 dt=1346.482909 bound=x1 block=4 panel=4 kji=(46,0,80) dt_x1=1346.482909 dt_x2=1372.79705 dt_x3=1373.25778 dt_settle=inf retries=0
+MAXU cycle=9 maxu1=2.641518547 maxvh=180.9692801 dt=1346.482909 dt_adv1=1135.710368
+DIAG cycle=9 t=12144.03415 dt=1135.710368 bound=x1 block=4 panel=4 kji=(39,46,65) dt_x1=1135.710368 dt_x2=1372.767707 dt_x3=1373.237211 dt_settle=inf retries=0
+MAXU cycle=10 maxu1=2.311205505 maxvh=180.7119462 dt=1135.710368 dt_adv1=1298.023907
+DIAG cycle=10 t=13279.74452 dt=1298.023907 bound=x1 block=4 panel=4 kji=(46,0,80) dt_x1=1298.023907 dt_x2=1372.74643 dt_x3=1373.224383 dt_settle=inf retries=0
+MAXU cycle=11 maxu1=2.391289207 maxvh=180.3008413 dt=1298.023907 dt_adv1=1254.553398
+DIAG cycle=11 t=14577.76843 dt=1254.553398 bound=x1 block=4 panel=4 kji=(39,46,65) dt_x1=1254.553398 dt_x2=1372.724601 dt_x3=1373.207247 dt_settle=inf retries=0
+MAXU cycle=12 maxu1=2.338736836 maxvh=179.7742756 dt=1254.553398 dt_adv1=1282.743725
+DIAG cycle=12 t=15832.32182 dt=1282.743725 bound=x1 block=4 panel=4 kji=(46,0,80) dt_x1=1282.743725 dt_x2=1372.702629 dt_x3=1373.189814 dt_settle=inf retries=0
+MAXU cycle=13 maxu1=2.384221351 maxvh=179.0801737 dt=1282.743725 dt_adv1=1258.272433
+DIAG cycle=13 t=17115.06555 dt=1258.272433 bound=x1 block=4 panel=4 kji=(39,46,65) dt_x1=1258.272433 dt_x2=1372.679383 dt_x3=1373.168728 dt_settle=inf retries=0
+MAXU cycle=14 maxu1=2.352393947 maxvh=178.3044209 dt=1258.272433 dt_adv1=1275.296599
+DIAG cycle=14 t=18373.33798 dt=1275.296599 bound=x1 block=4 panel=4 kji=(46,0,79) dt_x1=1275.296599 dt_x2=1372.656464 dt_x3=1373.150277 dt_settle=inf retries=0
+MAXU cycle=15 maxu1=2.35297363 maxvh=177.4119745 dt=1275.296599 dt_adv1=1274.982414
+DIAG cycle=15 t=19648.63458 dt=1274.982414 bound=x1 block=4 panel=4 kji=(46,0,79) dt_x1=1274.982414 dt_x2=1372.634798 dt_x3=1373.13151 dt_settle=inf retries=0
+MAXU cycle=16 maxu1=2.344319058 maxvh=176.4002331 dt=1274.982414 dt_adv1=1279.689294
+DIAG cycle=16 t=20923.617 dt=1279.689294 bound=x1 block=4 panel=4 kji=(46,0,79) dt_x1=1279.689294 dt_x2=1372.615032 dt_x3=1373.117787 dt_settle=inf retries=0
+MAXU cycle=17 maxu1=2.342751541 maxvh=175.2180301 dt=1279.689294 dt_adv1=1280.545524
+DIAG cycle=17 t=22203.30629 dt=1280.545524 bound=x1 block=4 panel=4 kji=(46,0,76) dt_x1=1280.545524 dt_x2=1372.597263 dt_x3=1373.10245 dt_settle=inf retries=0
+MAXU cycle=18 maxu1=2.336322428 maxvh=174.7244269 dt=1280.545524 dt_adv1=1284.069341
+DIAG cycle=18 t=23483.85181 dt=1284.069341 bound=x1 block=4 panel=4 kji=(46,0,76) dt_x1=1284.069341 dt_x2=1372.580761 dt_x3=1373.090749 dt_settle=inf retries=0
+MAXU cycle=19 maxu1=2.32603146 maxvh=174.8743843 dt=1284.069341 dt_adv1=1289.750397
+DIAG cycle=19 t=24767.92115 dt=1289.750397 bound=x1 block=4 panel=4 kji=(46,0,75) dt_x1=1289.750397 dt_x2=1372.564711 dt_x3=1373.073423 dt_settle=inf retries=0
+MAXU cycle=20 maxu1=2.311681292 maxvh=174.7613948 dt=1289.750397 dt_adv1=1297.75675
+DIAG cycle=20 t=26057.67155 dt=1297.75675 bound=x1 block=4 panel=4 kji=(46,0,75) dt_x1=1297.75675 dt_x2=1372.547971 dt_x3=1373.059907 dt_settle=inf retries=0
+MAXU cycle=21 maxu1=2.296941759 maxvh=175.4530047 dt=1297.75675 dt_adv1=1306.084487
+DIAG cycle=21 t=27355.4283 dt=1306.084487 bound=x1 block=4 panel=4 kji=(46,0,74) dt_x1=1306.084487 dt_x2=1372.530601 dt_x3=1373.039661 dt_settle=inf retries=0
+MAXU cycle=22 maxu1=2.279730821 maxvh=175.8185641 dt=1306.084487 dt_adv1=1315.944835
+DIAG cycle=22 t=28661.51279 dt=1315.944835 bound=x1 block=4 panel=4 kji=(46,0,74) dt_x1=1315.944835 dt_x2=1372.512657 dt_x3=1373.027111 dt_settle=inf retries=0
+MAXU cycle=23 maxu1=2.261911349 maxvh=175.8701628 dt=1315.944835 dt_adv1=1326.311927
+DIAG cycle=23 t=29977.45762 dt=1326.311927 bound=x1 block=4 panel=4 kji=(46,0,73) dt_x1=1326.311927 dt_x2=1372.49525 dt_x3=1373.00672 dt_settle=inf retries=0
+MAXU cycle=24 maxu1=2.240611554 maxvh=175.6701537 dt=1326.311927 dt_adv1=1338.920169
+DIAG cycle=24 t=31303.76955 dt=1338.920169 bound=x1 block=4 panel=4 kji=(46,0,72) dt_x1=1338.920169 dt_x2=1372.478232 dt_x3=1372.997464 dt_settle=inf retries=0
+MAXU cycle=25 maxu1=2.239112096 maxvh=175.2566361 dt=1338.920169 dt_adv1=1339.816798
+DIAG cycle=25 t=32642.68972 dt=1339.816798 bound=x1 block=4 panel=4 kji=(46,0,64) dt_x1=1339.816798 dt_x2=1372.461737 dt_x3=1372.975543 dt_settle=inf retries=0
+MAXU cycle=26 maxu1=2.222530964 maxvh=174.6289768 dt=1339.816798 dt_adv1=1349.812466
+DIAG cycle=26 t=33982.50652 dt=1349.812466 bound=x1 block=5 panel=5 kji=(30,10,80) dt_x1=1349.812466 dt_x2=1372.444531 dt_x3=1372.969092 dt_settle=inf retries=0
+MAXU cycle=27 maxu1=2.20548914 maxvh=173.7628666 dt=1349.812466 dt_adv1=1360.242472
+DIAG cycle=27 t=35332.31898 dt=1360.242472 bound=x1 block=5 panel=5 kji=(30,10,80) dt_x1=1360.242472 dt_x2=1372.427818 dt_x3=1372.942997 dt_settle=inf retries=0
+MAXU cycle=28 maxu1=2.190342234 maxvh=172.6559981 dt=1360.242472 dt_adv1=1369.648977
+DIAG cycle=28 t=36692.56146 dt=1369.648977 bound=x1 block=5 panel=5 kji=(30,10,80) dt_x1=1369.648977 dt_x2=1372.411104 dt_x3=1372.939339 dt_settle=inf retries=0
+MAXU cycle=29 maxu1=2.177453015 maxvh=171.320693 dt=1369.648977 dt_adv1=1377.756479
+DIAG cycle=29 t=38062.21043 dt=1372.395537 bound=x2 block=1 panel=1 kji=(47,23,0) dt_x1=1377.756479 dt_x2=1372.395537 dt_x3=1372.908977 dt_settle=inf retries=0
+MAXU cycle=30 maxu1=2.153938285 maxvh=169.7933303 dt=1372.395537 dt_adv1=1392.797566
+DIAG cycle=30 t=39434.60597 dt=1372.379723 bound=x2 block=1 panel=1 kji=(47,23,0) dt_x1=1392.797566 dt_x2=1372.379723 dt_x3=1372.911334 dt_settle=inf retries=0
+MAXU cycle=31 maxu1=2.208857784 maxvh=168.1100989 dt=1372.379723 dt_adv1=1358.168019
+DIAG cycle=31 t=40806.98569 dt=1358.168019 bound=x1 block=4 panel=4 kji=(46,0,63) dt_x1=1358.168019 dt_x2=1372.365022 dt_x3=1372.878054 dt_settle=inf retries=0
+MAXU cycle=32 maxu1=2.145742287 maxvh=166.3232719 dt=1358.168019 dt_adv1=1398.117574
+DIAG cycle=32 t=42165.15371 dt=1372.350342 bound=x2 block=1 panel=1 kji=(47,23,0) dt_x1=1398.117574 dt_x2=1372.350342 dt_x3=1372.88525 dt_settle=inf retries=0
+MAXU cycle=33 maxu1=2.075002169 maxvh=164.4225926 dt=1372.350342 dt_adv1=1445.781621
+DIAG cycle=33 t=43537.50405 dt=1372.336154 bound=x2 block=1 panel=1 kji=(47,23,0) dt_x1=1445.781621 dt_x2=1372.336154 dt_x3=1372.850632 dt_settle=inf retries=0
+MAXU cycle=34 maxu1=2.05566024 maxvh=162.4423252 dt=1372.336154 dt_adv1=1459.385137
+DIAG cycle=34 t=44909.84021 dt=1372.321128 bound=x2 block=1 panel=1 kji=(47,23,0) dt_x1=1459.385137 dt_x2=1372.321128 dt_x3=1372.860666 dt_settle=inf retries=0
+MAXU cycle=35 maxu1=2.11212279 maxvh=160.4000748 dt=1372.321128 dt_adv1=1420.371966
+DIAG cycle=35 t=46282.16134 dt=1372.306459 bound=x2 block=1 panel=1 kji=(47,23,0) dt_x1=1420.371966 dt_x2=1372.306459 dt_x3=1372.825688 dt_settle=inf retries=0
+MAXU cycle=36 maxu1=1.993988097 maxvh=158.3084353 dt=1372.306459 dt_adv1=1504.522522
+DIAG cycle=36 t=47654.46779 dt=1372.29129 bound=x2 block=1 panel=1 kji=(47,23,0) dt_x1=1504.522522 dt_x2=1372.29129 dt_x3=1372.837697 dt_settle=inf retries=0
+MAXU cycle=37 maxu1=2.155230756 maxvh=156.1799334 dt=1372.29129 dt_adv1=1391.962318
+DIAG cycle=37 t=49026.75908 dt=1372.276894 bound=x2 block=1 panel=1 kji=(47,23,0) dt_x1=1391.962318 dt_x2=1372.276894 dt_x3=1372.803092 dt_settle=inf retries=0
+MAXU cycle=38 maxu1=1.970110208 maxvh=154.0248842 dt=1372.276894 dt_adv1=1522.757452
+DIAG cycle=38 t=50399.03598 dt=1372.263007 bound=x2 block=1 panel=1 kji=(47,23,0) dt_x1=1522.757452 dt_x2=1372.263007 dt_x3=1372.816595 dt_settle=inf retries=0
+MAXU cycle=39 maxu1=2.137487284 maxvh=152.2494969 dt=1372.263007 dt_adv1=1403.517121
+DIAG cycle=39 t=51771.29899 dt=1372.250765 bound=x2 block=1 panel=1 kji=(47,23,0) dt_x1=1403.517121 dt_x2=1372.250765 dt_x3=1372.782777 dt_settle=inf retries=0
+MAXU cycle=40 maxu1=2.099947589 maxvh=152.2574834 dt=1372.250765 dt_adv1=1428.607083
+DIAG cycle=40 t=53143.54975 dt=1372.239232 bound=x2 block=1 panel=1 kji=(47,23,0) dt_x1=1428.607083 dt_x2=1372.239232 dt_x3=1372.796693 dt_settle=inf retries=0
+MAXU cycle=41 maxu1=2.013869569 maxvh=153.5047688 dt=1372.239232 dt_adv1=1489.669463
+DIAG cycle=41 t=54515.78898 dt=1372.228993 bound=x2 block=1 panel=1 kji=(47,23,0) dt_x1=1489.669463 dt_x2=1372.228993 dt_x3=1372.763942 dt_settle=inf retries=0
+MAXU cycle=42 maxu1=2.02119594 maxvh=157.0386542 dt=1372.228993 dt_adv1=1484.269754
+DIAG cycle=42 t=55888.01797 dt=1372.219303 bound=x2 block=1 panel=1 kji=(47,23,0) dt_x1=1484.269754 dt_x2=1372.219303 dt_x3=1372.779496 dt_settle=inf retries=0
+MAXU cycle=43 maxu1=2.022989122 maxvh=160.1590296 dt=1372.219303 dt_adv1=1482.954094
+DIAG cycle=43 t=57260.23728 dt=1372.210673 bound=x2 block=1 panel=1 kji=(47,23,0) dt_x1=1482.954094 dt_x2=1372.210673 dt_x3=1372.749431 dt_settle=inf retries=0
+MAXU cycle=44 maxu1=2.018486852 maxvh=162.8120369 dt=1372.210673 dt_adv1=1486.261848
+DIAG cycle=44 t=58632.44795 dt=1372.202083 bound=x2 block=1 panel=1 kji=(47,23,0) dt_x1=1486.261848 dt_x2=1372.202083 dt_x3=1372.766599 dt_settle=inf retries=0
+MAXU cycle=45 maxu1=2.008813271 maxvh=164.9053617 dt=1372.202083 dt_adv1=1493.419046
+DIAG cycle=45 t=60004.65003 dt=1372.194286 bound=x2 block=1 panel=1 kji=(47,23,0) dt_x1=1493.419046 dt_x2=1372.194286 dt_x3=1372.738133 dt_settle=inf retries=0
+MAXU cycle=46 maxu1=1.997720905 maxvh=166.3540679 dt=1372.194286 dt_adv1=1501.711271
+DIAG cycle=46 t=61376.84432 dt=1372.154662 bound=x2 block=2 panel=2 kji=(0,24,0) dt_x1=1501.711271 dt_x2=1372.154662 dt_x3=1372.757309 dt_settle=inf retries=0
+MAXU cycle=47 maxu1=1.980151281 maxvh=167.2101106 dt=1372.154662 dt_adv1=1515.03576
+DIAG cycle=47 t=62748.99898 dt=1372.104577 bound=x2 block=2 panel=2 kji=(0,24,0) dt_x1=1515.03576 dt_x2=1372.104577 dt_x3=1372.731473 dt_settle=inf retries=0
+MAXU cycle=48 maxu1=1.958619855 maxvh=167.5906339 dt=1372.104577 dt_adv1=1531.690793
+DIAG cycle=48 t=64121.10356 dt=1372.056246 bound=x2 block=2 panel=2 kji=(0,24,0) dt_x1=1531.690793 dt_x2=1372.056246 dt_x3=1372.752373 dt_settle=inf retries=0
+MAXU cycle=49 maxu1=1.932170866 maxvh=167.5705697 dt=1372.056246 dt_adv1=1552.657714
+DIAG cycle=49 t=65493.15981 dt=1372.008035 bound=x2 block=2 panel=2 kji=(0,24,0) dt_x1=1552.657714 dt_x2=1372.008035 dt_x3=1372.72723 dt_settle=inf retries=0
+MAXU cycle=50 maxu1=1.904457232 maxvh=167.1784742 dt=1372.008035 dt_adv1=1575.251966
+WALL steps=50 retries=0 t=66865.16784 wall_s=93.00054832 wall_per_simday=120.1708997
+DIAG cycle=50 t=66865.16784 dt=1371.961008 bound=x2 block=2 panel=2 kji=(0,24,0) dt_x1=1575.251966 dt_x2=1371.961008 dt_x3=1372.748248 dt_settle=inf retries=0
+MAXU cycle=51 maxu1=1.876985445 maxvh=166.4430471 dt=1371.961008 dt_adv1=1598.307546
+DIAG cycle=51 t=68237.12885 dt=1371.913782 bound=x2 block=2 panel=2 kji=(0,24,0) dt_x1=1598.307546 dt_x2=1371.913782 dt_x3=1372.724952 dt_settle=inf retries=0
+MAXU cycle=52 maxu1=1.845235156 maxvh=167.9245356 dt=1371.913782 dt_adv1=1625.809041
+DIAG cycle=52 t=69609.04263 dt=1371.868076 bound=x2 block=2 panel=2 kji=(0,24,0) dt_x1=1625.809041 dt_x2=1371.868076 dt_x3=1372.747711 dt_settle=inf retries=0
+MAXU cycle=53 maxu1=1.828205649 maxvh=169.885689 dt=1371.868076 dt_adv1=1640.953249
+DIAG cycle=53 t=70980.91071 dt=1371.822501 bound=x2 block=2 panel=2 kji=(0,24,0) dt_x1=1640.953249 dt_x2=1371.822501 dt_x3=1372.725614 dt_settle=inf retries=0
+MAXU cycle=54 maxu1=1.844385318 maxvh=171.195693 dt=1371.822501 dt_adv1=1626.558166
+DIAG cycle=54 t=72352.73321 dt=1371.778978 bound=x2 block=2 panel=2 kji=(0,24,0) dt_x1=1626.558166 dt_x2=1371.778978 dt_x3=1372.746998 dt_settle=inf retries=0
+MAXU cycle=55 maxu1=1.855345443 maxvh=171.9625616 dt=1371.778978 dt_adv1=1616.949561
+DIAG cycle=55 t=73724.51219 dt=1371.736035 bound=x2 block=2 panel=2 kji=(0,24,0) dt_x1=1616.949561 dt_x2=1371.736035 dt_x3=1372.724073 dt_settle=inf retries=0
+MAXU cycle=56 maxu1=1.863400699 maxvh=172.285901 dt=1371.736035 dt_adv1=1609.959683
+DIAG cycle=56 t=75096.24822 dt=1371.694862 bound=x2 block=2 panel=2 kji=(0,24,0) dt_x1=1609.959683 dt_x2=1371.694862 dt_x3=1372.744638 dt_settle=inf retries=0
+MAXU cycle=57 maxu1=1.893162893 maxvh=172.2512006 dt=1371.694862 dt_adv1=1584.649694
+DIAG cycle=57 t=76467.94308 dt=1371.653398 bound=x2 block=2 panel=2 kji=(0,24,0) dt_x1=1584.649694 dt_x2=1371.653398 dt_x3=1372.722668 dt_settle=inf retries=0
+MAXU cycle=58 maxu1=1.917109792 maxvh=171.9222713 dt=1371.653398 dt_adv1=1564.855603
+DIAG cycle=58 t=77839.59648 dt=1371.612884 bound=x2 block=2 panel=2 kji=(0,24,0) dt_x1=1564.855603 dt_x2=1371.612884 dt_x3=1372.74293 dt_settle=inf retries=0
+MAXU cycle=59 maxu1=1.935351377 maxvh=171.3441447 dt=1371.612884 dt_adv1=1550.106113
+DIAG cycle=59 t=79211.20937 dt=1371.572006 bound=x2 block=2 panel=2 kji=(0,24,0) dt_x1=1550.106113 dt_x2=1371.572006 dt_x3=1372.720861 dt_settle=inf retries=0
+MAXU cycle=60 maxu1=1.950731206 maxvh=170.5474486 dt=1371.572006 dt_adv1=1537.884866
+DIAG cycle=60 t=80582.78137 dt=1371.532421 bound=x2 block=2 panel=2 kji=(0,24,0) dt_x1=1537.884866 dt_x2=1371.532421 dt_x3=1372.740608 dt_settle=inf retries=0
+MAXU cycle=61 maxu1=1.966055608 maxvh=169.5556412 dt=1371.532421 dt_adv1=1525.897837
+DIAG cycle=61 t=81954.31379 dt=1371.49274 bound=x2 block=2 panel=2 kji=(0,24,0) dt_x1=1525.897837 dt_x2=1371.49274 dt_x3=1372.719921 dt_settle=inf retries=0
+MAXU cycle=62 maxu1=1.976118914 maxvh=168.3886779 dt=1371.49274 dt_adv1=1518.127264
+DIAG cycle=62 t=83325.80653 dt=1371.454553 bound=x2 block=2 panel=2 kji=(0,24,0) dt_x1=1518.127264 dt_x2=1371.454553 dt_x3=1372.741214 dt_settle=inf retries=0
+MAXU cycle=63 maxu1=1.98217058 maxvh=167.0595238 dt=1371.454553 dt_adv1=1513.492345
+DIAG cycle=63 t=84697.26109 dt=1371.416253 bound=x2 block=2 panel=2 kji=(0,24,0) dt_x1=1513.492345 dt_x2=1371.416253 dt_x3=1372.722501 dt_settle=inf retries=0
+MAXU cycle=64 maxu1=1.991843473 maxvh=165.5761218 dt=1371.416253 dt_adv1=1506.142446
+DIAG cycle=64 t=86068.67734 dt=1371.378884 bound=x2 block=2 panel=2 kji=(0,24,0) dt_x1=1506.142446 dt_x2=1371.378884 dt_x3=1372.743718 dt_settle=inf retries=0
+MAXU cycle=65 maxu1=1.988152106 maxvh=163.9478055 dt=1371.378884 dt_adv1=1508.938874
+POSHITS hits=15160076 severe=10073917
+
+Terminating on time limit
+time=87440.1 cycle=65
+tlim=86400 nlim=-1
+SUMMARY steps=65 retries=0 t_end=87440.05622 sim_s=87440.05622 wall_s=120.3747723 wall_per_simday=118.942974 mean_dt=1345.231634

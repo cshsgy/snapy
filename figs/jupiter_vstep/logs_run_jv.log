@@ -1,0 +1,20 @@
+JV_RUN_CHAIN_START 2026-12-24T16:15:54Z bin_sha=f78f595f1c50489b load=89c55fd9059d5e13
+JV_RUN ctl045 rc=0 wall=154.6s before=[] after=[] SUMMARY steps=210 retries=0 t_end=86478.59997 sim_s=86478.59997 wall_s=149.8120782 wall_per_simday=149.6759148 mean_dt=411.802857
+JV_RUN_BOUNDS ctl045     210 bound=x2 
+JV_RUN f15_sedon_adv1 rc=0 wall=154.4s before=[] after=[] SUMMARY steps=170 retries=0 t_end=86495.40647 sim_s=86495.40647 wall_s=149.8009881 wall_per_simday=149.6357541 mean_dt=508.7965087
+JV_RUN_BOUNDS f15_sedon_adv1     170 bound=settle 
+JV_RUN f15_sedon_adv1.25 rc=0 wall=164.1s before=[] after=[338954 ] SUMMARY steps=170 retries=0 t_end=86495.40647 sim_s=86495.40647 wall_s=158.901329 wall_per_simday=158.7260571 mean_dt=508.7965087
+JV_RUN_BOUNDS f15_sedon_adv1.25     170 bound=settle 
+JV_RUN f15_sedon_adv1.5 rc=0 wall=209.1s before=[338954 ] after=[338954 ] SUMMARY steps=170 retries=0 t_end=86495.40647 sim_s=86495.40647 wall_s=196.5001735 wall_per_simday=196.2834292 mean_dt=508.7965087
+JV_RUN_BOUNDS f15_sedon_adv1.5     170 bound=settle 
+JV_RUN f15_sedon_adv2 rc=0 wall=364.4s before=[338954 ] after=[338954 ] SUMMARY steps=170 retries=0 t_end=86495.40647 sim_s=86495.40647 wall_s=343.1887756 wall_per_simday=342.8102303 mean_dt=508.7965087
+JV_RUN_BOUNDS f15_sedon_adv2     170 bound=settle 
+JV_RUN f15_sedoff_adv1 rc=0 wall=136.8s before=[338954 ] after=[338954 ] SUMMARY steps=65 retries=0 t_end=87440.05622 sim_s=87440.05622 wall_s=120.3747723 wall_per_simday=118.942974 mean_dt=1345.231634
+JV_RUN_BOUNDS f15_sedoff_adv1      29 bound=x1      36 bound=x2 
+JV_RUN f15_sedoff_adv1.25 rc=0 wall=134.3s before=[338954 ] after=[338954 ] SUMMARY steps=63 retries=0 t_end=86455.73861 sim_s=86455.73861 wall_s=117.3832315 wall_per_simday=117.3075537 mean_dt=1372.313311
+JV_RUN_BOUNDS f15_sedoff_adv1.25      63 bound=x2 
+JV_RUN f15_sedoff_adv1.5 rc=0 wall=136.2s before=[338954 ] after=[338954 ] SUMMARY steps=63 retries=0 t_end=86455.73861 sim_s=86455.73861 wall_s=118.639444 wall_per_simday=118.5629563 mean_dt=1372.313311
+JV_RUN_BOUNDS f15_sedoff_adv1.5      63 bound=x2 
+JV_RUN f15_sedoff_adv2 rc=0 wall=133.5s before=[338954 ] after=[338954 ] SUMMARY steps=63 retries=0 t_end=86455.73861 sim_s=86455.73861 wall_s=117.3585509 wall_per_simday=117.2828891 mean_dt=1372.313311
+JV_RUN_BOUNDS f15_sedoff_adv2      63 bound=x2 
+JV_RUN_CHAIN_DONE 2026-12-24T16:42:24Z
