@@ -1,0 +1,18 @@
+JSCAN_START 2026-12-24T22:33:51Z head=22cce3a96093bff048677518a4abd452e953cf8f
+JSCAN_PROBE rc=0
+JSCAN_PROBE_LINE these runs: runs 2, accepted 1, rejected 1, other 0, accepted with a negative tracer 0
+JSCAN_PROBE_LINE   lowest accepted scalar_r +3.0188e-04: run 298, step_down, 200 Pa, 5215 s
+JSCAN_PROBE_LINE saved, same runs: runs 2, accepted 1, rejected 1, other 0, accepted with a negative tracer 0
+JSCAN_PROBE_LINE   lowest accepted scalar_r +3.0188e-04: run 298, step_down, 200 Pa, 5215 s
+JSCAN_PROBE_LINE compared 2 runs: 0 with another result, largest change of the lowest scalar_r 0.0e+00 (run None)
+JSCAN_PART 0 compared 85 runs: 0 with another result, largest change of the lowest scalar_r 0.0e+00 (run None)
+JSCAN_PART 1 compared 85 runs: 0 with another result, largest change of the lowest scalar_r 0.0e+00 (run None)
+JSCAN_PART 2 compared 85 runs: 0 with another result, largest change of the lowest scalar_r 0.0e+00 (run None)
+JSCAN_PART 3 compared 85 runs: 0 with another result, largest change of the lowest scalar_r 1.0e-08 (run 292)
+JSCAN_SUMMARY rc=0
+JSCAN_SUM these runs: runs 340, accepted 318, rejected 22, other 0, accepted with a negative tracer 0
+JSCAN_SUM   lowest accepted scalar_r +3.0188e-04: run 298, step_down, 200 Pa, 5215 s
+JSCAN_SUM saved, same runs: runs 340, accepted 318, rejected 22, other 0, accepted with a negative tracer 0
+JSCAN_SUM   lowest accepted scalar_r +3.0188e-04: run 298, step_down, 200 Pa, 5215 s
+JSCAN_SUM compared 340 runs: 0 with another result, largest change of the lowest scalar_r 1.0e-08 (run 292)
+JSCAN_DONE 2026-12-24T22:35:28Z

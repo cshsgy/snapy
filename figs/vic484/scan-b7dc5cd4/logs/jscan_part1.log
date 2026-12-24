@@ -1,0 +1,979 @@
+[HydroOptions] forcing:
+  const-gravity:
+    grav1: -9.8
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[HydroOptions] forcing:
+  const-gravity:
+    grav1: -9.8
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+
+RUN 2 alt 5 1000 accepted +1.0000e-03 +1.000e-03 1.001 
+[HydroOptions] forcing:
+  const-gravity:
+    grav1: -9.8
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+
+RUN 6 alt 20 1000 accepted +1.0000e-03 +1.000e-03 1.001 
+[HydroOptions] forcing:
+  const-gravity:
+    grav1: -9.8
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+
+RUN 10 alt 50 1000 accepted +1.0000e-03 +1.000e-03 1.001 
+[HydroOptions] forcing:
+  const-gravity:
+    grav1: -9.8
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+
+RUN 14 alt 100 1000 accepted +1.0000e-03 +1.000e-03 1.001 
+[HydroOptions] forcing:
+  const-gravity:
+    grav1: -9.8
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+
+RUN 18 alt2 5 1000 accepted +1.0000e-03 +1.000e-03 1.001 
+[HydroOptions] forcing:
+  const-gravity:
+    grav1: -9.8
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+
+RUN 22 alt2 20 1000 accepted +9.9998e-04 +1.000e-03 1.001 
+[HydroOptions] forcing:
+  const-gravity:
+    grav1: -9.8
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+
+RUN 26 alt2 50 1000 accepted +9.9996e-04 +1.000e-03 1.001 
+[HydroOptions] forcing:
+  const-gravity:
+    grav1: -9.8
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+
+RUN 30 alt2 100 1000 accepted +9.9992e-04 +9.999e-04 1.001 
+[HydroOptions] forcing:
+  const-gravity:
+    grav1: -9.8
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+
+RUN 34 step_up 5 1000 accepted +9.9999e-04 +1.000e-03 1.001 
+[HydroOptions] forcing:
+  const-gravity:
+    grav1: -9.8
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+
+RUN 38 step_up 20 1000 accepted +9.9994e-04 +9.999e-04 1.001 
+[HydroOptions] forcing:
+  const-gravity:
+    grav1: -9.8
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+
+RUN 42 step_up 50 1000 accepted +1.0000e-03 +1.000e-03 1.001 
+[HydroOptions] forcing:
+  const-gravity:
+    grav1: -9.8
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+
+RUN 46 step_up 100 1000 accepted +9.9999e-04 +1.000e-03 1.001 
+[HydroOptions] forcing:
+  const-gravity:
+    grav1: -9.8
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+
+RUN 50 step_down 5 1000 accepted +1.0000e-03 +1.000e-03 1.001 
+[HydroOptions] forcing:
+  const-gravity:
+    grav1: -9.8
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+
+RUN 54 step_down 20 1000 accepted +1.0000e-03 +1.000e-03 1.001 
+[HydroOptions] forcing:
+  const-gravity:
+    grav1: -9.8
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+
+RUN 58 step_down 50 1000 accepted +1.0000e-03 +1.000e-03 1.001 
+[HydroOptions] forcing:
+  const-gravity:
+    grav1: -9.8
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+
+RUN 62 step_down 100 1000 accepted +1.0000e-03 +1.000e-03 1.001 
+[HydroOptions] forcing:
+  const-gravity:
+    grav1: -9.8
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+
+RUN 66 hole7 5 1000 accepted +1.0000e-03 +1.000e-03 1.001 
+[HydroOptions] forcing:
+  const-gravity:
+    grav1: -9.8
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+
+RUN 70 hole7 20 1000 accepted +1.0000e-03 +1.000e-03 1.001 
+[HydroOptions] forcing:
+  const-gravity:
+    grav1: -9.8
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+
+RUN 74 hole7 50 1000 accepted +1.0000e-03 +1.000e-03 1.001 
+[HydroOptions] forcing:
+  const-gravity:
+    grav1: -9.8
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+
+RUN 78 hole7 100 1000 accepted +1.0000e-03 +1.000e-03 1.001 
+[HydroOptions] forcing:
+  const-gravity:
+    grav1: -9.8
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+
+RUN 82 lev6 5 1000 accepted +1.0000e-03 +1.000e-03 1.001 
+[HydroOptions] forcing:
+  const-gravity:
+    grav1: -9.8
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+
+RUN 86 lev6 20 1000 accepted +1.0000e-03 +1.000e-03 1.001 
+[HydroOptions] forcing:
+  const-gravity:
+    grav1: -9.8
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+
+RUN 90 lev6 50 1000 accepted +1.0000e-03 +1.000e-03 1.001 
+[HydroOptions] forcing:
+  const-gravity:
+    grav1: -9.8
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+
+RUN 94 lev6 100 1000 accepted +1.0000e-03 +1.000e-03 1.001 
+[HydroOptions] forcing:
+  const-gravity:
+    grav1: -9.8
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+
+RUN 98 alt 110 2500 accepted +9.9999e-04 +1.000e-03 1.001 
+[HydroOptions] forcing:
+  const-gravity:
+    grav1: -9.8
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+
+RUN 102 alt 125 2500 accepted +9.9999e-04 +1.000e-03 1.001 
+[HydroOptions] forcing:
+  const-gravity:
+    grav1: -9.8
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+
+RUN 106 alt 150 2500 accepted +9.9999e-04 +1.000e-03 1.001 
+[HydroOptions] forcing:
+  const-gravity:
+    grav1: -9.8
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+
+RUN 110 alt 200 2500 accepted +9.9998e-04 +1.000e-03 1.001 
+[HydroOptions] forcing:
+  const-gravity:
+    grav1: -9.8
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+
+RUN 114 alt 400 2500 accepted +9.9997e-04 +1.000e-03 1.001 
+[HydroOptions] forcing:
+  const-gravity:
+    grav1: -9.8
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+
+RUN 118 alt2 110 2500 accepted +1.0000e-03 +1.000e-03 1.001 
+[HydroOptions] forcing:
+  const-gravity:
+    grav1: -9.8
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+
+RUN 122 alt2 125 2500 accepted +1.0000e-03 +1.000e-03 1.001 
+[HydroOptions] forcing:
+  const-gravity:
+    grav1: -9.8
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+
+RUN 126 alt2 150 2500 accepted +1.0000e-03 +1.000e-03 1.001 
+[HydroOptions] forcing:
+  const-gravity:
+    grav1: -9.8
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+
+RUN 130 alt2 200 2500 accepted +1.0000e-03 +1.000e-03 1.001 
+[HydroOptions] forcing:
+  const-gravity:
+    grav1: -9.8
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+
+RUN 134 alt2 400 2500 accepted +1.0000e-03 +1.000e-03 1.001 
+[HydroOptions] forcing:
+  const-gravity:
+    grav1: -9.8
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+
+RUN 138 step_up 110 2500 accepted +9.9997e-04 +1.000e-03 1.001 
+[HydroOptions] forcing:
+  const-gravity:
+    grav1: -9.8
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+
+RUN 142 step_up 125 2500 accepted +9.9997e-04 +1.000e-03 1.001 
+[HydroOptions] forcing:
+  const-gravity:
+    grav1: -9.8
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+
+RUN 146 step_up 150 2500 accepted +9.9997e-04 +1.000e-03 1.001 
+[HydroOptions] forcing:
+  const-gravity:
+    grav1: -9.8
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+
+RUN 150 step_up 200 2500 accepted +9.9994e-04 +9.999e-04 1.001 
+[HydroOptions] forcing:
+  const-gravity:
+    grav1: -9.8
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+
+RUN 154 step_up 400 2500 accepted +3.3655e-04 +3.366e-04 1.001 
+[HydroOptions] forcing:
+  const-gravity:
+    grav1: -9.8
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+
+RUN 158 step_down 110 2500 accepted +9.9996e-04 +1.000e-03 1.001 
+[HydroOptions] forcing:
+  const-gravity:
+    grav1: -9.8
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+
+RUN 162 step_down 125 2500 accepted +9.9996e-04 +1.000e-03 1.001 
+[HydroOptions] forcing:
+  const-gravity:
+    grav1: -9.8
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+
+RUN 166 step_down 150 2500 accepted +9.9995e-04 +1.000e-03 1.001 
+[HydroOptions] forcing:
+  const-gravity:
+    grav1: -9.8
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+
+RUN 170 step_down 200 2500 accepted +9.9993e-04 +9.999e-04 1.001 
+[HydroOptions] forcing:
+  const-gravity:
+    grav1: -9.8
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+
+RUN 174 step_down 400 2500 accepted +9.9987e-04 +9.999e-04 1.001 
+[HydroOptions] forcing:
+  const-gravity:
+    grav1: -9.8
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+
+RUN 178 hole7 110 2500 accepted +9.9999e-04 +1.000e-03 1.001 
+[HydroOptions] forcing:
+  const-gravity:
+    grav1: -9.8
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+
+RUN 182 hole7 125 2500 accepted +9.9999e-04 +1.000e-03 1.001 
+[HydroOptions] forcing:
+  const-gravity:
+    grav1: -9.8
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+
+RUN 186 hole7 150 2500 accepted +9.9999e-04 +1.000e-03 1.001 
+[HydroOptions] forcing:
+  const-gravity:
+    grav1: -9.8
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+
+RUN 190 hole7 200 2500 accepted +9.9998e-04 +1.000e-03 1.001 
+[HydroOptions] forcing:
+  const-gravity:
+    grav1: -9.8
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+
+RUN 194 hole7 400 2500 accepted +9.9997e-04 +1.000e-03 1.001 
+[HydroOptions] forcing:
+  const-gravity:
+    grav1: -9.8
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+
+RUN 198 lev6 110 2500 accepted +9.9996e-04 +1.000e-03 1.001 
+[HydroOptions] forcing:
+  const-gravity:
+    grav1: -9.8
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+
+RUN 202 lev6 125 2500 accepted +9.9995e-04 +1.000e-03 1.001 
+[HydroOptions] forcing:
+  const-gravity:
+    grav1: -9.8
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+
+RUN 206 lev6 150 2500 accepted +9.9994e-04 +9.999e-04 1.001 
+[HydroOptions] forcing:
+  const-gravity:
+    grav1: -9.8
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+
+RUN 210 lev6 200 2500 accepted +9.9993e-04 +9.999e-04 1.001 
+[HydroOptions] forcing:
+  const-gravity:
+    grav1: -9.8
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+
+RUN 214 lev6 400 2500 accepted +3.2636e-04 +3.264e-04 1.001 
+[HydroOptions] forcing:
+  const-gravity:
+    grav1: -9.8
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+
+RUN 218 lev0 90 4500 accepted +9.9973e-04 +9.997e-04 1.001 
+[HydroOptions] forcing:
+  const-gravity:
+    grav1: -9.8
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+
+RUN 222 lev2 90 4500 accepted +9.9953e-04 +9.995e-04 1.001 
+[HydroOptions] forcing:
+  const-gravity:
+    grav1: -9.8
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+
+RUN 226 lev4 90 4500 accepted +9.9983e-04 +9.998e-04 1.001 
+[HydroOptions] forcing:
+  const-gravity:
+    grav1: -9.8
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+
+RUN 230 lev6 90 4500 accepted +9.9984e-04 +9.998e-04 1.001 
+[HydroOptions] forcing:
+  const-gravity:
+    grav1: -9.8
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+
+RUN 234 hole0 90 4500 accepted +1.0000e-03 +1.000e-03 1.001 
+[HydroOptions] forcing:
+  const-gravity:
+    grav1: -9.8
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+
+RUN 238 hole2 90 4500 accepted +1.0000e-03 +1.000e-03 1.001 
+[HydroOptions] forcing:
+  const-gravity:
+    grav1: -9.8
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+
+RUN 242 hole4 90 4500 accepted +1.0000e-03 +1.000e-03 1.001 
+[HydroOptions] forcing:
+  const-gravity:
+    grav1: -9.8
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+
+RUN 246 hole6 90 4500 accepted +1.0000e-03 +1.000e-03 1.001 
+[HydroOptions] forcing:
+  const-gravity:
+    grav1: -9.8
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+
+RUN 250 lev0 200 3500 accepted +9.9987e-04 +9.999e-04 1.001 
+[HydroOptions] forcing:
+  const-gravity:
+    grav1: -9.8
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+
+RUN 254 lev2 200 3500 accepted +9.9969e-04 +9.997e-04 1.001 
+[HydroOptions] forcing:
+  const-gravity:
+    grav1: -9.8
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+
+RUN 258 lev4 200 3500 accepted +9.9958e-04 +9.996e-04 1.001 
+[HydroOptions] forcing:
+  const-gravity:
+    grav1: -9.8
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+
+RUN 262 lev6 200 3500 accepted +9.9988e-04 +9.999e-04 1.001 
+[HydroOptions] forcing:
+  const-gravity:
+    grav1: -9.8
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+
+RUN 266 hole0 200 3500 accepted +1.0000e-03 +1.000e-03 1.001 
+[HydroOptions] forcing:
+  const-gravity:
+    grav1: -9.8
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+
+RUN 270 hole2 200 3500 accepted +1.0000e-03 +1.000e-03 1.001 
+[HydroOptions] forcing:
+  const-gravity:
+    grav1: -9.8
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+
+RUN 274 hole4 200 3500 accepted +1.0000e-03 +1.000e-03 1.001 
+[HydroOptions] forcing:
+  const-gravity:
+    grav1: -9.8
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+
+RUN 278 hole6 200 3500 accepted +1.0000e-03 +1.000e-03 1.001 
+[HydroOptions] forcing:
+  const-gravity:
+    grav1: -9.8
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+
+RUN 282 alt 70 5215 accepted +9.9995e-04 +1.000e-03 1.001 
+[HydroOptions] forcing:
+  const-gravity:
+    grav1: -9.8
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+
+RUN 286 alt 200 5215 accepted +9.9986e-04 +9.999e-04 1.001 
+[HydroOptions] forcing:
+  const-gravity:
+    grav1: -9.8
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] Density/pressure at or within 0.1% of the floor, the VIC dry-gas clamp emptied a cell, the limiter patched one or found a NaN, or the saturation adjustment left a cell unadjusted, or the VIC solve rejected a singular/near-singular or nonfinite column, or a passive tracer ended clearly negative (#489). Redoing the step with smaller dt (causes: clamp).
+[MeshBlock] Density/pressure at or within 0.1% of the floor, the VIC dry-gas clamp emptied a cell, the limiter patched one or found a NaN, or the saturation adjustment left a cell unadjusted, or the VIC solve rejected a singular/near-singular or nonfinite column, or a passive tracer ended clearly negative (#489). Redoing the step with smaller dt (causes: clamp).
+[MeshBlock] Density/pressure at or within 0.1% of the floor, the VIC dry-gas clamp emptied a cell, the limiter patched one or found a NaN, or the saturation adjustment left a cell unadjusted, or the VIC solve rejected a singular/near-singular or nonfinite column, or a passive tracer ended clearly negative (#489). Redoing the step with smaller dt (causes: clamp).
+[MeshBlock] Density/pressure at or within 0.1% of the floor, the VIC dry-gas clamp emptied a cell, the limiter patched one or found a NaN, or the saturation adjustment left a cell unadjusted, or the VIC solve rejected a singular/near-singular or nonfinite column, or a passive tracer ended clearly negative (#489). Redoing the step with smaller dt (causes: clamp).
+[MeshBlock] Density/pressure at or within 0.1% of the floor, the VIC dry-gas clamp emptied a cell, the limiter patched one or found a NaN, or the saturation adjustment left a cell unadjusted, or the VIC solve rejected a singular/near-singular or nonfinite column, or a passive tracer ended clearly negative (#489). Redoing the step with smaller dt (causes: clamp).
+[MeshBlock] Density/pressure at or within 0.1% of the floor, the VIC dry-gas clamp emptied a cell, the limiter patched one or found a NaN, or the saturation adjustment left a cell unadjusted, or the VIC solve rejected a singular/near-singular or nonfinite column, or a passive tracer ended clearly negative (#489). Redoing the step with smaller dt (causes: clamp).
+
+RUN 290 step_up 150 5215 rejected  +9.984e-04 1.001 
+[HydroOptions] forcing:
+  const-gravity:
+    grav1: -9.8
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+
+RUN 294 step_down 70 5215 accepted +9.9669e-04 +9.967e-04 1.001 
+[HydroOptions] forcing:
+  const-gravity:
+    grav1: -9.8
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+
+RUN 298 step_down 200 5215 accepted +3.0188e-04 +3.019e-04 1.001 
+[HydroOptions] forcing:
+  const-gravity:
+    grav1: -9.8
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] Density/pressure at or within 0.1% of the floor, the VIC dry-gas clamp emptied a cell, the limiter patched one or found a NaN, or the saturation adjustment left a cell unadjusted, or the VIC solve rejected a singular/near-singular or nonfinite column, or a passive tracer ended clearly negative (#489). Redoing the step with smaller dt (causes: clamp).
+[MeshBlock] Density/pressure at or within 0.1% of the floor, the VIC dry-gas clamp emptied a cell, the limiter patched one or found a NaN, or the saturation adjustment left a cell unadjusted, or the VIC solve rejected a singular/near-singular or nonfinite column, or a passive tracer ended clearly negative (#489). Redoing the step with smaller dt (causes: clamp).
+[MeshBlock] Density/pressure at or within 0.1% of the floor, the VIC dry-gas clamp emptied a cell, the limiter patched one or found a NaN, or the saturation adjustment left a cell unadjusted, or the VIC solve rejected a singular/near-singular or nonfinite column, or a passive tracer ended clearly negative (#489). Redoing the step with smaller dt (causes: clamp).
+[MeshBlock] Density/pressure at or within 0.1% of the floor, the VIC dry-gas clamp emptied a cell, the limiter patched one or found a NaN, or the saturation adjustment left a cell unadjusted, or the VIC solve rejected a singular/near-singular or nonfinite column, or a passive tracer ended clearly negative (#489). Redoing the step with smaller dt (causes: clamp).
+[MeshBlock] Density/pressure at or within 0.1% of the floor, the VIC dry-gas clamp emptied a cell, the limiter patched one or found a NaN, or the saturation adjustment left a cell unadjusted, or the VIC solve rejected a singular/near-singular or nonfinite column, or a passive tracer ended clearly negative (#489). Redoing the step with smaller dt (causes: clamp).
+[MeshBlock] Density/pressure at or within 0.1% of the floor, the VIC dry-gas clamp emptied a cell, the limiter patched one or found a NaN, or the saturation adjustment left a cell unadjusted, or the VIC solve rejected a singular/near-singular or nonfinite column, or a passive tracer ended clearly negative (#489). Redoing the step with smaller dt (causes: clamp).
+
+RUN 302 hole2 150 5215 rejected  +1.000e-03 1.001 
+[HydroOptions] forcing:
+  const-gravity:
+    grav1: -9.8
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+
+RUN 306 hole3 70 5215 accepted +1.0000e-03 +1.000e-03 1.001 
+[HydroOptions] forcing:
+  const-gravity:
+    grav1: -9.8
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+
+RUN 310 hole3 200 5215 accepted +1.0000e-03 +1.000e-03 1.001 
+[HydroOptions] forcing:
+  const-gravity:
+    grav1: -9.8
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] Density/pressure at or within 0.1% of the floor, the VIC dry-gas clamp emptied a cell, the limiter patched one or found a NaN, or the saturation adjustment left a cell unadjusted, or the VIC solve rejected a singular/near-singular or nonfinite column, or a passive tracer ended clearly negative (#489). Redoing the step with smaller dt (causes: clamp).
+[MeshBlock] Density/pressure at or within 0.1% of the floor, the VIC dry-gas clamp emptied a cell, the limiter patched one or found a NaN, or the saturation adjustment left a cell unadjusted, or the VIC solve rejected a singular/near-singular or nonfinite column, or a passive tracer ended clearly negative (#489). Redoing the step with smaller dt (causes: clamp).
+[MeshBlock] Density/pressure at or within 0.1% of the floor, the VIC dry-gas clamp emptied a cell, the limiter patched one or found a NaN, or the saturation adjustment left a cell unadjusted, or the VIC solve rejected a singular/near-singular or nonfinite column, or a passive tracer ended clearly negative (#489). Redoing the step with smaller dt (causes: clamp).
+[MeshBlock] Density/pressure at or within 0.1% of the floor, the VIC dry-gas clamp emptied a cell, the limiter patched one or found a NaN, or the saturation adjustment left a cell unadjusted, or the VIC solve rejected a singular/near-singular or nonfinite column, or a passive tracer ended clearly negative (#489). Redoing the step with smaller dt (causes: clamp).
+[MeshBlock] Density/pressure at or within 0.1% of the floor, the VIC dry-gas clamp emptied a cell, the limiter patched one or found a NaN, or the saturation adjustment left a cell unadjusted, or the VIC solve rejected a singular/near-singular or nonfinite column, or a passive tracer ended clearly negative (#489). Redoing the step with smaller dt (causes: clamp).
+[MeshBlock] Density/pressure at or within 0.1% of the floor, the VIC dry-gas clamp emptied a cell, the limiter patched one or found a NaN, or the saturation adjustment left a cell unadjusted, or the VIC solve rejected a singular/near-singular or nonfinite column, or a passive tracer ended clearly negative (#489). Redoing the step with smaller dt (causes: clamp).
+
+RUN 314 hole5 150 5215 rejected  +1.000e-03 1.001 
+[HydroOptions] forcing:
+  const-gravity:
+    grav1: -9.8
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+
+RUN 318 lev4 70 5215 accepted +9.9664e-04 +9.966e-04 1.001 
+[HydroOptions] forcing:
+  const-gravity:
+    grav1: -9.8
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+
+RUN 322 lev4 200 5215 accepted +3.0188e-04 +3.019e-04 1.001 
+[HydroOptions] forcing:
+  const-gravity:
+    grav1: -9.8
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] Density/pressure at or within 0.1% of the floor, the VIC dry-gas clamp emptied a cell, the limiter patched one or found a NaN, or the saturation adjustment left a cell unadjusted, or the VIC solve rejected a singular/near-singular or nonfinite column, or a passive tracer ended clearly negative (#489). Redoing the step with smaller dt (causes: clamp).
+[MeshBlock] Density/pressure at or within 0.1% of the floor, the VIC dry-gas clamp emptied a cell, the limiter patched one or found a NaN, or the saturation adjustment left a cell unadjusted, or the VIC solve rejected a singular/near-singular or nonfinite column, or a passive tracer ended clearly negative (#489). Redoing the step with smaller dt (causes: clamp).
+[MeshBlock] Density/pressure at or within 0.1% of the floor, the VIC dry-gas clamp emptied a cell, the limiter patched one or found a NaN, or the saturation adjustment left a cell unadjusted, or the VIC solve rejected a singular/near-singular or nonfinite column, or a passive tracer ended clearly negative (#489). Redoing the step with smaller dt (causes: clamp).
+[MeshBlock] Density/pressure at or within 0.1% of the floor, the VIC dry-gas clamp emptied a cell, the limiter patched one or found a NaN, or the saturation adjustment left a cell unadjusted, or the VIC solve rejected a singular/near-singular or nonfinite column, or a passive tracer ended clearly negative (#489). Redoing the step with smaller dt (causes: clamp).
+[MeshBlock] Density/pressure at or within 0.1% of the floor, the VIC dry-gas clamp emptied a cell, the limiter patched one or found a NaN, or the saturation adjustment left a cell unadjusted, or the VIC solve rejected a singular/near-singular or nonfinite column, or a passive tracer ended clearly negative (#489). Redoing the step with smaller dt (causes: clamp).
+[MeshBlock] Density/pressure at or within 0.1% of the floor, the VIC dry-gas clamp emptied a cell, the limiter patched one or found a NaN, or the saturation adjustment left a cell unadjusted, or the VIC solve rejected a singular/near-singular or nonfinite column, or a passive tracer ended clearly negative (#489). Redoing the step with smaller dt (causes: clamp).
+
+RUN 326 rnd1 150 5215 rejected  +9.775e-04 1.001 
+[HydroOptions] forcing:
+  const-gravity:
+    grav1: -9.8
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+
+RUN 330 rnd2 70 5215 accepted +9.9982e-04 +9.998e-04 1.001 
+[HydroOptions] forcing:
+  const-gravity:
+    grav1: -9.8
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+
+RUN 334 rnd2 200 5215 accepted +9.9948e-04 +9.995e-04 1.001 
+[HydroOptions] forcing:
+  const-gravity:
+    grav1: -9.8
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] Density/pressure at or within 0.1% of the floor, the VIC dry-gas clamp emptied a cell, the limiter patched one or found a NaN, or the saturation adjustment left a cell unadjusted, or the VIC solve rejected a singular/near-singular or nonfinite column, or a passive tracer ended clearly negative (#489). Redoing the step with smaller dt (causes: clamp).
+[MeshBlock] Density/pressure at or within 0.1% of the floor, the VIC dry-gas clamp emptied a cell, the limiter patched one or found a NaN, or the saturation adjustment left a cell unadjusted, or the VIC solve rejected a singular/near-singular or nonfinite column, or a passive tracer ended clearly negative (#489). Redoing the step with smaller dt (causes: clamp).
+[MeshBlock] Density/pressure at or within 0.1% of the floor, the VIC dry-gas clamp emptied a cell, the limiter patched one or found a NaN, or the saturation adjustment left a cell unadjusted, or the VIC solve rejected a singular/near-singular or nonfinite column, or a passive tracer ended clearly negative (#489). Redoing the step with smaller dt (causes: clamp).
+[MeshBlock] Density/pressure at or within 0.1% of the floor, the VIC dry-gas clamp emptied a cell, the limiter patched one or found a NaN, or the saturation adjustment left a cell unadjusted, or the VIC solve rejected a singular/near-singular or nonfinite column, or a passive tracer ended clearly negative (#489). Redoing the step with smaller dt (causes: clamp).
+[MeshBlock] Density/pressure at or within 0.1% of the floor, the VIC dry-gas clamp emptied a cell, the limiter patched one or found a NaN, or the saturation adjustment left a cell unadjusted, or the VIC solve rejected a singular/near-singular or nonfinite column, or a passive tracer ended clearly negative (#489). Redoing the step with smaller dt (causes: clamp).
+[MeshBlock] Density/pressure at or within 0.1% of the floor, the VIC dry-gas clamp emptied a cell, the limiter patched one or found a NaN, or the saturation adjustment left a cell unadjusted, or the VIC solve rejected a singular/near-singular or nonfinite column, or a passive tracer ended clearly negative (#489). Redoing the step with smaller dt (causes: clamp).
+
+RUN 338 rnd3 150 5215 rejected  +2.748e-04 1.001 
+these runs: runs 85, accepted 80, rejected 5, other 0, accepted with a negative tracer 0
+  lowest accepted scalar_r +3.0188e-04: run 298, step_down, 200 Pa, 5215 s
+saved, same runs: runs 85, accepted 80, rejected 5, other 0, accepted with a negative tracer 0
+  lowest accepted scalar_r +3.0188e-04: run 298, step_down, 200 Pa, 5215 s
+compared 85 runs: 0 with another result, largest change of the lowest scalar_r 0.0e+00 (run None)

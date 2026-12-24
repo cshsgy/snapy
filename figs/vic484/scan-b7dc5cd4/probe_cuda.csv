@@ -1,0 +1,3 @@
+run,list,pattern,pulse_Pa,dt_s,redo,result,lowest_scalar_r,panel,x3,x2,level,negative_cells,mass_error,stage1_min,stage2_min,stage3_min,stage3_min_level,start_max,error
+112,2,alt,200,4500,1,rejected,,,,,,,,+1.000e-03,+6.740e-04,-4.027e-01,6,1.001,
+298,5,step_down,200,5215,0,accepted,+3.0188e-04,1,0,2,2,0,+4.4e-15,+1.000e-03,+9.849e-04,+3.019e-04,2,1.001,
