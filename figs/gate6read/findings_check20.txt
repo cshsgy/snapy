@@ -1,0 +1,3 @@
+group C rows: 20 | printed value on the cited document line: 18/20 | full value present in the outputs: 20/20 | full rounds to printed: 20/20
+  MISMATCH ('C48 024h T850 floor (K)', '8.967370964794e-05', '8.967370964794199e-05', 'RULES.md:37', False, True, True, '  **Value on the old C48 records: 8.967370964794e-5 K at day 1 and 1.073613320678e-4 K at day 3 ("about 1e-4 K").** The gate text says the floor is re-measured ')
+  MISMATCH ('C48 072h T850 floor (K)', '1.073613320678e-04', '0.0001073613320678161', 'RULES.md:37', False, True, True, '  **Value on the old C48 records: 8.967370964794e-5 K at day 1 and 1.073613320678e-4 K at day 3 ("about 1e-4 K").** The gate text says the floor is re-measured ')

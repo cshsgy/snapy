@@ -1,0 +1,21 @@
+quantity,printed,full,abs_table,rel_table,source,outcome_table,printed_value_on_source_line_parsed,full_in_outputs,full_rounds_to_printed
+p64 ps_cw own order max,2.14,2.1356300972031996,0.0044,0.002,ADDENDUM_RULED.md:171,AGREES as rounded,True,True,True
+p64 ps_cw own order rms,1.82,1.8165261920510418,0.0035,0.0019,ADDENDUM_RULED.md:171,AGREES as rounded,True,True,True
+p64 T850 own order max,0.96,0.9557842097228395,0.0042,0.0044,ADDENDUM_RULED.md:171,AGREES as rounded,True,True,True
+p64 T850 own order rms,1.32,1.3177802576146742,0.0022,0.0017,ADDENDUM_RULED.md:171,AGREES as rounded,True,True,True
+p64 u850 own order max,1.24,1.2447230306413972,0.0047,0.0038,ADDENDUM_RULED.md:171,AGREES as rounded,True,True,True
+p64 u850 own order rms,0.81,0.8110439813801741,0.001,0.0013,ADDENDUM_RULED.md:171,AGREES as rounded,True,True,True
+p64 v850 own order max,2.08,2.0843745217619563,0.0044,0.0021,ADDENDUM_RULED.md:171,AGREES as rounded,True,True,True
+p64 v850 own order rms,1.52,1.5216118644996115,0.0016,0.0011,ADDENDUM_RULED.md:171,AGREES as rounded,True,True,True
+p64 ps_cell own order max,-0.17,-0.17396669376180313,0.004,0.023,ADDENDUM_RULED.md:171,AGREES as rounded,True,True,True
+p64 ps_cell own order rms,-0.48,-0.48461463479822314,0.0046,0.0096,ADDENDUM_RULED.md:171,AGREES as rounded,True,True,True
+C96 gap ps_cw max,552,551.9046422937827,0.095,0.00017,ADDENDUM_RULED.md:113,AGREES as rounded,True,True,True
+C96 gap ps_cw rms,169,168.8073463912559,0.19,0.0011,ADDENDUM_RULED.md:113,AGREES as rounded,True,True,True
+C96 gap T850 max,1.24,1.2421416224364918,0.0021,0.0017,ADDENDUM_RULED.md:114,AGREES as rounded,True,True,True
+C96 gap T850 rms,0.443,0.4425646461032019,0.00044,0.00098,ADDENDUM_RULED.md:114,AGREES as rounded,True,True,True
+C96 gap u850 max,3.52,3.522904914139332,0.0029,0.00083,ADDENDUM_RULED.md:115,AGREES as rounded,True,True,True
+C96 gap u850 rms,0.99,0.9918159290513582,0.0018,0.0018,ADDENDUM_RULED.md:115,AGREES as rounded,True,True,True
+C96 gap v850 max,3.20,3.2002214337567945,0.00022,6.9e-05,ADDENDUM_RULED.md:116,AGREES as rounded,True,True,True
+C96 gap v850 rms,1.02,1.016959247300774,0.003,0.003,ADDENDUM_RULED.md:116,AGREES as rounded,True,True,True
+C48 024h T850 floor (K),8.967370964794e-05,8.967370964794199e-05,2e-18,2.2e-14,RULES.md:37,AGREES as rounded,True,True,True
+C48 072h T850 floor (K),1.073613320678e-04,0.0001073613320678161,1.6e-17,1.5e-13,RULES.md:37,AGREES as rounded,True,True,True

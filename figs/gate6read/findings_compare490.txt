@@ -1,0 +1,15 @@
+numeric leaves: 22Dec 410 | 1-thread 410 | 4-thread 410
+1-thread: compared 410 | equal 410 | different 0 | 22Dec keys missing in it 0 | extra keys ignored 0
+4-thread: compared 410 | equal 399 | different 11 | 22Dec keys missing in it 0 | extra keys ignored 0
+   gap_p64_stock_024h/ps_cw/C96/rms | 168.80734639125592 | 168.8073463912559 | abs 2.8e-14 | rel 1.7e-16
+   gap_p64_stock_024h/ps_cell/C96/rms | 169.99744608584015 | 169.99744608584018 | abs 2.8e-14 | rel 1.7e-16
+   gap_p64_stock_024h/ps_cw/C96/mean | -9.103587341481977e-09 | -9.103585468488664e-09 | abs 1.9e-15 | rel 2.1e-07
+   gap_p64_stock_024h/u850/order_C48_C96/rms | -0.01353063537805817 | -0.013530635378057848 | abs 3.2e-16 | rel 2.4e-14
+   gap_p64_stock_024h/v850/order_C48_C96/rms | 0.002486673604785535 | 0.0024866736047858547 | abs 3.2e-16 | rel 1.3e-13
+   gap_p64_stock_024h/u850/C96/rms | 0.9918159290513584 | 0.9918159290513582 | abs 2.2e-16 | rel 2.2e-16
+   gap_p64_stock_024h/v850/C96/rms | 1.0169592473007742 | 1.016959247300774 | abs 2.2e-16 | rel 2.2e-16
+   gap_p64_stock_024h/ps_cell/order_C48_C96/rms | -0.02178165086888978 | -0.021781650868889942 | abs 1.6e-16 | rel 7.5e-15
+   gap_p64_stock_024h/T850/C96/rms | 0.44256464610320195 | 0.4425646461032019 | abs 5.6e-17 | rel 1.3e-16
+   gap_p64_stock_024h/v850/C96/mean | -4.528709337626077e-05 | -4.528709337625266e-05 | abs 8.1e-18 | rel 1.8e-13
+   gap_p64_stock_024h/T850/C96/mean | 0.037027046044782394 | 0.0370270460447824 | abs 6.9e-18 | rel 1.9e-16
+   max abs 2.8e-14 | max rel 2.1e-07 | all C96-related: True

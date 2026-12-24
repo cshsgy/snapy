@@ -1,0 +1,3 @@
+rows parsed: 118 by group {'A': 72, 'B': 46}
+source line holds Recorded: 118/118 | Reproduced found in 4-thread output: 118/118 | abs/rel as in table: 118/118 | within tolerance: 118/118
+rows whose Reproduced value is absent from the 4-thread output: []
