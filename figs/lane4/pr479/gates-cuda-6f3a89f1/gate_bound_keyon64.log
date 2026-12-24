@@ -1,0 +1,122 @@
+[HydroOptions] forcing:
+  const-gravity:
+    grav1: -9.8
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 7.13985e-05
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 7.13985e-05
+[W1224 21:28:53.122604705 stage_executor.cpp:177] Warning: integration/execution: block 1 runs eager where it cannot be captured: the EOS limiter is on with passive scalars; capture allows it on a dry state only (function log_eager)
+[W1224 21:28:53.122660815 stage_executor.cpp:177] Warning: integration/execution: block 0 runs eager where it cannot be captured: the EOS limiter is on with passive scalars; capture allows it on a dry state only (function log_eager)
+{
+ "arm": "keyon64",
+ "fixture": "bound",
+ "device": "cuda",
+ "wind": 10.0,
+ "nb2": 2,
+ "upper_bound_on": true,
+ "hydro": "torch.float64",
+ "tracer": "torch.float64",
+ "snapy": "pkg_479",
+ "kintera": "2.7.8",
+ "drift_at_N0_vs_input": 0.0,
+ "steps": {
+  "1": {
+   "inventory_rel": [
+    0.0,
+    2.9285944963149156e-16
+   ],
+   "inventory_limit_16_160u": 1.7763568394002505e-15,
+   "inventory_pass": true,
+   "drift_vs_input_r0": 2.220446049250313e-16,
+   "drift_vs_own_N0": 2.220446049250313e-16,
+   "drift_master_ref": 2.220446049250313e-16,
+   "drift_limit_64_640u": 7.105427357601002e-15,
+   "drift_limit_if_p_FP32": 3.814697265625e-06,
+   "drift_pass": true
+  },
+  "100": {
+   "inventory_rel": [
+    0.0,
+    0.0
+   ],
+   "inventory_limit_16_160u": 1.7763568394002505e-14,
+   "inventory_pass": true,
+   "drift_vs_input_r0": 2.886579864025407e-15,
+   "drift_vs_own_N0": 2.886579864025407e-15,
+   "drift_master_ref": 2.886579864025407e-15,
+   "drift_limit_64_640u": 7.105427357601002e-14,
+   "drift_limit_if_p_FP32": 3.814697265625e-05,
+   "drift_pass": true
+  }
+ },
+ "min_s": 0.0,
+ "negative_cell_stages": 0,
+ "finite": true,
+ "k_p": 2,
+ "bound": {
+  "working_ref": {
+   "max_s_minus_B": 6.938893903907228e-18,
+   "max_s_over_B_minus_1": 3.55766755624937e-15,
+   "worst_excess_ulp": 32.0,
+   "violations": 937,
+   "violations_at_8_ulp32": 0
+  },
+  "master_ref": {
+   "max_s_minus_B": 6.938893903907228e-18,
+   "max_s_over_B_minus_1": 3.55766755624937e-15,
+   "worst_excess_ulp": 32.0,
+   "violations": 937,
+   "violations_at_8_ulp32": 0
+  }
+ },
+ "limiter_hits": 16483,
+ "final_sum_s2": 0.00011739514418837029,
+ "driver": "gates_419 v2",
+ "gate2_rule": {
+  "steps": {
+   "1": {
+    "cell_drift": 2.220446049250313e-16,
+    "D_end_of_step": 0.01214192485960124,
+    "D_0_to_N": 0.012401333471697713,
+    "D_1_to_N": 0.01214192485960124,
+    "limit": 7.105427357601002e-15,
+    "margin": 32.0,
+    "pass": true
+   },
+   "100": {
+    "cell_drift": 2.886579864025407e-15,
+    "D_end_of_step": 0.0052749004334179655,
+    "D_0_to_N": 0.012401333471697713,
+    "D_1_to_N": 0.01214192485960124,
+    "limit": 7.105427357601002e-14,
+    "margin": 24.615384615384617,
+    "pass": true
+   }
+  },
+  "N0_offset_vs_mean_r0": 0.0,
+  "N0_offset_vs_input_r0": 0.0,
+  "ratio_last_over_first": 13.0
+ },
+ "gate3_inputs": {
+  "D_all_stages": 0.012401333471697713,
+  "C_gross_dry_courant": 0.03513730479658542,
+  "Cs_gross_tracer_over_b": 0.034714296430405696,
+  "R_density_range": 1.0133553601005272,
+  "steps": 100,
+  "active_dims": 2,
+  "through_step": {
+   "1": {
+    "D": 0.012401333471697713,
+    "C": 0.027002644591335237,
+    "Cs": 0.02643521446468602,
+    "R": 1.0002562966771014,
+    "max_s_over_B_minus_1_working_ref": 2.1354882210155736e-16
+   },
+   "100": {
+    "D": 0.012401333471697713,
+    "C": 0.03513730479658542,
+    "Cs": 0.034714296430405696,
+    "R": 1.0133553601005272,
+    "max_s_over_B_minus_1_working_ref": 3.55766755624937e-15
+   }
+  }
+ }
+}
