@@ -1,0 +1,163 @@
+diff --git a/src/hydro/acoustic_filter.cpp b/src/hydro/acoustic_filter.cpp
+index 14204fad..4b164690 100644
+--- a/src/hydro/acoustic_filter.cpp
++++ b/src/hydro/acoustic_filter.cpp
+@@ -331,7 +331,7 @@ void HydroImpl::filter_acoustic_increment(const Tensor &w_in, Tensor &du,
+   bool sphere = co->type() == "gnomonic-equiangle";
+   double cfl = pmb->pintg->options->cfl();
+   double start = box ? .7 : .9;
+-  constexpr double kMaxCfl = 1.7;  // the largest configured CFL accepted
++  constexpr double kMaxCfl = 1.5;  // the largest configured CFL accepted
+   // Sets the filter strength, which is full at this CFL. It is not a limit.
+   constexpr double kFullStrengthCfl = 1.8;
+   bool horizontal_only = static_cast<bool>(picorr);
+@@ -358,7 +358,10 @@ void HydroImpl::filter_acoustic_increment(const Tensor &w_in, Tensor &du,
+       "owned cells per active direction");
+   TORCH_CHECK(
+       cfl > 0. && cfl <= kMaxCfl && pmb->options->intg()->type() == "rk3",
+-      "acoustic-filter requires RK3 and a configured CFL in (0, 1.7]");
++      "acoustic-filter requires RK3 and a configured CFL in (0, ", kMaxCfl,
++      "]. The limit of ", kMaxCfl,
++      " is tested for cells with a horizontal-to-vertical aspect ratio of "
++      "1.25 or more. See docs/user_guide/acoustic_filter.rst");
+   if (cfl <= start || (horizontal_only && nx == 1 && ny == 1)) return;
+ 
+   auto w = w_in.contiguous();
+diff --git a/tests/test_acoustic_coupling.py b/tests/test_acoustic_coupling.py
+index 7e25fcd1..7840f7be 100644
+--- a/tests/test_acoustic_coupling.py
++++ b/tests/test_acoustic_coupling.py
+@@ -15,6 +15,7 @@ from snapy import MeshBlock, MeshBlockOptions, kICY, kIDN, kIPR, kIV1, kIV2
+ HERE = Path(__file__).resolve().parent
+ INNER = (..., slice(3, -3), slice(3, -3))
+ R0 = 0.25
++MAX_CFL = 1.5  # kMaxCfl in src/hydro/acoustic_filter.cpp
+ 
+ 
+ def make_case(
+@@ -141,7 +142,7 @@ def run(device, active, scheme, diffusion, sedimentation, *, steps=1, **options)
+ 
+ def diffusion_limit(device):
+     # dx=100 m. Raising the acoustic CFL must preserve the diffusive limit.
+-    for cfl in (0.9, 1.7):
++    for cfl in (0.9, MAX_CFL):
+         block, state = make_case(
+             device,
+             True,
+@@ -156,13 +157,14 @@ def diffusion_limit(device):
+ 
+ 
+ def cfl_limit(device):
+-    # The filter runs at a configured CFL of 1.7 and refuses the next double.
+-    run(device, True, 9, False, False, cfl=1.7)
+-    above = math.nextafter(1.7, 2.0)
++    # The filter runs at a configured CFL of MAX_CFL and refuses the next double.
++    run(device, True, 9, False, False, cfl=MAX_CFL)
++    above = math.nextafter(MAX_CFL, 2.0)
+     try:
+         run(device, True, 9, False, False, cfl=above)
+     except RuntimeError as exc:
+-        assert "configured CFL in (0, 1.7]" in str(exc), exc
++        assert f"configured CFL in (0, {MAX_CFL}]" in str(exc), exc
++        assert "aspect ratio of 1.25 or more" in str(exc), exc
+     else:
+         raise AssertionError(f"the filter accepted CFL {above!r}")
+ 
+@@ -177,7 +179,7 @@ def settling_limit(device, *, stokes):
+         }
+     else:
+         sed = {"radius": {}, "density": {}, "const-vsed": {"H2O(l)": -1000.0}}
+-    for cfl in (0.9, 1.7):
++    for cfl in (0.9, MAX_CFL):
+         block, state = make_case(device, True, 1, False, True, cfl=cfl, particles=sed)
+         dt = block.max_time_step(state)
+         # dz=200 m. The maximum |w| in the test is at most 0.5 m/s.
+@@ -274,7 +276,7 @@ CASES = {
+     "bypass_2d": bypass_2d,
+ }
+ for scheme in (1, 9):
+-    for cfl in (1.2, 1.7):
++    for cfl in (1.2, MAX_CFL):
+         CASES[f"adaptive_vic{scheme}_cfl{cfl}"] = partial(
+             run,
+             active=True,
+diff --git a/tests/test_acoustic_filter_rest.py b/tests/test_acoustic_filter_rest.py
+index 3f8e7386..c996a941 100644
+--- a/tests/test_acoustic_filter_rest.py
++++ b/tests/test_acoustic_filter_rest.py
+@@ -10,11 +10,11 @@ band:  48 x 48 x 26, a stably stratified Earth-like column, same scheme. w in
+        4-6 cells must also stay below twice its value at step 20.
+ quiet: as band, with the start noise in the 2-2.5 cell waves only, at step 318.
+ thin:  12 x 12 x 26, cells 20 times wider than high, isothermal 250 K, N dt
+-       about 0.2. At the largest accepted cfl, 1.7, w must not grow. At cfl 1.8
++       about 0.2. At the largest accepted cfl, 1.5, w must not grow. At cfl 1.8
+        a wave of 3 cells along x2 and along x3 grows by 6 % per step. The
+        filter refuses that cfl, so to show that the box holds the growing wave
+-       the case also takes steps of cfl 1.8 length with cfl 1.7 configured.
+-       This grows faster, as the filter and the stress limit stay at 1.7.
++       the case also takes steps of cfl 1.8 length with cfl 1.5 configured.
++       This grows faster, as the filter and the stress limit stay at 1.5.
+ """
+ 
+ import argparse
+@@ -185,12 +185,12 @@ def band(device, steps=300, only=None):
+ def thin(device):
+     # N dt = 0.2 at cfl 1.8. The growing wave is 26 levels high.
+     dx, watch = 1800.0, (40, 100, 200)
+-    box = {"cfl": 1.7, "dx": dx, "lz": NZ * dx / 20, "bottom": 0.0}
++    box = {"cfl": 1.5, "dx": dx, "lz": NZ * dx / 20, "bottom": 0.0}
+     w = run(12, 200, watch, device, **box)
+-    print(f"cfl 1.7: W(200) / W(40) = {w[200]['all'] / w[40]['all']:.3g}, limit 1")
++    print(f"cfl 1.5: W(200) / W(40) = {w[200]['all'] / w[40]['all']:.3g}, limit 1")
+     assert w[200]["all"] < w[40]["all"]
+     assert w[200]["2-2.5"] < w[40]["2-2.5"]
+-    w = run(12, 100, watch, device, stretch=1.8 / 1.7, **box)
++    w = run(12, 100, watch, device, stretch=1.8 / 1.5, **box)
+     growth = (w[100]["2-2.5"] / w[40]["2-2.5"]) ** (1 / 60) - 1
+     print(f"steps of cfl 1.8 length: 2-2.5 cells grow {100 * growth:.1f} % per step")
+     assert growth > 0.03
+diff --git a/tests/test_acoustic_mesh.cpp b/tests/test_acoustic_mesh.cpp
+index d6c484fd..d7e714df 100644
+--- a/tests/test_acoustic_mesh.cpp
++++ b/tests/test_acoustic_mesh.cpp
+@@ -555,7 +555,7 @@ int main(int argc, char **argv) {
+   // mass transfer contribute to the filtered-minus-unfiltered budget.
+   if (name == "conservation" || name == "partition") {
+     for (auto solver : {"hllc", "lmars"})
+-      test({Grid::sphere, solver, "wenoz", 9, "float64"}, name, true, 1.7);
++      test({Grid::sphere, solver, "wenoz", 9, "float64"}, name, true, 1.5);
+   }
+   if (name == "partition") {
+     // Split x1 as well as x2 and x3. The filter needs all six faces
+diff --git a/tests/test_acoustic_sphere.py b/tests/test_acoustic_sphere.py
+index 5008a212..8eef7a6e 100644
+--- a/tests/test_acoustic_sphere.py
++++ b/tests/test_acoustic_sphere.py
+@@ -105,7 +105,7 @@ def graph():
+             split=split,
+             hydro_precision=precision,
+             perturbation=perturbation,
+-            cfl=1.7 if scheme and active else 1.2,
++            cfl=1.5 if scheme and active else 1.2,
+         )
+         assert state[0]["hydro_u"].dtype == getattr(torch, precision)
+         frames = []
+@@ -291,7 +291,7 @@ def corner_momentum(device, cfl, steps):
+         mesh.set_cycle(cycle)
+         dt = mesh.max_time_step(state)
+         # A smaller step can mask the instability. The crossing time is
+-        # about 1838 s, giving 2757 s at CFL 1.5 and 3125 s at CFL 1.7.
++        # about 1838 s, giving 2757 s at CFL 1.5.
+         assert 1800 < dt / cfl < 1867, (device, cfl, cycle, dt)
+         step(mesh, state, dt)
+         rms = corner_rms()
+@@ -302,8 +302,7 @@ def corner_momentum(device, cfl, steps):
+ 
+ def check(device, case):
+     if case == "corner_momentum":
+-        corner_momentum(device, 1.5, 16)
+-        corner_momentum(device, 1.7, 30)
++        corner_momentum(device, 1.5, 30)
+         return
+     if case == "coupled":
+         for precision in ("float32", "float64"):
