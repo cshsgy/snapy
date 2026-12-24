@@ -1,0 +1,204 @@
+diff --git a/src/hydro/hydro.cpp b/src/hydro/hydro.cpp
+index b3c009f45..1b5dba1dd 100644
+--- a/src/hydro/hydro.cpp
++++ b/src/hydro/hydro.cpp
+@@ -610,6 +610,8 @@ torch::Tensor HydroImpl::_solve_increment(torch::Tensor& du,
+       "FP32 vertical implicit correction requires Cartesian ideal-moist");
+   bool boundary = fp32() || solve_float;
+   if (boundary) du = du.to(row.storage);
++  // LOCAL DIAG (never push): the offset removed before the solve
++  torch::Tensor gw_off_in = std::getenv("SNAPY_GW_DUMP") ? peos->internal_energy_offset(du).detach().cpu().clone() : torch::Tensor();
+   du[IPR].sub_(peos->internal_energy_offset(du));
+   if (base.defined()) {
+     base = base.to(row.storage, /*non_blocking=*/false, /*copy=*/true);
+@@ -660,6 +662,12 @@ torch::Tensor HydroImpl::_solve_increment(torch::Tensor& du,
+     du = torch::where(retry.unsqueeze(0).unsqueeze(-1), rhs64, du);
+   du[IPR].add_(peos->internal_energy_offset(du));
+   correction[IPR].add_(peos->internal_energy_offset(correction));
++  // LOCAL DIAG (never push): offsets in, out and of the correction
++  if (char const* gw = std::getenv("SNAPY_GW_DUMP")) {
++    static int gw_o = 0;
++    torch::save(std::vector<torch::Tensor>{gw_off_in, peos->internal_energy_offset(du).detach().cpu().clone(), peos->internal_energy_offset(correction).detach().cpu().clone()},
++                std::string(gw) + "_off_" + std::to_string(gw_o++) + ".pt");
++  }
+   if (boundary) {
+     destination.copy_(du);
+     du = destination;
+diff --git a/src/hydro/hydro_forward.cpp b/src/hydro/hydro_forward.cpp
+index 9db45c14c..c974898ab 100644
+--- a/src/hydro/hydro_forward.cpp
++++ b/src/hydro/hydro_forward.cpp
+@@ -1,3 +1,4 @@
++#include <cstdlib>
+ // C/C++
+ #include <algorithm>
+ #include <chrono>
+@@ -363,6 +364,7 @@ torch::Tensor HydroImpl::forward_into(StepDt dt, torch::Tensor u,
+                                       torch::Tensor const& out) {
+   enum { DIM1 = 3, DIM2 = 2, DIM3 = 1 };
+   auto eb = pmb->eb_geometry();
++  torch::Tensor gw_after_solve;  // LOCAL DIAG
+   bool sphere_eb = eb && eb->panel >= 0;
+   auto start = std::chrono::high_resolution_clock::now();
+   // verbose: the time since the last report, then restart the clock
+@@ -1473,6 +1475,7 @@ torch::Tensor HydroImpl::forward_into(StepDt dt, torch::Tensor u,
+     // face-based gravity work adds the work of the corrected potential energy
+     // for this stage's x1 density change (derivation sec 7), where the grid has
+     // a form for it
++    auto gw_face_only = face_gravity_work.clone();  // LOCAL DIAG
+     bool radial_exact = radial_exact_work();
+     if (radial_exact) {
+       auto drho = -dt * vertical_mass_div;
+@@ -1501,6 +1504,16 @@ torch::Tensor HydroImpl::forward_into(StepDt dt, torch::Tensor u,
+                                (1. - non_hydrostatic);
+     }
+     gravity_energy_correction = face_gravity_work - original_gravity_work;
++    // LOCAL DIAG (never push): dump the three gravity-work terms per call
++    if (char const* gw = std::getenv("SNAPY_GW_DUMP")) {
++      static int gw_n = 0;
++      torch::save(std::vector<torch::Tensor>{gw_face_only.detach().cpu(),
++                                             face_gravity_work.detach().cpu(),
++                                             original_gravity_work.detach().cpu(),
++                                             gravity_energy_correction.detach().cpu(),
++                                             w[IDN].detach().cpu()},
++                  std::string(gw) + "_" + std::to_string(gw_n++) + ".pt");
++    }
+   }
+ 
+   // apply hydrostatic correction
+@@ -1540,6 +1553,8 @@ torch::Tensor HydroImpl::forward_into(StepDt dt, torch::Tensor u,
+       gravity_energy_correction = torch::Tensor();
+     }
+     auto implicit = _apply_implicit_correction(du, w, dt_corr, dt);
++    // LOCAL DIAG (never push): energy row right after the solve
++    if (std::getenv("SNAPY_GW_DUMP")) gw_after_solve = du[IPR].detach().cpu().clone();
+     if (eb) _eb_transport.add_(implicit.to(_eb_transport.options()));
+ 
+     report_time("Implicit");
+@@ -1601,6 +1616,12 @@ torch::Tensor HydroImpl::forward_into(StepDt dt, torch::Tensor u,
+   // increments too. The mesh runs it after the matching tracer transfers.
+   if (options->acoustic_filter() && !has_scalars)
+     filter_acoustic_increment(w, du, {}, {}, dt);
++  // LOCAL DIAG (never push): energy row at the return of forward
++  if (char const* gw = std::getenv("SNAPY_GW_DUMP")) {
++    static int gw_r = 0;
++    torch::save(std::vector<torch::Tensor>{gw_after_solve.defined() ? gw_after_solve : du[IPR].detach().cpu().clone(), du[IPR].detach().cpu().clone()},
++                std::string(gw) + "_ret_" + std::to_string(gw_r++) + ".pt");
++  }
+   return du;
+ }
+ 
+diff --git a/src/implicit/implicit_hydro.cpp b/src/implicit/implicit_hydro.cpp
+index bcfc6af41..f75e43692 100644
+--- a/src/implicit/implicit_hydro.cpp
++++ b/src/implicit/implicit_hydro.cpp
+@@ -1,3 +1,4 @@
++#include <cstdlib>
+ // yaml
+ #include <yaml-cpp/yaml.h>
+ 
+@@ -693,6 +694,12 @@ torch::Tensor ImplicitHydroImpl::forward_stage(
+ 
+   _corr.copy_(du);
+   _corr.sub_(_du0);
++  // LOCAL DIAG (never push): the solve's du, du0 and corr energy rows
++  if (char const* gw = std::getenv("SNAPY_GW_DUMP")) {
++    static int gw_s = 0;
++    torch::save(std::vector<torch::Tensor>{du[IPR].detach().cpu().clone(), _du0[IPR].detach().cpu().clone(), _corr[IPR].detach().cpu().clone()},
++                std::string(gw) + "_solvecorr_" + std::to_string(gw_s++) + ".pt");
++  }
+ 
+   // a nonfinite result after the solve (redistribution, remainder) sets the
+   // column's bit too; the stage fails if any column has a bit, this stage's
+@@ -967,6 +974,13 @@ void ImplicitHydroImpl::book_remainder_(torch::Tensor du, int wsize,
+                            .slice(-3, pcoord->kl(), pcoord->ku() + 1) /
+                       volume;
+     du[IPR].index(in3).add_(projection_work + clamp_work);
++    // LOCAL DIAG (never push): the solve's own booked energy, part 1
++    if (char const* gw = std::getenv("SNAPY_GW_DUMP")) {
++      static int gw_n = 0;
++      torch::save(std::vector<torch::Tensor>{projection_work.detach().cpu(),
++                                             clamp_work.detach().cpu()},
++                  std::string(gw) + "_solve1_" + std::to_string(gw_n++) + ".pt");
++    }
+   }
+ 
+   // the matrix books the face form for the
+@@ -995,6 +1009,12 @@ void ImplicitHydroImpl::book_remainder_(torch::Tensor du, int wsize,
+           .sub_(_gw.apply_rows(raw - rx_mass0, nx1));
+     }
+     du[IPR].slice(-1, is, ie) += work;
++    // LOCAL DIAG (never push): the solve's own booked energy, part 2 (corrected PE)
++    if (char const* gw = std::getenv("SNAPY_GW_DUMP")) {
++      static int gw_m = 0;
++      torch::save(std::vector<torch::Tensor>{work.detach().cpu()},
++                  std::string(gw) + "_solve2_" + std::to_string(gw_m++) + ".pt");
++    }
+   }
+ }
+ 
+diff --git a/src/mesh/meshblock_advance.cpp b/src/mesh/meshblock_advance.cpp
+index fa9fe63ee..061e192bd 100644
+--- a/src/mesh/meshblock_advance.cpp
++++ b/src/mesh/meshblock_advance.cpp
+@@ -1,3 +1,4 @@
++#include <cstdlib>
+ // MeshBlock, part BlockAdvance (owner X; ops from R, S, EF, K): the time step
+ // and one stage. (V3 X5: src/mesh/meshblock.cpp in six parts)
+ 
+@@ -386,6 +387,8 @@ void MeshBlockImpl::stage_combine(Variables& vars, StepDt dt, int stage) {
+     }
+   };
+   combine(_state.u0(), hydro_u, fut_hydro_du);
++  // LOCAL DIAG (never push): energy row after the combine
++  torch::Tensor gw_e0 = std::getenv("SNAPY_GW_DUMP") ? hydro_u[IPR].detach().cpu().clone() : torch::Tensor();
+   if (stage + 1 == static_cast<int>(pintg->stages.size()))
+     for (auto& s : phydro->sources.splits()) s->finish_split(hydro_u, dt, freg);
+   // The RK combination and external sources never evolve covered storage.
+@@ -395,6 +398,12 @@ void MeshBlockImpl::stage_combine(Variables& vars, StepDt dt, int stage) {
+   if (hydro_u.size(0) > ICY || pscalar->nvar() > 0 ||
+       stage + 1 == static_cast<int>(pintg->stages.size()))
+     phydro->peos->apply_conserved_limiter_(hydro_u, /*whole_column=*/true);
++  // LOCAL DIAG (never push): energy row after the EOS limiter of stage_combine
++  if (char const* gw = std::getenv("SNAPY_GW_DUMP")) {
++    static int gw_c = 0;
++    torch::save(std::vector<torch::Tensor>{gw_e0, hydro_u[IPR].detach().cpu().clone()},
++                std::string(gw) + "_comb_" + std::to_string(gw_c++) + ".pt");
++  }
+ 
+   if (pscalar->nvar() > 0) {
+     combine(_state.s0(), scalar_s, fut_scalar_ds);
+@@ -404,6 +413,7 @@ void MeshBlockImpl::stage_combine(Variables& vars, StepDt dt, int stage) {
+ }
+ 
+ void MeshBlockImpl::stage_saturation(Variables& vars, StepDt dt, int stage) {
++  torch::Tensor gw_e3, gw_e4;  // LOCAL DIAG
+   DeferVaporCheck defer(phydro->peos.get());
+   auto& freg = phydro->flux_register();
+   auto hydro_u = vars.at("hydro_u");
+@@ -411,7 +421,10 @@ void MeshBlockImpl::stage_saturation(Variables& vars, StepDt dt, int stage) {
+   // -------- (6) saturation adjustment --------
+   if (stage == pintg->stages.size() - 1 && phydro->options->eos()->thermo() &&
+       phydro->options->eos()->thermo()->reactions().size() > 0) {
++    // LOCAL DIAG (never push): energy row before the saturation stage's limiter
++    if (std::getenv("SNAPY_GW_DUMP")) gw_e3 = hydro_u[IPR].detach().cpu().clone();
+     phydro->peos->apply_conserved_limiter_(hydro_u, /*whole_column=*/true);
++    if (std::getenv("SNAPY_GW_DUMP")) gw_e4 = hydro_u[IPR].detach().cpu().clone();
+ 
+     int ny = hydro_u.size(0) - ICY;  // number of species
+ 
+@@ -484,6 +497,14 @@ void MeshBlockImpl::stage_saturation(Variables& vars, StepDt dt, int stage) {
+     freg.monitor().count("thermo.temp_solve", fails[1]);
+     freg.monitor().count("thermo.pres_solve", fails[2]);
+   }
++  // LOCAL DIAG (never push): energy row at the end of stage_saturation
++  if (char const* gw = std::getenv("SNAPY_GW_DUMP")) {
++    static int gw_s = 0;
++    torch::save(std::vector<torch::Tensor>{gw_e3.defined() ? gw_e3 : hydro_u[IPR].detach().cpu().clone(),
++                                           gw_e4.defined() ? gw_e4 : hydro_u[IPR].detach().cpu().clone(),
++                                           hydro_u[IPR].detach().cpu().clone()},
++                std::string(gw) + "_sat_" + std::to_string(gw_s++) + ".pt");
++  }
+ }
+ 
+ void apply_phase_increments_(torch::Tensor rows, torch::Tensor const& inc) {
