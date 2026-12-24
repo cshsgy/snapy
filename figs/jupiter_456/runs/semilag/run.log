@@ -1,0 +1,25 @@
+[HydroOptions] forcing:
+  const-gravity:
+    grav1: -22.0
+chemistry on
+{"arm": "semilag", "blocks": 6, "species": {"H2O(l,p)": 9, "NH3(s,p)": 11, "NH4SH(s,p)": 13}, "cfl": 1.5, "advection_cfl": 1.0, "mass0": 2.713549637708802e+22, "energy0": 4.190908086122363e+31, "col0": {"H2O(l,p)": 0.0, "NH3(s,p)": 0.0, "NH4SH(s,p)": 0.0, "H2O(l)": 4.538851876038266e+19, "NH3(s)": 2.9196287763877754e+17, "NH4SH(s)": 1.3263528209657622e+17}, "bot0": {"H2O(l,p)": 0.0, "NH3(s,p)": 0.0, "NH4SH(s,p)": 0.0}, "maxu1_0": 2.255869398117959}
+STEP cycle=1 t=1329.9 dt=1329.864 bound=1329.864 dt_x1=1329.864 binds=x1 maxu1=2.1804 retries=0 wall=1.4 op_wall=0.04 dmass=0.000e+00 denergy=5.956e-08
+STEP cycle=2 t=2703.0 dt=1373.096 bound=1373.096 dt_x1=1375.880 binds=x1 maxu1=2.1459 retries=0 wall=2.6 op_wall=0.08 dmass=-1.546e-16 denergy=1.257e-07
+STEP cycle=3 t=4076.0 dt=1373.037 bound=1373.037 dt_x1=1398.019 binds=other maxu1=2.1319 retries=0 wall=3.8 op_wall=0.12 dmass=0.000e+00 denergy=1.915e-07
+STEP cycle=4 t=5449.0 dt=1372.992 bound=1372.992 dt_x1=1407.173 binds=other maxu1=2.1129 retries=0 wall=5.1 op_wall=0.16 dmass=-1.546e-16 denergy=2.565e-07
+STEP cycle=5 t=6821.9 dt=1372.952 bound=1372.952 dt_x1=1419.876 binds=other maxu1=2.0799 retries=0 wall=6.3 op_wall=0.20 dmass=-1.546e-16 denergy=3.203e-07
+STEP cycle=6 t=8194.9 dt=1372.910 bound=1372.910 dt_x1=1442.394 binds=other maxu1=2.0343 retries=0 wall=7.5 op_wall=0.24 dmass=0.000e+00 denergy=3.827e-07
+STEP cycle=7 t=9567.7 dt=1372.862 bound=1372.862 dt_x1=1474.705 binds=other maxu1=2.0404 retries=0 wall=8.7 op_wall=0.27 dmass=0.000e+00 denergy=4.436e-07
+STEP cycle=8 t=10940.5 dt=1372.814 bound=1372.814 dt_x1=1470.274 binds=other maxu1=2.0628 retries=0 wall=10.0 op_wall=0.31 dmass=0.000e+00 denergy=5.029e-07
+STEP cycle=9 t=12313.3 dt=1372.770 bound=1372.770 dt_x1=1454.325 binds=other maxu1=2.0688 retries=0 wall=11.2 op_wall=0.36 dmass=0.000e+00 denergy=5.605e-07
+STEP cycle=10 t=13686.0 dt=1372.733 bound=1372.733 dt_x1=1450.093 binds=other maxu1=2.0537 retries=0 wall=12.4 op_wall=0.39 dmass=1.546e-16 denergy=6.163e-07
+Traceback (most recent call last):
+  File "$WS/aam/jupiter_456/jv456.py", line 97, in <module>
+    for op in ops[b]: op.advance(s["hydro_u"], dt)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$WS/.venv/lib/python3.12/site-packages/torch/utils/_contextlib.py", line 124, in decorate_context
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "$WS/aam/jupiter_456/pkg_main456_cu/snapy/sedimentation.py", line 149, in advance
+    raise ValueError("negative condensate density in settling")
+ValueError: negative condensate density in settling

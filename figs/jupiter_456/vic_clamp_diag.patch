@@ -1,0 +1,108 @@
+From 754d8df316fbd04e609acc0798c79503be3ae49d Mon Sep 17 00:00:00 2001
+From: Sihe Chen <cshsgy@users.noreply.github.com>
+Date: Thu, 24 Dec 2026 17:53:02 +0000
+Subject: [PATCH 1/2] LOCAL DIAG ONLY: print #484 clamp accounting in vic pass
+ 3a (never push)
+
+---
+ src/implicit/vic_redistribute_impl.h | 40 ++++++++++++++++++++++++++++
+ 1 file changed, 40 insertions(+)
+
+diff --git a/src/implicit/vic_redistribute_impl.h b/src/implicit/vic_redistribute_impl.h
+index 5f3300c6..aeb5b71f 100644
+--- a/src/implicit/vic_redistribute_impl.h
++++ b/src/implicit/vic_redistribute_impl.h
+@@ -13,6 +13,19 @@
+ // snap
+ #include "forward_sweep_impl.h"
+ 
++#include <cstdio>  // SIHE-DIAG
++#if defined(__CUDA_ARCH__)
++static __device__ int snap_vicclamp_counter = 0;
++__device__ inline int snap_vicclamp_count() {
++  return atomicAdd(&snap_vicclamp_counter, 1);
++}
++#else
++inline int snap_vicclamp_count() {
++  static int c = 0;
++  return c++;
++}
++#endif
++
+ #define DU(n, i) du[(n) * stride1 + (i) * stride2]
+ #define W(n, i) w[(n) * stride1 + (i) * stride2]
+ #define MASS(n, i) mass_fix[(n) * stride1 + (i) * stride2]
+@@ -129,13 +142,40 @@ void DISPATCH_MACRO vic_constituent_column(T* du, T* w, T* mass_fix,
+ 
+     T Mf = MASS(IVX + dir, i + 1);
+     T q = Mf > 0 ? Mf * dryfrac : Mf * dryfrac_up;
++    T const q_req = q;  // SIHE-DIAG (#484 accounting, local build only)
++    T const avail_up_raw =
++        (W(IDN, i + 1) * dryfrac_up + DU(IDN, i + 1)) * VOL(i + 1);
++    int clamp_branch = 0;
+     if (q > avail) {
+       q = avail;
+       MASS(IPR, i) = 1;
++      clamp_branch |= 1;
+     }
+     if (q < -avail_up) {
+       q = -avail_up;
+       MASS(IPR, i + 1) = 1;
++      clamp_branch |= 2;
++    }
++    if (clamp_branch) {  // SIHE-DIAG
++      T q2_req = 0;
++      if (i + 2 < nlayer) {
++        T dryfrac2 = 1;
++        for (int n = 0; n < ny; ++n) dryfrac2 -= W(ICY + n, i + 2);
++        T Mf2 = MASS(IVX + dir, i + 2);
++        q2_req = Mf2 > 0 ? Mf2 * dryfrac_up : Mf2 * dryfrac2;
++      }
++      T wouldbe_up = avail_up_raw + q_req - q2_req;
++      T wouldbe_lo = avail - q_req;
++      if (snap_vicclamp_count() < 256)
++        printf("VICCLAMP br=%d i=%d nl=%d w0=%.17g w1=%.17g wi=%.17g wi1=%.17g "
++               "avail=%.6e availup_raw=%.6e q_req=%.6e q=%.6e q2_req=%.6e "
++               "wouldbe_up=%.6e wouldbe_lo=%.6e start_up=%.6e start_lo=%.6e\n",
++               clamp_branch, i, nlayer, (double)W(IDN, 0), (double)W(IDN, 1),
++               (double)W(IDN, i), (double)W(IDN, i + 1), (double)avail,
++               (double)avail_up_raw, (double)q_req, (double)q, (double)q2_req,
++               (double)wouldbe_up, (double)wouldbe_lo,
++               (double)(W(IDN, i + 1) * dryfrac_up * VOL(i + 1)),
++               (double)(W(IDN, i) * dryfrac * VOL(i)));
+     }
+ 
+     MASS(IDN, i) -= q / VOL(i);
+-- 
+2.34.1
+
+
+From c0b052a7f4428930a7cd182987e74a3143ba1ffe Mon Sep 17 00:00:00 2001
+From: Sihe Chen <cshsgy@users.noreply.github.com>
+Date: Thu, 24 Dec 2026 18:01:03 +0000
+Subject: [PATCH 2/2] LOCAL DIAG ONLY: declare the device counter in both nvcc
+ passes (never push)
+
+---
+ src/implicit/vic_redistribute_impl.h | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
+
+diff --git a/src/implicit/vic_redistribute_impl.h b/src/implicit/vic_redistribute_impl.h
+index aeb5b71f..41c57578 100644
+--- a/src/implicit/vic_redistribute_impl.h
++++ b/src/implicit/vic_redistribute_impl.h
+@@ -14,8 +14,10 @@
+ #include "forward_sweep_impl.h"
+ 
+ #include <cstdio>  // SIHE-DIAG
+-#if defined(__CUDA_ARCH__)
++#if defined(__CUDACC__)
+ static __device__ int snap_vicclamp_counter = 0;
++#endif
++#if defined(__CUDA_ARCH__)
+ __device__ inline int snap_vicclamp_count() {
+   return atomicAdd(&snap_vicclamp_counter, 1);
+ }
+-- 
+2.34.1
+

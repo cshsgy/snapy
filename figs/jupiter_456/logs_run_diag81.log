@@ -1,0 +1,15 @@
+DIAG81_START 2026-12-24T18:01:31Z
+DIAG81_RUN f15_to78 rc=0 redo=0 clamp_lines=0 SUMMARY {"arm": "native", "steps": 78, "retries": 0, "t_end": 41546.17510445807, "wall_s": 95.83439338114113, "wall_per_
+DIAG81_RUN f15_c78_on rc=0 redo=1 clamp_lines=1 SUMMARY {"arm": "native", "steps": 5, "retries": 1, "t_end": 43592.47936009187, "wall_s": 13.913561414927244, "wall_per_
+DIAG81_RUN f15_c78_off rc=0 redo=0 clamp_lines=0 SUMMARY {"arm": "native", "steps": 5, "retries": 0, "t_end": 43644.33842550833, "wall_s": 8.626710769720376, "wall_per_s
+DIAG81_RUN sub_to23 rc=0 redo=0 clamp_lines=0 SUMMARY {"arm": "substep", "steps": 23, "retries": 0, "t_end": 31525.93859245674, "wall_s": 28.55367205897346, "wall_per
+DIAG81_RUN sub_c23_on rc=0 redo=3 clamp_lines=4 SUMMARY {"arm": "substep", "steps": 5, "retries": 3, "t_end": 36668.62347905372, "wall_s": 21.32340671401471, "wall_per_
+DIAG81_RUN sub_c23_skip26 rc=0 redo=2 clamp_lines=4 SUMMARY {"arm": "substep", "steps": 5, "retries": 2, "t_end": 37011.38445244741, "wall_s": 15.961002611089498, "wall_per
+DIAG81_RUN sub_c23_skip25 rc=0 redo=3 clamp_lines=10 SUMMARY {"arm": "substep", "steps": 5, "retries": 3, "t_end": 35783.205921079585, "wall_s": 18.836359336972237, "wall_pe
+DIAG81_RUN sub_c23_off rc=0 redo=0 clamp_lines=0 SUMMARY {"arm": "substep", "steps": 5, "retries": 0, "t_end": 38382.367666378996, "wall_s": 13.722944224253297, "wall_pe
+DIAG81_RUN sub_c23_noop rc=0 redo=6 clamp_lines=172 SUMMARY {"arm": "noop", "steps": 5, "retries": 6, "t_end": 35818.28702667237, "wall_s": 13.59565367223695, "wall_per_sim
+DIAG81_RUN t69829_native_ctl045 rc=0 redo=0 clamp_lines=0 SUMMARY {"arm": "native", "steps": 170, "retries": 0, "t_end": 69828.84115200001, "wall_s": 180.29840183397755, "wall_pe
+DIAG81_RUN t69829_native_f15 rc=0 redo=1 clamp_lines=1 SUMMARY {"arm": "native", "steps": 141, "retries": 1, "t_end": 69828.84115200001, "wall_s": 174.2471354799345, "wall_per
+DIAG81_RUN t69829_noop rc=0 redo=0 clamp_lines=0 SUMMARY {"arm": "noop", "steps": 52, "retries": 0, "t_end": 69828.84115200001, "wall_s": 61.97952288296074, "wall_per_si
+DIAG81_RUN t69829_substep rc=0 redo=37 clamp_lines=256 SUMMARY {"arm": "substep", "steps": 80, "retries": 37, "t_end": 69828.84115200001, "wall_s": 141.8430759930052, "wall_pe
+DIAG81_DONE 2026-12-24T18:22:23Z

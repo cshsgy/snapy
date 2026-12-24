@@ -1,0 +1,92 @@
+[HydroOptions] forcing:
+  const-gravity:
+    grav1: -22.0
+load format jit
+chemistry on
+{"arm": "native", "blocks": 6, "species": {"H2O(l,p)": 9, "NH3(s,p)": 11, "NH4SH(s,p)": 13}, "cfl": 1.5, "advection_cfl": 1.0, "mass0": 2.713549637708802e+22, "energy0": 4.190908086122363e+31, "col0": {"H2O(l,p)": 0.0, "NH3(s,p)": 0.0, "NH4SH(s,p)": 0.0, "H2O(l)": 4.538851876038266e+19, "NH3(s)": 2.9196287763877754e+17, "NH4SH(s)": 1.3263528209657622e+17}, "bot0": {"H2O(l,p)": 0.0, "NH3(s,p)": 0.0, "NH4SH(s,p)": 0.0}, "maxu1_0": 2.255869398117959}
+STEP cycle=1 t=493.4 dt=493.436 bound=493.436 dt_x1=1329.864 binds=other maxu1=2.1915 retries=0 wall=1.4 op_wall=0.00 dmass=0.000e+00 denergy=2.506e-11
+STEP cycle=2 t=994.5 dt=501.019 bound=501.019 dt_x1=1368.950 binds=other maxu1=2.1693 retries=0 wall=2.6 op_wall=0.00 dmass=-1.546e-16 denergy=2.017e-08
+STEP cycle=3 t=1498.1 dt=503.681 bound=503.681 dt_x1=1382.931 binds=other maxu1=2.1767 retries=0 wall=3.8 op_wall=0.00 dmass=1.546e-16 denergy=4.390e-08
+STEP cycle=4 t=2000.9 dt=502.794 bound=502.794 dt_x1=1378.258 binds=other maxu1=2.1826 retries=0 wall=5.0 op_wall=0.00 dmass=0.000e+00 denergy=6.812e-08
+STEP cycle=5 t=2503.0 dt=502.081 bound=502.081 dt_x1=1374.512 binds=other maxu1=2.1879 retries=0 wall=6.3 op_wall=0.00 dmass=0.000e+00 denergy=9.229e-08
+STEP cycle=6 t=3004.5 dt=501.450 bound=501.450 dt_x1=1371.208 binds=other maxu1=2.1889 retries=0 wall=7.5 op_wall=0.00 dmass=1.546e-16 denergy=1.163e-07
+STEP cycle=7 t=3505.8 dt=501.326 bound=501.326 dt_x1=1370.557 binds=other maxu1=2.1865 retries=0 wall=8.7 op_wall=0.00 dmass=0.000e+00 denergy=1.402e-07
+STEP cycle=8 t=4007.4 dt=501.610 bound=501.610 dt_x1=1372.046 binds=other maxu1=2.1821 retries=0 wall=9.9 op_wall=0.00 dmass=0.000e+00 denergy=1.640e-07
+STEP cycle=9 t=4509.5 dt=502.134 bound=502.134 dt_x1=1374.791 binds=other maxu1=2.1747 retries=0 wall=11.1 op_wall=0.00 dmass=-1.546e-16 denergy=1.876e-07
+STEP cycle=10 t=5012.6 dt=503.027 bound=503.027 dt_x1=1379.482 binds=other maxu1=2.1668 retries=0 wall=12.3 op_wall=0.00 dmass=0.000e+00 denergy=2.112e-07
+STEP cycle=11 t=5516.5 dt=503.980 bound=503.980 dt_x1=1384.512 binds=other maxu1=2.1562 retries=0 wall=13.5 op_wall=0.00 dmass=0.000e+00 denergy=2.346e-07
+STEP cycle=12 t=6021.8 dt=505.267 bound=505.267 dt_x1=1391.324 binds=other maxu1=2.1428 retries=0 wall=14.7 op_wall=0.00 dmass=1.546e-16 denergy=2.579e-07
+STEP cycle=13 t=6528.7 dt=506.910 bound=506.910 dt_x1=1400.069 binds=other maxu1=2.1276 retries=0 wall=16.0 op_wall=0.00 dmass=0.000e+00 denergy=2.811e-07
+STEP cycle=14 t=7037.5 dt=508.775 bound=508.775 dt_x1=1410.067 binds=other maxu1=2.1100 retries=0 wall=17.2 op_wall=0.00 dmass=0.000e+00 denergy=3.042e-07
+STEP cycle=15 t=7548.4 dt=510.952 bound=510.952 dt_x1=1421.820 binds=other maxu1=2.0925 retries=0 wall=18.4 op_wall=0.00 dmass=0.000e+00 denergy=3.272e-07
+STEP cycle=16 t=8061.6 dt=513.129 bound=513.129 dt_x1=1433.664 binds=other maxu1=2.1095 retries=0 wall=19.6 op_wall=0.00 dmass=-1.546e-16 denergy=3.500e-07
+STEP cycle=17 t=8572.6 dt=511.007 bound=511.007 dt_x1=1422.117 binds=other maxu1=2.1217 retries=0 wall=20.9 op_wall=0.00 dmass=-1.546e-16 denergy=3.726e-07
+STEP cycle=18 t=9082.1 dt=509.504 bound=509.504 dt_x1=1413.991 binds=other maxu1=2.1316 retries=0 wall=22.1 op_wall=0.00 dmass=0.000e+00 denergy=3.949e-07
+STEP cycle=19 t=9590.4 dt=508.282 bound=508.282 dt_x1=1407.418 binds=other maxu1=2.1404 retries=0 wall=23.3 op_wall=0.00 dmass=0.000e+00 denergy=4.169e-07
+NEG cycle=20 H2O(l,p):min=0.000e+00,negmass=0.000e+00 NH3(s,p):min=-2.470e-323,negmass=-3.647e-307 NH4SH(s,p):min=0.000e+00,negmass=0.000e+00
+STEP cycle=20 t=10097.6 dt=507.199 bound=507.199 dt_x1=1401.617 binds=other maxu1=2.1458 retries=0 wall=24.6 op_wall=0.00 dmass=0.000e+00 denergy=4.387e-07
+STEP cycle=21 t=10604.1 dt=506.540 bound=506.540 dt_x1=1398.096 binds=other maxu1=2.1475 retries=0 wall=25.8 op_wall=0.00 dmass=1.546e-16 denergy=4.602e-07
+NEG cycle=22 H2O(l,p):min=5.888e-116,negmass=0.000e+00 NH3(s,p):min=-4.941e-324,negmass=-5.784e-308 NH4SH(s,p):min=0.000e+00,negmass=0.000e+00
+STEP cycle=22 t=11110.4 dt=506.327 bound=506.327 dt_x1=1396.962 binds=other maxu1=2.1458 retries=0 wall=27.0 op_wall=0.00 dmass=0.000e+00 denergy=4.814e-07
+NEG cycle=23 H2O(l,p):min=2.259e-115,negmass=0.000e+00 NH3(s,p):min=-4.447e-323,negmass=-6.042e-307 NH4SH(s,p):min=0.000e+00,negmass=0.000e+00
+STEP cycle=23 t=11617.0 dt=506.542 bound=506.542 dt_x1=1398.109 binds=other maxu1=2.1434 retries=0 wall=28.3 op_wall=0.00 dmass=0.000e+00 denergy=5.024e-07
+STEP cycle=24 t=12123.8 dt=506.833 bound=506.833 dt_x1=1399.659 binds=other maxu1=2.1376 retries=0 wall=29.5 op_wall=0.00 dmass=0.000e+00 denergy=5.232e-07
+NEG cycle=25 H2O(l,p):min=7.528e-115,negmass=0.000e+00 NH3(s,p):min=-7.905e-323,negmass=-2.180e-306 NH4SH(s,p):min=-5.435e-323,negmass=-6.861e-307
+STEP cycle=25 t=12631.3 dt=507.542 bound=507.542 dt_x1=1403.449 binds=other maxu1=2.1292 retries=0 wall=30.7 op_wall=0.00 dmass=0.000e+00 denergy=5.438e-07
+NEG cycle=26 H2O(l,p):min=1.114e-114,negmass=0.000e+00 NH3(s,p):min=-4.447e-323,negmass=-2.045e-306 NH4SH(s,p):min=-7.411e-323,negmass=-1.913e-306
+STEP cycle=26 t=13139.9 dt=508.576 bound=508.576 dt_x1=1408.994 binds=other maxu1=2.1180 retries=0 wall=32.0 op_wall=0.00 dmass=-1.546e-16 denergy=5.641e-07
+STEP cycle=27 t=13649.9 dt=509.959 bound=509.959 dt_x1=1416.446 binds=other maxu1=2.1039 retries=0 wall=33.2 op_wall=0.00 dmass=0.000e+00 denergy=5.843e-07
+STEP cycle=28 t=14161.6 dt=511.705 bound=511.705 dt_x1=1425.903 binds=other maxu1=2.0886 retries=0 wall=34.4 op_wall=0.00 dmass=0.000e+00 denergy=6.043e-07
+STEP cycle=29 t=14675.2 dt=513.625 bound=513.625 dt_x1=1436.379 binds=other maxu1=2.0703 retries=0 wall=35.6 op_wall=0.00 dmass=1.546e-16 denergy=6.242e-07
+STEP cycle=30 t=15191.1 dt=515.930 bound=515.930 dt_x1=1449.051 binds=other maxu1=2.0493 retries=0 wall=36.9 op_wall=0.00 dmass=0.000e+00 denergy=6.438e-07
+STEP cycle=31 t=15709.7 dt=518.604 bound=518.604 dt_x1=1463.890 binds=other maxu1=2.0253 retries=0 wall=38.1 op_wall=0.00 dmass=0.000e+00 denergy=6.633e-07
+STEP cycle=32 t=16231.4 dt=521.698 bound=521.698 dt_x1=1481.251 binds=other maxu1=1.9989 retries=0 wall=39.3 op_wall=0.00 dmass=0.000e+00 denergy=6.826e-07
+STEP cycle=33 t=16756.6 dt=525.146 bound=525.146 dt_x1=1500.833 binds=other maxu1=1.9698 retries=0 wall=40.6 op_wall=0.00 dmass=-1.546e-16 denergy=7.018e-07
+STEP cycle=34 t=17285.6 dt=528.990 bound=528.990 dt_x1=1522.975 binds=other maxu1=1.9384 retries=0 wall=41.8 op_wall=0.00 dmass=0.000e+00 denergy=7.209e-07
+STEP cycle=35 t=17818.8 dt=533.211 bound=533.211 dt_x1=1547.667 binds=other maxu1=1.9050 retries=0 wall=43.0 op_wall=0.00 dmass=1.546e-16 denergy=7.398e-07
+STEP cycle=36 t=18356.6 dt=537.777 bound=537.777 dt_x1=1574.834 binds=other maxu1=1.8688 retries=0 wall=44.3 op_wall=0.00 dmass=0.000e+00 denergy=7.586e-07
+STEP cycle=37 t=18899.4 dt=542.807 bound=542.807 dt_x1=1605.329 binds=other maxu1=1.8294 retries=0 wall=45.5 op_wall=0.00 dmass=0.000e+00 denergy=7.773e-07
+STEP cycle=38 t=19447.8 dt=548.383 bound=548.383 dt_x1=1639.844 binds=other maxu1=1.7874 retries=0 wall=46.7 op_wall=0.00 dmass=1.546e-16 denergy=7.960e-07
+STEP cycle=39 t=20002.2 dt=554.469 bound=554.469 dt_x1=1678.408 binds=other maxu1=1.7430 retries=0 wall=47.9 op_wall=0.00 dmass=0.000e+00 denergy=8.145e-07
+STEP cycle=40 t=20563.3 dt=561.044 bound=561.044 dt_x1=1721.147 binds=other maxu1=1.6975 retries=0 wall=49.2 op_wall=0.00 dmass=1.546e-16 denergy=8.330e-07
+STEP cycle=41 t=21131.2 dt=567.951 bound=567.951 dt_x1=1767.300 binds=other maxu1=1.6491 retries=0 wall=50.4 op_wall=0.00 dmass=0.000e+00 denergy=8.513e-07
+STEP cycle=42 t=21706.7 dt=575.480 bound=575.480 dt_x1=1819.142 binds=other maxu1=1.5990 retries=0 wall=51.6 op_wall=0.00 dmass=1.546e-16 denergy=8.696e-07
+STEP cycle=43 t=22290.2 dt=583.502 bound=583.502 dt_x1=1876.222 binds=other maxu1=1.5465 retries=0 wall=52.9 op_wall=0.00 dmass=1.546e-16 denergy=8.878e-07
+STEP cycle=44 t=22882.3 dt=592.138 bound=592.138 dt_x1=1939.902 binds=other maxu1=1.4923 retries=0 wall=54.1 op_wall=0.00 dmass=0.000e+00 denergy=9.060e-07
+STEP cycle=45 t=23483.7 dt=601.330 bound=601.330 dt_x1=2010.373 binds=other maxu1=1.4428 retries=0 wall=55.3 op_wall=0.00 dmass=1.546e-16 denergy=9.240e-07
+STEP cycle=46 t=24093.6 dt=609.963 bound=609.963 dt_x1=2079.243 binds=other maxu1=1.4474 retries=0 wall=56.5 op_wall=0.00 dmass=1.546e-16 denergy=9.420e-07
+STEP cycle=47 t=24702.8 dt=609.152 bound=609.152 dt_x1=2072.657 binds=other maxu1=1.4538 retries=0 wall=57.8 op_wall=0.00 dmass=0.000e+00 denergy=9.596e-07
+STEP cycle=48 t=25310.8 dt=608.017 bound=608.017 dt_x1=2063.489 binds=other maxu1=1.4630 retries=0 wall=59.0 op_wall=0.00 dmass=0.000e+00 denergy=9.768e-07
+STEP cycle=49 t=25917.2 dt=606.418 bound=606.418 dt_x1=2050.642 binds=other maxu1=1.4714 retries=0 wall=60.2 op_wall=0.00 dmass=0.000e+00 denergy=9.936e-07
+STEP cycle=50 t=26522.2 dt=604.939 bound=604.939 dt_x1=2038.840 binds=other maxu1=1.4795 retries=0 wall=61.5 op_wall=0.00 dmass=0.000e+00 denergy=1.010e-06
+STEP cycle=51 t=27125.7 dt=603.536 bound=603.536 dt_x1=2027.717 binds=other maxu1=1.4880 retries=0 wall=62.7 op_wall=0.00 dmass=1.546e-16 denergy=1.026e-06
+STEP cycle=52 t=27727.8 dt=602.071 bound=602.071 dt_x1=2016.185 binds=other maxu1=1.4981 retries=0 wall=63.9 op_wall=0.00 dmass=1.546e-16 denergy=1.042e-06
+STEP cycle=53 t=28328.1 dt=600.334 bound=600.334 dt_x1=2002.598 binds=other maxu1=1.5082 retries=0 wall=65.1 op_wall=0.00 dmass=0.000e+00 denergy=1.057e-06
+STEP cycle=54 t=28926.7 dt=598.591 bound=598.591 dt_x1=1989.076 binds=other maxu1=1.5176 retries=0 wall=66.4 op_wall=0.00 dmass=1.546e-16 denergy=1.072e-06
+STEP cycle=55 t=29523.7 dt=596.996 bound=596.996 dt_x1=1976.793 binds=other maxu1=1.5278 retries=0 wall=67.6 op_wall=0.00 dmass=0.000e+00 denergy=1.087e-06
+STEP cycle=56 t=30119.0 dt=595.275 bound=595.275 dt_x1=1963.629 binds=other maxu1=1.5379 retries=0 wall=68.8 op_wall=0.00 dmass=1.546e-16 denergy=1.101e-06
+STEP cycle=57 t=30712.5 dt=593.580 bound=593.580 dt_x1=1950.770 binds=other maxu1=1.5481 retries=0 wall=70.1 op_wall=0.00 dmass=0.000e+00 denergy=1.115e-06
+STEP cycle=58 t=31304.4 dt=591.859 bound=591.859 dt_x1=1937.807 binds=other maxu1=1.5588 retries=0 wall=71.3 op_wall=0.00 dmass=0.000e+00 denergy=1.129e-06
+STEP cycle=59 t=31894.5 dt=590.093 bound=590.093 dt_x1=1924.609 binds=other maxu1=1.5701 retries=0 wall=72.5 op_wall=0.00 dmass=0.000e+00 denergy=1.142e-06
+STEP cycle=60 t=32482.7 dt=588.215 bound=588.215 dt_x1=1910.675 binds=other maxu1=1.5840 retries=0 wall=73.7 op_wall=0.00 dmass=1.546e-16 denergy=1.155e-06
+STEP cycle=61 t=33068.7 dt=585.945 bound=585.945 dt_x1=1893.995 binds=other maxu1=1.5972 retries=0 wall=75.0 op_wall=0.00 dmass=1.546e-16 denergy=1.167e-06
+STEP cycle=62 t=33652.4 dt=583.787 bound=583.787 dt_x1=1878.286 binds=other maxu1=1.6125 retries=0 wall=76.2 op_wall=0.00 dmass=0.000e+00 denergy=1.180e-06
+STEP cycle=63 t=34233.8 dt=581.318 bound=581.318 dt_x1=1860.490 binds=other maxu1=1.6276 retries=0 wall=77.4 op_wall=0.00 dmass=0.000e+00 denergy=1.192e-06
+STEP cycle=64 t=34812.7 dt=578.902 bound=578.902 dt_x1=1843.251 binds=other maxu1=1.6442 retries=0 wall=78.6 op_wall=0.00 dmass=1.546e-16 denergy=1.203e-06
+STEP cycle=65 t=35388.9 dt=576.253 bound=576.253 dt_x1=1824.562 binds=other maxu1=1.7877 retries=0 wall=79.9 op_wall=0.00 dmass=1.546e-16 denergy=1.214e-06
+STEP cycle=66 t=35943.3 dt=554.428 bound=554.428 dt_x1=1678.147 binds=other maxu1=1.9687 retries=0 wall=81.1 op_wall=0.00 dmass=1.546e-16 denergy=1.225e-06
+STEP cycle=67 t=36472.5 dt=529.147 bound=529.147 dt_x1=1523.884 binds=other maxu1=1.6935 retries=0 wall=82.3 op_wall=0.00 dmass=1.546e-16 denergy=1.235e-06
+STEP cycle=68 t=37041.1 dt=568.568 bound=568.568 dt_x1=1771.489 binds=other maxu1=1.7100 retries=0 wall=83.6 op_wall=0.00 dmass=0.000e+00 denergy=1.246e-06
+STEP cycle=69 t=37607.1 dt=566.039 bound=566.039 dt_x1=1754.393 binds=other maxu1=3.4328 retries=0 wall=84.8 op_wall=0.00 dmass=1.546e-16 denergy=1.256e-06
+STEP cycle=70 t=37993.6 dt=386.540 bound=386.540 dt_x1=873.917 binds=other maxu1=3.1622 retries=0 wall=86.0 op_wall=0.00 dmass=0.000e+00 denergy=1.263e-06
+STEP cycle=71 t=38400.4 dt=406.804 bound=406.804 dt_x1=948.708 binds=other maxu1=4.5273 retries=0 wall=87.2 op_wall=0.00 dmass=1.546e-16 denergy=1.270e-06
+STEP cycle=72 t=38722.2 dt=321.727 bound=321.727 dt_x1=662.649 binds=other maxu1=1.7782 retries=0 wall=88.5 op_wall=0.00 dmass=0.000e+00 denergy=1.276e-06
+STEP cycle=73 t=39278.0 dt=555.825 bound=555.825 dt_x1=1687.128 binds=other maxu1=1.7896 retries=0 wall=89.7 op_wall=0.00 dmass=0.000e+00 denergy=1.285e-06
+STEP cycle=74 t=39832.1 dt=554.155 bound=554.155 dt_x1=1676.394 binds=other maxu1=2.4110 retries=0 wall=90.9 op_wall=0.00 dmass=0.000e+00 denergy=1.294e-06
+STEP cycle=75 t=40308.2 dt=476.081 bound=476.081 dt_x1=1244.292 binds=other maxu1=2.1952 retries=0 wall=92.2 op_wall=0.00 dmass=3.091e-16 denergy=1.302e-06
+STEP cycle=76 t=40808.8 dt=500.577 bound=500.577 dt_x1=1366.642 binds=other maxu1=7.1132 retries=0 wall=93.4 op_wall=0.00 dmass=1.546e-16 denergy=1.310e-06
+STEP cycle=77 t=41039.2 dt=230.436 bound=230.436 dt_x1=421.753 binds=other maxu1=2.1426 retries=0 wall=94.6 op_wall=0.00 dmass=1.546e-16 denergy=1.314e-06
+STEP cycle=78 t=41546.2 dt=506.932 bound=506.932 dt_x1=1400.192 binds=other maxu1=2.2763 retries=0 wall=95.8 op_wall=0.00 dmass=0.000e+00 denergy=1.322e-06
+PROFILES written
+SUMMARY {"arm": "native", "steps": 78, "retries": 0, "t_end": 41546.17510445807, "wall_s": 95.83439338114113, "wall_per_simday": 199.29852910195115, "op_wall_s": 0.0, "op_share": 0.0, "mass0": 2.713549637708802e+22, "mass_end": 2.713549637708802e+22, "dmass_rel": 0.0, "energy0": 4.190908086122363e+31, "energy_end": 4.190913626831992e+31, "denergy_rel": 1.3220785365007444e-06, "col0": {"H2O(l,p)": 0.0, "NH3(s,p)": 0.0, "NH4SH(s,p)": 0.0, "H2O(l)": 4.538851876038266e+19, "NH3(s)": 2.9196287763877754e+17, "NH4SH(s)": 1.3263528209657622e+17}, "col_end": {"H2O(l,p)": 1.3035797461841345e+19, "NH3(s,p)": 1.5404749616907026e+16, "NH4SH(s,p)": 1.0469738012896106e+16, "H2O(l)": 3.832180755335236e+16, "NH3(s)": 347078619488870.6, "NH4SH(s)": 193324394535543.75}, "bot0": {"H2O(l,p)": 0.0, "NH3(s,p)": 0.0, "NH4SH(s,p)": 0.0}, "bot_end": {"H2O(l,p)": 5.632698595582409e-88, "NH3(s,p)": 6.044195670638316e-161, "NH4SH(s,p)": 1.1776342659043666e-150}, "maxu1_end": 2.2763405048548493, "mean_dt": 532.6432705699752, "clamp_negative": "off", "clamped_mass": {"H2O(l,p)": 0.0, "NH3(s,p)": 0.0, "NH4SH(s,p)": 0.0}, "negative_steps": 10, "nsub_total": 0, "nsub_max": 0}
+SAVED $WS/aam/jupiter_456/runs_diag81/state_f15_c78.pt

@@ -1,0 +1,957 @@
+[HydroOptions] forcing:
+  const-gravity:
+    grav1: -22.0
+load format jit
+chemistry on
+{"arm": "substep", "blocks": 6, "species": {"H2O(l,p)": 9, "NH3(s,p)": 11, "NH4SH(s,p)": 13}, "cfl": 1.5, "advection_cfl": 1.0, "mass0": 2.713549637708802e+22, "energy0": 4.190908086122363e+31, "col0": {"H2O(l,p)": 0.0, "NH3(s,p)": 0.0, "NH4SH(s,p)": 0.0, "H2O(l)": 4.538851876038266e+19, "NH3(s)": 2.9196287763877754e+17, "NH4SH(s)": 1.3263528209657622e+17}, "bot0": {"H2O(l,p)": 0.0, "NH3(s,p)": 0.0, "NH4SH(s,p)": 0.0}, "maxu1_0": 2.255869398117959}
+STEP cycle=1 t=1329.9 dt=1329.864 bound=1329.864 dt_x1=1329.864 binds=x1 maxu1=2.1804 retries=0 wall=1.4 op_wall=0.03 dmass=0.000e+00 denergy=5.955e-08
+STEP cycle=2 t=2703.0 dt=1373.096 bound=1373.096 dt_x1=1375.880 binds=x1 maxu1=2.1459 retries=0 wall=2.6 op_wall=0.07 dmass=-1.546e-16 denergy=1.257e-07
+STEP cycle=3 t=4076.0 dt=1373.037 bound=1373.037 dt_x1=1398.017 binds=other maxu1=2.1321 retries=0 wall=3.8 op_wall=0.11 dmass=-1.546e-16 denergy=1.913e-07
+STEP cycle=4 t=5449.0 dt=1372.992 bound=1372.992 dt_x1=1407.050 binds=other maxu1=2.1136 retries=0 wall=5.1 op_wall=0.14 dmass=0.000e+00 denergy=2.559e-07
+STEP cycle=5 t=6821.9 dt=1372.951 bound=1372.951 dt_x1=1419.362 binds=other maxu1=2.0805 retries=0 wall=6.3 op_wall=0.18 dmass=0.000e+00 denergy=3.192e-07
+STEP cycle=6 t=8194.8 dt=1372.909 bound=1372.909 dt_x1=1441.976 binds=other maxu1=2.0349 retries=0 wall=7.5 op_wall=0.22 dmass=0.000e+00 denergy=3.810e-07
+STEP cycle=7 t=9567.7 dt=1372.865 bound=1372.865 dt_x1=1474.262 binds=other maxu1=2.0406 retries=0 wall=8.7 op_wall=0.26 dmass=-1.546e-16 denergy=4.412e-07
+STEP cycle=8 t=10940.5 dt=1372.817 bound=1372.817 dt_x1=1470.146 binds=other maxu1=2.0684 retries=0 wall=10.0 op_wall=0.29 dmass=0.000e+00 denergy=4.998e-07
+STEP cycle=9 t=12313.3 dt=1372.770 bound=1372.770 dt_x1=1450.419 binds=other maxu1=2.0721 retries=0 wall=11.2 op_wall=0.33 dmass=0.000e+00 denergy=5.566e-07
+NEG cycle=10 H2O(l,p):min=0.000e+00,negmass=0.000e+00 NH3(s,p):min=0.000e+00,negmass=0.000e+00 NH4SH(s,p):min=-1.136e-322,negmass=-1.464e-306 clamped
+STEP cycle=10 t=13686.0 dt=1372.730 bound=1372.730 dt_x1=1447.830 binds=other maxu1=2.0553 retries=0 wall=12.5 op_wall=0.37 dmass=0.000e+00 denergy=6.116e-07
+STEP cycle=11 t=15058.7 dt=1372.689 bound=1372.689 dt_x1=1459.609 binds=other maxu1=2.0235 retries=0 wall=13.7 op_wall=0.41 dmass=-1.546e-16 denergy=6.646e-07
+NEG cycle=12 H2O(l,p):min=0.000e+00,negmass=0.000e+00 NH3(s,p):min=-4.941e-324,negmass=-1.276e-307 NH4SH(s,p):min=0.000e+00,negmass=0.000e+00 clamped
+STEP cycle=12 t=16431.4 dt=1372.646 bound=1372.646 dt_x1=1482.544 binds=other maxu1=1.9666 retries=0 wall=14.9 op_wall=0.45 dmass=-1.546e-16 denergy=7.158e-07
+NEG cycle=13 H2O(l,p):min=-5.435e-323,negmass=-1.193e-306 NH3(s,p):min=0.000e+00,negmass=0.000e+00 NH4SH(s,p):min=-2.174e-322,negmass=-4.848e-306 clamped
+STEP cycle=13 t=17804.0 dt=1372.597 bound=1372.597 dt_x1=1525.492 binds=other maxu1=1.8921 retries=0 wall=16.2 op_wall=0.48 dmass=0.000e+00 denergy=7.651e-07
+NEG cycle=14 H2O(l,p):min=-1.235e-322,negmass=-8.282e-306 NH3(s,p):min=-6.423e-323,negmass=-1.502e-306 NH4SH(s,p):min=-3.261e-322,negmass=-1.316e-305 clamped
+STEP cycle=14 t=19176.5 dt=1372.541 bound=1372.541 dt_x1=1585.543 binds=other maxu1=1.8034 retries=0 wall=17.4 op_wall=0.52 dmass=0.000e+00 denergy=8.125e-07
+NEG cycle=15 H2O(l,p):min=-5.929e-323,negmass=-1.305e-306 NH3(s,p):min=-4.941e-323,negmass=-8.481e-307 NH4SH(s,p):min=-2.569e-322,negmass=-9.558e-306 clamped
+STEP cycle=15 t=20549.0 dt=1372.480 bound=1372.480 dt_x1=1663.528 binds=other maxu1=1.7065 retries=0 wall=18.6 op_wall=0.55 dmass=0.000e+00 denergy=8.579e-07
+STEP cycle=16 t=21921.4 dt=1372.417 bound=1372.417 dt_x1=1757.980 binds=other maxu1=1.6000 retries=0 wall=19.9 op_wall=0.59 dmass=0.000e+00 denergy=9.014e-07
+STEP cycle=17 t=23293.7 dt=1372.345 bound=1372.345 dt_x1=1874.948 binds=other maxu1=1.4855 retries=0 wall=21.1 op_wall=0.63 dmass=1.546e-16 denergy=9.431e-07
+STEP cycle=18 t=24666.0 dt=1372.270 bound=1372.270 dt_x1=2019.506 binds=other maxu1=1.4744 retries=0 wall=22.3 op_wall=0.67 dmass=0.000e+00 denergy=9.828e-07
+STEP cycle=19 t=26038.2 dt=1372.194 bound=1372.194 dt_x1=2034.687 binds=other maxu1=1.4899 retries=0 wall=23.6 op_wall=0.71 dmass=1.546e-16 denergy=1.021e-06
+STEP cycle=20 t=27410.3 dt=1372.104 bound=1372.104 dt_x1=2013.587 binds=other maxu1=1.5096 retries=0 wall=24.8 op_wall=0.74 dmass=0.000e+00 denergy=1.057e-06
+STEP cycle=21 t=28782.3 dt=1372.002 bound=1372.002 dt_x1=1987.318 binds=other maxu1=1.5318 retries=0 wall=26.0 op_wall=0.78 dmass=0.000e+00 denergy=1.091e-06
+STEP cycle=22 t=30154.2 dt=1371.877 bound=1371.877 dt_x1=1958.457 binds=other maxu1=1.5558 retries=0 wall=27.3 op_wall=0.82 dmass=-1.546e-16 denergy=1.124e-06
+STEP cycle=23 t=31525.9 dt=1371.746 bound=1371.746 dt_x1=1928.293 binds=other maxu1=1.5836 retries=0 wall=28.5 op_wall=0.85 dmass=0.000e+00 denergy=1.155e-06
+STEP cycle=24 t=32897.5 dt=1371.605 bound=1371.605 dt_x1=1894.472 binds=other maxu1=1.6107 retries=0 wall=29.7 op_wall=0.89 dmass=0.000e+00 denergy=1.185e-06
+STEP cycle=25 t=34269.0 dt=1371.459 bound=1371.459 dt_x1=1862.506 binds=other maxu1=1.8940 retries=0 wall=30.9 op_wall=0.93 dmass=0.000e+00 denergy=1.213e-06
+VICCLAMP br=2 i=58 nl=100 w0=4.2961603251906908 w1=4.2085732513978895 wi=0.87582369845932695 wi1=0.86014645616080931 avail=1.019415e+16 availup_raw=-3.346528e+15 q_req=-1.416587e+14 q=-0.000000e+00 q2_req=-1.325065e+16 wouldbe_up=9.762467e+15 wouldbe_lo=1.033580e+16 start_up=9.959666e+15 start_lo=1.027872e+16
+VICCLAMP br=2 i=57 nl=100 w0=4.2957257603220844 w1=4.2081475515941031 wi=0.8870650639632055 wi1=0.87713538839075622 avail=7.683893e+15 availup_raw=-7.110358e+15 q_req=-3.130614e+15 q=-0.000000e+00 q2_req=-2.031422e+16 wouldbe_up=1.007325e+16 wouldbe_lo=1.081451e+16 start_up=1.050621e+16 start_lo=1.082962e+16
+[MeshBlock] Density/pressure at or within 0.1% of the floor, the VIC dry-gas clamp emptied a cell, the limiter patched one or found a NaN, or the saturation adjustment left a cell unadjusted, or the VIC solve rejected a singular/near-singular or nonfinite column. Redoing the step with smaller dt (causes: clamp).
+[MeshBlock] Density/pressure at or within 0.1% of the floor, the VIC dry-gas clamp emptied a cell, the limiter patched one or found a NaN, or the saturation adjustment left a cell unadjusted, or the VIC solve rejected a singular/near-singular or nonfinite column. Redoing the step with smaller dt (causes: clamp).
+[MeshBlock] Density/pressure at or within 0.1% of the floor, the VIC dry-gas clamp emptied a cell, the limiter patched one or found a NaN, or the saturation adjustment left a cell unadjusted, or the VIC solve rejected a singular/near-singular or nonfinite column. Redoing the step with smaller dt (causes: clamp).
+[MeshBlock] Density/pressure at or within 0.1% of the floor, the VIC dry-gas clamp emptied a cell, the limiter patched one or found a NaN, or the saturation adjustment left a cell unadjusted, or the VIC solve rejected a singular/near-singular or nonfinite column. Redoing the step with smaller dt (causes: clamp).
+[MeshBlock] Density/pressure at or within 0.1% of the floor, the VIC dry-gas clamp emptied a cell, the limiter patched one or found a NaN, or the saturation adjustment left a cell unadjusted, or the VIC solve rejected a singular/near-singular or nonfinite column. Redoing the step with smaller dt (causes: clamp).
+[MeshBlock] Density/pressure at or within 0.1% of the floor, the VIC dry-gas clamp emptied a cell, the limiter patched one or found a NaN, or the saturation adjustment left a cell unadjusted, or the VIC solve rejected a singular/near-singular or nonfinite column. Redoing the step with smaller dt (causes: clamp).
+REDO cycle=26 t=34269.0 dt=1371.299 retries=1
+STEP cycle=26 t=34954.7 dt=685.649 bound=685.649 dt_x1=1583.956 binds=other maxu1=1.8692 retries=1 wall=33.3 op_wall=0.95 dmass=0.000e+00 denergy=1.226e-06
+STEP cycle=27 t=36325.9 dt=1371.212 bound=1371.212 dt_x1=1604.967 binds=other maxu1=1.8472 retries=1 wall=34.6 op_wall=0.99 dmass=0.000e+00 denergy=1.252e-06
+VICCLAMP br=2 i=58 nl=100 w0=4.2958002811904725 w1=4.2081993074655983 wi=0.87606083531538659 wi1=0.85962022963805207 avail=8.835340e+15 availup_raw=-7.369472e+15 q_req=-1.580047e+15 q=-0.000000e+00 q2_req=-1.871283e+16 wouldbe_up=9.763316e+15 wouldbe_lo=1.041539e+16 start_up=1.002827e+16 start_lo=1.035029e+16
+[MeshBlock] Density/pressure at or within 0.1% of the floor, the VIC dry-gas clamp emptied a cell, the limiter patched one or found a NaN, or the saturation adjustment left a cell unadjusted, or the VIC solve rejected a singular/near-singular or nonfinite column. Redoing the step with smaller dt (causes: clamp).
+[MeshBlock] Density/pressure at or within 0.1% of the floor, the VIC dry-gas clamp emptied a cell, the limiter patched one or found a NaN, or the saturation adjustment left a cell unadjusted, or the VIC solve rejected a singular/near-singular or nonfinite column. Redoing the step with smaller dt (causes: clamp).
+[MeshBlock] Density/pressure at or within 0.1% of the floor, the VIC dry-gas clamp emptied a cell, the limiter patched one or found a NaN, or the saturation adjustment left a cell unadjusted, or the VIC solve rejected a singular/near-singular or nonfinite column. Redoing the step with smaller dt (causes: clamp).
+[MeshBlock] Density/pressure at or within 0.1% of the floor, the VIC dry-gas clamp emptied a cell, the limiter patched one or found a NaN, or the saturation adjustment left a cell unadjusted, or the VIC solve rejected a singular/near-singular or nonfinite column. Redoing the step with smaller dt (causes: clamp).
+[MeshBlock] Density/pressure at or within 0.1% of the floor, the VIC dry-gas clamp emptied a cell, the limiter patched one or found a NaN, or the saturation adjustment left a cell unadjusted, or the VIC solve rejected a singular/near-singular or nonfinite column. Redoing the step with smaller dt (causes: clamp).
+[MeshBlock] Density/pressure at or within 0.1% of the floor, the VIC dry-gas clamp emptied a cell, the limiter patched one or found a NaN, or the saturation adjustment left a cell unadjusted, or the VIC solve rejected a singular/near-singular or nonfinite column. Redoing the step with smaller dt (causes: clamp).
+REDO cycle=28 t=36325.9 dt=1371.037 retries=2
+VICCLAMP br=2 i=58 nl=100 w0=4.295808608073493 w1=4.2082080904233266 wi=0.87176712944689572 wi1=0.85887527351965676 avail=1.007681e+16 availup_raw=-2.405162e+15 q_req=-2.784739e+14 q=-0.000000e+00 q2_req=-1.253046e+16 wouldbe_up=9.846826e+15 wouldbe_lo=1.035528e+16 start_up=1.002908e+16 start_lo=1.033553e+16
+[MeshBlock] Density/pressure at or within 0.1% of the floor, the VIC dry-gas clamp emptied a cell, the limiter patched one or found a NaN, or the saturation adjustment left a cell unadjusted, or the VIC solve rejected a singular/near-singular or nonfinite column. Redoing the step with smaller dt (causes: clamp).
+[MeshBlock] Density/pressure at or within 0.1% of the floor, the VIC dry-gas clamp emptied a cell, the limiter patched one or found a NaN, or the saturation adjustment left a cell unadjusted, or the VIC solve rejected a singular/near-singular or nonfinite column. Redoing the step with smaller dt (causes: clamp).
+[MeshBlock] Density/pressure at or within 0.1% of the floor, the VIC dry-gas clamp emptied a cell, the limiter patched one or found a NaN, or the saturation adjustment left a cell unadjusted, or the VIC solve rejected a singular/near-singular or nonfinite column. Redoing the step with smaller dt (causes: clamp).
+[MeshBlock] Density/pressure at or within 0.1% of the floor, the VIC dry-gas clamp emptied a cell, the limiter patched one or found a NaN, or the saturation adjustment left a cell unadjusted, or the VIC solve rejected a singular/near-singular or nonfinite column. Redoing the step with smaller dt (causes: clamp).
+[MeshBlock] Density/pressure at or within 0.1% of the floor, the VIC dry-gas clamp emptied a cell, the limiter patched one or found a NaN, or the saturation adjustment left a cell unadjusted, or the VIC solve rejected a singular/near-singular or nonfinite column. Redoing the step with smaller dt (causes: clamp).
+[MeshBlock] Density/pressure at or within 0.1% of the floor, the VIC dry-gas clamp emptied a cell, the limiter patched one or found a NaN, or the saturation adjustment left a cell unadjusted, or the VIC solve rejected a singular/near-singular or nonfinite column. Redoing the step with smaller dt (causes: clamp).
+REDO cycle=28 t=36325.9 dt=685.518 retries=3
+STEP cycle=28 t=36668.6 dt=342.759 bound=342.759 dt_x1=1624.058 binds=other maxu1=1.8761 retries=3 wall=38.1 op_wall=1.02 dmass=-1.546e-16 denergy=1.258e-06
+VICCLAMP br=2 i=58 nl=100 w0=4.2957366914273312 w1=4.2081399261467638 wi=0.86620396093690444 wi1=0.8513204105659935 avail=1.007070e+16 availup_raw=-8.345635e+14 q_req=-2.260855e+14 q=-0.000000e+00 q2_req=-1.076236e+16 wouldbe_up=9.701714e+15 wouldbe_lo=1.029679e+16 start_up=1.002139e+16 start_lo=1.033919e+16
+[MeshBlock] Density/pressure at or within 0.1% of the floor, the VIC dry-gas clamp emptied a cell, the limiter patched one or found a NaN, or the saturation adjustment left a cell unadjusted, or the VIC solve rejected a singular/near-singular or nonfinite column. Redoing the step with smaller dt (causes: clamp).
+[MeshBlock] Density/pressure at or within 0.1% of the floor, the VIC dry-gas clamp emptied a cell, the limiter patched one or found a NaN, or the saturation adjustment left a cell unadjusted, or the VIC solve rejected a singular/near-singular or nonfinite column. Redoing the step with smaller dt (causes: clamp).
+[MeshBlock] Density/pressure at or within 0.1% of the floor, the VIC dry-gas clamp emptied a cell, the limiter patched one or found a NaN, or the saturation adjustment left a cell unadjusted, or the VIC solve rejected a singular/near-singular or nonfinite column. Redoing the step with smaller dt (causes: clamp).
+[MeshBlock] Density/pressure at or within 0.1% of the floor, the VIC dry-gas clamp emptied a cell, the limiter patched one or found a NaN, or the saturation adjustment left a cell unadjusted, or the VIC solve rejected a singular/near-singular or nonfinite column. Redoing the step with smaller dt (causes: clamp).
+[MeshBlock] Density/pressure at or within 0.1% of the floor, the VIC dry-gas clamp emptied a cell, the limiter patched one or found a NaN, or the saturation adjustment left a cell unadjusted, or the VIC solve rejected a singular/near-singular or nonfinite column. Redoing the step with smaller dt (causes: clamp).
+[MeshBlock] Density/pressure at or within 0.1% of the floor, the VIC dry-gas clamp emptied a cell, the limiter patched one or found a NaN, or the saturation adjustment left a cell unadjusted, or the VIC solve rejected a singular/near-singular or nonfinite column. Redoing the step with smaller dt (causes: clamp).
+REDO cycle=29 t=36668.6 dt=1370.992 retries=4
+STEP cycle=29 t=37354.1 dt=685.496 bound=685.496 dt_x1=1599.056 binds=other maxu1=1.7552 retries=4 wall=40.5 op_wall=1.05 dmass=1.546e-16 denergy=1.270e-06
+STEP cycle=30 t=38725.0 dt=1370.904 bound=1370.904 dt_x1=1709.223 binds=other maxu1=2.1734 retries=4 wall=41.8 op_wall=1.09 dmass=0.000e+00 denergy=1.294e-06
+STEP cycle=31 t=40095.7 dt=1370.720 bound=1370.720 dt_x1=1380.327 binds=other maxu1=2.0625 retries=4 wall=43.0 op_wall=1.12 dmass=0.000e+00 denergy=1.316e-06
+VICCLAMP br=2 i=60 nl=100 w0=4.2959335001183669 w1=4.2083489977205719 wi=0.83968355981625731 wi1=0.75497154956116219 avail=6.034082e+16 availup_raw=-1.281388e+15 q_req=-2.675774e+15 q=-0.000000e+00 q2_req=-1.262938e+16 wouldbe_up=8.672216e+15 wouldbe_lo=6.301660e+16 start_up=8.889939e+15 start_lo=1.012848e+16
+VICCLAMP br=2 i=59 nl=100 w0=4.2959335001183669 w1=4.2083489977205719 wi=0.85305331536788742 wi1=0.83968355981625731 avail=2.125066e+16 availup_raw=-9.838462e+14 q_req=-1.722823e+14 q=-0.000000e+00 q2_req=8.924629e+13 wouldbe_up=-1.245375e+15 wouldbe_lo=2.142294e+16 start_up=1.012848e+16 start_lo=9.252403e+15
+VICCLAMP br=1 i=60 nl=100 w0=4.2959335001183669 w1=4.2083489977205719 wi=0.83968355981625731 wi1=0.75497154956116219 avail=0.000000e+00 availup_raw=1.154971e+16 q_req=8.924629e+13 q=0.000000e+00 q2_req=2.851628e+14 wouldbe_up=1.135379e+16 wouldbe_lo=-8.924629e+13 start_up=8.889939e+15 start_lo=1.012848e+16
+VICCLAMP br=2 i=58 nl=100 w0=4.2960500906018764 w1=4.2084616533352524 wi=0.83159153634658678 wi1=1.0813880392724247 avail=1.190381e+16 availup_raw=-2.042989e+16 q_req=-1.203292e+15 q=-0.000000e+00 q2_req=-1.095604e+15 wouldbe_up=-2.053757e+16 wouldbe_lo=1.310710e+16 start_up=1.282873e+16 start_lo=9.368043e+15
+[MeshBlock] Density/pressure at or within 0.1% of the floor, the VIC dry-gas clamp emptied a cell, the limiter patched one or found a NaN, or the saturation adjustment left a cell unadjusted, or the VIC solve rejected a singular/near-singular or nonfinite column. Redoing the step with smaller dt (causes: clamp limiter).
+[MeshBlock] Density/pressure at or within 0.1% of the floor, the VIC dry-gas clamp emptied a cell, the limiter patched one or found a NaN, or the saturation adjustment left a cell unadjusted, or the VIC solve rejected a singular/near-singular or nonfinite column. Redoing the step with smaller dt (causes: clamp limiter).
+[MeshBlock] Density/pressure at or within 0.1% of the floor, the VIC dry-gas clamp emptied a cell, the limiter patched one or found a NaN, or the saturation adjustment left a cell unadjusted, or the VIC solve rejected a singular/near-singular or nonfinite column. Redoing the step with smaller dt (causes: clamp limiter).
+[MeshBlock] Density/pressure at or within 0.1% of the floor, the VIC dry-gas clamp emptied a cell, the limiter patched one or found a NaN, or the saturation adjustment left a cell unadjusted, or the VIC solve rejected a singular/near-singular or nonfinite column. Redoing the step with smaller dt (causes: clamp limiter).
+[MeshBlock] Density/pressure at or within 0.1% of the floor, the VIC dry-gas clamp emptied a cell, the limiter patched one or found a NaN, or the saturation adjustment left a cell unadjusted, or the VIC solve rejected a singular/near-singular or nonfinite column. Redoing the step with smaller dt (causes: clamp limiter).
+[MeshBlock] Density/pressure at or within 0.1% of the floor, the VIC dry-gas clamp emptied a cell, the limiter patched one or found a NaN, or the saturation adjustment left a cell unadjusted, or the VIC solve rejected a singular/near-singular or nonfinite column. Redoing the step with smaller dt (causes: clamp limiter).
+REDO cycle=32 t=40095.7 dt=1370.524 retries=5
+STEP cycle=32 t=40781.0 dt=685.262 bound=685.262 dt_x1=1454.513 binds=other maxu1=3.9121 retries=5 wall=45.4 op_wall=1.15 dmass=0.000e+00 denergy=1.327e-06
+VICCLAMP br=2 i=59 nl=100 w0=4.2961134813805053 w1=4.2085243284409461 wi=0.80792495162054767 wi1=0.89479990668943532 avail=1.927510e+16 availup_raw=-1.823112e+14 q_req=-1.275866e+14 q=-0.000000e+00 q2_req=-1.293242e+14 wouldbe_up=-1.805736e+14 wouldbe_lo=1.940269e+16 start_up=1.087995e+16 start_lo=8.461526e+15
+VICCLAMP br=2 i=3 nl=100 w0=4.2964817857961917 w1=4.2088887008258338 wi=4.0365351527796536 wi1=3.9520814653199121 avail=6.704618e+15 availup_raw=4.730698e+16 q_req=-5.514184e+16 q=-4.730698e+16 q2_req=-6.851083e+16 wouldbe_up=6.067596e+16 wouldbe_lo=6.184646e+16 start_up=4.730694e+16 start_lo=4.831371e+16
+VICCLAMP br=2 i=4 nl=100 w0=4.2964817857961917 w1=4.2088887008258338 wi=3.9520814653199121 wi1=3.8686874716014792 avail=0.000000e+00 availup_raw=4.631273e+16 q_req=-6.851083e+16 q=-4.631273e+16 q2_req=-8.171718e+16 wouldbe_up=5.951909e+16 wouldbe_lo=6.851083e+16 start_up=4.631267e+16 start_lo=4.730694e+16
+VICCLAMP br=2 i=5 nl=100 w0=4.2964817857961917 w1=4.2088887008258338 wi=3.8686874716014792 wi1=3.786338790125217 avail=0.000000e+00 availup_raw=4.533080e+16 q_req=-8.171718e+16 q=-4.533080e+16 q2_req=-9.476256e+16 wouldbe_up=5.837617e+16 wouldbe_lo=8.171718e+16 start_up=4.533075e+16 start_lo=4.631267e+16
+VICCLAMP br=2 i=6 nl=100 w0=4.2964817857961917 w1=4.2088887008258338 wi=3.786338790125217 wi1=3.7050437646851404 avail=0.000000e+00 availup_raw=4.436131e+16 q_req=-9.476256e+16 q=-4.436131e+16 q2_req=-1.076488e+17 wouldbe_up=5.724760e+16 wouldbe_lo=9.476256e+16 start_up=4.436128e+16 start_lo=4.533075e+16
+VICCLAMP br=2 i=60 nl=100 w0=4.2966809724765431 w1=4.2089572195986715 wi=0.79282005062796612 wi1=0.75284145072442066 avail=1.645269e+17 availup_raw=8.536969e+15 q_req=-1.645193e+18 q=-8.536969e+15 q2_req=-1.565932e+18 wouldbe_up=-7.072428e+16 wouldbe_lo=1.809720e+18 start_up=8.710530e+15 start_lo=9.111172e+15
+VICCLAMP br=2 i=7 nl=100 w0=4.2964817857961917 w1=4.2088887008258338 wi=3.7050437646851404 wi1=3.6248092341297933 avail=0.000000e+00 availup_raw=4.340438e+16 q_req=-1.076488e+17 q=-4.340438e+16 q2_req=-1.203779e+17 wouldbe_up=5.613342e+16 wouldbe_lo=1.076488e+17 start_up=4.340434e+16 start_lo=4.436128e+16
+VICCLAMP br=2 i=61 nl=100 w0=4.2966809724765431 w1=4.2089572195986715 wi=0.75284145072442066 wi1=0.71707518274516335 avail=0.000000e+00 availup_raw=8.441091e+15 q_req=-1.565932e+18 q=-8.441091e+15 q2_req=-1.491407e+18 wouldbe_up=-6.608385e+16 wouldbe_lo=1.565932e+18 start_up=8.346999e+15 start_lo=8.710530e+15
+VICCLAMP br=2 i=8 nl=100 w0=4.2964817857961917 w1=4.2088887008258338 wi=3.6248092341297933 wi1=3.5456299027176632 avail=0.000000e+00 availup_raw=4.245994e+16 q_req=-1.203779e+17 q=-4.245994e+16 q2_req=-1.329513e+17 wouldbe_up=5.503332e+16 wouldbe_lo=1.203779e+17 start_up=4.245987e+16 start_lo=4.340434e+16
+VICCLAMP br=2 i=62 nl=100 w0=4.2966809724765431 w1=4.2089572195986715 wi=0.71707518274516335 wi1=0.68312392944087885 avail=0.000000e+00 availup_raw=7.988706e+15 q_req=-1.491407e+18 q=-7.988706e+15 q2_req=-1.419365e+18 wouldbe_up=-6.405334e+16 wouldbe_lo=1.491407e+18 start_up=7.995763e+15 start_lo=8.346999e+15
+VICCLAMP br=2 i=9 nl=100 w0=4.2964817857961917 w1=4.2088887008258338 wi=3.5456299027176632 wi1=3.4674940792575102 avail=0.000000e+00 availup_raw=4.152781e+16 q_req=-1.329513e+17 q=-4.152781e+16 q2_req=-1.453706e+17 wouldbe_up=5.394713e+16 wouldbe_lo=1.329513e+17 start_up=4.152773e+16 start_lo=4.245987e+16
+VICCLAMP br=2 i=63 nl=100 w0=4.2966809724765431 w1=4.2089572195986715 wi=0.68312392944087885 wi1=0.65119322550363412 avail=0.000000e+00 availup_raw=7.651096e+15 q_req=-1.419365e+18 q=-7.651096e+15 q2_req=-1.349980e+18 wouldbe_up=-6.173372e+16 wouldbe_lo=1.419365e+18 start_up=7.657359e+15 start_lo=7.995763e+15
+VICCLAMP br=2 i=10 nl=100 w0=4.2964817857961917 w1=4.2088887008258338 wi=3.4674940792575102 wi1=3.3903980570506 avail=0.000000e+00 availup_raw=4.060796e+16 q_req=-1.453706e+17 q=-4.060796e+16 q2_req=-1.576377e+17 wouldbe_up=5.287503e+16 wouldbe_lo=1.453706e+17 start_up=4.060789e+16 start_lo=4.152773e+16
+VICCLAMP br=2 i=64 nl=100 w0=4.2966809724765431 w1=4.2089572195986715 wi=0.65119322550363412 wi1=0.62098472882137645 avail=0.000000e+00 availup_raw=7.324062e+15 q_req=-1.349980e+18 q=-7.324062e+15 q2_req=-1.283029e+18 wouldbe_up=-5.962667e+16 wouldbe_lo=1.349980e+18 start_up=7.330066e+15 start_lo=7.657359e+15
+VICCLAMP br=2 i=11 nl=100 w0=4.2964817857961917 w1=4.2088887008258338 wi=3.3903980570506 wi1=3.314342458032816 avail=0.000000e+00 availup_raw=3.970043e+16 q_req=-1.576377e+17 q=-3.970043e+16 q2_req=-1.697543e+17 wouldbe_up=5.181703e+16 wouldbe_lo=1.576377e+17 start_up=3.970035e+16 start_lo=4.060789e+16
+VICCLAMP br=2 i=65 nl=100 w0=4.2966809724765431 w1=4.2089572195986715 wi=0.62098472882137645 wi1=0.59226600940572272 avail=0.000000e+00 availup_raw=7.012504e+15 q_req=-1.283029e+18 q=-7.012504e+15 q2_req=-1.218434e+18 wouldbe_up=-5.758279e+16 wouldbe_lo=1.283029e+18 start_up=7.012976e+15 start_lo=7.330066e+15
+VICCLAMP br=2 i=12 nl=100 w0=4.2964817857961917 w1=4.2088887008258338 wi=3.314342458032816 wi1=3.2393211897916285 avail=0.000000e+00 availup_raw=3.880515e+16 q_req=-1.697543e+17 q=-3.880515e+16 q2_req=-1.817220e+17 wouldbe_up=5.077284e+16 wouldbe_lo=1.697543e+17 start_up=3.880505e+16 start_lo=3.970035e+16
+VICCLAMP br=2 i=66 nl=100 w0=4.2966809724765431 w1=4.2089572195986715 wi=0.59226600940572272 wi1=0.56472742495175943 avail=0.000000e+00 availup_raw=6.706494e+15 q_req=-1.218434e+18 q=-6.706494e+15 q2_req=-1.155874e+18 wouldbe_up=-5.585369e+16 wouldbe_lo=1.218434e+18 start_up=6.705160e+15 start_lo=7.012976e+15
+VICCLAMP br=2 i=13 nl=100 w0=4.2964817857961917 w1=4.2088887008258338 wi=3.2393211897916285 wi1=3.165326476458056 avail=0.000000e+00 availup_raw=3.792199e+16 q_req=-1.817220e+17 q=-3.792199e+16 q2_req=-1.935424e+17 wouldbe_up=4.974241e+16 wouldbe_lo=1.817220e+17 start_up=3.792189e+16 start_lo=3.880505e+16
+VICCLAMP br=2 i=67 nl=100 w0=4.2966809724765431 w1=4.2089572195986715 wi=0.56472742495175943 wi1=0.53842998545220577 avail=0.000000e+00 availup_raw=6.406576e+15 q_req=-1.155874e+18 q=-6.406576e+15 q2_req=-1.095418e+18 wouldbe_up=-5.404925e+16 wouldbe_lo=1.155874e+18 start_up=6.407070e+15 start_lo=6.705160e+15
+VICCLAMP br=2 i=14 nl=100 w0=4.2964817857961917 w1=4.2088887008258338 wi=3.165326476458056 wi1=3.0923542916926654 avail=0.000000e+00 availup_raw=3.705093e+16 q_req=-1.935424e+17 q=-3.705093e+16 q2_req=-2.052173e+17 wouldbe_up=4.872583e+16 wouldbe_lo=1.935424e+17 start_up=3.705084e+16 start_lo=3.792189e+16
+VICCLAMP br=2 i=68 nl=100 w0=4.2966809724765431 w1=4.2089572195986715 wi=0.53842998545220577 wi1=0.5132703591310267 avail=0.000000e+00 availup_raw=6.118125e+15 q_req=-1.095418e+18 q=-6.118125e+15 q2_req=-1.036995e+18 wouldbe_up=-5.230483e+16 wouldbe_lo=1.095418e+18 start_up=6.118161e+15 start_lo=6.407070e+15
+VICCLAMP br=2 i=15 nl=100 w0=4.2964817857961917 w1=4.2088887008258338 wi=3.0923542916926654 wi1=3.0204019965339097 avail=0.000000e+00 availup_raw=3.619195e+16 q_req=-2.052173e+17 q=-3.619195e+16 q2_req=-2.167484e+17 wouldbe_up=4.772305e+16 wouldbe_lo=2.052173e+17 start_up=3.619185e+16 start_lo=3.705084e+16
+VICCLAMP br=2 i=69 nl=100 w0=4.2966809724765431 w1=4.2089572195986715 wi=0.5132703591310267 wi1=0.48909102846416469 avail=0.000000e+00 availup_raw=5.839247e+15 q_req=-1.036995e+18 q=-5.839247e+15 q2_req=-9.805045e+17 wouldbe_up=-5.065107e+16 wouldbe_lo=1.036995e+18 start_up=5.837739e+15 start_lo=6.118161e+15
+VICCLAMP br=2 i=16 nl=100 w0=4.2964817857961917 w1=4.2088887008258338 wi=3.0204019965339097 wi1=2.9494642580861834 avail=0.000000e+00 availup_raw=3.534499e+16 q_req=-2.167484e+17 q=-3.534499e+16 q2_req=-2.281373e+17 wouldbe_up=4.673389e+16 wouldbe_lo=2.167484e+17 start_up=3.534487e+16 start_lo=3.619185e+16
+VICCLAMP br=2 i=70 nl=100 w0=4.2966809724765431 w1=4.2089572195986715 wi=0.48909102846416469 wi1=0.46580768853789029 avail=0.000000e+00 availup_raw=5.568006e+15 q_req=-9.805045e+17 q=-5.568006e+15 q2_req=-9.258804e+17 wouldbe_up=-4.905610e+16 wouldbe_lo=9.805045e+17 start_up=5.565727e+15 start_lo=5.837739e+15
+VICCLAMP br=2 i=17 nl=100 w0=4.2964817857961917 w1=4.2088887008258338 wi=2.9494642580861834 wi1=2.8795349958061789 avail=0.000000e+00 availup_raw=3.450996e+16 q_req=-2.281373e+17 q=-3.450996e+16 q2_req=-2.393856e+17 wouldbe_up=4.575829e+16 wouldbe_lo=2.281373e+17 start_up=3.450983e+16 start_lo=3.534487e+16
+VICCLAMP br=2 i=71 nl=100 w0=4.2966809724765431 w1=4.2089572195986715 wi=0.46580768853789029 wi1=0.44333517967472452 avail=0.000000e+00 availup_raw=5.303189e+15 q_req=-9.258804e+17 q=-5.303189e+15 q2_req=-8.730400e+17 wouldbe_up=-4.753715e+16 wouldbe_lo=9.258804e+17 start_up=5.301792e+15 start_lo=5.565727e+15
+VICCLAMP br=2 i=18 nl=100 w0=4.2964817857961917 w1=4.2088887008258338 wi=2.8795349958061789 wi1=2.8106097270841048 avail=0.000000e+00 availup_raw=3.368681e+16 q_req=-2.393856e+17 q=-3.368681e+16 q2_req=-2.504951e+17 wouldbe_up=4.479628e+16 wouldbe_lo=2.393856e+17 start_up=3.368669e+16 start_lo=3.450983e+16
+VICCLAMP br=2 i=72 nl=100 w0=4.2966809724765431 w1=4.2089572195986715 wi=0.44333517967472452 wi1=0.42159861818948585 avail=0.000000e+00 availup_raw=5.047029e+15 q_req=-8.730400e+17 q=-5.047029e+15 q2_req=-8.219130e+17 wouldbe_up=-4.608003e+16 wouldbe_lo=8.730400e+17 start_up=5.045565e+15 start_lo=5.301792e+15
+VICCLAMP br=2 i=19 nl=100 w0=4.2964817857961917 w1=4.2088887008258338 wi=2.8106097270841048 wi1=2.7426844016880336 avail=0.000000e+00 availup_raw=3.287551e+16 q_req=-2.504951e+17 q=-3.287551e+16 q2_req=-2.614674e+17 wouldbe_up=4.384783e+16 wouldbe_lo=2.504951e+17 start_up=3.287538e+16 start_lo=3.368669e+16
+VICCLAMP br=2 i=73 nl=100 w0=4.2966809724765431 w1=4.2089572195986715 wi=0.42159861818948585 wi1=0.40055594416143969 avail=0.000000e+00 availup_raw=4.797536e+15 q_req=-8.219130e+17 q=-4.797536e+15 q2_req=-7.724639e+17 wouldbe_up=-4.465157e+16 wouldbe_lo=8.219130e+17 start_up=4.796893e+15 start_lo=5.045565e+15
+VICCLAMP br=2 i=20 nl=100 w0=4.2964817857961917 w1=4.2088887008258338 wi=2.7426844016880336 wi1=2.6757543933838637 avail=0.000000e+00 availup_raw=3.207600e+16 q_req=-2.614674e+17 q=-3.207600e+16 q2_req=-2.723042e+17 wouldbe_up=4.291282e+16 wouldbe_lo=2.614674e+17 start_up=3.207587e+16 start_lo=3.287538e+16
+VICCLAMP br=2 i=74 nl=100 w0=4.2966809724765431 w1=4.2089572195986715 wi=0.40055594416143969 wi1=0.38021551719377156 avail=0.000000e+00 availup_raw=4.558011e+15 q_req=-7.724639e+17 q=-4.558011e+15 q2_req=-7.246949e+17 wouldbe_up=-4.321095e+16 wouldbe_lo=7.724639e+17 start_up=4.555942e+15 start_lo=4.796893e+15
+VICCLAMP br=2 i=21 nl=100 w0=4.2964817857961917 w1=4.2088887008258338 wi=2.6757543933838637 wi1=2.6098144100504945 avail=0.000000e+00 availup_raw=3.128823e+16 q_req=-2.723042e+17 q=-3.128823e+16 q2_req=-2.830071e+17 wouldbe_up=4.199114e+16 wouldbe_lo=2.723042e+17 start_up=3.128809e+16 start_lo=3.207587e+16
+VICCLAMP br=2 i=75 nl=100 w0=4.2966809724765431 w1=4.2089572195986715 wi=0.38021551719377156 wi1=0.36067448980420397 avail=0.000000e+00 availup_raw=4.331312e+15 q_req=-7.246949e+17 q=-4.331312e+15 q2_req=-6.785471e+17 wouldbe_up=-4.181645e+16 wouldbe_lo=7.246949e+17 start_up=4.323408e+15 start_lo=4.555942e+15
+VICCLAMP br=2 i=22 nl=100 w0=4.2964817857961917 w1=4.2088887008258338 wi=2.6098144100504945 wi1=2.5448588038276534 avail=0.000000e+00 availup_raw=3.051213e+16 q_req=-2.830071e+17 q=-3.051213e+16 q2_req=-2.935777e+17 wouldbe_up=4.108269e+16 wouldbe_lo=2.830071e+17 start_up=3.051198e+16 start_lo=3.128809e+16
+VICCLAMP br=2 i=76 nl=100 w0=4.2966809724765431 w1=4.2089572195986715 wi=0.36067448980420397 wi1=0.34184468244274596 avail=0.000000e+00 availup_raw=4.106400e+15 q_req=-6.785471e+17 q=-4.106400e+15 q2_req=-6.341683e+17 wouldbe_up=-4.027240e+16 wouldbe_lo=6.785471e+17 start_up=4.097907e+15 start_lo=4.323408e+15
+VICCLAMP br=2 i=23 nl=100 w0=4.2964817857961917 w1=4.2088887008258338 wi=2.5448588038276534 wi1=2.4808820424372811 avail=0.000000e+00 availup_raw=2.974763e+16 q_req=-2.935777e+17 q=-2.974763e+16 q2_req=-3.040175e+17 wouldbe_up=4.018745e+16 wouldbe_lo=2.935777e+17 start_up=2.974747e+16 start_lo=3.051198e+16
+VICCLAMP br=2 i=77 nl=100 w0=4.2966809724765431 w1=4.2089572195986715 wi=0.34184468244274596 wi1=0.32344980171133919 avail=0.000000e+00 availup_raw=3.874456e+15 q_req=-6.341683e+17 q=-3.874456e+15 q2_req=-5.911823e+17 wouldbe_up=-3.911162e+16 wouldbe_lo=6.341683e+17 start_up=3.879235e+15 start_lo=4.097907e+15
+VICCLAMP br=2 i=24 nl=100 w0=4.2964817857961917 w1=4.2088887008258338 wi=2.4808820424372811 wi1=2.4178792359413253 avail=0.000000e+00 availup_raw=2.899467e+16 q_req=-3.040175e+17 q=-2.899467e+16 q2_req=-3.143283e+17 wouldbe_up=3.930543e+16 wouldbe_lo=3.040175e+17 start_up=2.899451e+16 start_lo=2.974747e+16
+VICCLAMP br=2 i=78 nl=100 w0=4.2966809724765431 w1=4.2089572195986715 wi=0.32344980171133919 wi1=0.30524603383237808 avail=0.000000e+00 availup_raw=3.665564e+15 q_req=-5.911823e+17 q=-3.665564e+15 q2_req=-5.494254e+17 wouldbe_up=-3.809135e+16 wouldbe_lo=5.911823e+17 start_up=3.665200e+15 start_lo=3.879235e+15
+VICCLAMP br=2 i=25 nl=100 w0=4.2964817857961917 w1=4.2088887008258338 wi=2.4178792359413253 wi1=2.355846294388662 avail=0.000000e+00 availup_raw=2.825320e+16 q_req=-3.143283e+17 q=-2.825320e+16 q2_req=-3.245117e+17 wouldbe_up=3.843666e+16 wouldbe_lo=3.143283e+17 start_up=2.825305e+16 start_lo=2.899451e+16
+VICCLAMP br=2 i=79 nl=100 w0=4.2966809724765431 w1=4.2089572195986715 wi=0.30524603383237808 wi1=0.28801211707246444 avail=0.000000e+00 availup_raw=3.465980e+15 q_req=-5.494254e+17 q=-3.465980e+15 q2_req=-5.093557e+17 wouldbe_up=-3.660370e+16 wouldbe_lo=5.494254e+17 start_up=3.461302e+15 start_lo=3.665200e+15
+VICCLAMP br=2 i=26 nl=100 w0=4.2964817857961917 w1=4.2088887008258338 wi=2.355846294388662 wi1=2.2947791398315918 avail=0.000000e+00 availup_raw=2.752321e+16 q_req=-3.245117e+17 q=-2.752321e+16 q2_req=-3.345696e+17 wouldbe_up=3.758106e+16 wouldbe_lo=3.245117e+17 start_up=2.752305e+16 start_lo=2.825305e+16
+VICCLAMP br=2 i=80 nl=100 w0=4.2966809724765431 w1=4.2089572195986715 wi=0.28801211707246444 wi1=0.2714244206122729 avail=0.000000e+00 availup_raw=3.269019e+15 q_req=-5.093557e+17 q=-3.269019e+15 q2_req=-4.707698e+17 wouldbe_up=-3.531685e+16 wouldbe_lo=5.093557e+17 start_up=3.263880e+15 start_lo=3.461302e+15
+VICCLAMP br=2 i=27 nl=100 w0=4.2964817857961917 w1=4.2088887008258338 wi=2.2947791398315918 wi1=2.2346727309122976 avail=0.000000e+00 availup_raw=2.680462e+16 q_req=-3.345696e+17 q=-2.680462e+16 q2_req=-3.445034e+17 wouldbe_up=3.673845e+16 wouldbe_lo=3.345696e+17 start_up=2.680444e+16 start_lo=2.752305e+16
+VICCLAMP br=2 i=81 nl=100 w0=4.2966809724765431 w1=4.2089572195986715 wi=0.2714244206122729 wi1=0.2554885843762813 avail=0.000000e+00 availup_raw=3.076550e+15 q_req=-4.707698e+17 q=-3.076550e+15 q2_req=-4.336779e+17 wouldbe_up=-3.401540e+16 wouldbe_lo=4.707698e+17 start_up=3.073613e+15 start_lo=3.263880e+15
+VICCLAMP br=2 i=28 nl=100 w0=4.2964817857961917 w1=4.2088887008258338 wi=2.2346727309122976 wi1=2.1755212122026593 avail=0.000000e+00 availup_raw=2.609737e+16 q_req=-3.445034e+17 q=-2.609737e+16 q2_req=-3.543147e+17 wouldbe_up=3.590868e+16 wouldbe_lo=3.445034e+17 start_up=2.609717e+16 start_lo=2.680444e+16
+VICCLAMP br=2 i=82 nl=100 w0=4.2966809724765431 w1=4.2089572195986715 wi=0.2554885843762813 wi1=0.24019240176751297 avail=0.000000e+00 availup_raw=2.892941e+15 q_req=-4.336779e+17 q=-2.892941e+15 q2_req=-3.980417e+17 wouldbe_up=-3.274327e+16 wouldbe_lo=4.336779e+17 start_up=2.890567e+15 start_lo=3.073613e+15
+VICCLAMP br=2 i=29 nl=100 w0=4.2964817857961917 w1=4.2088887008258338 wi=2.1755212122026593 wi1=2.1173186514441364 avail=0.000000e+00 availup_raw=2.540139e+16 q_req=-3.543147e+17 q=-2.540139e+16 q2_req=-3.640050e+17 wouldbe_up=3.509173e+16 wouldbe_lo=3.543147e+17 start_up=2.540116e+16 start_lo=2.609717e+16
+VICCLAMP br=2 i=83 nl=100 w0=4.2966809724765431 w1=4.2089572195986715 wi=0.24019240176751297 wi1=0.22549956390464437 avail=0.000000e+00 availup_raw=2.716896e+15 q_req=-3.980417e+17 q=-2.716896e+15 q2_req=-3.638093e+17 wouldbe_up=-3.151541e+16 wouldbe_lo=3.980417e+17 start_up=2.714429e+15 start_lo=2.890567e+15
+VICCLAMP br=2 i=30 nl=100 w0=4.2964817857961917 w1=4.2088887008258338 wi=2.1173186514441364 wi1=2.0600598886413821 avail=0.000000e+00 availup_raw=2.471666e+16 q_req=-3.640050e+17 q=-2.471666e+16 q2_req=-3.735760e+17 wouldbe_up=3.428760e+16 wouldbe_lo=3.640050e+17 start_up=2.471635e+16 start_lo=2.540116e+16
+VICCLAMP br=2 i=84 nl=100 w0=4.2966809724765431 w1=4.2089572195986715 wi=0.22549956390464437 wi1=0.21138003363286978 avail=0.000000e+00 availup_raw=2.546600e+15 q_req=-3.638093e+17 q=-2.546600e+15 q2_req=-3.309676e+17 wouldbe_up=-3.029517e+16 wouldbe_lo=3.638093e+17 start_up=2.544954e+15 start_lo=2.714429e+15
+VICCLAMP br=2 i=31 nl=100 w0=4.2964817857961917 w1=4.2088887008258338 wi=2.0600598886413821 wi1=2.0037400086535517 avail=0.000000e+00 availup_raw=2.404306e+16 q_req=-3.735760e+17 q=-2.404306e+16 q2_req=-3.830292e+17 wouldbe_up=3.349630e+16 wouldbe_lo=3.735760e+17 start_up=2.404269e+16 start_lo=2.471635e+16
+VICCLAMP br=2 i=85 nl=100 w0=4.2966809724765431 w1=4.2089572195986715 wi=0.21138003363286978 wi1=0.19785421312907325 avail=0.000000e+00 availup_raw=2.382601e+15 q_req=-3.309676e+17 q=-2.382601e+15 q2_req=-2.993853e+17 wouldbe_up=-2.919964e+16 wouldbe_lo=3.309676e+17 start_up=2.382450e+15 start_lo=2.544954e+15
+VICCLAMP br=2 i=32 nl=100 w0=4.2964817857961917 w1=4.2088887008258338 wi=2.0037400086535517 wi1=1.9483542292609601 avail=0.000000e+00 availup_raw=2.338044e+16 q_req=-3.830292e+17 q=-2.338044e+16 q2_req=-3.923665e+17 wouldbe_up=3.271773e+16 wouldbe_lo=3.830292e+17 start_up=2.338013e+16 start_lo=2.404269e+16
+VICCLAMP br=2 i=86 nl=100 w0=4.2966809724765431 w1=4.2089572195986715 wi=0.19785421312907325 wi1=0.18475480500847272 avail=0.000000e+00 availup_raw=2.216206e+15 q_req=-2.993853e+17 q=-2.216206e+15 q2_req=-2.690728e+17 wouldbe_up=-2.809634e+16 wouldbe_lo=2.993853e+17 start_up=2.224812e+15 start_lo=2.382450e+15
+VICCLAMP br=2 i=33 nl=100 w0=4.2964817857961917 w1=4.2088887008258338 wi=1.9483542292609601 wi1=1.8938973865444395 avail=0.000000e+00 availup_raw=2.272884e+16 q_req=-3.923665e+17 q=-2.272884e+16 q2_req=-4.015895e+17 wouldbe_up=3.195180e+16 wouldbe_lo=3.923665e+17 start_up=2.272860e+16 start_lo=2.338013e+16
+VICCLAMP br=2 i=87 nl=100 w0=4.2966809724765431 w1=4.2089572195986715 wi=0.18475480500847272 wi1=0.1725000954828996 avail=0.000000e+00 availup_raw=2.054962e+15 q_req=-2.690728e+17 q=-2.054962e+15 q2_req=-2.403693e+17 wouldbe_up=-2.664849e+16 wouldbe_lo=2.690728e+17 start_up=2.075922e+15 start_lo=2.224812e+15
+VICCLAMP br=2 i=88 nl=100 w0=4.2966809724765431 w1=4.2089572195986715 wi=0.1725000954828996 wi1=0.16158504539799526 avail=0.000000e+00 availup_raw=1.994267e+15 q_req=-2.403693e+17 q=-1.994267e+15 q2_req=-2.132091e+17 wouldbe_up=-2.516598e+16 wouldbe_lo=2.403693e+17 start_up=1.939348e+15 start_lo=2.075922e+15
+VICCLAMP br=2 i=34 nl=100 w0=4.2964817857961917 w1=4.2088887008258338 wi=1.8938973865444395 wi1=1.8403641284911081 avail=0.000000e+00 availup_raw=2.208850e+16 q_req=-4.015895e+17 q=-2.208850e+16 q2_req=-4.106994e+17 wouldbe_up=3.119839e+16 wouldbe_lo=4.015895e+17 start_up=2.208804e+16 start_lo=2.272860e+16
+VICCLAMP br=2 i=89 nl=100 w0=4.2966809724765431 w1=4.2089572195986715 wi=0.16158504539799526 wi1=0.15001592380768575 avail=0.000000e+00 availup_raw=1.788703e+15 q_req=-2.132091e+17 q=-1.788703e+15 q2_req=-1.866716e+17 wouldbe_up=-2.474882e+16 wouldbe_lo=2.132091e+17 start_up=1.799131e+15 start_lo=1.939348e+15
+VICCLAMP br=2 i=35 nl=100 w0=4.2964817857961917 w1=4.2088887008258338 wi=1.8403641284911081 wi1=1.7877489902963606 avail=0.000000e+00 availup_raw=2.145823e+16 q_req=-4.106994e+17 q=-2.145823e+16 q2_req=-4.196986e+17 wouldbe_up=3.045750e+16 wouldbe_lo=4.106994e+17 start_up=2.145839e+16 start_lo=2.208804e+16
+VICCLAMP br=2 i=36 nl=100 w0=4.2964817857961917 w1=4.2088887008258338 wi=1.7877489902963606 wi1=1.7360475276741048 avail=0.000000e+00 availup_raw=2.083984e+16 q_req=-4.196986e+17 q=-2.083984e+16 q2_req=-4.285878e+17 wouldbe_up=2.972897e+16 wouldbe_lo=4.196986e+17 start_up=2.083960e+16 start_lo=2.145839e+16
+VICCLAMP br=2 i=90 nl=100 w0=4.2966809724765431 w1=4.2089572195986715 wi=0.15001592380768575 wi1=0.13811386785888644 avail=0.000000e+00 availup_raw=1.643684e+15 q_req=-1.866716e+17 q=-1.643684e+15 q2_req=-1.608711e+17 wouldbe_up=-2.415683e+16 wouldbe_lo=1.866716e+17 start_up=1.660984e+15 start_lo=1.799131e+15
+VICCLAMP br=2 i=37 nl=100 w0=4.2964817857961917 w1=4.2088887008258338 wi=1.7360475276741048 wi1=1.6852539794949735 avail=0.000000e+00 availup_raw=2.023193e+16 q_req=-4.285878e+17 q=-2.023193e+16 q2_req=-4.373687e+17 wouldbe_up=2.901285e+16 wouldbe_lo=4.285878e+17 start_up=2.023161e+16 start_lo=2.083960e+16
+VICCLAMP br=2 i=91 nl=100 w0=4.2966809724765431 w1=4.2089572195986715 wi=0.13811386785888644 wi1=0.127196615437948 avail=0.000000e+00 availup_raw=1.537701e+15 q_req=-1.608711e+17 q=-1.537701e+15 q2_req=-1.365809e+17 wouldbe_up=-2.275240e+16 wouldbe_lo=1.608711e+17 start_up=1.532895e+15 start_lo=1.660984e+15
+VICCLAMP br=2 i=38 nl=100 w0=4.2964817857961917 w1=4.2088887008258338 wi=1.6852539794949735 wi1=1.6353630515899078 avail=0.000000e+00 availup_raw=1.963458e+16 q_req=-4.373687e+17 q=-1.963458e+16 q2_req=-4.460432e+17 wouldbe_up=2.830908e+16 wouldbe_lo=4.373687e+17 start_up=1.963435e+16 start_lo=2.023161e+16
+VICCLAMP br=2 i=92 nl=100 w0=4.2966809724765431 w1=4.2089572195986715 wi=0.127196615437948 wi1=0.11702165542649048 avail=0.000000e+00 availup_raw=1.415281e+15 q_req=-1.365809e+17 q=-1.415281e+15 q2_req=-1.136301e+17 wouldbe_up=-2.153553e+16 wouldbe_lo=1.365809e+17 start_up=1.411975e+15 start_lo=1.532895e+15
+VICCLAMP br=2 i=39 nl=100 w0=4.2964817857961917 w1=4.2088887008258338 wi=1.6353630515899078 wi1=1.5863689324787071 avail=0.000000e+00 availup_raw=1.904770e+16 q_req=-4.460432e+17 q=-1.904770e+16 q2_req=-4.546130e+17 wouldbe_up=2.761747e+16 wouldbe_lo=4.460432e+17 start_up=1.904775e+16 start_lo=1.963435e+16
+VICCLAMP br=2 i=93 nl=100 w0=4.2966809724765431 w1=4.2089572195986715 wi=0.11702165542649048 wi1=0.10748533250322988 avail=0.000000e+00 availup_raw=1.298393e+15 q_req=-1.136301e+17 q=-1.298393e+15 q2_req=-9.193471e+16 wouldbe_up=-2.039703e+16 wouldbe_lo=1.136301e+17 start_up=1.297799e+15 start_lo=1.411975e+15
+VICCLAMP br=2 i=40 nl=100 w0=4.2964817857961917 w1=4.2088887008258338 wi=1.5863689324787071 wi1=1.5382661624062157 avail=0.000000e+00 availup_raw=1.847078e+16 q_req=-4.546130e+17 q=-1.847078e+16 q2_req=-4.630802e+17 wouldbe_up=2.693798e+16 wouldbe_lo=4.546130e+17 start_up=1.847175e+16 start_lo=1.904775e+16
+VICCLAMP br=2 i=94 nl=100 w0=4.2966809724765431 w1=4.2089572195986715 wi=0.10748533250322988 wi1=0.098550435446702181 avail=0.000000e+00 availup_raw=1.191213e+15 q_req=-9.193471e+16 q=-1.191213e+15 q2_req=-7.141878e+16 wouldbe_up=-1.932472e+16 wouldbe_lo=9.193471e+16 start_up=1.190380e+15 start_lo=1.297799e+15
+VICCLAMP br=2 i=41 nl=100 w0=4.2964817857961917 w1=4.2088887008258338 wi=1.5382661624062157 wi1=1.4910490442054263 avail=0.000000e+00 availup_raw=1.790492e+16 q_req=-4.630802e+17 q=-1.790492e+16 q2_req=-4.714458e+17 wouldbe_up=2.627058e+16 wouldbe_lo=4.630802e+17 start_up=1.790630e+16 start_lo=1.847175e+16
+VICCLAMP br=2 i=95 nl=100 w0=4.2966809724765431 w1=4.2089572195986715 wi=0.098550435446702181 wi1=0.090143737277764369 avail=0.000000e+00 availup_raw=1.089964e+15 q_req=-7.141878e+16 q=-1.089964e+15 q2_req=-5.197785e+16 wouldbe_up=-1.835096e+16 wouldbe_lo=7.141878e+16 start_up=1.089084e+15 start_lo=1.190380e+15
+VICCLAMP br=2 i=42 nl=100 w0=4.2964817857961917 w1=4.2088887008258338 wi=1.4910490442054263 wi1=1.4447129421293177 avail=0.000000e+00 availup_raw=1.735060e+16 q_req=-4.714458e+17 q=-1.735060e+16 q2_req=-4.797105e+17 wouldbe_up=2.561532e+16 wouldbe_lo=4.714458e+17 start_up=1.735132e+16 start_lo=1.790630e+16
+VICCLAMP br=2 i=96 nl=100 w0=4.2966809724765431 w1=4.2089572195986715 wi=0.090143737277764369 wi1=0.08211653943028635 avail=0.000000e+00 availup_raw=9.926535e+14 q_req=-5.197785e+16 q=-9.926535e+14 q2_req=-3.358716e+16 wouldbe_up=-1.739804e+16 wouldbe_lo=5.197785e+16 start_up=9.922460e+14 start_lo=1.089084e+15
+VICCLAMP br=2 i=43 nl=100 w0=4.2964817857961917 w1=4.2088887008258338 wi=1.4447129421293177 wi1=1.3992519328065778 avail=0.000000e+00 availup_raw=1.680644e+16 q_req=-4.797105e+17 q=-1.680644e+16 q2_req=-4.878763e+17 wouldbe_up=2.497224e+16 wouldbe_lo=4.797105e+17 start_up=1.680677e+16 start_lo=1.735132e+16
+VICCLAMP br=2 i=97 nl=100 w0=4.2966809724765431 w1=4.2089572195986715 wi=0.08211653943028635 wi1=0.074636582432208484 avail=0.000000e+00 availup_raw=9.026147e+14 q_req=-3.358716e+16 q=-9.026147e+14 q2_req=-1.622484e+16 wouldbe_up=-1.645970e+16 wouldbe_lo=3.358716e+16 start_up=9.019620e+14 start_lo=9.922460e+14
+VICCLAMP br=2 i=44 nl=100 w0=4.2964817857961917 w1=4.2088887008258338 wi=1.3992519328065778 wi1=1.3546603468627072 avail=0.000000e+00 availup_raw=1.627216e+16 q_req=-4.878763e+17 q=-1.627216e+16 q2_req=-4.959453e+17 wouldbe_up=2.434109e+16 wouldbe_lo=4.878763e+17 start_up=1.627256e+16 start_lo=1.680677e+16
+VICCLAMP br=2 i=98 nl=100 w0=4.2966809724765431 w1=4.2089572195986715 wi=0.074636582432208484 wi1=0.067358153631013343 avail=0.000000e+00 availup_raw=8.120714e+14 q_req=-1.622484e+16 q=-8.120714e+14 q2_req=0.000000e+00 wouldbe_up=-1.541277e+16 wouldbe_lo=1.622484e+16 start_up=8.140805e+14 start_lo=9.019620e+14
+VICCLAMP br=2 i=45 nl=100 w0=4.2964817857961917 w1=4.2088887008258338 wi=1.3546603468627072 wi1=1.3109322363986973 avail=0.000000e+00 availup_raw=1.574806e+16 q_req=-4.959453e+17 q=-1.574806e+16 q2_req=-5.039190e+17 wouldbe_up=2.372178e+16 wouldbe_lo=4.959453e+17 start_up=1.574863e+16 start_lo=1.627256e+16
+VICCLAMP br=2 i=46 nl=100 w0=4.2964817857961917 w1=4.2088887008258338 wi=1.3109322363986973 wi1=1.2680620859194658 avail=0.000000e+00 availup_raw=1.523418e+16 q_req=-5.039190e+17 q=-1.523418e+16 q2_req=-5.117989e+17 wouldbe_up=2.311405e+16 wouldbe_lo=5.039190e+17 start_up=1.523493e+16 start_lo=1.574863e+16
+VICCLAMP br=2 i=47 nl=100 w0=4.2964817857961917 w1=4.2088887008258338 wi=1.2680620859194658 wi1=1.2260433253332261 avail=0.000000e+00 availup_raw=1.473055e+16 q_req=-5.117989e+17 q=-1.473055e+16 q2_req=-5.195870e+17 wouldbe_up=2.251871e+16 wouldbe_lo=5.117989e+17 start_up=1.473136e+16 start_lo=1.523493e+16
+VICCLAMP br=2 i=48 nl=100 w0=4.2964817857961917 w1=4.2088887008258338 wi=1.2260433253332261 wi1=1.1848744822695496 avail=0.000000e+00 availup_raw=1.423676e+16 q_req=-5.195870e+17 q=-1.423676e+16 q2_req=-5.272838e+17 wouldbe_up=2.193350e+16 wouldbe_lo=5.195870e+17 start_up=1.423792e+16 start_lo=1.473136e+16
+VICCLAMP br=2 i=49 nl=100 w0=4.2964817857961917 w1=4.2088887008258338 wi=1.1848744822695496 wi1=1.1445378083675231 avail=0.000000e+00 availup_raw=1.375206e+16 q_req=-5.272838e+17 q=-1.375206e+16 q2_req=-5.348934e+17 wouldbe_up=2.136169e+16 wouldbe_lo=5.272838e+17 start_up=1.375440e+16 start_lo=1.423792e+16
+VICCLAMP br=2 i=50 nl=100 w0=4.2964817857961917 w1=4.2088887008258338 wi=1.1445378083675231 wi1=1.1050505328566378 avail=0.000000e+00 availup_raw=1.327939e+16 q_req=-5.348934e+17 q=-1.327939e+16 q2_req=-5.424165e+17 wouldbe_up=2.080243e+16 wouldbe_lo=5.348934e+17 start_up=1.328100e+16 start_lo=1.375440e+16
+VICCLAMP br=2 i=51 nl=100 w0=4.2964817857961917 w1=4.2088887008258338 wi=1.1050505328566378 wi1=1.0663850044537899 avail=0.000000e+00 availup_raw=1.280833e+16 q_req=-5.424165e+17 q=-1.280833e+16 q2_req=-5.498395e+17 wouldbe_up=2.023139e+16 wouldbe_lo=5.424165e+17 start_up=1.281741e+16 start_lo=1.328100e+16
+VICCLAMP br=2 i=52 nl=100 w0=4.2964817857961917 w1=4.2088887008258338 wi=1.0663850044537899 wi1=1.0284668572761666 avail=0.000000e+00 availup_raw=1.236599e+16 q_req=-5.498395e+17 q=-1.236599e+16 q2_req=-5.572659e+17 wouldbe_up=1.979242e+16 wouldbe_lo=5.498395e+17 start_up=1.236269e+16 start_lo=1.281741e+16
+VICCLAMP br=2 i=53 nl=100 w0=4.2964817857961917 w1=4.2088887008258338 wi=1.0284668572761666 wi1=0.99179515817556618 avail=0.000000e+00 availup_raw=1.190998e+16 q_req=-5.572659e+17 q=-1.190998e+16 q2_req=-5.643653e+17 wouldbe_up=1.900930e+16 wouldbe_lo=5.572659e+17 start_up=1.192323e+16 start_lo=1.236269e+16
+VICCLAMP br=2 i=54 nl=100 w0=4.2964817857961917 w1=4.2088887008258338 wi=0.99179515817556618 wi1=0.95406981704411919 avail=0.000000e+00 availup_raw=1.141777e+16 q_req=-5.643653e+17 q=-1.141777e+16 q2_req=-5.721192e+17 wouldbe_up=1.917171e+16 wouldbe_lo=5.643653e+17 start_up=1.147313e+16 start_lo=1.192323e+16
+VICCLAMP br=2 i=55 nl=100 w0=4.2964817857961917 w1=4.2088887008258338 wi=0.95406981704411919 wi1=0.9221595959083595 avail=0.000000e+00 availup_raw=1.176045e+16 q_req=-5.721192e+17 q=-1.176045e+16 q2_req=-5.757607e+17 wouldbe_up=1.540195e+16 wouldbe_lo=5.721192e+17 start_up=1.109032e+16 start_lo=1.147313e+16
+VICCLAMP br=2 i=56 nl=100 w0=4.2964817857961917 w1=4.2088887008258338 wi=0.9221595959083595 wi1=0.88026614550183413 avail=0.000000e+00 availup_raw=-1.919410e+15 q_req=-5.757607e+17 q=-0.000000e+00 q2_req=-4.801926e+17 wouldbe_up=-9.748753e+16 wouldbe_lo=5.757607e+17 start_up=1.056169e+16 start_lo=1.109032e+16
+VICCLAMP br=2 i=57 nl=100 w0=4.2964817857961917 w1=4.2088887008258338 wi=0.88026614550183413 wi1=0.78188145323773028 avail=0.000000e+00 availup_raw=8.821149e+16 q_req=-4.801926e+17 q=-8.821149e+16 q2_req=1.697623e+17 wouldbe_up=-5.617434e+17 wouldbe_lo=4.801926e+17 start_up=7.490806e+15 start_lo=1.056169e+16
+VICCLAMP br=1 i=58 nl=100 w0=4.2964817857961917 w1=4.2088887008258338 wi=0.78188145323773028 wi1=1.5615882655969435 avail=0.000000e+00 availup_raw=-1.988558e+18 q_req=1.697623e+17 q=0.000000e+00 q2_req=1.338590e+19 wouldbe_up=-1.520469e+19 wouldbe_lo=-1.697623e+17 start_up=1.927510e+16 start_lo=7.490806e+15
+VICCLAMP br=1 i=59 nl=100 w0=4.2964817857961917 w1=4.2088887008258338 wi=1.5615882655969435 wi1=0.0017237110446266023 avail=0.000000e+00 availup_raw=1.887812e+18 q_req=1.338590e+19 q=0.000000e+00 q2_req=8.836748e+11 wouldbe_up=1.527371e+19 wouldbe_lo=-1.338590e+19 start_up=1.236956e+06 start_lo=1.927510e+16
+VICCLAMP br=2 i=60 nl=100 w0=4.2963812251445024 w1=4.2086705378395157 wi=0.78977401431016592 wi1=0.75019102158020856 avail=2.614825e+17 availup_raw=8.600849e+15 q_req=-3.281464e+18 q=-8.600849e+15 q2_req=-3.120988e+18 wouldbe_up=-1.518756e+17 wouldbe_lo=3.542947e+18 start_up=8.931780e+15 start_lo=9.342310e+15
+VICCLAMP br=2 i=61 nl=100 w0=4.2963812251445024 w1=4.2086705378395157 wi=0.75019102158020856 wi1=0.71513981675157623 avail=0.000000e+00 availup_raw=8.657889e+15 q_req=-3.120988e+18 q=-8.657889e+15 q2_req=-2.973091e+18 wouldbe_up=-1.392391e+17 wouldbe_lo=3.120988e+18 start_up=8.561852e+15 start_lo=8.931780e+15
+VICCLAMP br=1 i=61 nl=100 w0=4.2964817857961917 w1=4.2088887008258338 wi=0.89711096389472211 wi1=0.81637604160882504 avail=7.487249e+16 availup_raw=9.552234e+14 q_req=5.307918e+18 q=7.487249e+16 q2_req=4.450304e+18 wouldbe_up=8.585686e+17 wouldbe_lo=-5.233045e+18 start_up=9.690330e+15 start_lo=1.073801e+16
+VICCLAMP br=2 i=62 nl=100 w0=4.2963812251445024 w1=4.2086705378395157 wi=0.71513981675157623 wi1=0.68171962202095293 avail=0.000000e+00 availup_raw=8.193362e+15 q_req=-2.973091e+18 q=-8.193362e+15 q2_req=-2.830023e+18 wouldbe_up=-1.348750e+17 wouldbe_lo=2.973091e+18 start_up=8.203684e+15 start_lo=8.561852e+15
+VICCLAMP br=1 i=62 nl=100 w0=4.2964817857961917 w1=4.2088887008258338 wi=0.81637604160882504 wi1=0.71871421966697369 avail=7.582771e+16 availup_raw=7.482017e+15 q_req=4.450304e+18 q=7.582771e+16 q2_req=3.999601e+18 wouldbe_up=4.581850e+17 wouldbe_lo=-4.374476e+18 start_up=8.498329e+15 start_lo=9.690330e+15
+VICCLAMP br=2 i=63 nl=100 w0=4.2963812251445024 w1=4.2086705378395157 wi=0.68171962202095293 wi1=0.650191596875898 avail=0.000000e+00 availup_raw=7.849914e+15 q_req=-2.830023e+18 q=-7.849914e+15 q2_req=-2.692019e+18 wouldbe_up=-1.301536e+17 wouldbe_lo=2.830023e+18 start_up=7.858371e+15 start_lo=8.203684e+15
+VICCLAMP br=1 i=63 nl=100 w0=4.2964817857961917 w1=4.2088887008258338 wi=0.71871421966697369 wi1=0.66477170523855622 avail=8.330973e+16 availup_raw=7.346556e+15 q_req=3.999601e+18 q=8.330973e+16 q2_req=3.750032e+18 wouldbe_up=2.569161e+17 wouldbe_lo=-3.916291e+18 start_up=7.927783e+15 start_lo=8.498329e+15
+VICCLAMP br=2 i=64 nl=100 w0=4.2963812251445024 w1=4.2086705378395157 wi=0.650191596875898 wi1=0.62025577597745596 avail=0.000000e+00 availup_raw=7.519608e+15 q_req=-2.692019e+18 q=-7.519608e+15 q2_req=-2.558675e+18 wouldbe_up=-1.258246e+17 wouldbe_lo=2.692019e+18 start_up=7.523486e+15 start_lo=7.858371e+15
+VICCLAMP br=1 i=64 nl=100 w0=4.2964817857961917 w1=4.2088887008258338 wi=0.66477170523855622 wi1=0.62804836753113624 avail=9.065629e+16 availup_raw=7.354769e+15 q_req=3.750032e+18 q=9.065629e+16 q2_req=3.553766e+18 wouldbe_up=2.036200e+17 wouldbe_lo=-3.659375e+18 start_up=7.540768e+15 start_lo=7.927783e+15
+VICCLAMP br=2 i=65 nl=100 w0=4.2963812251445024 w1=4.2086705378395157 wi=0.62025577597745596 wi1=0.59172577455340436 avail=0.000000e+00 availup_raw=7.200332e+15 q_req=-2.558675e+18 q=-7.200332e+15 q2_req=-2.429954e+18 wouldbe_up=-1.215211e+17 wouldbe_lo=2.558675e+18 start_up=7.198596e+15 start_lo=7.523486e+15
+VICCLAMP br=1 i=65 nl=100 w0=4.2964817857961917 w1=4.2088887008258338 wi=0.62804836753113624 wi1=0.59669059869711927 avail=9.801106e+16 availup_raw=7.142026e+15 q_req=3.553766e+18 q=9.801106e+16 q2_req=3.374519e+18 wouldbe_up=1.863895e+17 wouldbe_lo=-3.455755e+18 start_up=7.202260e+15 start_lo=7.540768e+15
+VICCLAMP br=2 i=66 nl=100 w0=4.2963812251445024 w1=4.2086705378395157 wi=0.59172577455340436 wi1=0.56432883830068492 avail=0.000000e+00 availup_raw=6.884539e+15 q_req=-2.429954e+18 q=-6.884539e+15 q2_req=-2.305255e+18 wouldbe_up=-1.178147e+17 wouldbe_lo=2.429954e+18 start_up=6.883051e+15 start_lo=7.198596e+15
+VICCLAMP br=1 i=66 nl=100 w0=4.2964817857961917 w1=4.2088887008258338 wi=0.59669059869711927 wi1=0.56777088477836624 avail=1.051531e+17 availup_raw=6.851802e+15 q_req=3.374519e+18 q=1.051531e+17 q2_req=3.203782e+18 wouldbe_up=1.775890e+17 wouldbe_lo=-3.269366e+18 start_up=6.883279e+15 start_lo=7.202260e+15
+VICCLAMP br=2 i=67 nl=100 w0=4.2963812251445024 w1=4.2086705378395157 wi=0.56432883830068492 wi1=0.53813622665412275 avail=0.000000e+00 availup_raw=6.576354e+15 q_req=-2.305255e+18 q=-6.576354e+15 q2_req=-2.184714e+18 wouldbe_up=-1.139641e+17 wouldbe_lo=2.305255e+18 start_up=6.577312e+15 start_lo=6.883051e+15
+VICCLAMP br=1 i=67 nl=100 w0=4.2964817857961917 w1=4.2088887008258338 wi=0.56777088477836624 wi1=0.54056870363646692 avail=1.120049e+17 availup_raw=6.564264e+15 q_req=3.203782e+18 q=1.120049e+17 q2_req=3.039240e+18 wouldbe_up=1.711060e+17 wouldbe_lo=-3.091777e+18 start_up=6.577178e+15 start_lo=6.883279e+15
+VICCLAMP br=2 i=68 nl=100 w0=4.2963812251445024 w1=4.2086705378395157 wi=0.53813622665412275 wi1=0.51303592124554953 avail=0.000000e+00 availup_raw=6.278770e+15 q_req=-2.184714e+18 q=-6.278770e+15 q2_req=-2.068199e+18 wouldbe_up=-1.102362e+17 wouldbe_lo=2.184714e+18 start_up=6.280740e+15 start_lo=6.577312e+15
+VICCLAMP br=1 i=68 nl=100 w0=4.2964817857961917 w1=4.2088887008258338 wi=0.54056870363646692 wi1=0.51478803945476226 avail=1.185691e+17 availup_raw=6.271690e+15 q_req=3.039240e+18 q=1.185691e+17 q2_req=2.879517e+18 wouldbe_up=1.659945e+17 wouldbe_lo=-2.920671e+18 start_up=6.280909e+15 start_lo=6.577178e+15
+VICCLAMP br=2 i=69 nl=100 w0=4.2963812251445024 w1=4.2086705378395157 wi=0.51303592124554953 wi1=0.48889200626857354 avail=0.000000e+00 availup_raw=5.992537e+15 q_req=-2.068199e+18 q=-5.992537e+15 q2_req=-1.955522e+18 wouldbe_up=-1.066841e+17 wouldbe_lo=2.068199e+18 start_up=5.992843e+15 start_lo=6.280740e+15
+VICCLAMP br=1 i=69 nl=100 w0=4.2964817857961917 w1=4.2088887008258338 wi=0.51478803945476226 wi1=0.49018162034935209 avail=1.248408e+17 availup_raw=5.978974e+15 q_req=2.879517e+18 q=1.248408e+17 q2_req=2.724253e+18 wouldbe_up=1.612431e+17 wouldbe_lo=-2.754676e+18 start_up=5.993093e+15 start_lo=6.280909e+15
+VICCLAMP br=2 i=70 nl=100 w0=4.2963812251445024 w1=4.2086705378395157 wi=0.48889200626857354 wi1=0.465615030286126 avail=0.000000e+00 availup_raw=5.713913e+15 q_req=-1.955522e+18 q=-5.713913e+15 q2_req=-1.846553e+18 wouldbe_up=-1.032558e+17 wouldbe_lo=1.955522e+18 start_up=5.713424e+15 start_lo=5.992843e+15
+VICCLAMP br=1 i=70 nl=100 w0=4.2964817857961917 w1=4.2088887008258338 wi=0.49018162034935209 wi1=0.46660351695429886 avail=1.308198e+17 availup_raw=5.697050e+15 q_req=2.724253e+18 q=1.308198e+17 q2_req=2.573577e+18 wouldbe_up=1.563734e+17 wouldbe_lo=-2.593433e+18 start_up=5.713707e+15 start_lo=5.993093e+15
+VICCLAMP br=2 i=71 nl=100 w0=4.2963812251445024 w1=4.2086705378395157 wi=0.465615030286126 wi1=0.44313512437149738 avail=0.000000e+00 availup_raw=5.443131e+15 q_req=-1.846553e+18 q=-5.443131e+15 q2_req=-1.741161e+18 wouldbe_up=-9.994878e+16 wouldbe_lo=1.846553e+18 start_up=5.442290e+15 start_lo=5.713424e+15
+VICCLAMP br=1 i=71 nl=100 w0=4.2964817857961917 w1=4.2088887008258338 wi=0.46660351695429886 wi1=0.44395243181965277 avail=1.365169e+17 availup_raw=5.428164e+15 q_req=2.573577e+18 q=1.365169e+17 q2_req=2.427592e+18 wouldbe_up=1.514130e+17 wouldbe_lo=-2.437060e+18 start_up=5.442787e+15 start_lo=5.713707e+15
+VICCLAMP br=2 i=72 nl=100 w0=4.2963812251445024 w1=4.2086705378395157 wi=0.44313512437149738 wi1=0.4213963324534214 avail=0.000000e+00 availup_raw=5.180187e+15 q_req=-1.741161e+18 q=-5.180187e+15 q2_req=-1.639222e+18 wouldbe_up=-9.675891e+16 wouldbe_lo=1.741161e+18 start_up=5.179218e+15 start_lo=5.442290e+15
+VICCLAMP br=1 i=72 nl=100 w0=4.2964817857961917 w1=4.2088887008258338 wi=0.44395243181965277 wi1=0.42215360245567779 avail=1.419450e+17 availup_raw=5.170020e+15 q_req=2.427592e+18 q=1.419450e+17 q2_req=2.286284e+18 wouldbe_up=1.464775e+17 wouldbe_lo=-2.285647e+18 start_up=5.180307e+15 start_lo=5.442787e+15
+VICCLAMP br=2 i=73 nl=100 w0=4.2963812251445024 w1=4.2086705378395157 wi=0.4213963324534214 wi1=0.40036361754189442 avail=0.000000e+00 availup_raw=4.924542e+15 q_req=-1.639222e+18 q=-4.924542e+15 q2_req=-1.540668e+18 wouldbe_up=-9.362919e+16 wouldbe_lo=1.639222e+18 start_up=4.924042e+15 start_lo=5.179218e+15
+VICCLAMP br=1 i=73 nl=100 w0=4.2964817857961917 w1=4.2088887008258338 wi=0.42215360245567779 wi1=0.40113426028737187 avail=1.471150e+17 availup_raw=4.913030e+15 q_req=2.286284e+18 q=1.471150e+17 q2_req=2.149503e+18 wouldbe_up=1.416944e+17 wouldbe_lo=-2.139169e+18 start_up=4.925998e+15 start_lo=5.180307e+15
+VICCLAMP br=2 i=74 nl=100 w0=4.2963812251445024 w1=4.2086705378395157 wi=0.40036361754189442 wi1=0.38006342013870775 avail=0.000000e+00 availup_raw=4.676863e+15 q_req=-1.540668e+18 q=-4.676863e+15 q2_req=-1.445465e+18 wouldbe_up=-9.052579e+16 wouldbe_lo=1.540668e+18 start_up=4.677034e+15 start_lo=4.924042e+15
+VICCLAMP br=1 i=74 nl=100 w0=4.2964817857961917 w1=4.2088887008258338 wi=0.40113426028737187 wi1=0.38082018925292926 avail=1.520281e+17 availup_raw=4.662645e+15 q_req=2.149503e+18 q=1.520281e+17 q2_req=2.017150e+18 wouldbe_up=1.370157e+17 wouldbe_lo=-1.997475e+18 start_up=4.679362e+15 start_lo=4.925998e+15
+VICCLAMP br=2 i=75 nl=100 w0=4.2963812251445024 w1=4.2086705378395157 wi=0.38006342013870775 wi1=0.36056174006831315 avail=0.000000e+00 availup_raw=4.443237e+15 q_req=-1.445465e+18 q=-4.443237e+15 q2_req=-1.353596e+18 wouldbe_up=-8.742604e+16 wouldbe_lo=1.445465e+18 start_up=4.438488e+15 start_lo=4.677034e+15
+VICCLAMP br=1 i=75 nl=100 w0=4.2964817857961917 w1=4.2088887008258338 wi=0.38082018925292926 wi1=0.36119721717663206 avail=1.566907e+17 availup_raw=4.417714e+15 q_req=2.017150e+18 q=1.566907e+17 q2_req=1.889376e+18 wouldbe_up=1.321915e+17 wouldbe_lo=-1.860459e+18 start_up=4.440347e+15 start_lo=4.679362e+15
+VICCLAMP br=2 i=76 nl=100 w0=4.2963812251445024 w1=4.2086705378395157 wi=0.36056174006831315 wi1=0.34173239542422568 avail=0.000000e+00 availup_raw=4.213569e+15 q_req=-1.353596e+18 q=-4.213569e+15 q2_req=-1.265139e+18 wouldbe_up=-8.424381e+16 wouldbe_lo=1.353596e+18 start_up=4.207286e+15 start_lo=4.438488e+15
+VICCLAMP br=1 i=76 nl=100 w0=4.2964817857961917 w1=4.2088887008258338 wi=0.36119721717663206 wi1=0.34231929489706514 avail=1.611084e+17 availup_raw=4.244284e+15 q_req=1.889376e+18 q=1.611084e+17 q2_req=1.766072e+18 wouldbe_up=1.275488e+17 wouldbe_lo=-1.728268e+18 start_up=4.209287e+15 start_lo=4.440347e+15
+VICCLAMP br=2 i=77 nl=100 w0=4.2963812251445024 w1=4.2086705378395157 wi=0.34173239542422568 wi1=0.3232766432587651 avail=0.000000e+00 availup_raw=3.981828e+15 q_req=-1.265139e+18 q=-3.981828e+15 q2_req=-1.179217e+18 wouldbe_up=-8.193948e+16 wouldbe_lo=1.265139e+18 start_up=3.982605e+15 start_lo=4.207286e+15
+VICCLAMP br=1 i=77 nl=100 w0=4.2964817857961917 w1=4.2088887008258338 wi=0.34231929489706514 wi1=0.32410966943661168 avail=1.653527e+17 availup_raw=3.971653e+15 q_req=1.766072e+18 q=1.653527e+17 q2_req=1.645590e+18 wouldbe_up=1.244536e+17 wouldbe_lo=-1.600719e+18 start_up=3.985197e+15 start_lo=4.209287e+15
+VICCLAMP br=2 i=78 nl=100 w0=4.2963812251445024 w1=4.2086705378395157 wi=0.3232766432587651 wi1=0.30512652311531402 avail=0.000000e+00 availup_raw=3.766009e+15 q_req=-1.179217e+18 q=-3.766009e+15 q2_req=-1.095977e+18 wouldbe_up=-7.947455e+16 wouldbe_lo=1.179217e+18 start_up=3.763054e+15 start_lo=3.982605e+15
+VICCLAMP br=1 i=78 nl=100 w0=4.2964817857961917 w1=4.2088887008258338 wi=0.32410966943661168 wi1=0.30608711362233409 avail=1.693244e+17 availup_raw=3.720914e+15 q_req=1.645590e+18 q=1.693244e+17 q2_req=1.529629e+18 wouldbe_up=1.196819e+17 wouldbe_lo=-1.476265e+18 start_up=3.767038e+15 start_lo=3.985197e+15
+VICCLAMP br=2 i=79 nl=100 w0=4.2963812251445024 w1=4.2086705378395157 wi=0.30512652311531402 wi1=0.28796580647478903 avail=0.000000e+00 availup_raw=3.557745e+15 q_req=-1.095977e+18 q=-3.557745e+15 q2_req=-1.016092e+18 wouldbe_up=-7.632692e+16 wouldbe_lo=1.095977e+18 start_up=3.554075e+15 start_lo=3.763054e+15
+VICCLAMP br=1 i=79 nl=100 w0=4.2964817857961917 w1=4.2088887008258338 wi=0.30608711362233409 wi1=0.28862614345491183 avail=1.730453e+17 availup_raw=3.555165e+15 q_req=1.529629e+18 q=1.730453e+17 q2_req=1.418302e+18 wouldbe_up=1.148820e+17 wouldbe_lo=-1.356583e+18 start_up=3.556129e+15 start_lo=3.767038e+15
+VICCLAMP br=2 i=80 nl=100 w0=4.2963812251445024 w1=4.2086705378395157 wi=0.28796580647478903 wi1=0.27139255057144374 avail=0.000000e+00 availup_raw=3.354350e+15 q_req=-1.016092e+18 q=-3.354350e+15 q2_req=-9.391007e+17 wouldbe_up=-7.363710e+16 wouldbe_lo=1.016092e+18 start_up=3.351208e+15 start_lo=3.554075e+15
+VICCLAMP br=1 i=80 nl=100 w0=4.2964817857961917 w1=4.2088887008258338 wi=0.28862614345491183 wi1=0.27189280196000876 avail=1.766005e+17 availup_raw=3.361166e+15 q_req=1.418302e+18 q=1.766005e+17 q2_req=1.311168e+18 wouldbe_up=1.104953e+17 wouldbe_lo=-1.241701e+18 start_up=3.352914e+15 start_lo=3.556129e+15
+VICCLAMP br=2 i=81 nl=100 w0=4.2963812251445024 w1=4.2086705378395157 wi=0.27139255057144374 wi1=0.2554888204524543 avail=0.000000e+00 availup_raw=3.158603e+15 q_req=-9.391007e+17 q=-3.158603e+15 q2_req=-8.651151e+17 wouldbe_up=-7.082700e+16 wouldbe_lo=9.391007e+17 start_up=3.155939e+15 start_lo=3.351208e+15
+VICCLAMP br=1 i=81 nl=100 w0=4.2964817857961917 w1=4.2088887008258338 wi=0.27189280196000876 wi1=0.25584513330501735 avail=1.799616e+17 availup_raw=3.155998e+15 q_req=1.311168e+18 q=1.799616e+17 q2_req=1.208097e+18 wouldbe_up=1.062267e+17 wouldbe_lo=-1.131206e+18 start_up=3.157319e+15 start_lo=3.352914e+15
+VICCLAMP br=2 i=82 nl=100 w0=4.2963812251445024 w1=4.2086705378395157 wi=0.2554888204524543 wi1=0.24020896709723707 avail=0.000000e+00 availup_raw=2.969960e+15 q_req=-8.651151e+17 q=-2.969960e+15 q2_req=-7.940155e+17 wouldbe_up=-6.812956e+16 wouldbe_lo=8.651151e+17 start_up=2.967965e+15 start_lo=3.155939e+15
+VICCLAMP br=1 i=82 nl=100 w0=4.2964817857961917 w1=4.2088887008258338 wi=0.25584513330501735 wi1=0.24042978335493942 avail=1.831176e+17 availup_raw=2.964466e+15 q_req=1.208097e+18 q=1.831176e+17 q2_req=1.108958e+18 wouldbe_up=1.021030e+17 wouldbe_lo=-1.024979e+18 start_up=2.968892e+15 start_lo=3.157319e+15
+VICCLAMP br=2 i=83 nl=100 w0=4.2963812251445024 w1=4.2086705378395157 wi=0.24020896709723707 wi1=0.22552017683221401 avail=0.000000e+00 availup_raw=2.788587e+15 q_req=-7.940155e+17 q=-2.788587e+15 q2_req=-7.257104e+17 wouldbe_up=-6.551654e+16 wouldbe_lo=7.940155e+17 start_up=2.787019e+15 start_lo=2.967965e+15
+VICCLAMP br=1 i=83 nl=100 w0=4.2964817857961917 w1=4.2088887008258338 wi=0.24042978335493942 wi1=0.22563284118937149 avail=1.860821e+17 availup_raw=2.783796e+15 q_req=1.108958e+18 q=1.860821e+17 q2_req=1.013681e+18 wouldbe_up=9.806120e+16 wouldbe_lo=-9.228764e+17 start_up=2.787555e+15 start_lo=2.968892e+15
+VICCLAMP br=2 i=84 nl=100 w0=4.2963812251445024 w1=4.2086705378395157 wi=0.22552017683221401 wi1=0.21139988732001383 avail=0.000000e+00 availup_raw=2.613843e+15 q_req=-7.257104e+17 q=-2.613843e+15 q2_req=-6.601280e+17 wouldbe_up=-6.296852e+16 wouldbe_lo=7.257104e+17 start_up=2.612911e+15 start_lo=2.787019e+15
+VICCLAMP br=1 i=84 nl=100 w0=4.2964817857961917 w1=4.2088887008258338 wi=0.22563284118937149 wi1=0.21143526647123756 avail=1.888659e+17 availup_raw=2.609913e+15 q_req=1.013681e+18 q=1.888659e+17 q2_req=9.221691e+17 wouldbe_up=9.412185e+16 wouldbe_lo=-8.248152e+17 start_up=2.613174e+15 start_lo=2.787555e+15
+VICCLAMP br=2 i=85 nl=100 w0=4.2963812251445024 w1=4.2086705378395157 wi=0.21139988732001383 wi1=0.19783516444928512 avail=0.000000e+00 availup_raw=2.446684e+15 q_req=-6.601280e+17 q=-2.446684e+15 q2_req=-5.970239e+17 wouldbe_up=-6.065748e+16 wouldbe_lo=6.601280e+17 start_up=2.445520e+15 start_lo=2.612911e+15
+VICCLAMP br=1 i=85 nl=100 w0=4.2964817857961917 w1=4.2088887008258338 wi=0.21143526647123756 wi1=0.19781018686502097 avail=1.914758e+17 availup_raw=2.439681e+15 q_req=9.221691e+17 q=1.914758e+17 q2_req=8.343468e+17 wouldbe_up=9.026202e+16 wouldbe_lo=-7.306933e+17 start_up=2.445494e+15 start_lo=2.613174e+15
+VICCLAMP br=2 i=86 nl=100 w0=4.2963812251445024 w1=4.2086705378395157 wi=0.19783516444928512 wi1=0.1847180991528814 avail=0.000000e+00 availup_raw=2.282425e+15 q_req=-5.970239e+17 q=-2.282425e+15 q2_req=-5.367435e+17 wouldbe_up=-5.799794e+16 wouldbe_lo=5.970239e+17 start_up=2.283316e+15 start_lo=2.445520e+15
+VICCLAMP br=1 i=86 nl=100 w0=4.2964817857961917 w1=4.2088887008258338 wi=0.19781018686502097 wi1=0.18475137757806886 avail=1.939155e+17 availup_raw=2.274794e+15 q_req=8.343468e+17 q=1.939155e+17 q2_req=7.501241e+17 wouldbe_up=8.649751e+16 wouldbe_lo=-6.404313e+17 start_up=2.284463e+15 start_lo=2.445494e+15
+VICCLAMP br=2 i=87 nl=100 w0=4.2963812251445024 w1=4.2086705378395157 wi=0.1847180991528814 wi1=0.17264792594360859 avail=0.000000e+00 availup_raw=2.129110e+15 q_req=-5.367435e+17 q=-2.129110e+15 q2_req=-4.796941e+17 wouldbe_up=-5.492025e+16 wouldbe_lo=5.367435e+17 start_up=2.132371e+15 start_lo=2.283316e+15
+VICCLAMP br=1 i=87 nl=100 w0=4.2964817857961917 w1=4.2088887008258338 wi=0.18475137757806886 wi1=0.17225965291843479 avail=1.961903e+17 availup_raw=2.105085e+15 q_req=7.501241e+17 q=1.961903e+17 q2_req=6.703750e+17 wouldbe_up=8.185417e+16 wouldbe_lo=-5.539338e+17 start_up=2.129555e+15 start_lo=2.284463e+15
+VICCLAMP br=2 i=88 nl=100 w0=4.2963812251445024 w1=4.2086705378395157 wi=0.17264792594360859 wi1=0.16168861982159327 avail=0.000000e+00 availup_raw=1.996810e+15 q_req=-4.796941e+17 q=-1.996810e+15 q2_req=-4.255395e+17 wouldbe_up=-5.215782e+16 wouldbe_lo=4.796941e+17 start_up=1.991593e+15 start_lo=2.132371e+15
+VICCLAMP br=1 i=88 nl=100 w0=4.2964817857961917 w1=4.2088887008258338 wi=0.17225965291843479 wi1=0.16085669841835104 avail=1.982954e+17 availup_raw=2.062186e+15 q_req=6.703750e+17 q=1.982954e+17 q2_req=5.947452e+17 wouldbe_up=7.769194e+16 wouldbe_lo=-4.720796e+17 start_up=1.985967e+15 start_lo=2.129555e+15
+VICCLAMP br=2 i=89 nl=100 w0=4.2963812251445024 w1=4.2086705378395157 wi=0.16168861982159327 wi1=0.14992327418843052 avail=0.000000e+00 availup_raw=1.847535e+15 q_req=-4.255395e+17 q=-1.847535e+15 q2_req=-3.722725e+17 wouldbe_up=-5.141950e+16 wouldbe_lo=4.255395e+17 start_up=1.846599e+15 start_lo=1.991593e+15
+VICCLAMP br=1 i=89 nl=100 w0=4.2964817857961917 w1=4.2088887008258338 wi=0.16085669841835104 wi1=0.14996644214076632 avail=2.003575e+17 availup_raw=1.826958e+15 q_req=5.947452e+17 q=2.003575e+17 q2_req=5.192344e+17 wouldbe_up=7.733778e+16 wouldbe_lo=-3.943877e+17 start_up=1.846803e+15 start_lo=1.985967e+15
+VICCLAMP br=2 i=90 nl=100 w0=4.2963812251445024 w1=4.2086705378395157 wi=0.14992327418843052 wi1=0.13802994648395847 avail=0.000000e+00 availup_raw=1.705296e+15 q_req=-3.722725e+17 q=-1.705296e+15 q2_req=-3.208624e+17 wouldbe_up=-4.970480e+16 wouldbe_lo=3.722725e+17 start_up=1.704727e+15 start_lo=1.846599e+15
+VICCLAMP br=1 i=90 nl=100 w0=4.2964817857961917 w1=4.2088887008258338 wi=0.14996644214076632 wi1=0.13822330736631266 avail=2.021845e+17 availup_raw=1.635105e+15 q_req=5.192344e+17 q=2.021845e+17 q2_req=4.475243e+17 wouldbe_up=7.334518e+16 wouldbe_lo=-3.170499e+17 start_up=1.706284e+15 start_lo=1.846803e+15
+VICCLAMP br=2 i=91 nl=100 w0=4.2963812251445024 w1=4.2086705378395157 wi=0.13802994648395847 wi1=0.1271899035398642 avail=0.000000e+00 availup_raw=1.573910e+15 q_req=-3.208624e+17 q=-1.573910e+15 q2_req=-2.724661e+17 wouldbe_up=-4.682241e+16 wouldbe_lo=3.208624e+17 start_up=1.573822e+15 start_lo=1.704727e+15
+VICCLAMP br=1 i=91 nl=100 w0=4.2964817857961917 w1=4.2088887008258338 wi=0.13822330736631266 wi1=0.12716754862899879 avail=2.038196e+17 availup_raw=1.590665e+15 q_req=4.475243e+17 q=2.038196e+17 q2_req=3.802080e+17 wouldbe_up=6.890704e+16 wouldbe_lo=-2.437047e+17 start_up=1.573307e+15 start_lo=1.706284e+15
+VICCLAMP br=2 i=92 nl=100 w0=4.2963812251445024 w1=4.2086705378395157 wi=0.1271899035398642 wi1=0.11701070144851308 avail=0.000000e+00 availup_raw=1.449812e+15 q_req=-2.724661e+17 q=-1.449812e+15 q2_req=-2.266893e+17 wouldbe_up=-4.432691e+16 wouldbe_lo=2.724661e+17 start_up=1.449455e+15 start_lo=1.573822e+15
+VICCLAMP br=1 i=92 nl=100 w0=4.2964817857961917 w1=4.2088887008258338 wi=0.12716754862899879 wi1=0.11697723680537864 avail=2.054103e+17 availup_raw=1.449183e+15 q_req=3.802080e+17 q=2.054103e+17 q2_req=3.165401e+17 wouldbe_up=6.511708e+16 wouldbe_lo=-1.747977e+17 start_up=1.449234e+15 start_lo=1.573307e+15
+VICCLAMP br=2 i=93 nl=100 w0=4.2963812251445024 w1=4.2086705378395157 wi=0.11701070144851308 wi1=0.10749717991857666 avail=0.000000e+00 availup_raw=1.332649e+15 q_req=-2.266893e+17 q=-1.332649e+15 q2_req=-1.834381e+17 wouldbe_up=-4.191861e+16 wouldbe_lo=2.266893e+17 start_up=1.332454e+15 start_lo=1.449455e+15
+VICCLAMP br=1 i=93 nl=100 w0=4.2964817857961917 w1=4.2088887008258338 wi=0.11697723680537864 wi1=0.10744645595422198 avail=2.068594e+17 availup_raw=1.328949e+15 q_req=3.165401e+17 q=2.068594e+17 q2_req=2.561456e+17 wouldbe_up=6.172337e+16 wouldbe_lo=-1.096806e+17 start_up=1.332162e+15 start_lo=1.449234e+15
+VICCLAMP br=2 i=94 nl=100 w0=4.2963812251445024 w1=4.2086705378395157 wi=0.10749717991857666 wi1=0.098574431921231206 avail=0.000000e+00 availup_raw=1.222542e+15 q_req=-1.834381e+17 q=-1.222542e+15 q2_req=-1.425094e+17 wouldbe_up=-3.970612e+16 wouldbe_lo=1.834381e+17 start_up=1.222300e+15 start_lo=1.332454e+15
+VICCLAMP br=1 i=94 nl=100 w0=4.2964817857961917 w1=4.2088887008258338 wi=0.10744645595422198 wi1=0.098476353545091766 avail=2.081884e+17 availup_raw=1.217925e+15 q_req=2.561456e+17 q=2.081884e+17 q2_req=1.989343e+17 wouldbe_up=5.842930e+16 wouldbe_lo=-4.795725e+16 start_up=1.221451e+15 start_lo=1.332162e+15
+VICCLAMP br=2 i=95 nl=100 w0=4.2963812251445024 w1=4.2086705378395157 wi=0.098574431921231206 wi1=0.09015389262714131 avail=0.000000e+00 availup_raw=1.118380e+15 q_req=-1.425094e+17 q=-1.118380e+15 q2_req=-1.037191e+17 wouldbe_up=-3.767191e+16 wouldbe_lo=1.425094e+17 start_up=1.118128e+15 start_lo=1.222300e+15
+VICCLAMP br=2 i=96 nl=100 w0=4.2963812251445024 w1=4.2086705378395157 wi=0.09015389262714131 wi1=0.082140224595660255 avail=0.000000e+00 availup_raw=1.019225e+15 q_req=-1.037191e+17 q=-1.019225e+15 q2_req=-6.702932e+16 wouldbe_up=-3.567059e+16 wouldbe_lo=1.037191e+17 start_up=1.018883e+15 start_lo=1.118128e+15
+VICCLAMP br=2 i=97 nl=100 w0=4.2963812251445024 w1=4.2086705378395157 wi=0.082140224595660255 wi1=0.074660954391119375 avail=0.000000e+00 availup_raw=9.266377e+14 q_req=-6.702932e+16 q=-9.266377e+14 q2_req=-3.238270e+16 wouldbe_up=-3.371999e+16 wouldbe_lo=6.702932e+16 start_up=9.262086e+14 start_lo=1.018883e+15
+VICCLAMP br=2 i=98 nl=100 w0=4.2963812251445024 w1=4.2086705378395157 wi=0.074660954391119375 wi1=0.067401904249978897 avail=0.000000e+00 availup_raw=8.344770e+14 q_req=-3.238270e+16 q=-8.344770e+14 q2_req=0.000000e+00 wouldbe_up=-3.154822e+16 wouldbe_lo=3.238270e+16 start_up=8.362343e+14 start_lo=9.262086e+14
+VICCLAMP br=2 i=42 nl=100 w0=4.2983203127213088 w1=4.2105260233255732 wi=1.4970925953182428 wi1=1.4507461229108451 avail=1.623471e+14 availup_raw=1.629796e+16 q_req=-1.705909e+16 q=-1.629796e+16 q2_req=-1.745984e+16 wouldbe_up=1.669871e+16 wouldbe_lo=1.722144e+16 start_up=1.649163e+16 start_lo=1.701807e+16
+VICCLAMP br=2 i=45 nl=100 w0=4.2969858373319658 w1=4.2092389030058337 wi=1.3549612062025784 wi1=1.3112132392536435 avail=4.959326e+14 availup_raw=1.517045e+16 q_req=-1.563305e+16 q=-1.517045e+16 q2_req=-1.607733e+16 wouldbe_up=1.561474e+16 wouldbe_lo=1.612898e+16 start_up=1.535181e+16 start_lo=1.586266e+16
+VICCLAMP br=2 i=43 nl=100 w0=4.2983203127213088 w1=4.2105260233255732 wi=1.4507461229108451 wi1=1.4059670591867022 avail=0.000000e+00 availup_raw=1.578403e+16 q_req=-1.745984e+16 q=-1.578403e+16 q2_req=-1.786108e+16 wouldbe_up=1.618526e+16 wouldbe_lo=1.745984e+16 start_up=1.597996e+16 start_lo=1.649163e+16
+VICCLAMP br=2 i=44 nl=100 w0=4.2983203127213088 w1=4.2105260233255732 wi=1.4059670591867022 wi1=1.3629384721025983 avail=0.000000e+00 availup_raw=1.527630e+16 q_req=-1.786108e+16 q=-1.527630e+16 q2_req=-1.822943e+16 wouldbe_up=1.564464e+16 wouldbe_lo=1.786108e+16 start_up=1.547783e+16 start_lo=1.597996e+16
+VICCLAMP br=2 i=46 nl=100 w0=4.2969858373319658 w1=4.2092389030058337 wi=1.3112132392536435 wi1=1.2683235168248086 avail=0.000000e+00 availup_raw=1.465883e+16 q_req=-1.607733e+16 q=-1.465883e+16 q2_req=-1.652880e+16 wouldbe_up=1.511030e+16 wouldbe_lo=1.607733e+16 start_up=1.485093e+16 start_lo=1.535181e+16
+VICCLAMP br=2 i=8 nl=100 w0=4.2964817857961917 w1=4.2088887008258338 wi=3.6248092341297933 wi1=3.5456299027176632 avail=4.313226e+14 availup_raw=3.222343e+16 q_req=-3.604495e+16 q=-3.222343e+16 q2_req=-3.944746e+16 wouldbe_up=3.562594e+16 wouldbe_lo=3.647627e+16 start_up=4.245987e+16 start_lo=4.340434e+16
+VICCLAMP br=2 i=45 nl=100 w0=4.2983203127213088 w1=4.2105260233255732 wi=1.3629384721025983 wi1=1.3217188486179938 avail=0.000000e+00 availup_raw=1.473571e+16 q_req=-1.822943e+16 q=-1.473571e+16 q2_req=-1.852819e+16 wouldbe_up=1.503448e+16 wouldbe_lo=1.822943e+16 start_up=1.495756e+16 start_lo=1.547783e+16
+VICCLAMP br=2 i=47 nl=100 w0=4.2969858373319658 w1=4.2092389030058337 wi=1.2683235168248086 wi1=1.2262852537604283 avail=0.000000e+00 availup_raw=1.415693e+16 q_req=-1.652880e+16 q=-1.415693e+16 q2_req=-1.698773e+16 wouldbe_up=1.461586e+16 wouldbe_lo=1.652880e+16 start_up=1.435993e+16 start_lo=1.485093e+16
+VICCLAMP br=2 i=9 nl=100 w0=4.2964817857961917 w1=4.2088887008258338 wi=3.5456299027176632 wi1=3.4674940792575102 avail=0.000000e+00 availup_raw=3.151427e+16 q_req=-3.944746e+16 q=-3.151427e+16 q2_req=-4.272096e+16 wouldbe_up=3.478776e+16 wouldbe_lo=3.944746e+16 start_up=4.152773e+16 start_lo=4.245987e+16
+VICCLAMP br=2 i=42 nl=100 w0=4.2964835834479604 w1=4.2087598610705514 wi=1.4910232702047341 wi1=1.4446906250660967 avail=9.473646e+14 availup_raw=1.810456e+16 q_req=-1.811189e+16 q=-1.810456e+16 q2_req=-1.848139e+16 wouldbe_up=1.847406e+16 wouldbe_lo=1.905925e+16 start_up=1.820420e+16 start_lo=1.878642e+16
+VICCLAMP br=2 i=40 nl=100 w0=4.2968573496470421 w1=4.2091175212544698 wi=1.586618319237463 wi1=1.5384998907127359 avail=6.122807e+14 availup_raw=1.863721e+16 q_req=-1.915165e+16 q=-1.863721e+16 q2_req=-1.968563e+16 wouldbe_up=1.917120e+16 wouldbe_lo=1.976393e+16 start_up=1.893584e+16 start_lo=1.952641e+16
+VICCLAMP br=2 i=46 nl=100 w0=4.2983203127213088 w1=4.2105260233255732 wi=1.3217188486179938 wi1=1.2821555093915817 avail=0.000000e+00 availup_raw=1.416100e+16 q_req=-1.852819e+16 q=-1.416100e+16 q2_req=-1.883207e+16 wouldbe_up=1.446488e+16 wouldbe_lo=1.852819e+16 start_up=1.439429e+16 start_lo=1.495756e+16
+VICCLAMP br=2 i=10 nl=100 w0=4.2964817857961917 w1=4.2088887008258338 wi=3.4674940792575102 wi1=3.3903980570506 avail=0.000000e+00 availup_raw=3.081667e+16 q_req=-4.272096e+16 q=-3.081667e+16 q2_req=-4.586614e+16 wouldbe_up=3.396185e+16 wouldbe_lo=4.272096e+16 start_up=4.060789e+16 start_lo=4.152773e+16
+VICCLAMP br=2 i=48 nl=100 w0=4.2969858373319658 w1=4.2092389030058337 wi=1.2262852537604283 wi1=1.1850930652623681 avail=0.000000e+00 availup_raw=1.366501e+16 q_req=-1.698773e+16 q=-1.366501e+16 q2_req=-1.745447e+16 wouldbe_up=1.413174e+16 wouldbe_lo=1.698773e+16 start_up=1.387876e+16 start_lo=1.435993e+16
+VICCLAMP br=2 i=43 nl=100 w0=4.2964835834479604 w1=4.2087598610705514 wi=1.4446906250660967 wi1=1.3992268537684045 avail=0.000000e+00 availup_raw=1.753123e+16 q_req=-1.848139e+16 q=-1.753123e+16 q2_req=-1.884990e+16 wouldbe_up=1.789974e+16 wouldbe_lo=1.848139e+16 start_up=1.763283e+16 start_lo=1.820420e+16
+VICCLAMP br=2 i=41 nl=100 w0=4.2968573496470421 w1=4.2091175212544698 wi=1.5384998907127359 wi1=1.491269338565647 avail=0.000000e+00 availup_raw=1.804973e+16 q_req=-1.968563e+16 q=-1.804973e+16 q2_req=-2.022529e+16 wouldbe_up=1.858938e+16 wouldbe_lo=1.968563e+16 start_up=1.835610e+16 start_lo=1.893584e+16
+VICCLAMP br=2 i=47 nl=100 w0=4.2983203127213088 w1=4.2105260233255732 wi=1.2821555093915817 wi1=1.2437804000165522 avail=0.000000e+00 availup_raw=1.363369e+16 q_req=-1.883207e+16 q=-1.363369e+16 q2_req=-1.923410e+16 wouldbe_up=1.403572e+16 wouldbe_lo=1.883207e+16 start_up=1.385007e+16 start_lo=1.439429e+16
+VICCLAMP br=2 i=49 nl=100 w0=4.2969858373319658 w1=4.2092389030058337 wi=1.1850930652623681 wi1=1.1447552824070855 avail=0.000000e+00 availup_raw=1.318306e+16 q_req=-1.745447e+16 q=-1.318306e+16 q2_req=-1.792929e+16 wouldbe_up=1.365788e+16 wouldbe_lo=1.745447e+16 start_up=1.340751e+16 start_lo=1.387876e+16
+VICCLAMP br=2 i=44 nl=100 w0=4.2964835834479604 w1=4.2087598610705514 wi=1.3992268537684045 wi1=1.3546309125517801 avail=0.000000e+00 availup_raw=1.696868e+16 q_req=-1.884990e+16 q=-1.696868e+16 q2_req=-1.921763e+16 wouldbe_up=1.733641e+16 wouldbe_lo=1.884990e+16 start_up=1.707230e+16 start_lo=1.763283e+16
+VICCLAMP br=2 i=11 nl=100 w0=4.2964817857961917 w1=4.2088887008258338 wi=3.3903980570506 wi1=3.314342458032816 avail=0.000000e+00 availup_raw=3.013058e+16 q_req=-4.586614e+16 q=-3.013058e+16 q2_req=-4.888366e+16 wouldbe_up=3.314810e+16 wouldbe_lo=4.586614e+16 start_up=3.970035e+16 start_lo=4.060789e+16
+VICCLAMP br=2 i=42 nl=100 w0=4.2968573496470421 w1=4.2091175212544698 wi=1.491269338565647 wi1=1.4449188504732133 avail=0.000000e+00 availup_raw=1.747280e+16 q_req=-2.022529e+16 q=-1.747280e+16 q2_req=-2.077088e+16 wouldbe_up=1.801839e+16 wouldbe_lo=2.022529e+16 start_up=1.778709e+16 start_lo=1.835610e+16
+VICCLAMP br=2 i=45 nl=100 w0=4.2964835834479604 w1=4.2087598610705514 wi=1.3546309125517801 wi1=1.3109058932176414 avail=0.000000e+00 availup_raw=1.641694e+16 q_req=-1.921763e+16 q=-1.641694e+16 q2_req=-1.958470e+16 wouldbe_up=1.678401e+16 wouldbe_lo=1.921763e+16 start_up=1.652266e+16 start_lo=1.707230e+16
+VICCLAMP br=2 i=45 nl=100 w0=4.2967922451023988 w1=4.2090686241465356 wi=1.3547876711238607 wi1=1.311057114946456 avail=3.197036e+14 availup_raw=1.652577e+16 q_req=-1.708175e+16 q=-1.652577e+16 q2_req=-1.740352e+16 wouldbe_up=1.684755e+16 wouldbe_lo=1.740145e+16 start_up=1.652157e+16 start_lo=1.707119e+16
+VICCLAMP br=2 i=48 nl=100 w0=4.2983203127213088 w1=4.2105260233255732 wi=1.2437804000165522 wi1=1.2058111638341313 avail=0.000000e+00 availup_raw=1.318849e+16 q_req=-1.923410e+16 q=-1.318849e+16 q2_req=-1.968096e+16 wouldbe_up=1.363534e+16 wouldbe_lo=1.923410e+16 start_up=1.338682e+16 start_lo=1.385007e+16
+VICCLAMP br=2 i=50 nl=100 w0=4.2966809724765431 w1=4.2089572195986715 wi=1.1446422611104781 wi1=1.1051515672217134 avail=6.607390e+14 availup_raw=1.204312e+16 q_req=-1.217000e+16 q=-1.204312e+16 q2_req=-1.249168e+16 wouldbe_up=1.236479e+16 wouldbe_lo=1.283074e+16 start_up=1.293440e+16 start_lo=1.339547e+16
+VICCLAMP br=2 i=50 nl=100 w0=4.2969858373319658 w1=4.2092389030058337 wi=1.1447552824070855 wi1=1.1052709340306865 avail=0.000000e+00 availup_raw=1.271087e+16 q_req=-1.792929e+16 q=-1.271087e+16 q2_req=-1.840969e+16 wouldbe_up=1.319127e+16 wouldbe_lo=1.792929e+16 start_up=1.294612e+16 start_lo=1.340751e+16
+VICCLAMP br=2 i=12 nl=100 w0=4.2964817857961917 w1=4.2088887008258338 wi=3.314342458032816 wi1=3.2393211897916285 avail=0.000000e+00 availup_raw=2.945593e+16 q_req=-4.888366e+16 q=-2.945593e+16 q2_req=-5.177406e+16 wouldbe_up=3.234633e+16 wouldbe_lo=4.888366e+16 start_up=3.880505e+16 start_lo=3.970035e+16
+VICCLAMP br=2 i=43 nl=100 w0=4.2968573496470421 w1=4.2091175212544698 wi=1.4449188504732133 wi1=1.3994411985823194 avail=0.000000e+00 availup_raw=1.690632e+16 q_req=-2.077088e+16 q=-1.690632e+16 q2_req=-2.132274e+16 wouldbe_up=1.745818e+16 wouldbe_lo=2.077088e+16 start_up=1.722873e+16 start_lo=1.778709e+16
+VICCLAMP br=2 i=13 nl=100 w0=4.2964817857961917 w1=4.2088887008258338 wi=3.2393211897916285 wi1=3.165326476458056 avail=0.000000e+00 availup_raw=2.879271e+16 q_req=-5.177406e+16 q=-2.879271e+16 q2_req=-5.453785e+16 wouldbe_up=3.155650e+16 wouldbe_lo=5.177406e+16 start_up=3.792189e+16 start_lo=3.880505e+16
+VICCLAMP br=2 i=49 nl=100 w0=4.2983203127213088 w1=4.2105260233255732 wi=1.2058111638341313 wi1=1.1673652217903114 avail=0.000000e+00 availup_raw=1.269771e+16 q_req=-1.968096e+16 q=-1.269771e+16 q2_req=-2.017343e+16 wouldbe_up=1.319018e+16 wouldbe_lo=1.968096e+16 start_up=1.295664e+16 start_lo=1.338682e+16
+VICCLAMP br=2 i=51 nl=100 w0=4.2966809724765431 w1=4.2089572195986715 wi=1.1051515672217134 wi1=1.0664286215585523 avail=0.000000e+00 availup_raw=1.129364e+16 q_req=-1.249168e+16 q=-1.129364e+16 q2_req=-1.303041e+16 wouldbe_up=1.183237e+16 wouldbe_lo=1.249168e+16 start_up=1.248160e+16 start_lo=1.293440e+16
+VICCLAMP br=2 i=51 nl=100 w0=4.2969858373319658 w1=4.2092389030058337 wi=1.1052709340306865 wi1=1.0664534953162732 avail=0.000000e+00 availup_raw=1.220111e+16 q_req=-1.840969e+16 q=-1.220111e+16 q2_req=-1.892552e+16 wouldbe_up=1.271694e+16 wouldbe_lo=1.840969e+16 start_up=1.249138e+16 start_lo=1.294612e+16
+VICCLAMP br=2 i=46 nl=100 w0=4.2964835834479604 w1=4.2087598610705514 wi=1.3109058932176414 wi1=1.268036098777241 avail=0.000000e+00 availup_raw=1.587583e+16 q_req=-1.958470e+16 q=-1.587583e+16 q2_req=-1.995117e+16 wouldbe_up=1.624230e+16 wouldbe_lo=1.958470e+16 start_up=1.598370e+16 start_lo=1.652266e+16
+VICCLAMP br=2 i=46 nl=100 w0=4.2967922451023988 w1=4.2090686241465356 wi=1.311057114946456 wi1=1.268184174612413 avail=0.000000e+00 availup_raw=1.598344e+16 q_req=-1.740352e+16 q=-1.598344e+16 q2_req=-1.772446e+16 wouldbe_up=1.630438e+16 wouldbe_lo=1.740352e+16 start_up=1.598267e+16 start_lo=1.652157e+16
+VICCLAMP br=2 i=44 nl=100 w0=4.2968573496470421 w1=4.2091175212544698 wi=1.3994411985823194 wi1=1.3548346220197307 avail=0.000000e+00 availup_raw=1.635013e+16 q_req=-2.132274e+16 q=-1.635013e+16 q2_req=-2.188127e+16 wouldbe_up=1.690866e+16 wouldbe_lo=2.132274e+16 start_up=1.668100e+16 start_lo=1.722873e+16
+VICCLAMP br=2 i=50 nl=100 w0=4.2983203127213088 w1=4.2105260233255732 wi=1.1673652217903114 wi1=1.1279232703569597 avail=0.000000e+00 availup_raw=1.230817e+16 q_req=-2.017343e+16 q=-1.230817e+16 q2_req=-2.059122e+16 wouldbe_up=1.272597e+16 wouldbe_lo=2.017343e+16 start_up=1.252266e+16 start_lo=1.295664e+16
+VICCLAMP br=2 i=47 nl=100 w0=4.2964835834479604 w1=4.2087598610705514 wi=1.268036098777241 wi1=1.2260170232672976 avail=0.000000e+00 availup_raw=1.534529e+16 q_req=-1.995117e+16 q=-1.534529e+16 q2_req=-2.031717e+16 wouldbe_up=1.571129e+16 wouldbe_lo=1.995117e+16 start_up=1.545537e+16 start_lo=1.598370e+16
+VICCLAMP br=2 i=47 nl=100 w0=4.2967922451023988 w1=4.2090686241465356 wi=1.268184174612413 wi1=1.2261619066225309 avail=0.000000e+00 availup_raw=1.545171e+16 q_req=-1.772446e+16 q=-1.545171e+16 q2_req=-1.804476e+16 wouldbe_up=1.577201e+16 wouldbe_lo=1.772446e+16 start_up=1.545439e+16 start_lo=1.598267e+16
+VICCLAMP br=2 i=14 nl=100 w0=4.2964817857961917 w1=4.2088887008258338 wi=3.165326476458056 wi1=3.0923542916926654 avail=0.000000e+00 availup_raw=2.814094e+16 q_req=-5.453785e+16 q=-2.814094e+16 q2_req=-5.717555e+16 wouldbe_up=3.077864e+16 wouldbe_lo=5.453785e+16 start_up=3.705084e+16 start_lo=3.792189e+16
+VICCLAMP br=2 i=52 nl=100 w0=4.2966809724765431 w1=4.2089572195986715 wi=1.0664286215585523 wi1=1.0292937173421459 avail=0.000000e+00 availup_raw=9.990508e+15 q_req=-1.303041e+16 q=-9.990508e+15 q2_req=-1.343993e+16 wouldbe_up=1.040003e+16 wouldbe_lo=1.303041e+16 start_up=1.203366e+16 start_lo=1.248160e+16
+VICCLAMP br=2 i=52 nl=100 w0=4.2969858373319658 w1=4.2092389030058337 wi=1.0664534953162732 wi1=1.0296615943378324 avail=0.000000e+00 availup_raw=1.175533e+16 q_req=-1.892552e+16 q=-1.175533e+16 q2_req=-1.929664e+16 wouldbe_up=1.212645e+16 wouldbe_lo=1.892552e+16 start_up=1.204304e+16 start_lo=1.249138e+16
+VICCLAMP br=2 i=45 nl=100 w0=4.2968573496470421 w1=4.2091175212544698 wi=1.3548346220197307 wi1=1.3110946403818007 avail=0.000000e+00 availup_raw=1.580379e+16 q_req=-2.188127e+16 q=-1.580379e+16 q2_req=-2.244686e+16 wouldbe_up=1.636938e+16 wouldbe_lo=2.188127e+16 start_up=1.614385e+16 start_lo=1.668100e+16
+VICCLAMP br=2 i=45 nl=100 w0=4.2966448616089155 w1=4.2089352910009437 wi=1.3547144140394565 wi1=1.3109835360097553 avail=5.478734e+14 availup_raw=1.615659e+16 q_req=-1.646203e+16 q=-1.615659e+16 q2_req=-1.677379e+16 wouldbe_up=1.646835e+16 wouldbe_lo=1.700990e+16 start_up=1.615123e+16 start_lo=1.668856e+16
+VICCLAMP br=2 i=53 nl=100 w0=4.2966809724765431 w1=4.2089572195986715 wi=1.0292937173421459 wi1=1.004595075436846 avail=0.000000e+00 availup_raw=8.639640e+15 q_req=-1.343993e+16 q=-8.639640e+15 q2_req=-1.370505e+16 wouldbe_up=8.904755e+15 wouldbe_lo=1.343993e+16 start_up=1.158893e+16 start_lo=1.203366e+16
+VICCLAMP br=2 i=53 nl=100 w0=4.2969858373319658 w1=4.2092389030058337 wi=1.0296615943378324 wi1=1.0067738292631845 avail=0.000000e+00 availup_raw=1.131564e+16 q_req=-1.929664e+16 q=-1.131564e+16 q2_req=-1.962012e+16 wouldbe_up=1.163911e+16 wouldbe_lo=1.929664e+16 start_up=1.158974e+16 start_lo=1.204304e+16
+VICCLAMP br=2 i=15 nl=100 w0=4.2964817857961917 w1=4.2088887008258338 wi=3.0923542916926654 wi1=3.0204019965339097 avail=0.000000e+00 availup_raw=2.750060e+16 q_req=-5.717555e+16 q=-2.750060e+16 q2_req=-5.968761e+16 wouldbe_up=3.001265e+16 wouldbe_lo=5.717555e+16 start_up=3.619185e+16 start_lo=3.705084e+16
+VICCLAMP br=2 i=51 nl=100 w0=4.2983203127213088 w1=4.2105260233255732 wi=1.1279232703569597 wi1=1.0877299119454713 avail=0.000000e+00 availup_raw=1.185865e+16 q_req=-2.059122e+16 q=-1.185865e+16 q2_req=-2.098923e+16 wouldbe_up=1.225666e+16 wouldbe_lo=2.059122e+16 start_up=1.208191e+16 start_lo=1.252266e+16
+VICCLAMP br=2 i=46 nl=100 w0=4.2968573496470421 w1=4.2091175212544698 wi=1.3110946403818007 wi1=1.268214408271692 avail=0.000000e+00 availup_raw=1.526733e+16 q_req=-2.244686e+16 q=-1.526733e+16 q2_req=-2.301985e+16 wouldbe_up=1.584032e+16 wouldbe_lo=2.244686e+16 start_up=1.561720e+16 start_lo=1.614385e+16
+VICCLAMP br=2 i=46 nl=100 w0=4.2966448616089155 w1=4.2089352910009437 wi=1.3109835360097553 wi1=1.268110816923578 avail=0.000000e+00 availup_raw=1.562632e+16 q_req=-1.677379e+16 q=-1.562632e+16 q2_req=-1.708482e+16 wouldbe_up=1.593735e+16 wouldbe_lo=1.677379e+16 start_up=1.562438e+16 start_lo=1.615123e+16
+VICCLAMP br=2 i=48 nl=100 w0=4.2964835834479604 w1=4.2087598610705514 wi=1.2260170232672976 wi1=1.1848431860002184 avail=0.000000e+00 availup_raw=1.482527e+16 q_req=-2.031717e+16 q=-1.482527e+16 q2_req=-2.068285e+16 wouldbe_up=1.519095e+16 wouldbe_lo=2.031717e+16 start_up=1.493760e+16 start_lo=1.545537e+16
+VICCLAMP br=2 i=48 nl=100 w0=4.2967922451023988 w1=4.2090686241465356 wi=1.2261619066225309 wi1=1.1849992720468494 avail=0.000000e+00 availup_raw=1.493074e+16 q_req=-1.804476e+16 q=-1.493074e+16 q2_req=-1.836478e+16 wouldbe_up=1.525076e+16 wouldbe_lo=1.804476e+16 start_up=1.493687e+16 start_lo=1.545439e+16
+VICCLAMP br=2 i=54 nl=100 w0=4.2966809724765431 w1=4.2089572195986715 wi=1.004595075436846 wi1=1.0051081619320257 avail=0.000000e+00 availup_raw=1.321015e+16 q_req=-1.370505e+16 q=-1.321015e+16 q2_req=-1.450656e+16 wouldbe_up=1.401166e+16 wouldbe_lo=1.370505e+16 start_up=1.117036e+16 start_lo=1.158893e+16
+VICCLAMP br=2 i=54 nl=100 w0=4.2969858373319658 w1=4.2092389030058337 wi=1.0067738292631845 wi1=1.0058528112794574 avail=0.000000e+00 availup_raw=1.097529e+16 q_req=-1.962012e+16 q=-1.097529e+16 q2_req=-2.047087e+16 wouldbe_up=1.182605e+16 wouldbe_lo=1.962012e+16 start_up=1.119873e+16 start_lo=1.158974e+16
+VICCLAMP br=2 i=52 nl=100 w0=4.2983203127213088 w1=4.2105260233255732 wi=1.0877299119454713 wi1=1.0477648788843978 avail=0.000000e+00 availup_raw=1.141348e+16 q_req=-2.098923e+16 q=-1.141348e+16 q2_req=-2.136754e+16 wouldbe_up=1.179179e+16 wouldbe_lo=2.098923e+16 start_up=1.164070e+16 start_lo=1.208191e+16
+VICCLAMP br=2 i=49 nl=100 w0=4.2964835834479604 w1=4.2087598610705514 wi=1.1848431860002184 wi1=1.1445131444599024 avail=0.000000e+00 availup_raw=1.431575e+16 q_req=-2.068285e+16 q=-1.431575e+16 q2_req=-2.104838e+16 wouldbe_up=1.468128e+16 wouldbe_lo=2.068285e+16 start_up=1.443039e+16 start_lo=1.493760e+16
+VICCLAMP br=2 i=49 nl=100 w0=4.2967922451023988 w1=4.2090686241465356 wi=1.1849992720468494 wi1=1.14471765398103 avail=0.000000e+00 availup_raw=1.442077e+16 q_req=-1.836478e+16 q=-1.442077e+16 q2_req=-1.868327e+16 wouldbe_up=1.473926e+16 wouldbe_lo=1.836478e+16 start_up=1.443030e+16 start_lo=1.493687e+16
+VICCLAMP br=2 i=16 nl=100 w0=4.2964817857961917 w1=4.2088887008258338 wi=3.0204019965339097 wi1=2.9494642580861834 avail=0.000000e+00 availup_raw=2.687162e+16 q_req=-5.968761e+16 q=-2.687162e+16 q2_req=-6.207441e+16 wouldbe_up=2.925842e+16 wouldbe_lo=5.968761e+16 start_up=3.534487e+16 start_lo=3.619185e+16
+VICCLAMP br=2 i=47 nl=100 w0=4.2968573496470421 w1=4.2091175212544698 wi=1.268214408271692 wi1=1.2261870223471727 avail=0.000000e+00 availup_raw=1.474133e+16 q_req=-2.301985e+16 q=-1.474133e+16 q2_req=-2.360054e+16 wouldbe_up=1.532202e+16 wouldbe_lo=2.301985e+16 start_up=1.510095e+16 start_lo=1.561720e+16
+VICCLAMP br=2 i=47 nl=100 w0=4.2966448616089155 w1=4.2089352910009437 wi=1.268110816923578 wi1=1.2260908945269908 avail=0.000000e+00 availup_raw=1.510644e+16 q_req=-1.708482e+16 q=-1.510644e+16 q2_req=-1.739522e+16 wouldbe_up=1.541684e+16 wouldbe_lo=1.708482e+16 start_up=1.510795e+16 start_lo=1.562438e+16
+VICCLAMP br=2 i=17 nl=100 w0=4.2964817857961917 w1=4.2088887008258338 wi=2.9494642580861834 wi1=2.8795349958061789 avail=0.000000e+00 availup_raw=2.625401e+16 q_req=-6.207441e+16 q=-2.625401e+16 q2_req=-6.433629e+16 wouldbe_up=2.851589e+16 wouldbe_lo=6.207441e+16 start_up=3.450983e+16 start_lo=3.534487e+16
+VICCLAMP br=2 i=50 nl=100 w0=4.2964835834479604 w1=4.2087598610705514 wi=1.1445131444599024 wi1=1.1050235469817291 avail=0.000000e+00 availup_raw=1.381675e+16 q_req=-2.104838e+16 q=-1.381675e+16 q2_req=-2.141376e+16 wouldbe_up=1.418213e+16 wouldbe_lo=2.104838e+16 start_up=1.393368e+16 start_lo=1.443039e+16
+VICCLAMP br=2 i=50 nl=100 w0=4.2967922451023988 w1=4.2090686241465356 wi=1.14471765398103 wi1=1.1051990507707592 avail=0.000000e+00 availup_raw=1.391877e+16 q_req=-1.868327e+16 q=-1.391877e+16 q2_req=-1.899202e+16 wouldbe_up=1.422752e+16 wouldbe_lo=1.868327e+16 start_up=1.393262e+16 start_lo=1.443030e+16
+VICCLAMP br=2 i=48 nl=100 w0=4.2968573496470421 w1=4.2091175212544698 wi=1.2261870223471727 wi1=1.1850065139541708 avail=0.000000e+00 availup_raw=1.422614e+16 q_req=-2.360054e+16 q=-1.422614e+16 q2_req=-2.418928e+16 wouldbe_up=1.481487e+16 wouldbe_lo=2.360054e+16 start_up=1.459505e+16 start_lo=1.510095e+16
+VICCLAMP br=2 i=48 nl=100 w0=4.2966448616089155 w1=4.2089352910009437 wi=1.2260908945269908 wi1=1.1849181195755392 avail=0.000000e+00 availup_raw=1.459688e+16 q_req=-1.739522e+16 q=-1.459688e+16 q2_req=-1.770509e+16 wouldbe_up=1.490674e+16 wouldbe_lo=1.739522e+16 start_up=1.460187e+16 start_lo=1.510795e+16
+VICCLAMP br=2 i=53 nl=100 w0=4.2983203127213088 w1=4.2105260233255732 wi=1.0477648788843978 wi1=1.0089691525027251 avail=0.000000e+00 availup_raw=1.098155e+16 q_req=-2.136754e+16 q=-1.098155e+16 q2_req=-2.174361e+16 wouldbe_up=1.135762e+16 wouldbe_lo=2.136754e+16 start_up=1.120308e+16 start_lo=1.164070e+16
+VICCLAMP br=2 i=55 nl=100 w0=4.2966809724765431 w1=4.2089572195986715 wi=1.0051081619320257 wi1=0.9714840444664492 avail=0.000000e+00 availup_raw=1.061042e+16 q_req=-1.450656e+16 q=-1.061042e+16 q2_req=-1.506918e+16 wouldbe_up=1.117304e+16 wouldbe_lo=1.450656e+16 start_up=1.079343e+16 start_lo=1.117036e+16
+VICCLAMP br=2 i=55 nl=100 w0=4.2969858373319658 w1=4.2092389030058337 wi=1.0058528112794574 wi1=0.96883554575520126 avail=0.000000e+00 availup_raw=1.055438e+16 q_req=-2.047087e+16 q=-1.055438e+16 q2_req=-2.093879e+16 wouldbe_up=1.102229e+16 wouldbe_lo=2.047087e+16 start_up=1.080497e+16 start_lo=1.119873e+16
+VICCLAMP br=2 i=54 nl=100 w0=4.2983203127213088 w1=4.2105260233255732 wi=1.0089691525027251 wi1=0.97101910116450429 avail=0.000000e+00 availup_raw=1.056597e+16 q_req=-2.174361e+16 q=-1.056597e+16 q2_req=-2.216154e+16 wouldbe_up=1.098389e+16 wouldbe_lo=2.174361e+16 start_up=1.077712e+16 start_lo=1.120308e+16
+VICCLAMP br=2 i=18 nl=100 w0=4.2964817857961917 w1=4.2088887008258338 wi=2.8795349958061789 wi1=2.8106097270841048 avail=0.000000e+00 availup_raw=2.564775e+16 q_req=-6.433629e+16 q=-2.564775e+16 q2_req=-6.647355e+16 wouldbe_up=2.778502e+16 wouldbe_lo=6.433629e+16 start_up=3.368669e+16 start_lo=3.450983e+16
+VICCLAMP br=2 i=56 nl=100 w0=4.2966809724765431 w1=4.2089572195986715 wi=0.9714840444664492 wi1=0.92219278637676971 avail=0.000000e+00 availup_raw=1.025856e+16 q_req=-1.506918e+16 q=-1.025856e+16 q2_req=-1.553331e+16 wouldbe_up=1.072270e+16 wouldbe_lo=1.506918e+16 start_up=1.031326e+16 start_lo=1.079343e+16
+VICCLAMP br=2 i=56 nl=100 w0=4.2969858373319658 w1=4.2092389030058337 wi=0.96883554575520126 wi1=0.91989934365659465 avail=0.000000e+00 availup_raw=1.007141e+16 q_req=-2.093879e+16 q=-1.007141e+16 q2_req=-2.135621e+16 wouldbe_up=1.048883e+16 wouldbe_lo=2.093879e+16 start_up=1.032248e+16 start_lo=1.080497e+16
+VICCLAMP br=2 i=51 nl=100 w0=4.2964835834479604 w1=4.2087598610705514 wi=1.1050235469817291 wi1=1.0663698124540435 avail=0.000000e+00 availup_raw=1.332876e+16 q_req=-2.141376e+16 q=-1.332876e+16 q2_req=-2.177605e+16 wouldbe_up=1.369105e+16 wouldbe_lo=2.141376e+16 start_up=1.344734e+16 start_lo=1.393368e+16
+VICCLAMP br=2 i=51 nl=100 w0=4.2967922451023988 w1=4.2090686241465356 wi=1.1051990507707592 wi1=1.0665968415273934 avail=0.000000e+00 availup_raw=1.341998e+16 q_req=-1.899202e+16 q=-1.341998e+16 q2_req=-1.924752e+16 wouldbe_up=1.367549e+16 wouldbe_lo=1.899202e+16 start_up=1.343868e+16 start_lo=1.393262e+16
+VICCLAMP br=2 i=49 nl=100 w0=4.2968573496470421 w1=4.2091175212544698 wi=1.1850065139541708 wi1=1.1446785904206955 avail=0.000000e+00 availup_raw=1.372136e+16 q_req=-2.418928e+16 q=-1.372136e+16 q2_req=-2.478659e+16 wouldbe_up=1.431868e+16 wouldbe_lo=2.418928e+16 start_up=1.409957e+16 start_lo=1.459505e+16
+VICCLAMP br=2 i=49 nl=100 w0=4.2966448616089155 w1=4.2089352910009437 wi=1.1849181195755392 wi1=1.1445864056953436 avail=0.000000e+00 availup_raw=1.409756e+16 q_req=-1.770509e+16 q=-1.409756e+16 q2_req=-1.801450e+16 wouldbe_up=1.440697e+16 wouldbe_lo=1.770509e+16 start_up=1.410606e+16 start_lo=1.460187e+16
+VICCLAMP br=2 i=52 nl=100 w0=4.2964835834479604 w1=4.2087598610705514 wi=1.0663698124540435 wi1=1.0286380542317628 avail=0.000000e+00 availup_raw=1.285268e+16 q_req=-2.177605e+16 q=-1.285268e+16 q2_req=-2.207662e+16 wouldbe_up=1.315325e+16 wouldbe_lo=2.177605e+16 start_up=1.297032e+16 start_lo=1.344734e+16
+VICCLAMP br=2 i=52 nl=100 w0=4.2967922451023988 w1=4.2090686241465356 wi=1.0665968415273934 wi1=1.0342571060253876 avail=0.000000e+00 availup_raw=1.292132e+16 q_req=-1.924752e+16 q=-1.292132e+16 q2_req=-1.930756e+16 wouldbe_up=1.298135e+16 wouldbe_lo=1.924752e+16 start_up=1.295082e+16 start_lo=1.343868e+16
+Error: Non-positive temperature = -130.773.
+Error: Non-positive temperature = 0.
+Error: Non-positive temperature after adjustment.
+Error: Non-positive temperature after adjustment.
+Error: Non-positive temperature after adjustment.
+[Warning] equilibrate_uv did not converge after 40 iterations.
+[Warning] equilibrate_uv did not converge after 40 iterations.
+[Warning] equilibrate_uv did not converge after 40 iterations.
+[Warning] equilibrate_uv did not converge after 40 iterations.
+[Warning] equilibrate_uv did not converge after 40 iterations.
+[Warning] equilibrate_uv did not converge after 40 iterations.
+[Warning] equilibrate_uv did not converge after 40 iterations.
+[Warning] equilibrate_uv did not converge after 40 iterations.
+[Warning] equilibrate_uv did not converge after 40 iterations.
+[Warning] equilibrate_uv did not converge after 40 iterations.
+[Warning] equilibrate_uv did not converge after 40 iterations.
+[Warning] equilibrate_uv did not converge after 40 iterations.
+[Warning] equilibrate_uv did not converge after 40 iterations.
+[Warning] equilibrate_uv did not converge after 40 iterations.
+[Warning] equilibrate_uv did not converge after 40 iterations.
+[Warning] equilibrate_uv did not converge after 40 iterations.
+[Warning] equilibrate_uv did not converge after 40 iterations.
+[Warning] equilibrate_uv did not converge after 40 iterations.
+[Warning] equilibrate_uv did not converge after 40 iterations.
+[Warning] equilibrate_uv did not converge after 40 iterations.
+[Warning] equilibrate_uv did not converge after 40 iterations.
+[Warning] equilibrate_uv did not converge after 40 iterations.
+[Warning] equilibrate_uv did not converge after 40 iterations.
+[Warning] equilibrate_uv did not converge after 40 iterations.
+[Warning] equilibrate_uv did not converge after 40 iterations.
+[Warning] equilibrate_uv did not converge after 40 iterations.
+[Warning] equilibrate_uv did not converge after 40 iterations.
+[Warning] equilibrate_uv did not converge after 40 iterations.
+[Warning] equilibrate_uv did not converge after 40 iterations.
+[Warning] equilibrate_uv did not converge after 40 iterations.
+[Warning] equilibrate_uv did not converge after 40 iterations.
+[Warning] equilibrate_uv did not converge after 40 iterations.
+[Warning] equilibrate_uv did not converge after 40 iterations.
+[Warning] equilibrate_uv did not converge after 40 iterations.
+[Warning] equilibrate_uv did not converge after 40 iterations.
+[Warning] equilibrate_uv did not converge after 40 iterations.
+[Warning] equilibrate_uv did not converge after 40 iterations.
+[Warning] equilibrate_uv did not converge after 40 iterations.
+[Warning] equilibrate_uv did not converge after 40 iterations.
+[Warning] equilibrate_uv did not converge after 40 iterations.
+[Warning] equilibrate_uv did not converge after 40 iterations.
+[Warning] equilibrate_uv did not converge after 40 iterations.
+[Warning] equilibrate_uv did not converge after 40 iterations.
+[Warning] equilibrate_uv did not converge after 40 iterations.
+[Warning] equilibrate_uv did not converge after 40 iterations.
+[Warning] equilibrate_uv did not converge after 40 iterations.
+[Warning] equilibrate_uv did not converge after 40 iterations.
+[Warning] equilibrate_uv did not converge after 40 iterations.
+[Warning] equilibrate_uv did not converge after 40 iterations.
+[Warning] equilibrate_uv did not converge after 40 iterations.
+[Warning] equilibrate_uv did not converge after 40 iterations.
+[Warning] equilibrate_uv did not converge after 40 iterations.
+[Warning] equilibrate_uv did not converge after 40 iterations.
+[Warning] equilibrate_uv did not converge after 40 iterations.
+[Warning] equilibrate_uv did not converge after 40 iterations.
+[Warning] equilibrate_uv did not converge after 40 iterations.
+[Warning] equilibrate_uv did not converge after 40 iterations.
+[Warning] equilibrate_uv did not converge after 40 iterations.
+[Warning] equilibrate_uv did not converge after 40 iterations.
+[Warning] equilibrate_uv did not converge after 40 iterations.
+[Warning] equilibrate_uv did not converge after 40 iterations.
+[Warning] equilibrate_uv did not converge after 40 iterations.
+[Warning] equilibrate_uv did not converge after 40 iterations.
+[Warning] equilibrate_uv did not converge after 40 iterations.
+[Warning] equilibrate_uv did not converge after 40 iterations.
+[Warning] equilibrate_uv did not converge after 40 iterations.
+[Warning] equilibrate_uv did not converge after 40 iterations.
+[Warning] equilibrate_uv did not converge after 40 iterations.
+[Warning] equilibrate_uv did not converge after 40 iterations.
+[Warning] equilibrate_uv did not converge after 40 iterations.
+[Warning] equilibrate_uv did not converge after 40 iterations.
+[Warning] equilibrate_uv did not converge after 40 iterations.
+[Warning] equilibrate_uv did not converge after 40 iterations.
+[Warning] equilibrate_uv did not converge after 40 iterations.
+[Warning] equilibrate_uv did not converge after 40 iterations.
+[Warning] equilibrate_uv did not converge after 40 iterations.
+[Warning] equilibrate_uv did not converge after 40 iterations.
+[Warning] equilibrate_uv did not converge after 40 iterations.
+[Warning] equilibrate_uv did not converge after 40 iterations.
+[Warning] equilibrate_uv did not converge after 40 iterations.
+[Warning] equilibrate_uv did not converge after 40 iterations.
+[Warning] equilibrate_uv did not converge after 40 iterations.
+[Warning] equilibrate_uv did not converge after 40 iterations.
+[Warning] equilibrate_uv did not converge after 40 iterations.
+[Warning] equilibrate_uv did not converge after 40 iterations.
+[Warning] equilibrate_uv did not converge after 40 iterations.
+[Warning] equilibrate_uv did not converge after 40 iterations.
+[Warning] equilibrate_uv did not converge after 40 iterations.
+[Warning] equilibrate_uv did not converge after 40 iterations.
+[Warning] equilibrate_uv did not converge after 40 iterations.
+[Warning] equilibrate_uv did not converge after 40 iterations.
+[Warning] equilibrate_uv did not converge after 40 iterations.
+[Warning] equilibrate_uv did not converge after 40 iterations.
+[Warning] equilibrate_uv did not converge after 40 iterations.
+[Warning] equilibrate_uv did not converge after 40 iterations.
+[Warning] equilibrate_uv did not converge after 40 iterations.
+[Warning] equilibrate_uv did not converge after 40 iterations.
+[Warning] equilibrate_uv did not converge after 40 iterations.
+[Warning] equilibrate_uv did not converge after 40 iterations.
+[Warning] equilibrate_uv did not converge after 40 iterations.
+[Warning] equilibrate_uv did not converge after 40 iterations.
+[Warning] equilibrate_uv did not converge after 40 iterations.
+[Warning] equilibrate_uv did not converge after 40 iterations.
+[Warning] equilibrate_uv did not converge after 40 iterations.
+[Warning] equilibrate_uv did not converge after 40 iterations.
+[Warning] equilibrate_uv did not converge after 40 iterations.
+[Warning] equilibrate_uv did not converge after 40 iterations.
+[Warning] equilibrate_uv did not converge after 40 iterations.
+[Warning] equilibrate_uv did not converge after 40 iterations.
+[Warning] equilibrate_uv did not converge after 40 iterations.
+[Warning] equilibrate_uv did not converge after 40 iterations.
+[Warning] equilibrate_uv did not converge after 40 iterations.
+[Warning] equilibrate_uv did not converge after 40 iterations.
+[Warning] equilibrate_uv did not converge after 40 iterations.
+[Warning] equilibrate_uv did not converge after 40 iterations.
+[Warning] equilibrate_uv did not converge after 40 iterations.
+[Warning] equilibrate_uv did not converge after 40 iterations.
+[Warning] equilibrate_uv did not converge after 40 iterations.
+[Warning] equilibrate_uv did not converge after 40 iterations.
+[Warning] equilibrate_uv did not converge after 40 iterations.
+[Warning] equilibrate_uv did not converge after 40 iterations.
+[Warning] equilibrate_uv did not converge after 40 iterations.
+[Warning] equilibrate_uv did not converge after 40 iterations.
+[Warning] equilibrate_uv did not converge after 40 iterations.
+[Warning] equilibrate_uv did not converge after 40 iterations.
+[Warning] equilibrate_uv did not converge after 40 iterations.
+[Warning] equilibrate_uv did not converge after 40 iterations.
+[Warning] equilibrate_uv did not converge after 40 iterations.
+[Warning] equilibrate_uv did not converge after 40 iterations.
+[Warning] equilibrate_uv did not converge after 40 iterations.
+[Warning] equilibrate_uv did not converge after 40 iterations.
+[Warning] equilibrate_uv did not converge after 40 iterations.
+[Warning] equilibrate_uv did not converge after 40 iterations.
+[Warning] equilibrate_uv did not converge after 40 iterations.
+[Warning] equilibrate_uv did not converge after 40 iterations.
+[Warning] equilibrate_uv did not converge after 40 iterations.
+[Warning] equilibrate_uv did not converge after 40 iterations.
+[Warning] equilibrate_uv did not converge after 40 iterations.
+[Warning] equilibrate_uv did not converge after 40 iterations.
+[Warning] equilibrate_uv did not converge after 40 iterations.
+[Warning] equilibrate_uv did not converge after 40 iterations.
+[Warning] equilibrate_uv did not converge after 40 iterations.
+[Warning] equilibrate_uv did not converge after 40 iterations.
+[Warning] equilibrate_uv did not converge after 40 iterations.
+[Warning] equilibrate_uv did not converge after 40 iterations.
+[Warning] equilibrate_uv did not converge after 40 iterations.
+[Warning] equilibrate_uv did not converge after 40 iterations.
+[Warning] equilibrate_uv did not converge after 40 iterations.
+[Warning] equilibrate_uv did not converge after 40 iterations.
+[Warning] equilibrate_uv did not converge after 40 iterations.
+[Warning] equilibrate_uv did not converge after 40 iterations.
+[Warning] equilibrate_uv did not converge after 40 iterations.
+[Warning] equilibrate_uv did not converge after 40 iterations.
+[Warning] equilibrate_uv did not converge after 40 iterations.
+[Warning] equilibrate_uv did not converge after 40 iterations.
+[Warning] equilibrate_uv did not converge after 40 iterations.
+[Warning] equilibrate_uv did not converge after 40 iterations.
+[Warning] equilibrate_uv did not converge after 40 iterations.
+[Warning] equilibrate_uv did not converge after 40 iterations.
+[Warning] equilibrate_uv did not converge after 40 iterations.
+[Warning] equilibrate_uv did not converge after 40 iterations.
+[Warning] equilibrate_uv did not converge after 40 iterations.
+[Warning] equilibrate_uv did not converge after 40 iterations.
+[Warning] equilibrate_uv did not converge after 40 iterations.
+[Warning] equilibrate_uv did not converge after 40 iterations.
+[Warning] equilibrate_uv did not converge after 40 iterations.
+[Warning] equilibrate_uv did not converge after 40 iterations.
+[Warning] equilibrate_uv did not converge after 40 iterations.
+[Warning] equilibrate_uv did not converge after 40 iterations.
+[Warning] equilibrate_uv did not converge after 40 iterations.
+[Warning] equilibrate_uv did not converge after 40 iterations.
+[Warning] equilibrate_uv did not converge after 40 iterations.
+[Warning] equilibrate_uv did not converge after 40 iterations.
+[Warning] equilibrate_uv did not converge after 40 iterations.
+[Warning] equilibrate_uv did not converge after 40 iterations.
+[Warning] equilibrate_uv did not converge after 40 iterations.
+[Warning] equilibrate_uv did not converge after 40 iterations.
+[Warning] equilibrate_uv did not converge after 40 iterations.
+[Warning] equilibrate_uv did not converge after 40 iterations.
+[Warning] equilibrate_uv did not converge after 40 iterations.
+[Warning] equilibrate_uv did not converge after 40 iterations.
+[Warning] equilibrate_uv did not converge after 40 iterations.
+[Warning] equilibrate_uv did not converge after 40 iterations.
+[Warning] equilibrate_uv did not converge after 40 iterations.
+[Warning] equilibrate_uv did not converge after 40 iterations.
+[Warning] equilibrate_uv did not converge after 40 iterations.
+[Warning] equilibrate_uv did not converge after 40 iterations.
+[Warning] equilibrate_uv did not converge after 40 iterations.
+[Warning] equilibrate_uv did not converge after 40 iterations.
+[Warning] equilibrate_uv did not converge after 40 iterations.
+[Warning] equilibrate_uv did not converge after 40 iterations.
+[Warning] equilibrate_uv did not converge after 40 iterations.
+[Warning] equilibrate_uv did not converge after 40 iterations.
+[Warning] equilibrate_uv did not converge after 40 iterations.
+[Warning] equilibrate_uv did not converge after 40 iterations.
+[Warning] equilibrate_uv did not converge after 40 iterations.
+[Warning] equilibrate_uv did not converge after 40 iterations.
+[Warning] equilibrate_uv did not converge after 40 iterations.
+[Warning] equilibrate_uv did not converge after 40 iterations.
+[Warning] equilibrate_uv did not converge after 40 iterations.
+[Warning] equilibrate_uv did not converge after 40 iterations.
+[Warning] equilibrate_uv did not converge after 40 iterations.
+[Warning] equilibrate_uv did not converge after 40 iterations.
+[Warning] equilibrate_uv did not converge after 40 iterations.
+[Warning] equilibrate_uv did not converge after 40 iterations.
+[Warning] equilibrate_uv did not converge after 40 iterations.
+[Warning] equilibrate_uv did not converge after 40 iterations.
+[Warning] equilibrate_uv did not converge after 40 iterations.
+[Warning] equilibrate_uv did not converge after 40 iterations.
+[Warning] equilibrate_uv did not converge after 40 iterations.
+[Warning] equilibrate_uv did not converge after 40 iterations.
+[Warning] equilibrate_uv did not converge after 40 iterations.
+[Warning] equilibrate_uv did not converge after 40 iterations.
+[Warning] equilibrate_uv did not converge after 40 iterations.
+[Warning] equilibrate_uv did not converge after 40 iterations.
+[Warning] equilibrate_uv did not converge after 40 iterations.
+[Warning] equilibrate_uv did not converge after 40 iterations.
+[Warning] equilibrate_uv did not converge after 40 iterations.
+[Warning] equilibrate_uv did not converge after 40 iterations.
+[Warning] equilibrate_uv did not converge after 40 iterations.
+[Warning] equilibrate_uv did not converge after 40 iterations.
+[Warning] equilibrate_uv did not converge after 40 iterations.
+[Warning] equilibrate_uv did not converge after 40 iterations.
+[Warning] equilibrate_uv did not converge after 40 iterations.
+[Warning] equilibrate_uv did not converge after 40 iterations.
+[Warning] equilibrate_uv did not converge after 40 iterations.
+[Warning] equilibrate_uv did not converge after 40 iterations.
+[Warning] equilibrate_uv did not converge after 40 iterations.
+[Warning] equilibrate_uv did not converge after 40 iterations.
+[Warning] equilibrate_uv did not converge after 40 iterations.
+[Warning] equilibrate_uv did not converge after 40 iterations.
+[Warning] equilibrate_uv did not converge after 40 iterations.
+[Warning] equilibrate_uv did not converge after 40 iterations.
+[Warning] equilibrate_uv did not converge after 40 iterations.
+[Warning] equilibrate_uv did not converge after 40 iterations.
+[Warning] equilibrate_uv did not converge after 40 iterations.
+[Warning] equilibrate_uv did not converge after 40 iterations.
+[Warning] equilibrate_uv did not converge after 40 iterations.
+[Warning] equilibrate_uv did not converge after 40 iterations.
+[Warning] equilibrate_uv did not converge after 40 iterations.
+[Warning] equilibrate_uv did not converge after 40 iterations.
+[Warning] equilibrate_uv did not converge after 40 iterations.
+[Warning] equilibrate_uv did not converge after 40 iterations.
+[Warning] equilibrate_uv did not converge after 40 iterations.
+[Warning] equilibrate_uv did not converge after 40 iterations.
+[Warning] equilibrate_uv did not converge after 40 iterations.
+[Warning] equilibrate_uv did not converge after 40 iterations.
+[Warning] equilibrate_uv did not converge after 40 iterations.
+[Warning] equilibrate_uv did not converge after 40 iterations.
+[Warning] equilibrate_uv did not converge after 40 iterations.
+[Warning] equilibrate_uv did not converge after 40 iterations.
+[Warning] equilibrate_uv did not converge after 40 iterations.
+[Warning] equilibrate_uv did not converge after 40 iterations.
+[Warning] equilibrate_uv did not converge after 40 iterations.
+[Warning] equilibrate_uv did not converge after 40 iterations.
+[Warning] equilibrate_uv did not converge after 40 iterations.
+[Warning] equilibrate_uv did not converge after 40 iterations.
+[Warning] equilibrate_uv did not converge after 40 iterations.
+[Warning] equilibrate_uv did not converge after 40 iterations.
+[Warning] equilibrate_uv did not converge after 40 iterations.
+[Warning] equilibrate_uv did not converge after 40 iterations.
+[Warning] equilibrate_uv did not converge after 40 iterations.
+[Warning] equilibrate_uv did not converge after 40 iterations.
+[Warning] equilibrate_uv did not converge after 40 iterations.
+[Warning] equilibrate_uv did not converge after 40 iterations.
+[Warning] equilibrate_uv did not converge after 40 iterations.
+[Warning] equilibrate_uv did not converge after 40 iterations.
+[Warning] equilibrate_uv did not converge after 40 iterations.
+[Warning] equilibrate_uv did not converge after 40 iterations.
+[Warning] equilibrate_uv did not converge after 40 iterations.
+[Warning] equilibrate_uv did not converge after 40 iterations.
+[Warning] equilibrate_uv did not converge after 40 iterations.
+[Warning] equilibrate_uv did not converge after 40 iterations.
+[Warning] equilibrate_uv did not converge after 40 iterations.
+[Warning] equilibrate_uv did not converge after 40 iterations.
+[Warning] equilibrate_uv did not converge after 40 iterations.
+[Warning] equilibrate_uv did not converge after 40 iterations.
+[Warning] equilibrate_uv did not converge after 40 iterations.
+[Warning] equilibrate_uv did not converge after 40 iterations.
+[Warning] equilibrate_uv did not converge after 40 iterations.
+[Warning] equilibrate_uv did not converge after 40 iterations.
+[Warning] equilibrate_uv did not converge after 40 iterations.
+[Warning] equilibrate_uv did not converge after 40 iterations.
+[Warning] equilibrate_uv did not converge after 40 iterations.
+[Warning] equilibrate_uv did not converge after 40 iterations.
+[Warning] equilibrate_uv did not converge after 40 iterations.
+[Warning] equilibrate_uv did not converge after 40 iterations.
+[Warning] equilibrate_uv did not converge after 40 iterations.
+[Warning] equilibrate_uv did not converge after 40 iterations.
+[Warning] equilibrate_uv did not converge after 40 iterations.
+[Warning] equilibrate_uv did not converge after 40 iterations.
+[Warning] equilibrate_uv did not converge after 40 iterations.
+[Warning] equilibrate_uv did not converge after 40 iterations.
+[Warning] equilibrate_uv did not converge after 40 iterations.
+[Warning] equilibrate_uv did not converge after 40 iterations.
+[MeshBlock] Density/pressure at or within 0.1% of the floor, the VIC dry-gas clamp emptied a cell, the limiter patched one or found a NaN, or the saturation adjustment left a cell unadjusted, or the VIC solve rejected a singular/near-singular or nonfinite column. Redoing the step with smaller dt (causes: floor clamp limiter saturation).
+[MeshBlock] Density/pressure at or within 0.1% of the floor, the VIC dry-gas clamp emptied a cell, the limiter patched one or found a NaN, or the saturation adjustment left a cell unadjusted, or the VIC solve rejected a singular/near-singular or nonfinite column. Redoing the step with smaller dt (causes: floor clamp limiter saturation).
+[MeshBlock] Density/pressure at or within 0.1% of the floor, the VIC dry-gas clamp emptied a cell, the limiter patched one or found a NaN, or the saturation adjustment left a cell unadjusted, or the VIC solve rejected a singular/near-singular or nonfinite column. Redoing the step with smaller dt (causes: floor clamp limiter saturation).
+[MeshBlock] Density/pressure at or within 0.1% of the floor, the VIC dry-gas clamp emptied a cell, the limiter patched one or found a NaN, or the saturation adjustment left a cell unadjusted, or the VIC solve rejected a singular/near-singular or nonfinite column. Redoing the step with smaller dt (causes: floor clamp limiter saturation).
+[MeshBlock] Density/pressure at or within 0.1% of the floor, the VIC dry-gas clamp emptied a cell, the limiter patched one or found a NaN, or the saturation adjustment left a cell unadjusted, or the VIC solve rejected a singular/near-singular or nonfinite column. Redoing the step with smaller dt (causes: floor clamp limiter saturation).
+[MeshBlock] Density/pressure at or within 0.1% of the floor, the VIC dry-gas clamp emptied a cell, the limiter patched one or found a NaN, or the saturation adjustment left a cell unadjusted, or the VIC solve rejected a singular/near-singular or nonfinite column. Redoing the step with smaller dt (causes: floor clamp limiter saturation).
+REDO cycle=33 t=40781.0 dt=766.849 retries=6
+STEP cycle=33 t=41164.4 dt=383.424 bound=383.424 dt_x1=766.849 binds=other maxu1=7.0764 retries=6 wall=47.8 op_wall=1.18 dmass=0.000e+00 denergy=1.333e-06
+STEP cycle=34 t=41588.4 dt=423.942 bound=423.942 dt_x1=423.942 binds=x1 maxu1=11.8407 retries=6 wall=49.0 op_wall=1.21 dmass=1.546e-16 denergy=1.340e-06
+STEP cycle=35 t=41841.7 dt=253.363 bound=253.363 dt_x1=253.363 binds=x1 maxu1=9.1265 retries=6 wall=50.2 op_wall=1.24 dmass=0.000e+00 denergy=1.343e-06
+STEP cycle=36 t=42170.4 dt=328.713 bound=328.713 dt_x1=328.713 binds=x1 maxu1=2.7383 retries=6 wall=51.4 op_wall=1.27 dmass=0.000e+00 denergy=1.348e-06
+[Warning] equilibrate_uv did not converge after 40 iterations.
+[Warning] equilibrate_uv did not converge after 40 iterations.
+[Warning] equilibrate_uv did not converge after 40 iterations.
+[Warning] equilibrate_uv did not converge after 40 iterations.
+[Warning] equilibrate_uv did not converge after 40 iterations.
+[Warning] equilibrate_uv did not converge after 40 iterations.
+[Warning] equilibrate_uv did not converge after 40 iterations.
+[Warning] equilibrate_uv did not converge after 40 iterations.
+[Warning] equilibrate_uv did not converge after 40 iterations.
+[Warning] equilibrate_uv did not converge after 40 iterations.
+[Warning] equilibrate_uv did not converge after 40 iterations.
+[Warning] equilibrate_uv did not converge after 40 iterations.
+[Warning] equilibrate_uv did not converge after 40 iterations.
+[Warning] equilibrate_uv did not converge after 40 iterations.
+[Warning] equilibrate_uv did not converge after 40 iterations.
+[Warning] equilibrate_uv did not converge after 40 iterations.
+[Warning] equilibrate_uv did not converge after 40 iterations.
+[Warning] equilibrate_uv did not converge after 40 iterations.
+[Warning] equilibrate_uv did not converge after 40 iterations.
+[Warning] equilibrate_uv did not converge after 40 iterations.
+[Warning] equilibrate_uv did not converge after 40 iterations.
+[Warning] equilibrate_uv did not converge after 40 iterations.
+[Warning] equilibrate_uv did not converge after 40 iterations.
+[Warning] equilibrate_uv did not converge after 40 iterations.
+[Warning] equilibrate_uv did not converge after 40 iterations.
+[Warning] equilibrate_uv did not converge after 40 iterations.
+[Warning] equilibrate_uv did not converge after 40 iterations.
+[Warning] equilibrate_uv did not converge after 40 iterations.
+[Warning] equilibrate_uv did not converge after 40 iterations.
+[Warning] equilibrate_uv did not converge after 40 iterations.
+[Warning] equilibrate_uv did not converge after 40 iterations.
+[Warning] equilibrate_uv did not converge after 40 iterations.
+[Warning] equilibrate_uv did not converge after 40 iterations.
+[Warning] equilibrate_uv did not converge after 40 iterations.
+[Warning] equilibrate_uv did not converge after 40 iterations.
+[Warning] equilibrate_uv did not converge after 40 iterations.
+[Warning] equilibrate_uv did not converge after 40 iterations.
+[Warning] equilibrate_uv did not converge after 40 iterations.
+[Warning] equilibrate_uv did not converge after 40 iterations.
+[Warning] equilibrate_uv did not converge after 40 iterations.
+[Warning] equilibrate_uv did not converge after 40 iterations.
+[Warning] equilibrate_uv did not converge after 40 iterations.
+[Warning] equilibrate_uv did not converge after 40 iterations.
+[Warning] equilibrate_uv did not converge after 40 iterations.
+[Warning] equilibrate_uv did not converge after 40 iterations.
+[Warning] equilibrate_uv did not converge after 40 iterations.
+[Warning] equilibrate_uv did not converge after 40 iterations.
+[Warning] equilibrate_uv did not converge after 40 iterations.
+[Warning] equilibrate_uv did not converge after 40 iterations.
+[MeshBlock] Density/pressure at or within 0.1% of the floor, the VIC dry-gas clamp emptied a cell, the limiter patched one or found a NaN, or the saturation adjustment left a cell unadjusted, or the VIC solve rejected a singular/near-singular or nonfinite column. Redoing the step with smaller dt (causes: clamp limiter saturation).
+[MeshBlock] Density/pressure at or within 0.1% of the floor, the VIC dry-gas clamp emptied a cell, the limiter patched one or found a NaN, or the saturation adjustment left a cell unadjusted, or the VIC solve rejected a singular/near-singular or nonfinite column. Redoing the step with smaller dt (causes: clamp limiter saturation).
+[MeshBlock] Density/pressure at or within 0.1% of the floor, the VIC dry-gas clamp emptied a cell, the limiter patched one or found a NaN, or the saturation adjustment left a cell unadjusted, or the VIC solve rejected a singular/near-singular or nonfinite column. Redoing the step with smaller dt (causes: clamp limiter saturation).
+[MeshBlock] Density/pressure at or within 0.1% of the floor, the VIC dry-gas clamp emptied a cell, the limiter patched one or found a NaN, or the saturation adjustment left a cell unadjusted, or the VIC solve rejected a singular/near-singular or nonfinite column. Redoing the step with smaller dt (causes: clamp limiter saturation).
+[MeshBlock] Density/pressure at or within 0.1% of the floor, the VIC dry-gas clamp emptied a cell, the limiter patched one or found a NaN, or the saturation adjustment left a cell unadjusted, or the VIC solve rejected a singular/near-singular or nonfinite column. Redoing the step with smaller dt (causes: clamp limiter saturation).
+[MeshBlock] Density/pressure at or within 0.1% of the floor, the VIC dry-gas clamp emptied a cell, the limiter patched one or found a NaN, or the saturation adjustment left a cell unadjusted, or the VIC solve rejected a singular/near-singular or nonfinite column. Redoing the step with smaller dt (causes: clamp limiter saturation).
+REDO cycle=37 t=42170.4 dt=1095.567 retries=7
+[MeshBlock] Density/pressure at or within 0.1% of the floor, the VIC dry-gas clamp emptied a cell, the limiter patched one or found a NaN, or the saturation adjustment left a cell unadjusted, or the VIC solve rejected a singular/near-singular or nonfinite column. Redoing the step with smaller dt (causes: clamp).
+[MeshBlock] Density/pressure at or within 0.1% of the floor, the VIC dry-gas clamp emptied a cell, the limiter patched one or found a NaN, or the saturation adjustment left a cell unadjusted, or the VIC solve rejected a singular/near-singular or nonfinite column. Redoing the step with smaller dt (causes: clamp).
+[MeshBlock] Density/pressure at or within 0.1% of the floor, the VIC dry-gas clamp emptied a cell, the limiter patched one or found a NaN, or the saturation adjustment left a cell unadjusted, or the VIC solve rejected a singular/near-singular or nonfinite column. Redoing the step with smaller dt (causes: clamp).
+[MeshBlock] Density/pressure at or within 0.1% of the floor, the VIC dry-gas clamp emptied a cell, the limiter patched one or found a NaN, or the saturation adjustment left a cell unadjusted, or the VIC solve rejected a singular/near-singular or nonfinite column. Redoing the step with smaller dt (causes: clamp).
+[MeshBlock] Density/pressure at or within 0.1% of the floor, the VIC dry-gas clamp emptied a cell, the limiter patched one or found a NaN, or the saturation adjustment left a cell unadjusted, or the VIC solve rejected a singular/near-singular or nonfinite column. Redoing the step with smaller dt (causes: clamp).
+[MeshBlock] Density/pressure at or within 0.1% of the floor, the VIC dry-gas clamp emptied a cell, the limiter patched one or found a NaN, or the saturation adjustment left a cell unadjusted, or the VIC solve rejected a singular/near-singular or nonfinite column. Redoing the step with smaller dt (causes: clamp).
+REDO cycle=37 t=42170.4 dt=547.784 retries=8
+STEP cycle=37 t=42444.3 dt=273.892 bound=273.892 dt_x1=1095.567 binds=other maxu1=2.6888 retries=8 wall=55.0 op_wall=1.30 dmass=1.546e-16 denergy=1.352e-06
+[MeshBlock] Density/pressure at or within 0.1% of the floor, the VIC dry-gas clamp emptied a cell, the limiter patched one or found a NaN, or the saturation adjustment left a cell unadjusted, or the VIC solve rejected a singular/near-singular or nonfinite column. Redoing the step with smaller dt (causes: clamp limiter).
+[MeshBlock] Density/pressure at or within 0.1% of the floor, the VIC dry-gas clamp emptied a cell, the limiter patched one or found a NaN, or the saturation adjustment left a cell unadjusted, or the VIC solve rejected a singular/near-singular or nonfinite column. Redoing the step with smaller dt (causes: clamp limiter).
+[MeshBlock] Density/pressure at or within 0.1% of the floor, the VIC dry-gas clamp emptied a cell, the limiter patched one or found a NaN, or the saturation adjustment left a cell unadjusted, or the VIC solve rejected a singular/near-singular or nonfinite column. Redoing the step with smaller dt (causes: clamp limiter).
+[MeshBlock] Density/pressure at or within 0.1% of the floor, the VIC dry-gas clamp emptied a cell, the limiter patched one or found a NaN, or the saturation adjustment left a cell unadjusted, or the VIC solve rejected a singular/near-singular or nonfinite column. Redoing the step with smaller dt (causes: clamp limiter).
+[MeshBlock] Density/pressure at or within 0.1% of the floor, the VIC dry-gas clamp emptied a cell, the limiter patched one or found a NaN, or the saturation adjustment left a cell unadjusted, or the VIC solve rejected a singular/near-singular or nonfinite column. Redoing the step with smaller dt (causes: clamp limiter).
+[MeshBlock] Density/pressure at or within 0.1% of the floor, the VIC dry-gas clamp emptied a cell, the limiter patched one or found a NaN, or the saturation adjustment left a cell unadjusted, or the VIC solve rejected a singular/near-singular or nonfinite column. Redoing the step with smaller dt (causes: clamp limiter).
+REDO cycle=38 t=42444.3 dt=1115.752 retries=9
+STEP cycle=38 t=43002.2 dt=557.876 bound=557.876 dt_x1=1115.752 binds=other maxu1=4.6906 retries=9 wall=57.4 op_wall=1.33 dmass=0.000e+00 denergy=1.360e-06
+STEP cycle=39 t=43641.8 dt=639.580 bound=639.580 dt_x1=639.580 binds=x1 maxu1=4.8386 retries=9 wall=58.6 op_wall=1.36 dmass=0.000e+00 denergy=1.369e-06
+STEP cycle=40 t=44261.8 dt=620.009 bound=620.009 dt_x1=620.009 binds=x1 maxu1=2.4120 retries=9 wall=59.8 op_wall=1.39 dmass=0.000e+00 denergy=1.378e-06
+[MeshBlock] Density/pressure at or within 0.1% of the floor, the VIC dry-gas clamp emptied a cell, the limiter patched one or found a NaN, or the saturation adjustment left a cell unadjusted, or the VIC solve rejected a singular/near-singular or nonfinite column. Redoing the step with smaller dt (causes: clamp).
+[MeshBlock] Density/pressure at or within 0.1% of the floor, the VIC dry-gas clamp emptied a cell, the limiter patched one or found a NaN, or the saturation adjustment left a cell unadjusted, or the VIC solve rejected a singular/near-singular or nonfinite column. Redoing the step with smaller dt (causes: clamp).
+[MeshBlock] Density/pressure at or within 0.1% of the floor, the VIC dry-gas clamp emptied a cell, the limiter patched one or found a NaN, or the saturation adjustment left a cell unadjusted, or the VIC solve rejected a singular/near-singular or nonfinite column. Redoing the step with smaller dt (causes: clamp).
+[MeshBlock] Density/pressure at or within 0.1% of the floor, the VIC dry-gas clamp emptied a cell, the limiter patched one or found a NaN, or the saturation adjustment left a cell unadjusted, or the VIC solve rejected a singular/near-singular or nonfinite column. Redoing the step with smaller dt (causes: clamp).
+[MeshBlock] Density/pressure at or within 0.1% of the floor, the VIC dry-gas clamp emptied a cell, the limiter patched one or found a NaN, or the saturation adjustment left a cell unadjusted, or the VIC solve rejected a singular/near-singular or nonfinite column. Redoing the step with smaller dt (causes: clamp).
+[MeshBlock] Density/pressure at or within 0.1% of the floor, the VIC dry-gas clamp emptied a cell, the limiter patched one or found a NaN, or the saturation adjustment left a cell unadjusted, or the VIC solve rejected a singular/near-singular or nonfinite column. Redoing the step with smaller dt (causes: clamp).
+REDO cycle=41 t=44261.8 dt=1243.780 retries=10
+STEP cycle=41 t=44883.7 dt=621.890 bound=621.890 dt_x1=1243.780 binds=other maxu1=2.5104 retries=10 wall=62.2 op_wall=1.42 dmass=1.546e-16 denergy=1.387e-06
+[MeshBlock] Density/pressure at or within 0.1% of the floor, the VIC dry-gas clamp emptied a cell, the limiter patched one or found a NaN, or the saturation adjustment left a cell unadjusted, or the VIC solve rejected a singular/near-singular or nonfinite column. Redoing the step with smaller dt (causes: clamp limiter).
+[MeshBlock] Density/pressure at or within 0.1% of the floor, the VIC dry-gas clamp emptied a cell, the limiter patched one or found a NaN, or the saturation adjustment left a cell unadjusted, or the VIC solve rejected a singular/near-singular or nonfinite column. Redoing the step with smaller dt (causes: clamp limiter).
+[MeshBlock] Density/pressure at or within 0.1% of the floor, the VIC dry-gas clamp emptied a cell, the limiter patched one or found a NaN, or the saturation adjustment left a cell unadjusted, or the VIC solve rejected a singular/near-singular or nonfinite column. Redoing the step with smaller dt (causes: clamp limiter).
+[MeshBlock] Density/pressure at or within 0.1% of the floor, the VIC dry-gas clamp emptied a cell, the limiter patched one or found a NaN, or the saturation adjustment left a cell unadjusted, or the VIC solve rejected a singular/near-singular or nonfinite column. Redoing the step with smaller dt (causes: clamp limiter).
+[MeshBlock] Density/pressure at or within 0.1% of the floor, the VIC dry-gas clamp emptied a cell, the limiter patched one or found a NaN, or the saturation adjustment left a cell unadjusted, or the VIC solve rejected a singular/near-singular or nonfinite column. Redoing the step with smaller dt (causes: clamp limiter).
+[MeshBlock] Density/pressure at or within 0.1% of the floor, the VIC dry-gas clamp emptied a cell, the limiter patched one or found a NaN, or the saturation adjustment left a cell unadjusted, or the VIC solve rejected a singular/near-singular or nonfinite column. Redoing the step with smaller dt (causes: clamp limiter).
+REDO cycle=42 t=44883.7 dt=1195.052 retries=11
+STEP cycle=42 t=45481.2 dt=597.526 bound=597.526 dt_x1=1195.052 binds=other maxu1=5.2873 retries=11 wall=64.6 op_wall=1.44 dmass=0.000e+00 denergy=1.395e-06
+[MeshBlock] Density/pressure at or within 0.1% of the floor, the VIC dry-gas clamp emptied a cell, the limiter patched one or found a NaN, or the saturation adjustment left a cell unadjusted, or the VIC solve rejected a singular/near-singular or nonfinite column. Redoing the step with smaller dt (causes: clamp).
+[MeshBlock] Density/pressure at or within 0.1% of the floor, the VIC dry-gas clamp emptied a cell, the limiter patched one or found a NaN, or the saturation adjustment left a cell unadjusted, or the VIC solve rejected a singular/near-singular or nonfinite column. Redoing the step with smaller dt (causes: clamp).
+[MeshBlock] Density/pressure at or within 0.1% of the floor, the VIC dry-gas clamp emptied a cell, the limiter patched one or found a NaN, or the saturation adjustment left a cell unadjusted, or the VIC solve rejected a singular/near-singular or nonfinite column. Redoing the step with smaller dt (causes: clamp).
+[MeshBlock] Density/pressure at or within 0.1% of the floor, the VIC dry-gas clamp emptied a cell, the limiter patched one or found a NaN, or the saturation adjustment left a cell unadjusted, or the VIC solve rejected a singular/near-singular or nonfinite column. Redoing the step with smaller dt (causes: clamp).
+[MeshBlock] Density/pressure at or within 0.1% of the floor, the VIC dry-gas clamp emptied a cell, the limiter patched one or found a NaN, or the saturation adjustment left a cell unadjusted, or the VIC solve rejected a singular/near-singular or nonfinite column. Redoing the step with smaller dt (causes: clamp).
+[MeshBlock] Density/pressure at or within 0.1% of the floor, the VIC dry-gas clamp emptied a cell, the limiter patched one or found a NaN, or the saturation adjustment left a cell unadjusted, or the VIC solve rejected a singular/near-singular or nonfinite column. Redoing the step with smaller dt (causes: clamp).
+REDO cycle=43 t=45481.2 dt=567.402 retries=12
+[MeshBlock] Density/pressure at or within 0.1% of the floor, the VIC dry-gas clamp emptied a cell, the limiter patched one or found a NaN, or the saturation adjustment left a cell unadjusted, or the VIC solve rejected a singular/near-singular or nonfinite column. Redoing the step with smaller dt (causes: clamp).
+[MeshBlock] Density/pressure at or within 0.1% of the floor, the VIC dry-gas clamp emptied a cell, the limiter patched one or found a NaN, or the saturation adjustment left a cell unadjusted, or the VIC solve rejected a singular/near-singular or nonfinite column. Redoing the step with smaller dt (causes: clamp).
+[MeshBlock] Density/pressure at or within 0.1% of the floor, the VIC dry-gas clamp emptied a cell, the limiter patched one or found a NaN, or the saturation adjustment left a cell unadjusted, or the VIC solve rejected a singular/near-singular or nonfinite column. Redoing the step with smaller dt (causes: clamp).
+[MeshBlock] Density/pressure at or within 0.1% of the floor, the VIC dry-gas clamp emptied a cell, the limiter patched one or found a NaN, or the saturation adjustment left a cell unadjusted, or the VIC solve rejected a singular/near-singular or nonfinite column. Redoing the step with smaller dt (causes: clamp).
+[MeshBlock] Density/pressure at or within 0.1% of the floor, the VIC dry-gas clamp emptied a cell, the limiter patched one or found a NaN, or the saturation adjustment left a cell unadjusted, or the VIC solve rejected a singular/near-singular or nonfinite column. Redoing the step with smaller dt (causes: clamp).
+[MeshBlock] Density/pressure at or within 0.1% of the floor, the VIC dry-gas clamp emptied a cell, the limiter patched one or found a NaN, or the saturation adjustment left a cell unadjusted, or the VIC solve rejected a singular/near-singular or nonfinite column. Redoing the step with smaller dt (causes: clamp).
+REDO cycle=43 t=45481.2 dt=283.701 retries=13
+STEP cycle=43 t=45623.1 dt=141.851 bound=141.851 dt_x1=567.402 binds=other maxu1=3.3855 retries=13 wall=68.2 op_wall=1.47 dmass=1.546e-16 denergy=1.397e-06
+STEP cycle=44 t=46509.2 dt=886.138 bound=886.138 dt_x1=886.138 binds=x1 maxu1=2.8688 retries=13 wall=69.4 op_wall=1.50 dmass=1.546e-16 denergy=1.409e-06
+[MeshBlock] Density/pressure at or within 0.1% of the floor, the VIC dry-gas clamp emptied a cell, the limiter patched one or found a NaN, or the saturation adjustment left a cell unadjusted, or the VIC solve rejected a singular/near-singular or nonfinite column. Redoing the step with smaller dt (causes: clamp).
+[MeshBlock] Density/pressure at or within 0.1% of the floor, the VIC dry-gas clamp emptied a cell, the limiter patched one or found a NaN, or the saturation adjustment left a cell unadjusted, or the VIC solve rejected a singular/near-singular or nonfinite column. Redoing the step with smaller dt (causes: clamp).
+[MeshBlock] Density/pressure at or within 0.1% of the floor, the VIC dry-gas clamp emptied a cell, the limiter patched one or found a NaN, or the saturation adjustment left a cell unadjusted, or the VIC solve rejected a singular/near-singular or nonfinite column. Redoing the step with smaller dt (causes: clamp).
+[MeshBlock] Density/pressure at or within 0.1% of the floor, the VIC dry-gas clamp emptied a cell, the limiter patched one or found a NaN, or the saturation adjustment left a cell unadjusted, or the VIC solve rejected a singular/near-singular or nonfinite column. Redoing the step with smaller dt (causes: clamp).
+[MeshBlock] Density/pressure at or within 0.1% of the floor, the VIC dry-gas clamp emptied a cell, the limiter patched one or found a NaN, or the saturation adjustment left a cell unadjusted, or the VIC solve rejected a singular/near-singular or nonfinite column. Redoing the step with smaller dt (causes: clamp).
+[MeshBlock] Density/pressure at or within 0.1% of the floor, the VIC dry-gas clamp emptied a cell, the limiter patched one or found a NaN, or the saturation adjustment left a cell unadjusted, or the VIC solve rejected a singular/near-singular or nonfinite column. Redoing the step with smaller dt (causes: clamp).
+REDO cycle=45 t=46509.2 dt=1045.742 retries=14
+STEP cycle=45 t=47032.1 dt=522.871 bound=522.871 dt_x1=1045.742 binds=other maxu1=2.2687 retries=14 wall=71.8 op_wall=1.53 dmass=1.546e-16 denergy=1.416e-06
+[MeshBlock] Density/pressure at or within 0.1% of the floor, the VIC dry-gas clamp emptied a cell, the limiter patched one or found a NaN, or the saturation adjustment left a cell unadjusted, or the VIC solve rejected a singular/near-singular or nonfinite column. Redoing the step with smaller dt (causes: clamp).
+[MeshBlock] Density/pressure at or within 0.1% of the floor, the VIC dry-gas clamp emptied a cell, the limiter patched one or found a NaN, or the saturation adjustment left a cell unadjusted, or the VIC solve rejected a singular/near-singular or nonfinite column. Redoing the step with smaller dt (causes: clamp).
+[MeshBlock] Density/pressure at or within 0.1% of the floor, the VIC dry-gas clamp emptied a cell, the limiter patched one or found a NaN, or the saturation adjustment left a cell unadjusted, or the VIC solve rejected a singular/near-singular or nonfinite column. Redoing the step with smaller dt (causes: clamp).
+[MeshBlock] Density/pressure at or within 0.1% of the floor, the VIC dry-gas clamp emptied a cell, the limiter patched one or found a NaN, or the saturation adjustment left a cell unadjusted, or the VIC solve rejected a singular/near-singular or nonfinite column. Redoing the step with smaller dt (causes: clamp).
+[MeshBlock] Density/pressure at or within 0.1% of the floor, the VIC dry-gas clamp emptied a cell, the limiter patched one or found a NaN, or the saturation adjustment left a cell unadjusted, or the VIC solve rejected a singular/near-singular or nonfinite column. Redoing the step with smaller dt (causes: clamp).
+[MeshBlock] Density/pressure at or within 0.1% of the floor, the VIC dry-gas clamp emptied a cell, the limiter patched one or found a NaN, or the saturation adjustment left a cell unadjusted, or the VIC solve rejected a singular/near-singular or nonfinite column. Redoing the step with smaller dt (causes: clamp).
+REDO cycle=46 t=47032.1 dt=1322.320 retries=15
+STEP cycle=46 t=47693.2 dt=661.160 bound=661.160 dt_x1=1322.320 binds=other maxu1=2.3020 retries=15 wall=74.2 op_wall=1.56 dmass=1.546e-16 denergy=1.424e-06
+STEP cycle=47 t=48996.4 dt=1303.210 bound=1303.210 dt_x1=1303.210 binds=x1 maxu1=2.9061 retries=15 wall=75.4 op_wall=1.60 dmass=0.000e+00 denergy=1.442e-06
+[MeshBlock] Density/pressure at or within 0.1% of the floor, the VIC dry-gas clamp emptied a cell, the limiter patched one or found a NaN, or the saturation adjustment left a cell unadjusted, or the VIC solve rejected a singular/near-singular or nonfinite column. Redoing the step with smaller dt (causes: clamp).
+[MeshBlock] Density/pressure at or within 0.1% of the floor, the VIC dry-gas clamp emptied a cell, the limiter patched one or found a NaN, or the saturation adjustment left a cell unadjusted, or the VIC solve rejected a singular/near-singular or nonfinite column. Redoing the step with smaller dt (causes: clamp).
+[MeshBlock] Density/pressure at or within 0.1% of the floor, the VIC dry-gas clamp emptied a cell, the limiter patched one or found a NaN, or the saturation adjustment left a cell unadjusted, or the VIC solve rejected a singular/near-singular or nonfinite column. Redoing the step with smaller dt (causes: clamp).
+[MeshBlock] Density/pressure at or within 0.1% of the floor, the VIC dry-gas clamp emptied a cell, the limiter patched one or found a NaN, or the saturation adjustment left a cell unadjusted, or the VIC solve rejected a singular/near-singular or nonfinite column. Redoing the step with smaller dt (causes: clamp).
+[MeshBlock] Density/pressure at or within 0.1% of the floor, the VIC dry-gas clamp emptied a cell, the limiter patched one or found a NaN, or the saturation adjustment left a cell unadjusted, or the VIC solve rejected a singular/near-singular or nonfinite column. Redoing the step with smaller dt (causes: clamp).
+[MeshBlock] Density/pressure at or within 0.1% of the floor, the VIC dry-gas clamp emptied a cell, the limiter patched one or found a NaN, or the saturation adjustment left a cell unadjusted, or the VIC solve rejected a singular/near-singular or nonfinite column. Redoing the step with smaller dt (causes: clamp).
+REDO cycle=48 t=48996.4 dt=1032.315 retries=16
+STEP cycle=48 t=49512.6 dt=516.158 bound=516.158 dt_x1=1032.315 binds=other maxu1=2.3999 retries=16 wall=77.8 op_wall=1.63 dmass=1.546e-16 denergy=1.449e-06
+[MeshBlock] Density/pressure at or within 0.1% of the floor, the VIC dry-gas clamp emptied a cell, the limiter patched one or found a NaN, or the saturation adjustment left a cell unadjusted, or the VIC solve rejected a singular/near-singular or nonfinite column. Redoing the step with smaller dt (causes: clamp).
+[MeshBlock] Density/pressure at or within 0.1% of the floor, the VIC dry-gas clamp emptied a cell, the limiter patched one or found a NaN, or the saturation adjustment left a cell unadjusted, or the VIC solve rejected a singular/near-singular or nonfinite column. Redoing the step with smaller dt (causes: clamp).
+[MeshBlock] Density/pressure at or within 0.1% of the floor, the VIC dry-gas clamp emptied a cell, the limiter patched one or found a NaN, or the saturation adjustment left a cell unadjusted, or the VIC solve rejected a singular/near-singular or nonfinite column. Redoing the step with smaller dt (causes: clamp).
+[MeshBlock] Density/pressure at or within 0.1% of the floor, the VIC dry-gas clamp emptied a cell, the limiter patched one or found a NaN, or the saturation adjustment left a cell unadjusted, or the VIC solve rejected a singular/near-singular or nonfinite column. Redoing the step with smaller dt (causes: clamp).
+[MeshBlock] Density/pressure at or within 0.1% of the floor, the VIC dry-gas clamp emptied a cell, the limiter patched one or found a NaN, or the saturation adjustment left a cell unadjusted, or the VIC solve rejected a singular/near-singular or nonfinite column. Redoing the step with smaller dt (causes: clamp).
+[MeshBlock] Density/pressure at or within 0.1% of the floor, the VIC dry-gas clamp emptied a cell, the limiter patched one or found a NaN, or the saturation adjustment left a cell unadjusted, or the VIC solve rejected a singular/near-singular or nonfinite column. Redoing the step with smaller dt (causes: clamp).
+REDO cycle=49 t=49512.6 dt=1250.063 retries=17
+STEP cycle=49 t=50137.6 dt=625.031 bound=625.031 dt_x1=1250.063 binds=other maxu1=2.4711 retries=17 wall=80.3 op_wall=1.66 dmass=1.546e-16 denergy=1.457e-06
+STEP cycle=50 t=51351.7 dt=1214.019 bound=1214.019 dt_x1=1214.019 binds=x1 maxu1=2.7965 retries=17 wall=81.5 op_wall=1.70 dmass=0.000e+00 denergy=1.473e-06
+[MeshBlock] Density/pressure at or within 0.1% of the floor, the VIC dry-gas clamp emptied a cell, the limiter patched one or found a NaN, or the saturation adjustment left a cell unadjusted, or the VIC solve rejected a singular/near-singular or nonfinite column. Redoing the step with smaller dt (causes: clamp).
+[MeshBlock] Density/pressure at or within 0.1% of the floor, the VIC dry-gas clamp emptied a cell, the limiter patched one or found a NaN, or the saturation adjustment left a cell unadjusted, or the VIC solve rejected a singular/near-singular or nonfinite column. Redoing the step with smaller dt (causes: clamp).
+[MeshBlock] Density/pressure at or within 0.1% of the floor, the VIC dry-gas clamp emptied a cell, the limiter patched one or found a NaN, or the saturation adjustment left a cell unadjusted, or the VIC solve rejected a singular/near-singular or nonfinite column. Redoing the step with smaller dt (causes: clamp).
+[MeshBlock] Density/pressure at or within 0.1% of the floor, the VIC dry-gas clamp emptied a cell, the limiter patched one or found a NaN, or the saturation adjustment left a cell unadjusted, or the VIC solve rejected a singular/near-singular or nonfinite column. Redoing the step with smaller dt (causes: clamp).
+[MeshBlock] Density/pressure at or within 0.1% of the floor, the VIC dry-gas clamp emptied a cell, the limiter patched one or found a NaN, or the saturation adjustment left a cell unadjusted, or the VIC solve rejected a singular/near-singular or nonfinite column. Redoing the step with smaller dt (causes: clamp).
+[MeshBlock] Density/pressure at or within 0.1% of the floor, the VIC dry-gas clamp emptied a cell, the limiter patched one or found a NaN, or the saturation adjustment left a cell unadjusted, or the VIC solve rejected a singular/near-singular or nonfinite column. Redoing the step with smaller dt (causes: clamp).
+REDO cycle=51 t=51351.7 dt=1072.756 retries=18
+STEP cycle=51 t=51888.0 dt=536.378 bound=536.378 dt_x1=1072.756 binds=other maxu1=2.5124 retries=18 wall=83.9 op_wall=1.73 dmass=0.000e+00 denergy=1.479e-06
+[MeshBlock] Density/pressure at or within 0.1% of the floor, the VIC dry-gas clamp emptied a cell, the limiter patched one or found a NaN, or the saturation adjustment left a cell unadjusted, or the VIC solve rejected a singular/near-singular or nonfinite column. Redoing the step with smaller dt (causes: clamp).
+[MeshBlock] Density/pressure at or within 0.1% of the floor, the VIC dry-gas clamp emptied a cell, the limiter patched one or found a NaN, or the saturation adjustment left a cell unadjusted, or the VIC solve rejected a singular/near-singular or nonfinite column. Redoing the step with smaller dt (causes: clamp).
+[MeshBlock] Density/pressure at or within 0.1% of the floor, the VIC dry-gas clamp emptied a cell, the limiter patched one or found a NaN, or the saturation adjustment left a cell unadjusted, or the VIC solve rejected a singular/near-singular or nonfinite column. Redoing the step with smaller dt (causes: clamp).
+[MeshBlock] Density/pressure at or within 0.1% of the floor, the VIC dry-gas clamp emptied a cell, the limiter patched one or found a NaN, or the saturation adjustment left a cell unadjusted, or the VIC solve rejected a singular/near-singular or nonfinite column. Redoing the step with smaller dt (causes: clamp).
+[MeshBlock] Density/pressure at or within 0.1% of the floor, the VIC dry-gas clamp emptied a cell, the limiter patched one or found a NaN, or the saturation adjustment left a cell unadjusted, or the VIC solve rejected a singular/near-singular or nonfinite column. Redoing the step with smaller dt (causes: clamp).
+[MeshBlock] Density/pressure at or within 0.1% of the floor, the VIC dry-gas clamp emptied a cell, the limiter patched one or found a NaN, or the saturation adjustment left a cell unadjusted, or the VIC solve rejected a singular/near-singular or nonfinite column. Redoing the step with smaller dt (causes: clamp).
+REDO cycle=52 t=51888.0 dt=1194.093 retries=19
+STEP cycle=52 t=52485.1 dt=597.047 bound=597.047 dt_x1=1194.093 binds=other maxu1=2.5413 retries=19 wall=86.3 op_wall=1.77 dmass=0.000e+00 denergy=1.487e-06
+STEP cycle=53 t=53665.6 dt=1180.517 bound=1180.517 dt_x1=1180.517 binds=x1 maxu1=3.4932 retries=19 wall=87.5 op_wall=1.80 dmass=0.000e+00 denergy=1.502e-06
+[MeshBlock] Density/pressure at or within 0.1% of the floor, the VIC dry-gas clamp emptied a cell, the limiter patched one or found a NaN, or the saturation adjustment left a cell unadjusted, or the VIC solve rejected a singular/near-singular or nonfinite column. Redoing the step with smaller dt (causes: clamp limiter).
+[MeshBlock] Density/pressure at or within 0.1% of the floor, the VIC dry-gas clamp emptied a cell, the limiter patched one or found a NaN, or the saturation adjustment left a cell unadjusted, or the VIC solve rejected a singular/near-singular or nonfinite column. Redoing the step with smaller dt (causes: clamp limiter).
+[MeshBlock] Density/pressure at or within 0.1% of the floor, the VIC dry-gas clamp emptied a cell, the limiter patched one or found a NaN, or the saturation adjustment left a cell unadjusted, or the VIC solve rejected a singular/near-singular or nonfinite column. Redoing the step with smaller dt (causes: clamp limiter).
+[MeshBlock] Density/pressure at or within 0.1% of the floor, the VIC dry-gas clamp emptied a cell, the limiter patched one or found a NaN, or the saturation adjustment left a cell unadjusted, or the VIC solve rejected a singular/near-singular or nonfinite column. Redoing the step with smaller dt (causes: clamp limiter).
+[MeshBlock] Density/pressure at or within 0.1% of the floor, the VIC dry-gas clamp emptied a cell, the limiter patched one or found a NaN, or the saturation adjustment left a cell unadjusted, or the VIC solve rejected a singular/near-singular or nonfinite column. Redoing the step with smaller dt (causes: clamp limiter).
+[MeshBlock] Density/pressure at or within 0.1% of the floor, the VIC dry-gas clamp emptied a cell, the limiter patched one or found a NaN, or the saturation adjustment left a cell unadjusted, or the VIC solve rejected a singular/near-singular or nonfinite column. Redoing the step with smaller dt (causes: clamp limiter).
+REDO cycle=54 t=53665.6 dt=858.807 retries=20
+STEP cycle=54 t=54095.0 dt=429.404 bound=429.404 dt_x1=858.807 binds=other maxu1=2.9154 retries=20 wall=90.0 op_wall=1.83 dmass=0.000e+00 denergy=1.508e-06
+STEP cycle=55 t=55124.0 dt=1029.030 bound=1029.030 dt_x1=1029.030 binds=x1 maxu1=3.1934 retries=20 wall=91.2 op_wall=1.88 dmass=0.000e+00 denergy=1.521e-06
+[MeshBlock] Density/pressure at or within 0.1% of the floor, the VIC dry-gas clamp emptied a cell, the limiter patched one or found a NaN, or the saturation adjustment left a cell unadjusted, or the VIC solve rejected a singular/near-singular or nonfinite column. Redoing the step with smaller dt (causes: clamp limiter).
+[MeshBlock] Density/pressure at or within 0.1% of the floor, the VIC dry-gas clamp emptied a cell, the limiter patched one or found a NaN, or the saturation adjustment left a cell unadjusted, or the VIC solve rejected a singular/near-singular or nonfinite column. Redoing the step with smaller dt (causes: clamp limiter).
+[MeshBlock] Density/pressure at or within 0.1% of the floor, the VIC dry-gas clamp emptied a cell, the limiter patched one or found a NaN, or the saturation adjustment left a cell unadjusted, or the VIC solve rejected a singular/near-singular or nonfinite column. Redoing the step with smaller dt (causes: clamp limiter).
+[MeshBlock] Density/pressure at or within 0.1% of the floor, the VIC dry-gas clamp emptied a cell, the limiter patched one or found a NaN, or the saturation adjustment left a cell unadjusted, or the VIC solve rejected a singular/near-singular or nonfinite column. Redoing the step with smaller dt (causes: clamp limiter).
+[MeshBlock] Density/pressure at or within 0.1% of the floor, the VIC dry-gas clamp emptied a cell, the limiter patched one or found a NaN, or the saturation adjustment left a cell unadjusted, or the VIC solve rejected a singular/near-singular or nonfinite column. Redoing the step with smaller dt (causes: clamp limiter).
+[MeshBlock] Density/pressure at or within 0.1% of the floor, the VIC dry-gas clamp emptied a cell, the limiter patched one or found a NaN, or the saturation adjustment left a cell unadjusted, or the VIC solve rejected a singular/near-singular or nonfinite column. Redoing the step with smaller dt (causes: clamp limiter).
+REDO cycle=56 t=55124.0 dt=939.450 retries=21
+STEP cycle=56 t=55593.8 dt=469.725 bound=469.725 dt_x1=939.450 binds=other maxu1=4.6828 retries=21 wall=93.6 op_wall=1.91 dmass=1.546e-16 denergy=1.527e-06
+[MeshBlock] Density/pressure at or within 0.1% of the floor, the VIC dry-gas clamp emptied a cell, the limiter patched one or found a NaN, or the saturation adjustment left a cell unadjusted, or the VIC solve rejected a singular/near-singular or nonfinite column. Redoing the step with smaller dt (causes: clamp limiter).
+[MeshBlock] Density/pressure at or within 0.1% of the floor, the VIC dry-gas clamp emptied a cell, the limiter patched one or found a NaN, or the saturation adjustment left a cell unadjusted, or the VIC solve rejected a singular/near-singular or nonfinite column. Redoing the step with smaller dt (causes: clamp limiter).
+[MeshBlock] Density/pressure at or within 0.1% of the floor, the VIC dry-gas clamp emptied a cell, the limiter patched one or found a NaN, or the saturation adjustment left a cell unadjusted, or the VIC solve rejected a singular/near-singular or nonfinite column. Redoing the step with smaller dt (causes: clamp limiter).
+[MeshBlock] Density/pressure at or within 0.1% of the floor, the VIC dry-gas clamp emptied a cell, the limiter patched one or found a NaN, or the saturation adjustment left a cell unadjusted, or the VIC solve rejected a singular/near-singular or nonfinite column. Redoing the step with smaller dt (causes: clamp limiter).
+[MeshBlock] Density/pressure at or within 0.1% of the floor, the VIC dry-gas clamp emptied a cell, the limiter patched one or found a NaN, or the saturation adjustment left a cell unadjusted, or the VIC solve rejected a singular/near-singular or nonfinite column. Redoing the step with smaller dt (causes: clamp limiter).
+[MeshBlock] Density/pressure at or within 0.1% of the floor, the VIC dry-gas clamp emptied a cell, the limiter patched one or found a NaN, or the saturation adjustment left a cell unadjusted, or the VIC solve rejected a singular/near-singular or nonfinite column. Redoing the step with smaller dt (causes: clamp limiter).
+REDO cycle=57 t=55593.8 dt=640.637 retries=22
+STEP cycle=57 t=55914.1 dt=320.319 bound=320.319 dt_x1=640.637 binds=other maxu1=3.8512 retries=22 wall=96.0 op_wall=1.93 dmass=0.000e+00 denergy=1.532e-06
+[MeshBlock] Density/pressure at or within 0.1% of the floor, the VIC dry-gas clamp emptied a cell, the limiter patched one or found a NaN, or the saturation adjustment left a cell unadjusted, or the VIC solve rejected a singular/near-singular or nonfinite column. Redoing the step with smaller dt (causes: clamp).
+[MeshBlock] Density/pressure at or within 0.1% of the floor, the VIC dry-gas clamp emptied a cell, the limiter patched one or found a NaN, or the saturation adjustment left a cell unadjusted, or the VIC solve rejected a singular/near-singular or nonfinite column. Redoing the step with smaller dt (causes: clamp).
+[MeshBlock] Density/pressure at or within 0.1% of the floor, the VIC dry-gas clamp emptied a cell, the limiter patched one or found a NaN, or the saturation adjustment left a cell unadjusted, or the VIC solve rejected a singular/near-singular or nonfinite column. Redoing the step with smaller dt (causes: clamp).
+[MeshBlock] Density/pressure at or within 0.1% of the floor, the VIC dry-gas clamp emptied a cell, the limiter patched one or found a NaN, or the saturation adjustment left a cell unadjusted, or the VIC solve rejected a singular/near-singular or nonfinite column. Redoing the step with smaller dt (causes: clamp).
+[MeshBlock] Density/pressure at or within 0.1% of the floor, the VIC dry-gas clamp emptied a cell, the limiter patched one or found a NaN, or the saturation adjustment left a cell unadjusted, or the VIC solve rejected a singular/near-singular or nonfinite column. Redoing the step with smaller dt (causes: clamp).
+[MeshBlock] Density/pressure at or within 0.1% of the floor, the VIC dry-gas clamp emptied a cell, the limiter patched one or found a NaN, or the saturation adjustment left a cell unadjusted, or the VIC solve rejected a singular/near-singular or nonfinite column. Redoing the step with smaller dt (causes: clamp).
+REDO cycle=58 t=55914.1 dt=778.986 retries=23
+STEP cycle=58 t=56303.6 dt=389.493 bound=389.493 dt_x1=778.986 binds=other maxu1=2.6838 retries=23 wall=98.4 op_wall=1.96 dmass=1.546e-16 denergy=1.537e-06
+STEP cycle=59 t=57421.4 dt=1117.806 bound=1117.806 dt_x1=1117.806 binds=x1 maxu1=3.2064 retries=23 wall=99.6 op_wall=2.00 dmass=1.546e-16 denergy=1.551e-06
+[MeshBlock] Density/pressure at or within 0.1% of the floor, the VIC dry-gas clamp emptied a cell, the limiter patched one or found a NaN, or the saturation adjustment left a cell unadjusted, or the VIC solve rejected a singular/near-singular or nonfinite column. Redoing the step with smaller dt (causes: clamp).
+[MeshBlock] Density/pressure at or within 0.1% of the floor, the VIC dry-gas clamp emptied a cell, the limiter patched one or found a NaN, or the saturation adjustment left a cell unadjusted, or the VIC solve rejected a singular/near-singular or nonfinite column. Redoing the step with smaller dt (causes: clamp).
+[MeshBlock] Density/pressure at or within 0.1% of the floor, the VIC dry-gas clamp emptied a cell, the limiter patched one or found a NaN, or the saturation adjustment left a cell unadjusted, or the VIC solve rejected a singular/near-singular or nonfinite column. Redoing the step with smaller dt (causes: clamp).
+[MeshBlock] Density/pressure at or within 0.1% of the floor, the VIC dry-gas clamp emptied a cell, the limiter patched one or found a NaN, or the saturation adjustment left a cell unadjusted, or the VIC solve rejected a singular/near-singular or nonfinite column. Redoing the step with smaller dt (causes: clamp).
+[MeshBlock] Density/pressure at or within 0.1% of the floor, the VIC dry-gas clamp emptied a cell, the limiter patched one or found a NaN, or the saturation adjustment left a cell unadjusted, or the VIC solve rejected a singular/near-singular or nonfinite column. Redoing the step with smaller dt (causes: clamp).
+[MeshBlock] Density/pressure at or within 0.1% of the floor, the VIC dry-gas clamp emptied a cell, the limiter patched one or found a NaN, or the saturation adjustment left a cell unadjusted, or the VIC solve rejected a singular/near-singular or nonfinite column. Redoing the step with smaller dt (causes: clamp).
+REDO cycle=60 t=57421.4 dt=935.625 retries=24
+[MeshBlock] Density/pressure at or within 0.1% of the floor, the VIC dry-gas clamp emptied a cell, the limiter patched one or found a NaN, or the saturation adjustment left a cell unadjusted, or the VIC solve rejected a singular/near-singular or nonfinite column. Redoing the step with smaller dt (causes: clamp).
+[MeshBlock] Density/pressure at or within 0.1% of the floor, the VIC dry-gas clamp emptied a cell, the limiter patched one or found a NaN, or the saturation adjustment left a cell unadjusted, or the VIC solve rejected a singular/near-singular or nonfinite column. Redoing the step with smaller dt (causes: clamp).
+[MeshBlock] Density/pressure at or within 0.1% of the floor, the VIC dry-gas clamp emptied a cell, the limiter patched one or found a NaN, or the saturation adjustment left a cell unadjusted, or the VIC solve rejected a singular/near-singular or nonfinite column. Redoing the step with smaller dt (causes: clamp).
+[MeshBlock] Density/pressure at or within 0.1% of the floor, the VIC dry-gas clamp emptied a cell, the limiter patched one or found a NaN, or the saturation adjustment left a cell unadjusted, or the VIC solve rejected a singular/near-singular or nonfinite column. Redoing the step with smaller dt (causes: clamp).
+[MeshBlock] Density/pressure at or within 0.1% of the floor, the VIC dry-gas clamp emptied a cell, the limiter patched one or found a NaN, or the saturation adjustment left a cell unadjusted, or the VIC solve rejected a singular/near-singular or nonfinite column. Redoing the step with smaller dt (causes: clamp).
+[MeshBlock] Density/pressure at or within 0.1% of the floor, the VIC dry-gas clamp emptied a cell, the limiter patched one or found a NaN, or the saturation adjustment left a cell unadjusted, or the VIC solve rejected a singular/near-singular or nonfinite column. Redoing the step with smaller dt (causes: clamp).
+REDO cycle=60 t=57421.4 dt=467.812 retries=25
+STEP cycle=60 t=57655.3 dt=233.906 bound=233.906 dt_x1=935.625 binds=other maxu1=3.1392 retries=25 wall=103.2 op_wall=2.04 dmass=0.000e+00 denergy=1.554e-06
+STEP cycle=61 t=58610.9 dt=955.654 bound=955.654 dt_x1=955.654 binds=x1 maxu1=2.9997 retries=25 wall=104.5 op_wall=2.08 dmass=1.546e-16 denergy=1.567e-06
+[MeshBlock] Density/pressure at or within 0.1% of the floor, the VIC dry-gas clamp emptied a cell, the limiter patched one or found a NaN, or the saturation adjustment left a cell unadjusted, or the VIC solve rejected a singular/near-singular or nonfinite column. Redoing the step with smaller dt (causes: clamp limiter).
+[MeshBlock] Density/pressure at or within 0.1% of the floor, the VIC dry-gas clamp emptied a cell, the limiter patched one or found a NaN, or the saturation adjustment left a cell unadjusted, or the VIC solve rejected a singular/near-singular or nonfinite column. Redoing the step with smaller dt (causes: clamp limiter).
+[MeshBlock] Density/pressure at or within 0.1% of the floor, the VIC dry-gas clamp emptied a cell, the limiter patched one or found a NaN, or the saturation adjustment left a cell unadjusted, or the VIC solve rejected a singular/near-singular or nonfinite column. Redoing the step with smaller dt (causes: clamp limiter).
+[MeshBlock] Density/pressure at or within 0.1% of the floor, the VIC dry-gas clamp emptied a cell, the limiter patched one or found a NaN, or the saturation adjustment left a cell unadjusted, or the VIC solve rejected a singular/near-singular or nonfinite column. Redoing the step with smaller dt (causes: clamp limiter).
+[MeshBlock] Density/pressure at or within 0.1% of the floor, the VIC dry-gas clamp emptied a cell, the limiter patched one or found a NaN, or the saturation adjustment left a cell unadjusted, or the VIC solve rejected a singular/near-singular or nonfinite column. Redoing the step with smaller dt (causes: clamp limiter).
+[MeshBlock] Density/pressure at or within 0.1% of the floor, the VIC dry-gas clamp emptied a cell, the limiter patched one or found a NaN, or the saturation adjustment left a cell unadjusted, or the VIC solve rejected a singular/near-singular or nonfinite column. Redoing the step with smaller dt (causes: clamp limiter).
+REDO cycle=62 t=58610.9 dt=1000.113 retries=26
+[MeshBlock] Density/pressure at or within 0.1% of the floor, the VIC dry-gas clamp emptied a cell, the limiter patched one or found a NaN, or the saturation adjustment left a cell unadjusted, or the VIC solve rejected a singular/near-singular or nonfinite column. Redoing the step with smaller dt (causes: clamp).
+[MeshBlock] Density/pressure at or within 0.1% of the floor, the VIC dry-gas clamp emptied a cell, the limiter patched one or found a NaN, or the saturation adjustment left a cell unadjusted, or the VIC solve rejected a singular/near-singular or nonfinite column. Redoing the step with smaller dt (causes: clamp).
+[MeshBlock] Density/pressure at or within 0.1% of the floor, the VIC dry-gas clamp emptied a cell, the limiter patched one or found a NaN, or the saturation adjustment left a cell unadjusted, or the VIC solve rejected a singular/near-singular or nonfinite column. Redoing the step with smaller dt (causes: clamp).
+[MeshBlock] Density/pressure at or within 0.1% of the floor, the VIC dry-gas clamp emptied a cell, the limiter patched one or found a NaN, or the saturation adjustment left a cell unadjusted, or the VIC solve rejected a singular/near-singular or nonfinite column. Redoing the step with smaller dt (causes: clamp).
+[MeshBlock] Density/pressure at or within 0.1% of the floor, the VIC dry-gas clamp emptied a cell, the limiter patched one or found a NaN, or the saturation adjustment left a cell unadjusted, or the VIC solve rejected a singular/near-singular or nonfinite column. Redoing the step with smaller dt (causes: clamp).
+[MeshBlock] Density/pressure at or within 0.1% of the floor, the VIC dry-gas clamp emptied a cell, the limiter patched one or found a NaN, or the saturation adjustment left a cell unadjusted, or the VIC solve rejected a singular/near-singular or nonfinite column. Redoing the step with smaller dt (causes: clamp).
+REDO cycle=62 t=58610.9 dt=500.057 retries=27
+STEP cycle=62 t=58861.0 dt=250.028 bound=250.028 dt_x1=1000.113 binds=other maxu1=4.5156 retries=27 wall=108.0 op_wall=2.12 dmass=0.000e+00 denergy=1.571e-06
+STEP cycle=63 t=59525.3 dt=664.357 bound=664.357 dt_x1=664.357 binds=x1 maxu1=2.7433 retries=27 wall=109.3 op_wall=2.15 dmass=1.546e-16 denergy=1.580e-06
+[MeshBlock] Density/pressure at or within 0.1% of the floor, the VIC dry-gas clamp emptied a cell, the limiter patched one or found a NaN, or the saturation adjustment left a cell unadjusted, or the VIC solve rejected a singular/near-singular or nonfinite column. Redoing the step with smaller dt (causes: clamp).
+[MeshBlock] Density/pressure at or within 0.1% of the floor, the VIC dry-gas clamp emptied a cell, the limiter patched one or found a NaN, or the saturation adjustment left a cell unadjusted, or the VIC solve rejected a singular/near-singular or nonfinite column. Redoing the step with smaller dt (causes: clamp).
+[MeshBlock] Density/pressure at or within 0.1% of the floor, the VIC dry-gas clamp emptied a cell, the limiter patched one or found a NaN, or the saturation adjustment left a cell unadjusted, or the VIC solve rejected a singular/near-singular or nonfinite column. Redoing the step with smaller dt (causes: clamp).
+[MeshBlock] Density/pressure at or within 0.1% of the floor, the VIC dry-gas clamp emptied a cell, the limiter patched one or found a NaN, or the saturation adjustment left a cell unadjusted, or the VIC solve rejected a singular/near-singular or nonfinite column. Redoing the step with smaller dt (causes: clamp).
+[MeshBlock] Density/pressure at or within 0.1% of the floor, the VIC dry-gas clamp emptied a cell, the limiter patched one or found a NaN, or the saturation adjustment left a cell unadjusted, or the VIC solve rejected a singular/near-singular or nonfinite column. Redoing the step with smaller dt (causes: clamp).
+[MeshBlock] Density/pressure at or within 0.1% of the floor, the VIC dry-gas clamp emptied a cell, the limiter patched one or found a NaN, or the saturation adjustment left a cell unadjusted, or the VIC solve rejected a singular/near-singular or nonfinite column. Redoing the step with smaller dt (causes: clamp).
+REDO cycle=64 t=59525.3 dt=1093.573 retries=28
+STEP cycle=64 t=60072.1 dt=546.786 bound=546.786 dt_x1=1093.573 binds=other maxu1=2.7539 retries=28 wall=111.7 op_wall=2.18 dmass=1.546e-16 denergy=1.587e-06
+STEP cycle=65 t=61161.5 dt=1089.365 bound=1089.365 dt_x1=1089.365 binds=x1 maxu1=2.9972 retries=28 wall=112.9 op_wall=2.22 dmass=1.546e-16 denergy=1.602e-06
+[MeshBlock] Density/pressure at or within 0.1% of the floor, the VIC dry-gas clamp emptied a cell, the limiter patched one or found a NaN, or the saturation adjustment left a cell unadjusted, or the VIC solve rejected a singular/near-singular or nonfinite column. Redoing the step with smaller dt (causes: clamp limiter).
+[MeshBlock] Density/pressure at or within 0.1% of the floor, the VIC dry-gas clamp emptied a cell, the limiter patched one or found a NaN, or the saturation adjustment left a cell unadjusted, or the VIC solve rejected a singular/near-singular or nonfinite column. Redoing the step with smaller dt (causes: clamp limiter).
+[MeshBlock] Density/pressure at or within 0.1% of the floor, the VIC dry-gas clamp emptied a cell, the limiter patched one or found a NaN, or the saturation adjustment left a cell unadjusted, or the VIC solve rejected a singular/near-singular or nonfinite column. Redoing the step with smaller dt (causes: clamp limiter).
+[MeshBlock] Density/pressure at or within 0.1% of the floor, the VIC dry-gas clamp emptied a cell, the limiter patched one or found a NaN, or the saturation adjustment left a cell unadjusted, or the VIC solve rejected a singular/near-singular or nonfinite column. Redoing the step with smaller dt (causes: clamp limiter).
+[MeshBlock] Density/pressure at or within 0.1% of the floor, the VIC dry-gas clamp emptied a cell, the limiter patched one or found a NaN, or the saturation adjustment left a cell unadjusted, or the VIC solve rejected a singular/near-singular or nonfinite column. Redoing the step with smaller dt (causes: clamp limiter).
+[MeshBlock] Density/pressure at or within 0.1% of the floor, the VIC dry-gas clamp emptied a cell, the limiter patched one or found a NaN, or the saturation adjustment left a cell unadjusted, or the VIC solve rejected a singular/near-singular or nonfinite column. Redoing the step with smaller dt (causes: clamp limiter).
+REDO cycle=66 t=61161.5 dt=1000.921 retries=29
+[MeshBlock] Density/pressure at or within 0.1% of the floor, the VIC dry-gas clamp emptied a cell, the limiter patched one or found a NaN, or the saturation adjustment left a cell unadjusted, or the VIC solve rejected a singular/near-singular or nonfinite column. Redoing the step with smaller dt (causes: clamp).
+[MeshBlock] Density/pressure at or within 0.1% of the floor, the VIC dry-gas clamp emptied a cell, the limiter patched one or found a NaN, or the saturation adjustment left a cell unadjusted, or the VIC solve rejected a singular/near-singular or nonfinite column. Redoing the step with smaller dt (causes: clamp).
+[MeshBlock] Density/pressure at or within 0.1% of the floor, the VIC dry-gas clamp emptied a cell, the limiter patched one or found a NaN, or the saturation adjustment left a cell unadjusted, or the VIC solve rejected a singular/near-singular or nonfinite column. Redoing the step with smaller dt (causes: clamp).
+[MeshBlock] Density/pressure at or within 0.1% of the floor, the VIC dry-gas clamp emptied a cell, the limiter patched one or found a NaN, or the saturation adjustment left a cell unadjusted, or the VIC solve rejected a singular/near-singular or nonfinite column. Redoing the step with smaller dt (causes: clamp).
+[MeshBlock] Density/pressure at or within 0.1% of the floor, the VIC dry-gas clamp emptied a cell, the limiter patched one or found a NaN, or the saturation adjustment left a cell unadjusted, or the VIC solve rejected a singular/near-singular or nonfinite column. Redoing the step with smaller dt (causes: clamp).
+[MeshBlock] Density/pressure at or within 0.1% of the floor, the VIC dry-gas clamp emptied a cell, the limiter patched one or found a NaN, or the saturation adjustment left a cell unadjusted, or the VIC solve rejected a singular/near-singular or nonfinite column. Redoing the step with smaller dt (causes: clamp).
+REDO cycle=66 t=61161.5 dt=500.460 retries=30
+STEP cycle=66 t=61411.7 dt=250.230 bound=250.230 dt_x1=1000.921 binds=other maxu1=2.7775 retries=30 wall=116.5 op_wall=2.24 dmass=0.000e+00 denergy=1.606e-06
+[MeshBlock] Density/pressure at or within 0.1% of the floor, the VIC dry-gas clamp emptied a cell, the limiter patched one or found a NaN, or the saturation adjustment left a cell unadjusted, or the VIC solve rejected a singular/near-singular or nonfinite column. Redoing the step with smaller dt (causes: clamp).
+[MeshBlock] Density/pressure at or within 0.1% of the floor, the VIC dry-gas clamp emptied a cell, the limiter patched one or found a NaN, or the saturation adjustment left a cell unadjusted, or the VIC solve rejected a singular/near-singular or nonfinite column. Redoing the step with smaller dt (causes: clamp).
+[MeshBlock] Density/pressure at or within 0.1% of the floor, the VIC dry-gas clamp emptied a cell, the limiter patched one or found a NaN, or the saturation adjustment left a cell unadjusted, or the VIC solve rejected a singular/near-singular or nonfinite column. Redoing the step with smaller dt (causes: clamp).
+[MeshBlock] Density/pressure at or within 0.1% of the floor, the VIC dry-gas clamp emptied a cell, the limiter patched one or found a NaN, or the saturation adjustment left a cell unadjusted, or the VIC solve rejected a singular/near-singular or nonfinite column. Redoing the step with smaller dt (causes: clamp).
+[MeshBlock] Density/pressure at or within 0.1% of the floor, the VIC dry-gas clamp emptied a cell, the limiter patched one or found a NaN, or the saturation adjustment left a cell unadjusted, or the VIC solve rejected a singular/near-singular or nonfinite column. Redoing the step with smaller dt (causes: clamp).
+[MeshBlock] Density/pressure at or within 0.1% of the floor, the VIC dry-gas clamp emptied a cell, the limiter patched one or found a NaN, or the saturation adjustment left a cell unadjusted, or the VIC solve rejected a singular/near-singular or nonfinite column. Redoing the step with smaller dt (causes: clamp).
+REDO cycle=67 t=61411.7 dt=1080.125 retries=31
+STEP cycle=67 t=61951.8 dt=540.062 bound=540.062 dt_x1=1080.125 binds=other maxu1=2.7824 retries=31 wall=118.9 op_wall=2.27 dmass=0.000e+00 denergy=1.613e-06
+STEP cycle=68 t=63030.0 dt=1078.208 bound=1078.208 dt_x1=1078.208 binds=x1 maxu1=2.8706 retries=31 wall=120.1 op_wall=2.31 dmass=0.000e+00 denergy=1.629e-06
+[MeshBlock] Density/pressure at or within 0.1% of the floor, the VIC dry-gas clamp emptied a cell, the limiter patched one or found a NaN, or the saturation adjustment left a cell unadjusted, or the VIC solve rejected a singular/near-singular or nonfinite column. Redoing the step with smaller dt (causes: clamp).
+[MeshBlock] Density/pressure at or within 0.1% of the floor, the VIC dry-gas clamp emptied a cell, the limiter patched one or found a NaN, or the saturation adjustment left a cell unadjusted, or the VIC solve rejected a singular/near-singular or nonfinite column. Redoing the step with smaller dt (causes: clamp).
+[MeshBlock] Density/pressure at or within 0.1% of the floor, the VIC dry-gas clamp emptied a cell, the limiter patched one or found a NaN, or the saturation adjustment left a cell unadjusted, or the VIC solve rejected a singular/near-singular or nonfinite column. Redoing the step with smaller dt (causes: clamp).
+[MeshBlock] Density/pressure at or within 0.1% of the floor, the VIC dry-gas clamp emptied a cell, the limiter patched one or found a NaN, or the saturation adjustment left a cell unadjusted, or the VIC solve rejected a singular/near-singular or nonfinite column. Redoing the step with smaller dt (causes: clamp).
+[MeshBlock] Density/pressure at or within 0.1% of the floor, the VIC dry-gas clamp emptied a cell, the limiter patched one or found a NaN, or the saturation adjustment left a cell unadjusted, or the VIC solve rejected a singular/near-singular or nonfinite column. Redoing the step with smaller dt (causes: clamp).
+[MeshBlock] Density/pressure at or within 0.1% of the floor, the VIC dry-gas clamp emptied a cell, the limiter patched one or found a NaN, or the saturation adjustment left a cell unadjusted, or the VIC solve rejected a singular/near-singular or nonfinite column. Redoing the step with smaller dt (causes: clamp).
+REDO cycle=69 t=63030.0 dt=1045.074 retries=32
+STEP cycle=69 t=63552.5 dt=522.537 bound=522.537 dt_x1=1045.074 binds=other maxu1=2.8094 retries=32 wall=122.5 op_wall=2.34 dmass=0.000e+00 denergy=1.636e-06
+STEP cycle=70 t=64620.4 dt=1067.855 bound=1067.855 dt_x1=1067.855 binds=x1 maxu1=3.4157 retries=32 wall=123.8 op_wall=2.37 dmass=1.546e-16 denergy=1.652e-06
+[MeshBlock] Density/pressure at or within 0.1% of the floor, the VIC dry-gas clamp emptied a cell, the limiter patched one or found a NaN, or the saturation adjustment left a cell unadjusted, or the VIC solve rejected a singular/near-singular or nonfinite column. Redoing the step with smaller dt (causes: clamp).
+[MeshBlock] Density/pressure at or within 0.1% of the floor, the VIC dry-gas clamp emptied a cell, the limiter patched one or found a NaN, or the saturation adjustment left a cell unadjusted, or the VIC solve rejected a singular/near-singular or nonfinite column. Redoing the step with smaller dt (causes: clamp).
+[MeshBlock] Density/pressure at or within 0.1% of the floor, the VIC dry-gas clamp emptied a cell, the limiter patched one or found a NaN, or the saturation adjustment left a cell unadjusted, or the VIC solve rejected a singular/near-singular or nonfinite column. Redoing the step with smaller dt (causes: clamp).
+[MeshBlock] Density/pressure at or within 0.1% of the floor, the VIC dry-gas clamp emptied a cell, the limiter patched one or found a NaN, or the saturation adjustment left a cell unadjusted, or the VIC solve rejected a singular/near-singular or nonfinite column. Redoing the step with smaller dt (causes: clamp).
+[MeshBlock] Density/pressure at or within 0.1% of the floor, the VIC dry-gas clamp emptied a cell, the limiter patched one or found a NaN, or the saturation adjustment left a cell unadjusted, or the VIC solve rejected a singular/near-singular or nonfinite column. Redoing the step with smaller dt (causes: clamp).
+[MeshBlock] Density/pressure at or within 0.1% of the floor, the VIC dry-gas clamp emptied a cell, the limiter patched one or found a NaN, or the saturation adjustment left a cell unadjusted, or the VIC solve rejected a singular/near-singular or nonfinite column. Redoing the step with smaller dt (causes: clamp).
+REDO cycle=71 t=64620.4 dt=878.294 retries=33
+STEP cycle=71 t=65059.5 dt=439.147 bound=439.147 dt_x1=878.294 binds=other maxu1=2.9377 retries=33 wall=126.2 op_wall=2.41 dmass=1.546e-16 denergy=1.659e-06
+STEP cycle=72 t=66080.7 dt=1021.195 bound=1021.195 dt_x1=1021.195 binds=x1 maxu1=3.1132 retries=33 wall=127.4 op_wall=2.43 dmass=1.546e-16 denergy=1.674e-06
+[MeshBlock] Density/pressure at or within 0.1% of the floor, the VIC dry-gas clamp emptied a cell, the limiter patched one or found a NaN, or the saturation adjustment left a cell unadjusted, or the VIC solve rejected a singular/near-singular or nonfinite column. Redoing the step with smaller dt (causes: clamp).
+[MeshBlock] Density/pressure at or within 0.1% of the floor, the VIC dry-gas clamp emptied a cell, the limiter patched one or found a NaN, or the saturation adjustment left a cell unadjusted, or the VIC solve rejected a singular/near-singular or nonfinite column. Redoing the step with smaller dt (causes: clamp).
+[MeshBlock] Density/pressure at or within 0.1% of the floor, the VIC dry-gas clamp emptied a cell, the limiter patched one or found a NaN, or the saturation adjustment left a cell unadjusted, or the VIC solve rejected a singular/near-singular or nonfinite column. Redoing the step with smaller dt (causes: clamp).
+[MeshBlock] Density/pressure at or within 0.1% of the floor, the VIC dry-gas clamp emptied a cell, the limiter patched one or found a NaN, or the saturation adjustment left a cell unadjusted, or the VIC solve rejected a singular/near-singular or nonfinite column. Redoing the step with smaller dt (causes: clamp).
+[MeshBlock] Density/pressure at or within 0.1% of the floor, the VIC dry-gas clamp emptied a cell, the limiter patched one or found a NaN, or the saturation adjustment left a cell unadjusted, or the VIC solve rejected a singular/near-singular or nonfinite column. Redoing the step with smaller dt (causes: clamp).
+[MeshBlock] Density/pressure at or within 0.1% of the floor, the VIC dry-gas clamp emptied a cell, the limiter patched one or found a NaN, or the saturation adjustment left a cell unadjusted, or the VIC solve rejected a singular/near-singular or nonfinite column. Redoing the step with smaller dt (causes: clamp).
+REDO cycle=73 t=66080.7 dt=963.637 retries=34
+STEP cycle=73 t=66562.5 dt=481.819 bound=481.819 dt_x1=963.637 binds=other maxu1=4.0786 retries=34 wall=129.8 op_wall=2.46 dmass=1.546e-16 denergy=1.682e-06
+STEP cycle=74 t=67298.1 dt=735.550 bound=735.550 dt_x1=735.550 binds=x1 maxu1=4.7361 retries=34 wall=131.0 op_wall=2.49 dmass=0.000e+00 denergy=1.693e-06
+[MeshBlock] Density/pressure at or within 0.1% of the floor, the VIC dry-gas clamp emptied a cell, the limiter patched one or found a NaN, or the saturation adjustment left a cell unadjusted, or the VIC solve rejected a singular/near-singular or nonfinite column. Redoing the step with smaller dt (causes: clamp limiter).
+[MeshBlock] Density/pressure at or within 0.1% of the floor, the VIC dry-gas clamp emptied a cell, the limiter patched one or found a NaN, or the saturation adjustment left a cell unadjusted, or the VIC solve rejected a singular/near-singular or nonfinite column. Redoing the step with smaller dt (causes: clamp limiter).
+[MeshBlock] Density/pressure at or within 0.1% of the floor, the VIC dry-gas clamp emptied a cell, the limiter patched one or found a NaN, or the saturation adjustment left a cell unadjusted, or the VIC solve rejected a singular/near-singular or nonfinite column. Redoing the step with smaller dt (causes: clamp limiter).
+[MeshBlock] Density/pressure at or within 0.1% of the floor, the VIC dry-gas clamp emptied a cell, the limiter patched one or found a NaN, or the saturation adjustment left a cell unadjusted, or the VIC solve rejected a singular/near-singular or nonfinite column. Redoing the step with smaller dt (causes: clamp limiter).
+[MeshBlock] Density/pressure at or within 0.1% of the floor, the VIC dry-gas clamp emptied a cell, the limiter patched one or found a NaN, or the saturation adjustment left a cell unadjusted, or the VIC solve rejected a singular/near-singular or nonfinite column. Redoing the step with smaller dt (causes: clamp limiter).
+[MeshBlock] Density/pressure at or within 0.1% of the floor, the VIC dry-gas clamp emptied a cell, the limiter patched one or found a NaN, or the saturation adjustment left a cell unadjusted, or the VIC solve rejected a singular/near-singular or nonfinite column. Redoing the step with smaller dt (causes: clamp limiter).
+REDO cycle=75 t=67298.1 dt=633.430 retries=35
+STEP cycle=75 t=67614.8 dt=316.715 bound=316.715 dt_x1=633.430 binds=other maxu1=11.3207 retries=35 wall=133.4 op_wall=2.52 dmass=1.546e-16 denergy=1.698e-06
+STEP cycle=76 t=67879.8 dt=265.001 bound=265.001 dt_x1=265.001 binds=x1 maxu1=3.3355 retries=35 wall=134.6 op_wall=2.55 dmass=1.546e-16 denergy=1.702e-06
+STEP cycle=77 t=68779.2 dt=899.413 bound=899.413 dt_x1=899.413 binds=x1 maxu1=3.6820 retries=35 wall=135.8 op_wall=2.57 dmass=0.000e+00 denergy=1.716e-06
+[MeshBlock] Density/pressure at or within 0.1% of the floor, the VIC dry-gas clamp emptied a cell, the limiter patched one or found a NaN, or the saturation adjustment left a cell unadjusted, or the VIC solve rejected a singular/near-singular or nonfinite column. Redoing the step with smaller dt (causes: clamp).
+[MeshBlock] Density/pressure at or within 0.1% of the floor, the VIC dry-gas clamp emptied a cell, the limiter patched one or found a NaN, or the saturation adjustment left a cell unadjusted, or the VIC solve rejected a singular/near-singular or nonfinite column. Redoing the step with smaller dt (causes: clamp).
+[MeshBlock] Density/pressure at or within 0.1% of the floor, the VIC dry-gas clamp emptied a cell, the limiter patched one or found a NaN, or the saturation adjustment left a cell unadjusted, or the VIC solve rejected a singular/near-singular or nonfinite column. Redoing the step with smaller dt (causes: clamp).
+[MeshBlock] Density/pressure at or within 0.1% of the floor, the VIC dry-gas clamp emptied a cell, the limiter patched one or found a NaN, or the saturation adjustment left a cell unadjusted, or the VIC solve rejected a singular/near-singular or nonfinite column. Redoing the step with smaller dt (causes: clamp).
+[MeshBlock] Density/pressure at or within 0.1% of the floor, the VIC dry-gas clamp emptied a cell, the limiter patched one or found a NaN, or the saturation adjustment left a cell unadjusted, or the VIC solve rejected a singular/near-singular or nonfinite column. Redoing the step with smaller dt (causes: clamp).
+[MeshBlock] Density/pressure at or within 0.1% of the floor, the VIC dry-gas clamp emptied a cell, the limiter patched one or found a NaN, or the saturation adjustment left a cell unadjusted, or the VIC solve rejected a singular/near-singular or nonfinite column. Redoing the step with smaller dt (causes: clamp).
+REDO cycle=78 t=68779.2 dt=814.771 retries=36
+STEP cycle=78 t=69186.6 dt=407.386 bound=407.386 dt_x1=814.771 binds=other maxu1=7.0345 retries=36 wall=138.2 op_wall=2.60 dmass=0.000e+00 denergy=1.723e-06
+[MeshBlock] Density/pressure at or within 0.1% of the floor, the VIC dry-gas clamp emptied a cell, the limiter patched one or found a NaN, or the saturation adjustment left a cell unadjusted, or the VIC solve rejected a singular/near-singular or nonfinite column. Redoing the step with smaller dt (causes: clamp).
+[MeshBlock] Density/pressure at or within 0.1% of the floor, the VIC dry-gas clamp emptied a cell, the limiter patched one or found a NaN, or the saturation adjustment left a cell unadjusted, or the VIC solve rejected a singular/near-singular or nonfinite column. Redoing the step with smaller dt (causes: clamp).
+[MeshBlock] Density/pressure at or within 0.1% of the floor, the VIC dry-gas clamp emptied a cell, the limiter patched one or found a NaN, or the saturation adjustment left a cell unadjusted, or the VIC solve rejected a singular/near-singular or nonfinite column. Redoing the step with smaller dt (causes: clamp).
+[MeshBlock] Density/pressure at or within 0.1% of the floor, the VIC dry-gas clamp emptied a cell, the limiter patched one or found a NaN, or the saturation adjustment left a cell unadjusted, or the VIC solve rejected a singular/near-singular or nonfinite column. Redoing the step with smaller dt (causes: clamp).
+[MeshBlock] Density/pressure at or within 0.1% of the floor, the VIC dry-gas clamp emptied a cell, the limiter patched one or found a NaN, or the saturation adjustment left a cell unadjusted, or the VIC solve rejected a singular/near-singular or nonfinite column. Redoing the step with smaller dt (causes: clamp).
+[MeshBlock] Density/pressure at or within 0.1% of the floor, the VIC dry-gas clamp emptied a cell, the limiter patched one or found a NaN, or the saturation adjustment left a cell unadjusted, or the VIC solve rejected a singular/near-singular or nonfinite column. Redoing the step with smaller dt (causes: clamp).
+REDO cycle=79 t=69186.6 dt=426.471 retries=37
+STEP cycle=79 t=69399.8 dt=213.235 bound=213.235 dt_x1=426.471 binds=other maxu1=2.9458 retries=37 wall=140.6 op_wall=2.63 dmass=3.091e-16 denergy=1.726e-06
+STEP cycle=80 t=69828.8 dt=429.016 bound=1018.386 dt_x1=1018.386 binds=x1 maxu1=2.9474 retries=37 wall=141.8 op_wall=2.67 dmass=1.546e-16 denergy=1.733e-06
+PROFILES written
+SUMMARY {"arm": "substep", "steps": 80, "retries": 37, "t_end": 69828.84115200001, "wall_s": 141.8430759930052, "wall_per_simday": 175.504011861217, "op_wall_s": 2.6680383440107107, "op_share": 0.01880978909497339, "mass0": 2.713549637708802e+22, "mass_end": 2.7135496377088025e+22, "dmass_rel": 1.545689064137216e-16, "energy0": 4.190908086122363e+31, "energy_end": 4.190915350890759e+31, "denergy_rel": 1.7334592520005213e-06, "col0": {"H2O(l,p)": 0.0, "NH3(s,p)": 0.0, "NH4SH(s,p)": 0.0, "H2O(l)": 4.538851876038266e+19, "NH3(s)": 2.9196287763877754e+17, "NH4SH(s)": 1.3263528209657622e+17}, "col_end": {"H2O(l,p)": 4.368544648361054e+18, "NH3(s,p)": 1.343472114987036e+16, "NH4SH(s,p)": 1.0344715338755188e+16, "H2O(l)": 4.61192381636664e+16, "NH3(s)": 360392394599967.0, "NH4SH(s)": 251325684723168.06}, "bot0": {"H2O(l,p)": 0.0, "NH3(s,p)": 0.0, "NH4SH(s,p)": 0.0}, "bot_end": {"H2O(l,p)": 3.4358690358644636e-94, "NH3(s,p)": 1.0313832487841344e-181, "NH4SH(s,p)": 1.0616059854576073e-165}, "maxu1_end": 2.947360804095652, "mean_dt": 872.8605144, "clamp_negative": "on", "clamped_mass": {"H2O(l,p)": 1.0780946466006149e-305, "NH3(s,p)": 5.678414650365721e-305, "NH4SH(s,p)": 3.0368750006472836e-304}, "negative_steps": 11, "nsub_total": 107, "nsub_max": 2}

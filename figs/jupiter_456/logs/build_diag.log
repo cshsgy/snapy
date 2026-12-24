@@ -1,0 +1,5 @@
+DIAG_BUILD_START 2026-12-24T18:01:03Z
+DIAG_BUILD_MAKE rc=0 2026-12-24T18:07:52Z
+DIAG_BUILD_STRINGS $WS/dev/snapy-main456/build-cu/lib/libsnap_cuda_release.so:19
+DIAG_BUILD_STRINGS $WS/dev/snapy-main456/build-cu/lib/libsnap_release.so:1
+DIAG_BUILD_DONE 2026-12-24T18:07:53Z

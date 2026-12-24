@@ -1,0 +1,60 @@
+J456_RUN_START 2026-12-24T17:13:15Z smoke=no
+J456_RUN native_ctl045 try1 rc=0 wall=228.0s before=[] after=[] SUMMARY {"arm": "native", "steps": 211, "retries": 0, "t_end": 86400.0, "wall_s": 223.20519553124905, "wall_per_simday": 223.20519553124905, "op_wall_s": 0.0, "op_share": 0.0, "mass0": 2.713549637708802e+22, "mass_end": 
+J456_RUN_CLEAN native_ctl045
+J456_RUN native_f15 try1 rc=0 wall=227.1s before=[] after=[] SUMMARY {"arm": "native", "steps": 181, "retries": 1, "t_end": 86400.0, "wall_s": 222.57120074005798, "wall_per_simday": 222.57120074005798, "op_wall_s": 0.0, "op_share": 0.0, "mass0": 2.713549637708802e+22, "mass_end": 
+J456_RUN_CLEAN native_f15
+J456_RUN substep try1 rc=1 wall=17.2s before=[] after=[] 
+J456_RUN_ERR substep Traceback (most recent call last):
+J456_RUN_ERR substep   File "$WS/aam/jupiter_456/jv456.py", line 97, in <module>
+J456_RUN_ERR substep     for op in ops[b]: op.advance(s["hydro_u"], dt)
+J456_RUN_ERR substep                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+J456_RUN_ERR substep --
+J456_RUN_ERR substep     raise ValueError("negative condensate density in settling")
+J456_RUN_ERR substep ValueError: negative condensate density in settling
+J456_RUN_REDO substep
+J456_RUN substep try2 rc=1 wall=17.2s before=[] after=[] 
+J456_RUN_ERR substep Traceback (most recent call last):
+J456_RUN_ERR substep   File "$WS/aam/jupiter_456/jv456.py", line 97, in <module>
+J456_RUN_ERR substep     for op in ops[b]: op.advance(s["hydro_u"], dt)
+J456_RUN_ERR substep                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+J456_RUN_ERR substep --
+J456_RUN_ERR substep     raise ValueError("negative condensate density in settling")
+J456_RUN_ERR substep ValueError: negative condensate density in settling
+J456_RUN_REDO substep
+J456_RUN substep try3 rc=1 wall=17.2s before=[] after=[] 
+J456_RUN_ERR substep Traceback (most recent call last):
+J456_RUN_ERR substep   File "$WS/aam/jupiter_456/jv456.py", line 97, in <module>
+J456_RUN_ERR substep     for op in ops[b]: op.advance(s["hydro_u"], dt)
+J456_RUN_ERR substep                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+J456_RUN_ERR substep --
+J456_RUN_ERR substep     raise ValueError("negative condensate density in settling")
+J456_RUN_ERR substep ValueError: negative condensate density in settling
+J456_RUN_REDO substep
+J456_RUN semilag try1 rc=1 wall=18.4s before=[] after=[] 
+J456_RUN_ERR semilag Traceback (most recent call last):
+J456_RUN_ERR semilag   File "$WS/aam/jupiter_456/jv456.py", line 97, in <module>
+J456_RUN_ERR semilag     for op in ops[b]: op.advance(s["hydro_u"], dt)
+J456_RUN_ERR semilag                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+J456_RUN_ERR semilag --
+J456_RUN_ERR semilag     raise ValueError("negative condensate density in settling")
+J456_RUN_ERR semilag ValueError: negative condensate density in settling
+J456_RUN_REDO semilag
+J456_RUN semilag try2 rc=1 wall=18.4s before=[] after=[] 
+J456_RUN_ERR semilag Traceback (most recent call last):
+J456_RUN_ERR semilag   File "$WS/aam/jupiter_456/jv456.py", line 97, in <module>
+J456_RUN_ERR semilag     for op in ops[b]: op.advance(s["hydro_u"], dt)
+J456_RUN_ERR semilag                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+J456_RUN_ERR semilag --
+J456_RUN_ERR semilag     raise ValueError("negative condensate density in settling")
+J456_RUN_ERR semilag ValueError: negative condensate density in settling
+J456_RUN_REDO semilag
+J456_RUN semilag try3 rc=1 wall=18.5s before=[] after=[] 
+J456_RUN_ERR semilag Traceback (most recent call last):
+J456_RUN_ERR semilag   File "$WS/aam/jupiter_456/jv456.py", line 97, in <module>
+J456_RUN_ERR semilag     for op in ops[b]: op.advance(s["hydro_u"], dt)
+J456_RUN_ERR semilag                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+J456_RUN_ERR semilag --
+J456_RUN_ERR semilag     raise ValueError("negative condensate density in settling")
+J456_RUN_ERR semilag ValueError: negative condensate density in settling
+J456_RUN_REDO semilag
+J456_RUN_DONE 2026-12-24T17:37:40Z

@@ -1,0 +1,12 @@
+J456B_RUN_START 2026-12-24T17:40:07Z smoke=no
+J456B_RUN substep try1 rc=0 wall=180.2s before=[] after=[] SUMMARY {"arm": "substep", "steps": 100, "retries": 44, "t_end": 86400.0, "wall_s": 174.650708779227, "wall_per_simday": 174.650708779227, "op_wall_s": 3.4967889892868698, "op_share": 0.02002161350348198, "mass0": 2.7135
+J456B_RUN_CLEAN substep
+J456B_RUN semilag try1 rc=0 wall=188.2s before=[] after=[] SUMMARY {"arm": "semilag", "steps": 89, "retries": 61, "t_end": 69829.04171683078, "wall_s": 182.42350182589144, "wall_per_simday": 225.71397473378298, "op_wall_s": 3.6750700254924595, "op_share": 0.020145814485021882, "
+J456B_RUN_CLEAN semilag
+J456B_RUN noop try1 rc=0 wall=81.8s before=[] after=[] SUMMARY {"arm": "noop", "steps": 64, "retries": 0, "t_end": 86400.0, "wall_s": 76.16637749969959, "wall_per_simday": 76.16637749969959, "op_wall_s": 0.0, "op_share": 0.0, "mass0": 2.713549637708802e+22, "mass_end": 2.713
+J456B_RUN_CLEAN noop
+J456B_RUN native_f15 try1 rc=0 wall=228.7s before=[] after=[] SUMMARY {"arm": "native", "steps": 181, "retries": 1, "t_end": 86400.0, "wall_s": 223.16496652783826, "wall_per_simday": 223.16496652783826, "op_wall_s": 0.0, "op_share": 0.0, "mass0": 2.713549637708802e+22, "mass_end": 
+J456B_RUN_CLEAN native_f15
+J456B_RUN native_ctl045 try1 rc=0 wall=229.6s before=[] after=[] SUMMARY {"arm": "native", "steps": 211, "retries": 0, "t_end": 86400.0, "wall_s": 223.93534647114575, "wall_per_simday": 223.93534647114575, "op_wall_s": 0.0, "op_share": 0.0, "mass0": 2.713549637708802e+22, "mass_end": 
+J456B_RUN_CLEAN native_ctl045
+J456B_RUN_DONE 2026-12-24T17:55:15Z

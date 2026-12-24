@@ -1,0 +1,37 @@
+[HydroOptions] forcing:
+  const-gravity:
+    grav1: -22.0
+load format jit
+chemistry on
+{"arm": "substep", "blocks": 6, "species": {"H2O(l,p)": 9, "NH3(s,p)": 11, "NH4SH(s,p)": 13}, "cfl": 1.5, "advection_cfl": 1.0, "mass0": 2.713549637708802e+22, "energy0": 4.190908086122363e+31, "col0": {"H2O(l,p)": 0.0, "NH3(s,p)": 0.0, "NH4SH(s,p)": 0.0, "H2O(l)": 4.538851876038266e+19, "NH3(s)": 2.9196287763877754e+17, "NH4SH(s)": 1.3263528209657622e+17}, "bot0": {"H2O(l,p)": 0.0, "NH3(s,p)": 0.0, "NH4SH(s,p)": 0.0}, "maxu1_0": 2.255869398117959}
+STEP cycle=1 t=1329.9 dt=1329.864 bound=1329.864 dt_x1=1329.864 binds=x1 maxu1=2.1804 retries=0 wall=1.4 op_wall=0.03 dmass=0.000e+00 denergy=5.955e-08
+STEP cycle=2 t=2703.0 dt=1373.096 bound=1373.096 dt_x1=1375.880 binds=x1 maxu1=2.1459 retries=0 wall=2.6 op_wall=0.08 dmass=-1.546e-16 denergy=1.257e-07
+STEP cycle=3 t=4076.0 dt=1373.037 bound=1373.037 dt_x1=1398.017 binds=other maxu1=2.1321 retries=0 wall=3.8 op_wall=0.13 dmass=-1.546e-16 denergy=1.913e-07
+STEP cycle=4 t=5449.0 dt=1372.992 bound=1372.992 dt_x1=1407.050 binds=other maxu1=2.1136 retries=0 wall=5.1 op_wall=0.18 dmass=0.000e+00 denergy=2.559e-07
+STEP cycle=5 t=6821.9 dt=1372.951 bound=1372.951 dt_x1=1419.362 binds=other maxu1=2.0805 retries=0 wall=6.3 op_wall=0.23 dmass=0.000e+00 denergy=3.192e-07
+STEP cycle=6 t=8194.8 dt=1372.909 bound=1372.909 dt_x1=1441.976 binds=other maxu1=2.0349 retries=0 wall=7.6 op_wall=0.28 dmass=0.000e+00 denergy=3.810e-07
+STEP cycle=7 t=9567.7 dt=1372.865 bound=1372.865 dt_x1=1474.262 binds=other maxu1=2.0406 retries=0 wall=8.8 op_wall=0.31 dmass=-1.546e-16 denergy=4.412e-07
+STEP cycle=8 t=10940.5 dt=1372.817 bound=1372.817 dt_x1=1470.146 binds=other maxu1=2.0684 retries=0 wall=10.0 op_wall=0.35 dmass=0.000e+00 denergy=4.998e-07
+STEP cycle=9 t=12313.3 dt=1372.770 bound=1372.770 dt_x1=1450.419 binds=other maxu1=2.0721 retries=0 wall=11.3 op_wall=0.39 dmass=0.000e+00 denergy=5.566e-07
+NEG cycle=10 H2O(l,p):min=0.000e+00,negmass=0.000e+00 NH3(s,p):min=0.000e+00,negmass=0.000e+00 NH4SH(s,p):min=-1.136e-322,negmass=-1.464e-306 clamped
+STEP cycle=10 t=13686.0 dt=1372.730 bound=1372.730 dt_x1=1447.830 binds=other maxu1=2.0553 retries=0 wall=12.5 op_wall=0.44 dmass=0.000e+00 denergy=6.116e-07
+STEP cycle=11 t=15058.7 dt=1372.689 bound=1372.689 dt_x1=1459.609 binds=other maxu1=2.0235 retries=0 wall=13.7 op_wall=0.48 dmass=-1.546e-16 denergy=6.646e-07
+NEG cycle=12 H2O(l,p):min=0.000e+00,negmass=0.000e+00 NH3(s,p):min=-4.941e-324,negmass=-1.276e-307 NH4SH(s,p):min=0.000e+00,negmass=0.000e+00 clamped
+STEP cycle=12 t=16431.4 dt=1372.646 bound=1372.646 dt_x1=1482.544 binds=other maxu1=1.9666 retries=0 wall=15.0 op_wall=0.51 dmass=-1.546e-16 denergy=7.158e-07
+NEG cycle=13 H2O(l,p):min=-5.435e-323,negmass=-1.193e-306 NH3(s,p):min=0.000e+00,negmass=0.000e+00 NH4SH(s,p):min=-2.174e-322,negmass=-4.848e-306 clamped
+STEP cycle=13 t=17804.0 dt=1372.597 bound=1372.597 dt_x1=1525.492 binds=other maxu1=1.8921 retries=0 wall=16.2 op_wall=0.55 dmass=0.000e+00 denergy=7.651e-07
+NEG cycle=14 H2O(l,p):min=-1.235e-322,negmass=-8.282e-306 NH3(s,p):min=-6.423e-323,negmass=-1.502e-306 NH4SH(s,p):min=-3.261e-322,negmass=-1.316e-305 clamped
+STEP cycle=14 t=19176.5 dt=1372.541 bound=1372.541 dt_x1=1585.543 binds=other maxu1=1.8034 retries=0 wall=17.4 op_wall=0.59 dmass=0.000e+00 denergy=8.125e-07
+NEG cycle=15 H2O(l,p):min=-5.929e-323,negmass=-1.305e-306 NH3(s,p):min=-4.941e-323,negmass=-8.481e-307 NH4SH(s,p):min=-2.569e-322,negmass=-9.558e-306 clamped
+STEP cycle=15 t=20549.0 dt=1372.480 bound=1372.480 dt_x1=1663.528 binds=other maxu1=1.7065 retries=0 wall=18.7 op_wall=0.63 dmass=0.000e+00 denergy=8.579e-07
+STEP cycle=16 t=21921.4 dt=1372.417 bound=1372.417 dt_x1=1757.980 binds=other maxu1=1.6000 retries=0 wall=19.9 op_wall=0.68 dmass=0.000e+00 denergy=9.014e-07
+STEP cycle=17 t=23293.7 dt=1372.345 bound=1372.345 dt_x1=1874.948 binds=other maxu1=1.4855 retries=0 wall=21.2 op_wall=0.72 dmass=1.546e-16 denergy=9.431e-07
+STEP cycle=18 t=24666.0 dt=1372.270 bound=1372.270 dt_x1=2019.506 binds=other maxu1=1.4744 retries=0 wall=22.4 op_wall=0.76 dmass=0.000e+00 denergy=9.828e-07
+STEP cycle=19 t=26038.2 dt=1372.194 bound=1372.194 dt_x1=2034.687 binds=other maxu1=1.4899 retries=0 wall=23.6 op_wall=0.80 dmass=1.546e-16 denergy=1.021e-06
+STEP cycle=20 t=27410.3 dt=1372.104 bound=1372.104 dt_x1=2013.587 binds=other maxu1=1.5096 retries=0 wall=24.9 op_wall=0.84 dmass=0.000e+00 denergy=1.057e-06
+STEP cycle=21 t=28782.3 dt=1372.002 bound=1372.002 dt_x1=1987.318 binds=other maxu1=1.5318 retries=0 wall=26.1 op_wall=0.88 dmass=0.000e+00 denergy=1.091e-06
+STEP cycle=22 t=30154.2 dt=1371.877 bound=1371.877 dt_x1=1958.457 binds=other maxu1=1.5558 retries=0 wall=27.3 op_wall=0.92 dmass=-1.546e-16 denergy=1.124e-06
+STEP cycle=23 t=31525.9 dt=1371.746 bound=1371.746 dt_x1=1928.293 binds=other maxu1=1.5836 retries=0 wall=28.6 op_wall=0.96 dmass=0.000e+00 denergy=1.155e-06
+PROFILES written
+SUMMARY {"arm": "substep", "steps": 23, "retries": 0, "t_end": 31525.93859245674, "wall_s": 28.55367205897346, "wall_per_simday": 78.2542051415909, "op_wall_s": 0.9626773302443326, "op_share": 0.03371465947553304, "mass0": 2.713549637708802e+22, "mass_end": 2.713549637708802e+22, "dmass_rel": 0.0, "energy0": 4.190908086122363e+31, "energy_end": 4.190912927964337e+31, "denergy_rel": 1.1553204876801849e-06, "col0": {"H2O(l,p)": 0.0, "NH3(s,p)": 0.0, "NH4SH(s,p)": 0.0, "H2O(l)": 4.538851876038266e+19, "NH3(s)": 2.9196287763877754e+17, "NH4SH(s)": 1.3263528209657622e+17}, "col_end": {"H2O(l,p)": 2.116896584143521e+19, "NH3(s,p)": 1.942740251892183e+16, "NH4SH(s,p)": 1.957526800798252e+16, "H2O(l)": 2.7315537060685868e+16, "NH3(s)": 385367059256794.3, "NH4SH(s)": 188570511666624.03}, "bot0": {"H2O(l,p)": 0.0, "NH3(s,p)": 0.0, "NH4SH(s,p)": 0.0}, "bot_end": {"H2O(l,p)": 9.12033800051363e-78, "NH3(s,p)": 8.792821410467034e-132, "NH4SH(s,p)": 1.3013438572413112e-122}, "maxu1_end": 1.5835544144249254, "mean_dt": 1370.6929822807278, "clamp_negative": "on", "clamped_mass": {"H2O(l,p)": 1.0780946466006149e-305, "NH3(s,p)": 5.610894086264962e-305, "NH4SH(s,p)": 3.0368750006472836e-304}, "negative_steps": 10, "nsub_total": 45, "nsub_max": 2}
+SAVED $WS/aam/jupiter_456/runs_diag81/state_sub_c23.pt

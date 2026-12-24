@@ -1,0 +1,102 @@
+[HydroOptions] forcing:
+  const-gravity:
+    grav1: -22.0
+load format list
+chemistry on
+{"arm": "substep", "blocks": 6, "species": {"H2O(l,p)": 9, "NH3(s,p)": 11, "NH4SH(s,p)": 13}, "cfl": 1.5, "advection_cfl": 1.0, "mass0": 2.713549637708802e+22, "energy0": 4.190912927964336e+31, "col0": {"H2O(l,p)": 2.116896584143521e+19, "NH3(s,p)": 1.942740251892183e+16, "NH4SH(s,p)": 1.957526800798252e+16, "H2O(l)": 2.7315537060685868e+16, "NH3(s)": 385367059256794.4, "NH4SH(s)": 188570511666624.0}, "bot0": {"H2O(l,p)": 9.12033800051363e-78, "NH3(s,p)": 8.792821410467034e-132, "NH4SH(s,p)": 1.3013438572413112e-122}, "maxu1_0": 1.5835544144249254}
+ARGMAX cycle=24 block=0 maxu1=1.4992 at k=43 j=39 i=60 rho_min=6.5953e-02 p_min=3.0300e+04
+ARGMAX cycle=24 block=1 maxu1=1.6107 at k=7 j=44 i=49 rho_min=6.6019e-02 p_min=3.0268e+04
+ARGMAX cycle=24 block=2 maxu1=1.5670 at k=3 j=29 i=50 rho_min=6.6017e-02 p_min=3.0351e+04
+ARGMAX cycle=24 block=3 maxu1=1.5006 at k=20 j=43 i=50 rho_min=6.5981e-02 p_min=3.0268e+04
+ARGMAX cycle=24 block=4 maxu1=1.4408 at k=30 j=6 i=51 rho_min=6.6137e-02 p_min=3.0465e+04
+ARGMAX cycle=24 block=5 maxu1=1.4865 at k=19 j=1 i=60 rho_min=6.6104e-02 p_min=3.0363e+04
+ARGMAX cycle=24 global maxu1=1.6107 block=1 k=7 j=44 i=49
+STEP cycle=24 t=32897.5 dt=1371.605 bound=1371.605 dt_x1=1894.472 binds=other maxu1=1.6107 retries=0 wall=1.7 op_wall=0.04 dmass=0.000e+00 denergy=2.951e-08
+ARGMAX cycle=25 block=0 maxu1=1.8215 at k=43 j=39 i=58 rho_min=6.6040e-02 p_min=3.0338e+04
+ARGMAX cycle=25 block=1 maxu1=1.8942 at k=4 j=44 i=59 rho_min=6.6125e-02 p_min=3.0307e+04
+ARGMAX cycle=25 block=2 maxu1=1.6134 at k=3 j=29 i=50 rho_min=6.6099e-02 p_min=3.0389e+04
+ARGMAX cycle=25 block=3 maxu1=1.6652 at k=9 j=3 i=60 rho_min=6.6039e-02 p_min=3.0305e+04
+ARGMAX cycle=25 block=4 maxu1=1.4806 at k=30 j=6 i=50 rho_min=6.6210e-02 p_min=3.0515e+04
+ARGMAX cycle=25 block=5 maxu1=1.5608 at k=35 j=3 i=57 rho_min=6.6181e-02 p_min=3.0406e+04
+ARGMAX cycle=25 global maxu1=1.8942 block=1 k=4 j=44 i=59
+SKIPOP cycle=25 operator call skipped
+STEP cycle=25 t=34269.0 dt=1371.459 bound=1371.459 dt_x1=1862.509 binds=other maxu1=1.8942 retries=0 wall=2.9 op_wall=0.04 dmass=0.000e+00 denergy=3.044e-08
+VICCLAMP br=2 i=58 nl=100 w0=4.2961602946557109 w1=4.2085732207383169 wi=0.86466211099022539 wi1=0.85313982417376788 avail=1.027075e+16 availup_raw=-3.695780e+15 q_req=-2.689437e+13 q=-0.000000e+00 q2_req=-1.337707e+16 wouldbe_up=9.654398e+15 wouldbe_lo=1.029764e+16 start_up=9.959658e+15 start_lo=1.027872e+16
+VICCLAMP br=2 i=57 nl=100 w0=4.2957861247082407 w1=4.2082067689339668 wi=0.88277130303303142 wi1=0.8772457658111299 avail=7.977421e+15 availup_raw=-2.564284e+16 q_req=-2.880791e+15 q=-0.000000e+00 q2_req=-3.789340e+16 wouldbe_up=9.369762e+15 wouldbe_lo=1.085821e+16 start_up=1.061254e+16 start_lo=1.081279e+16
+ARGMAX cycle=26 block=0 maxu1=2.9211 at k=43 j=39 i=60 rho_min=6.6084e-02 p_min=3.0347e+04
+ARGMAX cycle=26 block=1 maxu1=3.3915 at k=4 j=44 i=61 rho_min=6.6089e-02 p_min=3.0324e+04
+ARGMAX cycle=26 block=2 maxu1=2.0643 at k=0 j=18 i=59 rho_min=6.6104e-02 p_min=3.0397e+04
+ARGMAX cycle=26 block=3 maxu1=2.7443 at k=9 j=3 i=61 rho_min=6.6067e-02 p_min=3.0318e+04
+ARGMAX cycle=26 block=4 maxu1=1.8975 at k=23 j=41 i=59 rho_min=6.6222e-02 p_min=3.0538e+04
+ARGMAX cycle=26 block=5 maxu1=2.1387 at k=19 j=1 i=58 rho_min=6.6199e-02 p_min=3.0421e+04
+ARGMAX cycle=26 global maxu1=3.3915 block=1 k=4 j=44 i=61
+[MeshBlock] Density/pressure at or within 0.1% of the floor, the VIC dry-gas clamp emptied a cell, the limiter patched one or found a NaN, or the saturation adjustment left a cell unadjusted, or the VIC solve rejected a singular/near-singular or nonfinite column. Redoing the step with smaller dt (causes: clamp).
+[MeshBlock] Density/pressure at or within 0.1% of the floor, the VIC dry-gas clamp emptied a cell, the limiter patched one or found a NaN, or the saturation adjustment left a cell unadjusted, or the VIC solve rejected a singular/near-singular or nonfinite column. Redoing the step with smaller dt (causes: clamp).
+[MeshBlock] Density/pressure at or within 0.1% of the floor, the VIC dry-gas clamp emptied a cell, the limiter patched one or found a NaN, or the saturation adjustment left a cell unadjusted, or the VIC solve rejected a singular/near-singular or nonfinite column. Redoing the step with smaller dt (causes: clamp).
+[MeshBlock] Density/pressure at or within 0.1% of the floor, the VIC dry-gas clamp emptied a cell, the limiter patched one or found a NaN, or the saturation adjustment left a cell unadjusted, or the VIC solve rejected a singular/near-singular or nonfinite column. Redoing the step with smaller dt (causes: clamp).
+[MeshBlock] Density/pressure at or within 0.1% of the floor, the VIC dry-gas clamp emptied a cell, the limiter patched one or found a NaN, or the saturation adjustment left a cell unadjusted, or the VIC solve rejected a singular/near-singular or nonfinite column. Redoing the step with smaller dt (causes: clamp).
+[MeshBlock] Density/pressure at or within 0.1% of the floor, the VIC dry-gas clamp emptied a cell, the limiter patched one or found a NaN, or the saturation adjustment left a cell unadjusted, or the VIC solve rejected a singular/near-singular or nonfinite column. Redoing the step with smaller dt (causes: clamp).
+REDO cycle=26 t=34269.0 dt=1371.299 retries=1
+ARGMAX cycle=26 block=0 maxu1=2.1612 at k=43 j=39 i=60 rho_min=6.6061e-02 p_min=3.0343e+04
+ARGMAX cycle=26 block=1 maxu1=2.2334 at k=4 j=44 i=61 rho_min=6.6107e-02 p_min=3.0315e+04
+ARGMAX cycle=26 block=2 maxu1=1.6935 at k=22 j=0 i=58 rho_min=6.6102e-02 p_min=3.0393e+04
+ARGMAX cycle=26 block=3 maxu1=1.5521 at k=20 j=43 i=50 rho_min=6.6052e-02 p_min=3.0312e+04
+ARGMAX cycle=26 block=4 maxu1=1.5120 at k=30 j=6 i=50 rho_min=6.6218e-02 p_min=3.0527e+04
+ARGMAX cycle=26 block=5 maxu1=1.6816 at k=35 j=3 i=58 rho_min=6.6190e-02 p_min=3.0413e+04
+ARGMAX cycle=26 global maxu1=2.2334 block=1 k=4 j=44 i=61
+STEP cycle=26 t=34954.7 dt=685.649 bound=685.649 dt_x1=1583.802 binds=other maxu1=2.2154 retries=1 wall=8.8 op_wall=0.07 dmass=0.000e+00 denergy=4.443e-08
+VICCLAMP br=2 i=59 nl=100 w0=4.2963576437069886 w1=4.2087712341294399 wi=0.97926400337089559 wi1=0.67765051333487525 avail=6.293496e+16 availup_raw=7.790738e+15 q_req=-1.583951e+16 q=-7.790738e+15 q2_req=-1.879165e+16 wouldbe_up=1.074288e+16 wouldbe_lo=7.877447e+16 start_up=7.709763e+15 start_lo=1.208827e+16
+VICCLAMP br=2 i=58 nl=100 w0=4.2963576437069886 w1=4.2087712341294399 wi=0.8692762100886734 wi1=0.97926400337089559 avail=1.586067e+16 availup_raw=-5.672147e+15 q_req=-3.253112e+14 q=-0.000000e+00 q2_req=5.778836e+13 wouldbe_up=-6.055247e+15 wouldbe_lo=1.618598e+16 start_up=1.208827e+16 start_lo=9.849692e+15
+VICCLAMP br=1 i=59 nl=100 w0=4.2963576437069886 w1=4.2087712341294399 wi=0.97926400337089559 wi1=0.67765051333487525 avail=0.000000e+00 availup_raw=1.888789e+16 q_req=5.778836e+13 q=0.000000e+00 q2_req=1.464452e+14 wouldbe_up=1.879923e+16 wouldbe_lo=-5.778836e+13 start_up=7.709763e+15 start_lo=1.208827e+16
+VICCLAMP br=2 i=60 nl=100 w0=4.2964268251068356 w1=4.208838498475111 wi=1.0095244128088789 wi1=0.78860600862131136 avail=2.981503e+16 availup_raw=-4.056858e+15 q_req=-1.495883e+16 q=-0.000000e+00 q2_req=-4.041507e+15 wouldbe_up=-1.497418e+16 wouldbe_lo=4.477386e+16 start_up=9.280871e+15 start_lo=1.195294e+16
+VICCLAMP br=2 i=57 nl=100 w0=4.2964268251068356 w1=4.208838498475111 wi=0.87803932599264145 wi1=0.97659716747591685 avail=9.757547e+15 availup_raw=-2.571211e+16 q_req=-9.090630e+14 q=-0.000000e+00 q2_req=-5.435975e+14 wouldbe_up=-2.607758e+16 wouldbe_lo=1.066661e+16 start_up=1.168853e+16 start_lo=1.048191e+16
+VICCLAMP br=2 i=60 nl=100 w0=4.2964268251068356 w1=4.208838498475111 wi=1.0095244128088789 wi1=0.78860600862131136 avail=2.949544e+16 availup_raw=6.333024e+14 q_req=-9.345858e+14 q=-6.333024e+14 q2_req=2.267373e+14 wouldbe_up=-5.280207e+14 wouldbe_lo=3.043002e+16 start_up=9.280871e+15 start_lo=1.195294e+16
+VICCLAMP br=1 i=61 nl=100 w0=4.2964268251068356 w1=4.208838498475111 wi=0.78860600862131136 wi1=0.73972236306643613 avail=0.000000e+00 availup_raw=4.612581e+15 q_req=2.267373e+14 q=0.000000e+00 q2_req=3.841693e+14 wouldbe_up=4.455149e+15 wouldbe_lo=-2.267373e+14 start_up=8.656405e+15 start_lo=9.280871e+15
+ARGMAX cycle=27 block=0 maxu1=2.7281 at k=43 j=39 i=58 rho_min=6.6122e-02 p_min=3.0365e+04
+ARGMAX cycle=27 block=1 maxu1=510.3261 at k=4 j=44 i=58 rho_min=5.5561e-02 p_min=3.0341e+04
+ARGMAX cycle=27 block=2 maxu1=1.9008 at k=6 j=40 i=58 rho_min=6.6146e-02 p_min=3.0414e+04
+ARGMAX cycle=27 block=3 maxu1=1.7567 at k=14 j=3 i=58 rho_min=6.6092e-02 p_min=3.0334e+04
+ARGMAX cycle=27 block=4 maxu1=1.9234 at k=2 j=31 i=58 rho_min=6.6256e-02 p_min=3.0562e+04
+ARGMAX cycle=27 block=5 maxu1=1.9221 at k=28 j=45 i=58 rho_min=6.6236e-02 p_min=3.0440e+04
+ARGMAX cycle=27 global maxu1=510.3261 block=1 k=4 j=44 i=58
+[MeshBlock] Density/pressure at or within 0.1% of the floor, the VIC dry-gas clamp emptied a cell, the limiter patched one or found a NaN, or the saturation adjustment left a cell unadjusted, or the VIC solve rejected a singular/near-singular or nonfinite column. Redoing the step with smaller dt (causes: clamp limiter).
+[MeshBlock] Density/pressure at or within 0.1% of the floor, the VIC dry-gas clamp emptied a cell, the limiter patched one or found a NaN, or the saturation adjustment left a cell unadjusted, or the VIC solve rejected a singular/near-singular or nonfinite column. Redoing the step with smaller dt (causes: clamp limiter).
+[MeshBlock] Density/pressure at or within 0.1% of the floor, the VIC dry-gas clamp emptied a cell, the limiter patched one or found a NaN, or the saturation adjustment left a cell unadjusted, or the VIC solve rejected a singular/near-singular or nonfinite column. Redoing the step with smaller dt (causes: clamp limiter).
+[MeshBlock] Density/pressure at or within 0.1% of the floor, the VIC dry-gas clamp emptied a cell, the limiter patched one or found a NaN, or the saturation adjustment left a cell unadjusted, or the VIC solve rejected a singular/near-singular or nonfinite column. Redoing the step with smaller dt (causes: clamp limiter).
+[MeshBlock] Density/pressure at or within 0.1% of the floor, the VIC dry-gas clamp emptied a cell, the limiter patched one or found a NaN, or the saturation adjustment left a cell unadjusted, or the VIC solve rejected a singular/near-singular or nonfinite column. Redoing the step with smaller dt (causes: clamp limiter).
+[MeshBlock] Density/pressure at or within 0.1% of the floor, the VIC dry-gas clamp emptied a cell, the limiter patched one or found a NaN, or the saturation adjustment left a cell unadjusted, or the VIC solve rejected a singular/near-singular or nonfinite column. Redoing the step with smaller dt (causes: clamp limiter).
+REDO cycle=27 t=34954.7 dt=1354.174 retries=2
+VICCLAMP br=2 i=57 nl=100 w0=4.2962535397593271 w1=4.2086663676124756 wi=0.88324874480734539 wi1=0.87310768130304683 avail=1.028626e+16 availup_raw=-8.619716e+15 q_req=-3.645768e+14 q=-0.000000e+00 q2_req=-1.852769e+16 wouldbe_up=9.543401e+15 wouldbe_lo=1.065084e+16 start_up=1.035812e+16 start_lo=1.062525e+16
+ARGMAX cycle=27 block=0 maxu1=2.1265 at k=43 j=39 i=59 rho_min=6.6099e-02 p_min=3.0360e+04
+ARGMAX cycle=27 block=1 maxu1=12.1970 at k=4 j=44 i=60 rho_min=6.6124e-02 p_min=3.0332e+04
+ARGMAX cycle=27 block=2 maxu1=1.6833 at k=3 j=29 i=50 rho_min=6.6141e-02 p_min=3.0411e+04
+ARGMAX cycle=27 block=3 maxu1=1.5733 at k=20 j=43 i=50 rho_min=6.6077e-02 p_min=3.0328e+04
+ARGMAX cycle=27 block=4 maxu1=1.5372 at k=30 j=6 i=50 rho_min=6.6251e-02 p_min=3.0550e+04
+ARGMAX cycle=27 block=5 maxu1=1.4753 at k=35 j=3 i=58 rho_min=6.6226e-02 p_min=3.0433e+04
+ARGMAX cycle=27 global maxu1=12.1970 block=1 k=4 j=44 i=60
+[MeshBlock] Density/pressure at or within 0.1% of the floor, the VIC dry-gas clamp emptied a cell, the limiter patched one or found a NaN, or the saturation adjustment left a cell unadjusted, or the VIC solve rejected a singular/near-singular or nonfinite column. Redoing the step with smaller dt (causes: clamp).
+[MeshBlock] Density/pressure at or within 0.1% of the floor, the VIC dry-gas clamp emptied a cell, the limiter patched one or found a NaN, or the saturation adjustment left a cell unadjusted, or the VIC solve rejected a singular/near-singular or nonfinite column. Redoing the step with smaller dt (causes: clamp).
+[MeshBlock] Density/pressure at or within 0.1% of the floor, the VIC dry-gas clamp emptied a cell, the limiter patched one or found a NaN, or the saturation adjustment left a cell unadjusted, or the VIC solve rejected a singular/near-singular or nonfinite column. Redoing the step with smaller dt (causes: clamp).
+[MeshBlock] Density/pressure at or within 0.1% of the floor, the VIC dry-gas clamp emptied a cell, the limiter patched one or found a NaN, or the saturation adjustment left a cell unadjusted, or the VIC solve rejected a singular/near-singular or nonfinite column. Redoing the step with smaller dt (causes: clamp).
+[MeshBlock] Density/pressure at or within 0.1% of the floor, the VIC dry-gas clamp emptied a cell, the limiter patched one or found a NaN, or the saturation adjustment left a cell unadjusted, or the VIC solve rejected a singular/near-singular or nonfinite column. Redoing the step with smaller dt (causes: clamp).
+[MeshBlock] Density/pressure at or within 0.1% of the floor, the VIC dry-gas clamp emptied a cell, the limiter patched one or found a NaN, or the saturation adjustment left a cell unadjusted, or the VIC solve rejected a singular/near-singular or nonfinite column. Redoing the step with smaller dt (causes: clamp).
+REDO cycle=27 t=34954.7 dt=677.087 retries=3
+ARGMAX cycle=27 block=0 maxu1=2.0567 at k=43 j=39 i=59 rho_min=6.6086e-02 p_min=3.0357e+04
+ARGMAX cycle=27 block=1 maxu1=6.1414 at k=4 j=44 i=60 rho_min=6.6131e-02 p_min=3.0327e+04
+ARGMAX cycle=27 block=2 maxu1=1.6802 at k=3 j=29 i=51 rho_min=6.6137e-02 p_min=3.0408e+04
+ARGMAX cycle=27 block=3 maxu1=1.5696 at k=20 j=43 i=50 rho_min=6.6070e-02 p_min=3.0324e+04
+ARGMAX cycle=27 block=4 maxu1=1.5318 at k=30 j=6 i=51 rho_min=6.6247e-02 p_min=3.0543e+04
+ARGMAX cycle=27 block=5 maxu1=1.5663 at k=35 j=3 i=58 rho_min=6.6220e-02 p_min=3.0429e+04
+ARGMAX cycle=27 global maxu1=6.1414 block=1 k=4 j=44 i=60
+STEP cycle=27 t=35293.2 dt=338.544 bound=338.544 dt_x1=1354.174 binds=other maxu1=6.1223 retries=3 wall=17.6 op_wall=0.10 dmass=0.000e+00 denergy=5.119e-08
+ARGMAX cycle=28 block=0 maxu1=1.8228 at k=43 j=39 i=58 rho_min=6.6112e-02 p_min=3.0368e+04
+ARGMAX cycle=28 block=1 maxu1=3.2718 at k=4 j=44 i=61 rho_min=6.6136e-02 p_min=3.0338e+04
+ARGMAX cycle=28 block=2 maxu1=1.6984 at k=3 j=29 i=51 rho_min=6.6158e-02 p_min=3.0418e+04
+ARGMAX cycle=28 block=3 maxu1=1.5840 at k=20 j=43 i=50 rho_min=6.6087e-02 p_min=3.0335e+04
+ARGMAX cycle=28 block=4 maxu1=1.5483 at k=30 j=6 i=50 rho_min=6.6267e-02 p_min=3.0559e+04
+ARGMAX cycle=28 block=5 maxu1=1.4628 at k=17 j=1 i=52 rho_min=6.6241e-02 p_min=3.0441e+04
+ARGMAX cycle=28 global maxu1=3.2718 block=1 k=4 j=44 i=61
+NEG cycle=28 H2O(l,p):min=4.504e-145,negmass=0.000e+00 NH3(s,p):min=-5.929e-323,negmass=-8.100e-307 NH4SH(s,p):min=9.874e-254,negmass=0.000e+00 clamped
+STEP cycle=28 t=35783.2 dt=490.010 bound=490.010 dt_x1=490.010 binds=x1 maxu1=3.2507 retries=3 wall=18.8 op_wall=0.13 dmass=0.000e+00 denergy=6.082e-08
+PROFILES written
+SUMMARY {"arm": "substep", "steps": 5, "retries": 3, "t_end": 35783.205921079585, "wall_s": 18.836359336972237, "wall_per_simday": 45.481152535739604, "op_wall_s": 0.1299586328677833, "op_share": 0.006899349844781253, "mass0": 2.713549637708802e+22, "mass_end": 2.713549637708802e+22, "dmass_rel": 0.0, "energy0": 4.190912927964336e+31, "energy_end": 4.19091318284562e+31, "denergy_rel": 6.081760426486174e-08, "col0": {"H2O(l,p)": 2.116896584143521e+19, "NH3(s,p)": 1.942740251892183e+16, "NH4SH(s,p)": 1.957526800798252e+16, "H2O(l)": 2.7315537060685868e+16, "NH3(s)": 385367059256794.4, "NH4SH(s)": 188570511666624.0}, "col_end": {"H2O(l,p)": 1.7769530116410747e+19, "NH3(s,p)": 1.8863690945759724e+16, "NH4SH(s,p)": 1.505210085615352e+16, "H2O(l)": 3.1283719220058184e+16, "NH3(s)": 359748527096712.25, "NH4SH(s)": 191695947816220.47}, "bot0": {"H2O(l,p)": 9.12033800051363e-78, "NH3(s,p)": 8.792821410467034e-132, "NH4SH(s,p)": 1.3013438572413112e-122}, "bot_end": {"H2O(l,p)": 1.1627120968214227e-86, "NH3(s,p)": 1.0824621218522617e-141, "NH4SH(s,p)": 6.671483635366719e-136}, "maxu1_end": 3.250743981226076, "mean_dt": 7156.641184215917, "clamp_negative": "on", "clamped_mass": {"H2O(l,p)": 0.0, "NH3(s,p)": 8.099687300136e-307, "NH4SH(s,p)": 0.0}, "negative_steps": 1, "nsub_total": 7, "nsub_max": 2}
