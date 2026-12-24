@@ -1,0 +1,3 @@
+# jihenghu's 340-run tracer scan on CUDA at #488 head b3eccc8b (relay cap fix + negative-start allowance)
+
+Same script and reference as `../scan-b7dc5cd4` (jihenghu/snapy `tracer-scan-488` at `738e36e3`, `tracer_scan.py` unchanged); snapy = CUDA NETCDF=OFF build of `b3eccc8b`'s code (the no-cast rework that followed touches the retry decision's host read only). Result: 340 runs, 318 accepted, 22 rejected, 0 other, 0 accepted with a negative tracer; lowest accepted scalar_r +3.0188e-4 (run 298); 0 runs with another result than the saved CPU reference; run by run against `../scan-b7dc5cd4` (check only, no cap fix): 0 fields differ beyond 1e-7.

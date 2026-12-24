@@ -1,0 +1,5 @@
+these runs: runs 340, accepted 318, rejected 22, other 0, accepted with a negative tracer 0
+  lowest accepted scalar_r +3.0188e-04: run 298, step_down, 200 Pa, 5215 s
+saved, same runs: runs 340, accepted 318, rejected 22, other 0, accepted with a negative tracer 0
+  lowest accepted scalar_r +3.0188e-04: run 298, step_down, 200 Pa, 5215 s
+compared 340 runs: 0 with another result, largest change of the lowest scalar_r 1.0e-08 (run 292)
