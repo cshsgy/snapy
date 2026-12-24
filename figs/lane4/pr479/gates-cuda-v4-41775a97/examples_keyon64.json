@@ -1,0 +1,51 @@
+[
+ {
+  "example": "full",
+  "arm": "keyon64",
+  "flux_dry": {
+   "x1 upper": 0.3
+  },
+  "tracer_flux_before": [
+   0.0
+  ],
+  "tracer_flux_after": [
+   0.3
+  ],
+  "C": 0.3,
+  "C_s_before": 0.0,
+  "X": 0.3,
+  "C_s_after": 0.3,
+  "C_plus_C_s_after": 0.6,
+  "rho_start": 1.0,
+  "s_start": 1.0,
+  "s_end": 0.7,
+  "rho_end": 0.7,
+  "s_over_b_rho_end_minus_1": 0.0
+ },
+ {
+  "example": "donor",
+  "arm": "keyon64",
+  "flux_dry": {
+   "x1 lower": 0.5,
+   "x2 upper": 0.6
+  },
+  "tracer_flux_before": [
+   1.0,
+   0.6
+  ],
+  "tracer_flux_after": [
+   0.9999999999990905,
+   0.49999999999954525
+  ],
+  "C": 1.1,
+  "C_s_before": 1.6,
+  "X": 1.6,
+  "C_s_after": 1.4999999999986358,
+  "C_plus_C_s_after": 2.599999999998636,
+  "rho_start": 1.0,
+  "s_start": 0.5,
+  "s_end": 0.9999999999995453,
+  "rho_end": 0.9,
+  "s_over_b_rho_end_minus_1": 0.11111111111060579
+ }
+]

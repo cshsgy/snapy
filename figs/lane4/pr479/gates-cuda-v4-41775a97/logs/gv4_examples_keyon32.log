@@ -1,0 +1,59 @@
+[HydroOptions] forcing:
+  const-gravity:
+    grav1: -9.8
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 1.24634e-09
+[HydroOptions] forcing:
+  const-gravity:
+    grav1: -9.8
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 1.24634e-09
+[
+ {
+  "example": "full",
+  "arm": "keyon32",
+  "flux_dry": {
+   "x1 upper": 0.30000001192092896
+  },
+  "tracer_flux_before": [
+   0.0
+  ],
+  "tracer_flux_after": [
+   0.30000001192092896
+  ],
+  "C": 0.30000001192092896,
+  "C_s_before": 0.0,
+  "X": 0.30000001192092896,
+  "C_s_after": 0.30000001192092896,
+  "C_plus_C_s_after": 0.6000000238418579,
+  "rho_start": 1.0,
+  "s_start": 1.0,
+  "s_end": 0.699999988079071,
+  "rho_end": 0.699999988079071,
+  "s_over_b_rho_end_minus_1": 0.0
+ },
+ {
+  "example": "donor",
+  "arm": "keyon32",
+  "flux_dry": {
+   "x1 lower": 0.5,
+   "x2 upper": 0.6000000238418579
+  },
+  "tracer_flux_before": [
+   1.0000001192092896,
+   0.6000000238418579
+  ],
+  "tracer_flux_after": [
+   0.9999999999990905,
+   0.49999999999954525
+  ],
+  "C": 1.100000023841858,
+  "C_s_before": 1.6000001430511475,
+  "X": 1.6000001430511475,
+  "C_s_after": 1.4999999999986358,
+  "C_plus_C_s_after": 2.6000000238404937,
+  "rho_start": 1.0,
+  "s_start": 0.5,
+  "s_end": 0.9999999999995453,
+  "rho_end": 0.8999999761581421,
+  "s_over_b_rho_end_minus_1": 0.11111114054499915
+ }
+]

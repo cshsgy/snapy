@@ -1,0 +1,11 @@
+GV4_START 2026-12-24T22:22:17Z commit=41775a9735c1e00b6b978191acb1877ac51a1593 snapy=$WS/aam/lane4c/pkg_479/snapy/__init__.py torch=2.10.0+cu128 pyharp=2.7.17 kintera=2.7.8
+GV4_RUN bound_keyon32 rc=0 }
+GV4_RUN bound_keyon32tr32 rc=0 }
+GV4_RUN bound_keyon64 rc=0 }
+GV4_RUN bound_keyoff64 rc=0 }
+GV4_RUN bound_control rc=0 }
+GV4_RUN examples_keyon32 rc=0 ]
+GV4_RUN examples_keyoff64 rc=0 ]
+GV4_RUN examples_keyon64 rc=0 ]
+GV4_RUN examples_cpu_keyoff64 rc=0 ]
+GV4_DONE 2026-12-24T22:24:23Z
