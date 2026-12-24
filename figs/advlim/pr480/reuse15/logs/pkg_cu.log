@@ -1,0 +1,367 @@
+Processing ./.
+  Preparing metadata (pyproject.toml): started
+  Preparing metadata (pyproject.toml): finished with status 'done'
+  $WS/.venv/lib/python3.12/site-packages/setuptools/config/_apply_pyprojecttoml.py:82: BuildBackendWarning: `project.license` as a TOML table is deprecated
+  !!
+  
+          ********************************************************************************
+          Please use a simple string containing a SPDX expression for `project.license`. You can also use `project.license-files`. (Both options available on setuptools>=77.0.0).
+  
+          This deprecation is overdue, please update your project and remove deprecated
+          calls to avoid build errors in the future.
+  
+          See https://packaging.python.org/en/latest/guides/writing-pyproject-toml/#license for details.
+          ********************************************************************************
+  
+  !!
+    corresp(dist, value, root_dir)
+Building wheels for collected packages: snapy
+  Building wheel for snapy (pyproject.toml): started
+  Building wheel for snapy (pyproject.toml): still running...
+  Building wheel for snapy (pyproject.toml): finished with status 'error'
+  error: subprocess-exited-with-error
+  
+  × Building wheel for snapy (pyproject.toml) did not run successfully.
+  │ exit code: 1
+  ╰─> [329 lines of output]
+      running bdist_wheel
+      running build
+      running build_py
+      creating build/lib.linux-x86_64-cpython-312/snapy
+      copying python/exchange.py -> build/lib.linux-x86_64-cpython-312/snapy
+      copying python/__init__.py -> build/lib.linux-x86_64-cpython-312/snapy
+      copying python/diag_intEng_to_temp.py -> build/lib.linux-x86_64-cpython-312/snapy
+      copying python/write_init.py -> build/lib.linux-x86_64-cpython-312/snapy
+      copying python/archive_pt.py -> build/lib.linux-x86_64-cpython-312/snapy
+      copying python/py.typed -> build/lib.linux-x86_64-cpython-312/snapy
+      creating build/lib.linux-x86_64-cpython-312/snapy/snap
+      copying python/snap/add_arg.h -> build/lib.linux-x86_64-cpython-312/snapy/snap
+      copying python/snap/CMakeLists.txt -> build/lib.linux-x86_64-cpython-312/snapy/snap
+      copying python/snap/snap.h -> build/lib.linux-x86_64-cpython-312/snapy/snap
+      creating build/lib.linux-x86_64-cpython-312/snapy/snap/hydro
+      copying python/snap/hydro/hydro.hpp -> build/lib.linux-x86_64-cpython-312/snapy/snap/hydro
+      copying python/snap/hydro/hydro.cpp -> build/lib.linux-x86_64-cpython-312/snapy/snap/hydro
+      copying python/snap/hydro/acoustic_filter.cu -> build/lib.linux-x86_64-cpython-312/snapy/snap/hydro
+      copying python/snap/hydro/reference_column.cpp -> build/lib.linux-x86_64-cpython-312/snapy/snap/hydro
+      copying python/snap/hydro/gravity_work_radial.hpp -> build/lib.linux-x86_64-cpython-312/snapy/snap/hydro
+      copying python/snap/hydro/hydro_dispatch.cpp -> build/lib.linux-x86_64-cpython-312/snapy/snap/hydro
+      copying python/snap/hydro/acoustic_filter.cpp -> build/lib.linux-x86_64-cpython-312/snapy/snap/hydro
+      copying python/snap/hydro/flux_register.hpp -> build/lib.linux-x86_64-cpython-312/snapy/snap/hydro
+      copying python/snap/hydro/x1_mass_covariance.hpp -> build/lib.linux-x86_64-cpython-312/snapy/snap/hydro
+      copying python/snap/hydro/flux_positivity.cpp -> build/lib.linux-x86_64-cpython-312/snapy/snap/hydro
+      copying python/snap/hydro/acoustic_filter.h -> build/lib.linux-x86_64-cpython-312/snapy/snap/hydro
+      copying python/snap/hydro/fp64_store.hpp -> build/lib.linux-x86_64-cpython-312/snapy/snap/hydro
+      copying python/snap/hydro/hydro_ref_x1_impl.h -> build/lib.linux-x86_64-cpython-312/snapy/snap/hydro
+      copying python/snap/hydro/split_reference_scalar.hpp -> build/lib.linux-x86_64-cpython-312/snapy/snap/hydro
+      copying python/snap/hydro/register_forcing_modules.cpp -> build/lib.linux-x86_64-cpython-312/snapy/snap/hydro
+      copying python/snap/hydro/gravity_work.hpp -> build/lib.linux-x86_64-cpython-312/snapy/snap/hydro
+      copying python/snap/hydro/balance_column.hpp -> build/lib.linux-x86_64-cpython-312/snapy/snap/hydro
+      copying python/snap/hydro/hydro_forward.cpp -> build/lib.linux-x86_64-cpython-312/snapy/snap/hydro
+      copying python/snap/hydro/hydro_dispatch.hpp -> build/lib.linux-x86_64-cpython-312/snapy/snap/hydro
+      copying python/snap/hydro/acoustic_filter_dispatch.hpp -> build/lib.linux-x86_64-cpython-312/snapy/snap/hydro
+      copying python/snap/hydro/flux_register.cpp -> build/lib.linux-x86_64-cpython-312/snapy/snap/hydro
+      copying python/snap/hydro/flux_positivity.hpp -> build/lib.linux-x86_64-cpython-312/snapy/snap/hydro
+      copying python/snap/hydro/hydro_dispatch.cu -> build/lib.linux-x86_64-cpython-312/snapy/snap/hydro
+      copying python/snap/hydro/hydro_options.cpp -> build/lib.linux-x86_64-cpython-312/snapy/snap/hydro
+      copying python/snap/hydro/reference_column.hpp -> build/lib.linux-x86_64-cpython-312/snapy/snap/hydro
+      copying python/snap/hydro/sweep.hpp -> build/lib.linux-x86_64-cpython-312/snapy/snap/hydro
+      copying python/snap/hydro/sweep.cpp -> build/lib.linux-x86_64-cpython-312/snapy/snap/hydro
+      copying python/snap/hydro/balance_column.cpp -> build/lib.linux-x86_64-cpython-312/snapy/snap/hydro
+      creating build/lib.linux-x86_64-cpython-312/snapy/snap/input
+      copying python/snap/input/report.hpp -> build/lib.linux-x86_64-cpython-312/snapy/snap/input
+      copying python/snap/input/check_keys.cpp -> build/lib.linux-x86_64-cpython-312/snapy/snap/input
+      copying python/snap/input/report.cpp -> build/lib.linux-x86_64-cpython-312/snapy/snap/input
+      copying python/snap/input/check_keys.hpp -> build/lib.linux-x86_64-cpython-312/snapy/snap/input
+      creating build/lib.linux-x86_64-cpython-312/snapy/snap/eos
+      copying python/snap/eos/eos_dispatch.cu -> build/lib.linux-x86_64-cpython-312/snapy/snap/eos
+      copying python/snap/eos/ideal_moist_impl.h -> build/lib.linux-x86_64-cpython-312/snapy/snap/eos
+      copying python/snap/eos/moist_base.cpp -> build/lib.linux-x86_64-cpython-312/snapy/snap/eos
+      copying python/snap/eos/ideal_moist.cpp -> build/lib.linux-x86_64-cpython-312/snapy/snap/eos
+      copying python/snap/eos/aneos.cpp -> build/lib.linux-x86_64-cpython-312/snapy/snap/eos
+      copying python/snap/eos/ideal_moist.hpp -> build/lib.linux-x86_64-cpython-312/snapy/snap/eos
+      copying python/snap/eos/aneos.hpp -> build/lib.linux-x86_64-cpython-312/snapy/snap/eos
+      copying python/snap/eos/shallow_water.hpp -> build/lib.linux-x86_64-cpython-312/snapy/snap/eos
+      copying python/snap/eos/ideal_gas.hpp -> build/lib.linux-x86_64-cpython-312/snapy/snap/eos
+      copying python/snap/eos/shallow_water_impl.h -> build/lib.linux-x86_64-cpython-312/snapy/snap/eos
+      copying python/snap/eos/ideal_gas_impl.h -> build/lib.linux-x86_64-cpython-312/snapy/snap/eos
+      copying python/snap/eos/shallow_water.cpp -> build/lib.linux-x86_64-cpython-312/snapy/snap/eos
+      copying python/snap/eos/species_sum.hpp -> build/lib.linux-x86_64-cpython-312/snapy/snap/eos
+      copying python/snap/eos/equation_of_state.hpp -> build/lib.linux-x86_64-cpython-312/snapy/snap/eos
+      copying python/snap/eos/moist_mixture.cpp -> build/lib.linux-x86_64-cpython-312/snapy/snap/eos
+      copying python/snap/eos/moist_mixture.hpp -> build/lib.linux-x86_64-cpython-312/snapy/snap/eos
+      copying python/snap/eos/eos_dispatch.hpp -> build/lib.linux-x86_64-cpython-312/snapy/snap/eos
+      copying python/snap/eos/fix_vapor_impl.h -> build/lib.linux-x86_64-cpython-312/snapy/snap/eos
+      copying python/snap/eos/species_sum.cu -> build/lib.linux-x86_64-cpython-312/snapy/snap/eos
+      copying python/snap/eos/ideal_gas.cpp -> build/lib.linux-x86_64-cpython-312/snapy/snap/eos
+      copying python/snap/eos/ef_status.hpp -> build/lib.linux-x86_64-cpython-312/snapy/snap/eos
+      copying python/snap/eos/equation_of_state.cpp -> build/lib.linux-x86_64-cpython-312/snapy/snap/eos
+      copying python/snap/eos/moist_base.hpp -> build/lib.linux-x86_64-cpython-312/snapy/snap/eos
+      copying python/snap/eos/eos_dispatch.cpp -> build/lib.linux-x86_64-cpython-312/snapy/snap/eos
+      creating build/lib.linux-x86_64-cpython-312/snapy/snap/eos/aneos
+      copying python/snap/eos/aneos/aneos_thermo_dummy.cpp -> build/lib.linux-x86_64-cpython-312/snapy/snap/eos/aneos
+      copying python/snap/eos/aneos/aneos_thermo.hpp -> build/lib.linux-x86_64-cpython-312/snapy/snap/eos/aneos
+      creating build/lib.linux-x86_64-cpython-312/snapy/snap/implicit
+      copying python/snap/implicit/vic_redistribute_impl.h -> build/lib.linux-x86_64-cpython-312/snapy/snap/implicit
+      copying python/snap/implicit/forward_sweep_impl.h -> build/lib.linux-x86_64-cpython-312/snapy/snap/implicit
+      copying python/snap/implicit/implicit_hydro.cpp -> build/lib.linux-x86_64-cpython-312/snapy/snap/implicit
+      copying python/snap/implicit/implicit_dispatch.cu -> build/lib.linux-x86_64-cpython-312/snapy/snap/implicit
+      copying python/snap/implicit/vic_solve_failure.h -> build/lib.linux-x86_64-cpython-312/snapy/snap/implicit
+      copying python/snap/implicit/vic_gravity_work_impl.h -> build/lib.linux-x86_64-cpython-312/snapy/snap/implicit
+      copying python/snap/implicit/implicit_dispatch.cpp -> build/lib.linux-x86_64-cpython-312/snapy/snap/implicit
+      copying python/snap/implicit/flux_decomposition_impl.h -> build/lib.linux-x86_64-cpython-312/snapy/snap/implicit
+      copying python/snap/implicit/vic_assemble_partial_impl.h -> build/lib.linux-x86_64-cpython-312/snapy/snap/implicit
+      copying python/snap/implicit/implicit_hydro.hpp -> build/lib.linux-x86_64-cpython-312/snapy/snap/implicit
+      copying python/snap/implicit/implicit_dispatch.hpp -> build/lib.linux-x86_64-cpython-312/snapy/snap/implicit
+      copying python/snap/implicit/eb_wall.hpp -> build/lib.linux-x86_64-cpython-312/snapy/snap/implicit
+      copying python/snap/implicit/vic_kernels.h -> build/lib.linux-x86_64-cpython-312/snapy/snap/implicit
+      copying python/snap/implicit/vic_assemble_full_impl.h -> build/lib.linux-x86_64-cpython-312/snapy/snap/implicit
+      copying python/snap/implicit/vic_assemble_impl.h -> build/lib.linux-x86_64-cpython-312/snapy/snap/implicit
+      creating build/lib.linux-x86_64-cpython-312/snapy/snap/diagnostics
+      copying python/snap/diagnostics/budget.hpp -> build/lib.linux-x86_64-cpython-312/snapy/snap/diagnostics
+      copying python/snap/diagnostics/budget.cpp -> build/lib.linux-x86_64-cpython-312/snapy/snap/diagnostics
+      copying python/snap/diagnostics/consumer.hpp -> build/lib.linux-x86_64-cpython-312/snapy/snap/diagnostics
+      creating build/lib.linux-x86_64-cpython-312/snapy/snap/bc
+      copying python/snap/bc/bc_func.cpp -> build/lib.linux-x86_64-cpython-312/snapy/snap/bc
+      copying python/snap/bc/bc.hpp -> build/lib.linux-x86_64-cpython-312/snapy/snap/bc
+      copying python/snap/bc/bc_func.hpp -> build/lib.linux-x86_64-cpython-312/snapy/snap/bc
+      creating build/lib.linux-x86_64-cpython-312/snapy/snap/mesh
+      copying python/snap/mesh/meshblock_exchange.cpp -> build/lib.linux-x86_64-cpython-312/snapy/snap/mesh
+      copying python/snap/mesh/exchange_cut.hpp -> build/lib.linux-x86_64-cpython-312/snapy/snap/mesh
+      copying python/snap/mesh/segment.hpp -> build/lib.linux-x86_64-cpython-312/snapy/snap/mesh
+      copying python/snap/mesh/meshblock.hpp -> build/lib.linux-x86_64-cpython-312/snapy/snap/mesh
+      copying python/snap/mesh/mesh.cpp -> build/lib.linux-x86_64-cpython-312/snapy/snap/mesh
+      copying python/snap/mesh/meshblock_internal.hpp -> build/lib.linux-x86_64-cpython-312/snapy/snap/mesh
+      copying python/snap/mesh/mesh.hpp -> build/lib.linux-x86_64-cpython-312/snapy/snap/mesh
+      copying python/snap/mesh/meshblock_options.cpp -> build/lib.linux-x86_64-cpython-312/snapy/snap/mesh
+      copying python/snap/mesh/rk_stage.hpp -> build/lib.linux-x86_64-cpython-312/snapy/snap/mesh
+      copying python/snap/mesh/meshblock_eb.cpp -> build/lib.linux-x86_64-cpython-312/snapy/snap/mesh
+      copying python/snap/mesh/stage_executor.hpp -> build/lib.linux-x86_64-cpython-312/snapy/snap/mesh
+      copying python/snap/mesh/state_store.hpp -> build/lib.linux-x86_64-cpython-312/snapy/snap/mesh
+      copying python/snap/mesh/stage_executor.cpp -> build/lib.linux-x86_64-cpython-312/snapy/snap/mesh
+      copying python/snap/mesh/signal_handler.hpp -> build/lib.linux-x86_64-cpython-312/snapy/snap/mesh
+      copying python/snap/mesh/meshblock_redo.cpp -> build/lib.linux-x86_64-cpython-312/snapy/snap/mesh
+      copying python/snap/mesh/precision_policy.hpp -> build/lib.linux-x86_64-cpython-312/snapy/snap/mesh
+      copying python/snap/mesh/rk_stage.cu -> build/lib.linux-x86_64-cpython-312/snapy/snap/mesh
+      copying python/snap/mesh/segment.cpp -> build/lib.linux-x86_64-cpython-312/snapy/snap/mesh
+      copying python/snap/mesh/meshblock_advance.cpp -> build/lib.linux-x86_64-cpython-312/snapy/snap/mesh
+      copying python/snap/mesh/meshblock_output.cpp -> build/lib.linux-x86_64-cpython-312/snapy/snap/mesh
+      copying python/snap/mesh/meshblock_restart.cpp -> build/lib.linux-x86_64-cpython-312/snapy/snap/mesh
+      copying python/snap/mesh/meshblock.cpp -> build/lib.linux-x86_64-cpython-312/snapy/snap/mesh
+      copying python/snap/mesh/signal_handler.cpp -> build/lib.linux-x86_64-cpython-312/snapy/snap/mesh
+      creating build/lib.linux-x86_64-cpython-312/snapy/snap/utils
+      copying python/snap/utils/step_dt.hpp -> build/lib.linux-x86_64-cpython-312/snapy/snap/utils
+      copying python/snap/utils/loops.cuh -> build/lib.linux-x86_64-cpython-312/snapy/snap/utils
+      copying python/snap/utils/on_host.hpp -> build/lib.linux-x86_64-cpython-312/snapy/snap/utils
+      copying python/snap/utils/tensor_cast_cache.hpp -> build/lib.linux-x86_64-cpython-312/snapy/snap/utils
+      copying python/snap/utils/log.hpp -> build/lib.linux-x86_64-cpython-312/snapy/snap/utils
+      copying python/snap/utils/step_dt.cu -> build/lib.linux-x86_64-cpython-312/snapy/snap/utils
+      copying python/snap/utils/step_dt.cpp -> build/lib.linux-x86_64-cpython-312/snapy/snap/utils
+      copying python/snap/utils/sqr.h -> build/lib.linux-x86_64-cpython-312/snapy/snap/utils
+      creating build/lib.linux-x86_64-cpython-312/snapy/snap/math
+      copying python/snap/math/ludcmp.h -> build/lib.linux-x86_64-cpython-312/snapy/snap/math
+      copying python/snap/math/lubksb.h -> build/lib.linux-x86_64-cpython-312/snapy/snap/math
+      creating build/lib.linux-x86_64-cpython-312/snapy/snap/coord
+      copying python/snap/coord/x1_centroid.hpp -> build/lib.linux-x86_64-cpython-312/snapy/snap/coord
+      copying python/snap/coord/coord_rotation.cpp -> build/lib.linux-x86_64-cpython-312/snapy/snap/coord
+      copying python/snap/coord/x1_centroid.cpp -> build/lib.linux-x86_64-cpython-312/snapy/snap/coord
+      copying python/snap/coord/cartesian.cpp -> build/lib.linux-x86_64-cpython-312/snapy/snap/coord
+      copying python/snap/coord/coordinate.cpp -> build/lib.linux-x86_64-cpython-312/snapy/snap/coord
+      copying python/snap/coord/coord_utils.cpp -> build/lib.linux-x86_64-cpython-312/snapy/snap/coord
+      copying python/snap/coord/x1_stencil.hpp -> build/lib.linux-x86_64-cpython-312/snapy/snap/coord
+      copying python/snap/coord/spherical_utils.hpp -> build/lib.linux-x86_64-cpython-312/snapy/snap/coord
+      copying python/snap/coord/coordinate.hpp -> build/lib.linux-x86_64-cpython-312/snapy/snap/coord
+      copying python/snap/coord/spherical_utils.cpp -> build/lib.linux-x86_64-cpython-312/snapy/snap/coord
+      copying python/snap/coord/gnomonic_equiangle.hpp -> build/lib.linux-x86_64-cpython-312/snapy/snap/coord
+      copying python/snap/coord/gnomonic_equiangle.cpp -> build/lib.linux-x86_64-cpython-312/snapy/snap/coord
+      copying python/snap/coord/spherical_polar.cpp -> build/lib.linux-x86_64-cpython-312/snapy/snap/coord
+      copying python/snap/coord/coord_dispatch.hpp -> build/lib.linux-x86_64-cpython-312/snapy/snap/coord
+      copying python/snap/coord/coord_rotation.hpp -> build/lib.linux-x86_64-cpython-312/snapy/snap/coord
+      copying python/snap/coord/cubed_sphere_utils.hpp -> build/lib.linux-x86_64-cpython-312/snapy/snap/coord
+      copying python/snap/coord/coord_dispatch.cpp -> build/lib.linux-x86_64-cpython-312/snapy/snap/coord
+      copying python/snap/coord/coord_dispatch.cu -> build/lib.linux-x86_64-cpython-312/snapy/snap/coord
+      copying python/snap/coord/coord_utils.hpp -> build/lib.linux-x86_64-cpython-312/snapy/snap/coord
+      copying python/snap/coord/spherical_polar.hpp -> build/lib.linux-x86_64-cpython-312/snapy/snap/coord
+      copying python/snap/coord/cubed_sphere_utils.cpp -> build/lib.linux-x86_64-cpython-312/snapy/snap/coord
+      copying python/snap/coord/coord_utils_impl.h -> build/lib.linux-x86_64-cpython-312/snapy/snap/coord
+      creating build/lib.linux-x86_64-cpython-312/snapy/snap/chemistry
+      copying python/snap/chemistry/chemistry_source.cpp -> build/lib.linux-x86_64-cpython-312/snapy/snap/chemistry
+      copying python/snap/chemistry/chemistry_source.hpp -> build/lib.linux-x86_64-cpython-312/snapy/snap/chemistry
+      creating build/lib.linux-x86_64-cpython-312/snapy/snap/layout
+      copying python/snap/layout/seam_register.hpp -> build/lib.linux-x86_64-cpython-312/snapy/snap/layout
+      copying python/snap/layout/seam_register.cpp -> build/lib.linux-x86_64-cpython-312/snapy/snap/layout
+      copying python/snap/layout/process_group.hpp -> build/lib.linux-x86_64-cpython-312/snapy/snap/layout
+      copying python/snap/layout/distributed.hpp -> build/lib.linux-x86_64-cpython-312/snapy/snap/layout
+      copying python/snap/layout/cubed_sphere_layout.hpp -> build/lib.linux-x86_64-cpython-312/snapy/snap/layout
+      copying python/snap/layout/exchange.hpp -> build/lib.linux-x86_64-cpython-312/snapy/snap/layout
+      copying python/snap/layout/slab_layout.cpp -> build/lib.linux-x86_64-cpython-312/snapy/snap/layout
+      copying python/snap/layout/connectivity.hpp -> build/lib.linux-x86_64-cpython-312/snapy/snap/layout
+      copying python/snap/layout/exchange.cpp -> build/lib.linux-x86_64-cpython-312/snapy/snap/layout
+      copying python/snap/layout/process_group.cpp -> build/lib.linux-x86_64-cpython-312/snapy/snap/layout
+      copying python/snap/layout/process_group_ucx.cpp -> build/lib.linux-x86_64-cpython-312/snapy/snap/layout
+      copying python/snap/layout/cubed_sphere_constants.h -> build/lib.linux-x86_64-cpython-312/snapy/snap/layout
+      copying python/snap/layout/distributed.cpp -> build/lib.linux-x86_64-cpython-312/snapy/snap/layout
+      copying python/snap/layout/cubed_layout.cpp -> build/lib.linux-x86_64-cpython-312/snapy/snap/layout
+      copying python/snap/layout/layout.hpp -> build/lib.linux-x86_64-cpython-312/snapy/snap/layout
+      copying python/snap/layout/cubed_sphere_layout.cpp -> build/lib.linux-x86_64-cpython-312/snapy/snap/layout
+      copying python/snap/layout/layout.cpp -> build/lib.linux-x86_64-cpython-312/snapy/snap/layout
+      copying python/snap/layout/connectivity.cpp -> build/lib.linux-x86_64-cpython-312/snapy/snap/layout
+      creating build/lib.linux-x86_64-cpython-312/snapy/snap/layout/stubs
+      copying python/snap/layout/stubs/process_group_ucx.cpp -> build/lib.linux-x86_64-cpython-312/snapy/snap/layout/stubs
+      creating build/lib.linux-x86_64-cpython-312/snapy/snap/scalar
+      copying python/snap/scalar/scalar_options.cpp -> build/lib.linux-x86_64-cpython-312/snapy/snap/scalar
+      copying python/snap/scalar/scalar.cpp -> build/lib.linux-x86_64-cpython-312/snapy/snap/scalar
+      copying python/snap/scalar/scalar.hpp -> build/lib.linux-x86_64-cpython-312/snapy/snap/scalar
+      creating build/lib.linux-x86_64-cpython-312/snapy/snap/eb
+      copying python/snap/eb/sphere_reconstruction.cpp -> build/lib.linux-x86_64-cpython-312/snapy/snap/eb
+      copying python/snap/eb/redistribution.hpp -> build/lib.linux-x86_64-cpython-312/snapy/snap/eb
+      copying python/snap/eb/geometry_internal.hpp -> build/lib.linux-x86_64-cpython-312/snapy/snap/eb
+      copying python/snap/eb/cubed_sphere_geometry.cpp -> build/lib.linux-x86_64-cpython-312/snapy/snap/eb
+      copying python/snap/eb/redistribution.cpp -> build/lib.linux-x86_64-cpython-312/snapy/snap/eb
+      copying python/snap/eb/sphere_exchange.hpp -> build/lib.linux-x86_64-cpython-312/snapy/snap/eb
+      copying python/snap/eb/geometry.cpp -> build/lib.linux-x86_64-cpython-312/snapy/snap/eb
+      copying python/snap/eb/gravity.cpp -> build/lib.linux-x86_64-cpython-312/snapy/snap/eb
+      copying python/snap/eb/topography.hpp -> build/lib.linux-x86_64-cpython-312/snapy/snap/eb
+      copying python/snap/eb/gravity.hpp -> build/lib.linux-x86_64-cpython-312/snapy/snap/eb
+      copying python/snap/eb/sphere_transport.cpp -> build/lib.linux-x86_64-cpython-312/snapy/snap/eb
+      copying python/snap/eb/sphere_reconstruction.hpp -> build/lib.linux-x86_64-cpython-312/snapy/snap/eb
+      copying python/snap/eb/sphere_transport.hpp -> build/lib.linux-x86_64-cpython-312/snapy/snap/eb
+      copying python/snap/eb/geometry.hpp -> build/lib.linux-x86_64-cpython-312/snapy/snap/eb
+      copying python/snap/eb/sphere_exchange.cpp -> build/lib.linux-x86_64-cpython-312/snapy/snap/eb
+      copying python/snap/eb/topography.cpp -> build/lib.linux-x86_64-cpython-312/snapy/snap/eb
+      creating build/lib.linux-x86_64-cpython-312/snapy/snap/sedimentation
+      copying python/snap/sedimentation/sed_hydro_dispatch.cu -> build/lib.linux-x86_64-cpython-312/snapy/snap/sedimentation
+      copying python/snap/sedimentation/sed_hydro.cpp -> build/lib.linux-x86_64-cpython-312/snapy/snap/sedimentation
+      copying python/snap/sedimentation/sed_hydro_impl.h -> build/lib.linux-x86_64-cpython-312/snapy/snap/sedimentation
+      copying python/snap/sedimentation/sed_hydro_dispatch.hpp -> build/lib.linux-x86_64-cpython-312/snapy/snap/sedimentation
+      copying python/snap/sedimentation/sedimentation.hpp -> build/lib.linux-x86_64-cpython-312/snapy/snap/sedimentation
+      copying python/snap/sedimentation/sed_hydro_dispatch.cpp -> build/lib.linux-x86_64-cpython-312/snapy/snap/sedimentation
+      copying python/snap/sedimentation/sed_options.cpp -> build/lib.linux-x86_64-cpython-312/snapy/snap/sedimentation
+      creating build/lib.linux-x86_64-cpython-312/snapy/snap/riemann
+      copying python/snap/riemann/riemann_dispatch.cu -> build/lib.linux-x86_64-cpython-312/snapy/snap/riemann
+      copying python/snap/riemann/riemann_dispatch.cpp -> build/lib.linux-x86_64-cpython-312/snapy/snap/riemann
+      copying python/snap/riemann/riemann.hpp -> build/lib.linux-x86_64-cpython-312/snapy/snap/riemann
+      copying python/snap/riemann/riemann_kernels.h -> build/lib.linux-x86_64-cpython-312/snapy/snap/riemann
+      copying python/snap/riemann/riemann.cpp -> build/lib.linux-x86_64-cpython-312/snapy/snap/riemann
+      creating build/lib.linux-x86_64-cpython-312/snapy/snap/forcing
+      copying python/snap/forcing/coriolis.cpp -> build/lib.linux-x86_64-cpython-312/snapy/snap/forcing
+      copying python/snap/forcing/x1_momentum.hpp -> build/lib.linux-x86_64-cpython-312/snapy/snap/forcing
+      copying python/snap/forcing/layer_heat.cpp -> build/lib.linux-x86_64-cpython-312/snapy/snap/forcing
+      copying python/snap/forcing/axial_momentum.cpp -> build/lib.linux-x86_64-cpython-312/snapy/snap/forcing
+      copying python/snap/forcing/relax_bot_comp.cpp -> build/lib.linux-x86_64-cpython-312/snapy/snap/forcing
+      copying python/snap/forcing/source_term.hpp -> build/lib.linux-x86_64-cpython-312/snapy/snap/forcing
+      copying python/snap/forcing/x1_momentum.cpp -> build/lib.linux-x86_64-cpython-312/snapy/snap/forcing
+      copying python/snap/forcing/relax_bot_velo.cpp -> build/lib.linux-x86_64-cpython-312/snapy/snap/forcing
+      copying python/snap/forcing/sponge.cpp -> build/lib.linux-x86_64-cpython-312/snapy/snap/forcing
+      copying python/snap/forcing/diffusion_radial.cpp -> build/lib.linux-x86_64-cpython-312/snapy/snap/forcing
+      copying python/snap/forcing/body_heat.cpp -> build/lib.linux-x86_64-cpython-312/snapy/snap/forcing
+      copying python/snap/forcing/relax_bot_temp.cpp -> build/lib.linux-x86_64-cpython-312/snapy/snap/forcing
+      copying python/snap/forcing/diffusion.cpp -> build/lib.linux-x86_64-cpython-312/snapy/snap/forcing
+      copying python/snap/forcing/const_gravity.cpp -> build/lib.linux-x86_64-cpython-312/snapy/snap/forcing
+      copying python/snap/forcing/axial_momentum.hpp -> build/lib.linux-x86_64-cpython-312/snapy/snap/forcing
+      copying python/snap/forcing/diffusion_cubed_sphere.cpp -> build/lib.linux-x86_64-cpython-312/snapy/snap/forcing
+      copying python/snap/forcing/forcing.hpp -> build/lib.linux-x86_64-cpython-312/snapy/snap/forcing
+      creating build/lib.linux-x86_64-cpython-312/snapy/snap/output
+      copying python/snap/output/load_user_output_data.cpp -> build/lib.linux-x86_64-cpython-312/snapy/snap/output
+      copying python/snap/output/load_hydro_output_data.cpp -> build/lib.linux-x86_64-cpython-312/snapy/snap/output
+      copying python/snap/output/load_diag_output_data.cpp -> build/lib.linux-x86_64-cpython-312/snapy/snap/output
+      copying python/snap/output/output_type.cpp -> build/lib.linux-x86_64-cpython-312/snapy/snap/output
+      copying python/snap/output/output_utils.cpp -> build/lib.linux-x86_64-cpython-312/snapy/snap/output
+      copying python/snap/output/adios2.cpp -> build/lib.linux-x86_64-cpython-312/snapy/snap/output
+      copying python/snap/output/combine_parts.cpp -> build/lib.linux-x86_64-cpython-312/snapy/snap/output
+      copying python/snap/output/netcdf.cpp -> build/lib.linux-x86_64-cpython-312/snapy/snap/output
+      copying python/snap/output/combine_netcdf.cpp -> build/lib.linux-x86_64-cpython-312/snapy/snap/output
+      copying python/snap/output/output_utils.hpp -> build/lib.linux-x86_64-cpython-312/snapy/snap/output
+      copying python/snap/output/budget_series.cpp -> build/lib.linux-x86_64-cpython-312/snapy/snap/output
+      copying python/snap/output/writer_core.cpp -> build/lib.linux-x86_64-cpython-312/snapy/snap/output
+      copying python/snap/output/output_type.hpp -> build/lib.linux-x86_64-cpython-312/snapy/snap/output
+      copying python/snap/output/pnetcdf.cpp -> build/lib.linux-x86_64-cpython-312/snapy/snap/output
+      copying python/snap/output/restart.hpp -> build/lib.linux-x86_64-cpython-312/snapy/snap/output
+      copying python/snap/output/writer_core.hpp -> build/lib.linux-x86_64-cpython-312/snapy/snap/output
+      copying python/snap/output/load_scalar_output_data.cpp -> build/lib.linux-x86_64-cpython-312/snapy/snap/output
+      copying python/snap/output/restart.cpp -> build/lib.linux-x86_64-cpython-312/snapy/snap/output
+      copying python/snap/output/restart_metadata.hpp -> build/lib.linux-x86_64-cpython-312/snapy/snap/output
+      copying python/snap/output/budget_series.hpp -> build/lib.linux-x86_64-cpython-312/snapy/snap/output
+      creating build/lib.linux-x86_64-cpython-312/snapy/snap/recon
+      copying python/snap/recon/conversion.cpp -> build/lib.linux-x86_64-cpython-312/snapy/snap/recon
+      copying python/snap/recon/recon_faces.hpp -> build/lib.linux-x86_64-cpython-312/snapy/snap/recon
+      copying python/snap/recon/recon_dispatch.cu -> build/lib.linux-x86_64-cpython-312/snapy/snap/recon
+      copying python/snap/recon/wenoz.hpp -> build/lib.linux-x86_64-cpython-312/snapy/snap/recon
+      copying python/snap/recon/reconstruct.hpp -> build/lib.linux-x86_64-cpython-312/snapy/snap/recon
+      copying python/snap/recon/x1_rows.hpp -> build/lib.linux-x86_64-cpython-312/snapy/snap/recon
+      copying python/snap/recon/well_balanced_x1.cpp -> build/lib.linux-x86_64-cpython-312/snapy/snap/recon
+      copying python/snap/recon/x1_reference.cpp -> build/lib.linux-x86_64-cpython-312/snapy/snap/recon
+      copying python/snap/recon/conversion.hpp -> build/lib.linux-x86_64-cpython-312/snapy/snap/recon
+      copying python/snap/recon/recon_dispatch.cpp -> build/lib.linux-x86_64-cpython-312/snapy/snap/recon
+      copying python/snap/recon/reconstruct.cpp -> build/lib.linux-x86_64-cpython-312/snapy/snap/recon
+      copying python/snap/recon/x1_rows.cpp -> build/lib.linux-x86_64-cpython-312/snapy/snap/recon
+      copying python/snap/recon/recon_dispatch.hpp -> build/lib.linux-x86_64-cpython-312/snapy/snap/recon
+      copying python/snap/recon/x1_reference.hpp -> build/lib.linux-x86_64-cpython-312/snapy/snap/recon
+      copying python/snap/recon/recon_point.h -> build/lib.linux-x86_64-cpython-312/snapy/snap/recon
+      creating build/lib.linux-x86_64-cpython-312/snapy/snap/options
+      copying python/snap/options/forcing_diffusion.yaml -> build/lib.linux-x86_64-cpython-312/snapy/snap/options
+      copying python/snap/options/forcing_relax_bot_comp.yaml -> build/lib.linux-x86_64-cpython-312/snapy/snap/options
+      copying python/snap/options/forcing_body_heat.yaml -> build/lib.linux-x86_64-cpython-312/snapy/snap/options
+      copying python/snap/options/forcing_relax_bot_velo.yaml -> build/lib.linux-x86_64-cpython-312/snapy/snap/options
+      copying python/snap/options/layout.yaml -> build/lib.linux-x86_64-cpython-312/snapy/snap/options
+      copying python/snap/options/forcing_bot_sponge_lyr.yaml -> build/lib.linux-x86_64-cpython-312/snapy/snap/options
+      copying python/snap/options/forcing_relax_bot_temp.yaml -> build/lib.linux-x86_64-cpython-312/snapy/snap/options
+      copying python/snap/options/forcing_coriolis.yaml -> build/lib.linux-x86_64-cpython-312/snapy/snap/options
+      copying python/snap/options/forcing_plume_forcing.yaml -> build/lib.linux-x86_64-cpython-312/snapy/snap/options
+      copying python/snap/options/forcing_top_cool.yaml -> build/lib.linux-x86_64-cpython-312/snapy/snap/options
+      copying python/snap/options/forcing_bot_heat.yaml -> build/lib.linux-x86_64-cpython-312/snapy/snap/options
+      copying python/snap/options/hydro.yaml -> build/lib.linux-x86_64-cpython-312/snapy/snap/options
+      copying python/snap/options/forcing_top_sponge_lyr.yaml -> build/lib.linux-x86_64-cpython-312/snapy/snap/options
+      copying python/snap/options/output.yaml -> build/lib.linux-x86_64-cpython-312/snapy/snap/options
+      copying python/snap/options/coord.yaml -> build/lib.linux-x86_64-cpython-312/snapy/snap/options
+      creating build/lib.linux-x86_64-cpython-312/snapy/lib
+      copying python/lib/libsnap_cuda_release.so -> build/lib.linux-x86_64-cpython-312/snapy/lib
+      copying python/lib/libsnap_release.so -> build/lib.linux-x86_64-cpython-312/snapy/lib
+      creating build/lib.linux-x86_64-cpython-312/snapy/snapy
+      copying python/snapy/riemann.pyi -> build/lib.linux-x86_64-cpython-312/snapy/snapy
+      copying python/snapy/layout.pyi -> build/lib.linux-x86_64-cpython-312/snapy/snapy
+      copying python/snapy/eos.pyi -> build/lib.linux-x86_64-cpython-312/snapy/snapy
+      copying python/snapy/__init__.pyi -> build/lib.linux-x86_64-cpython-312/snapy/snapy
+      copying python/snapy/boundary.pyi -> build/lib.linux-x86_64-cpython-312/snapy/snapy
+      copying python/snapy/implicit.pyi -> build/lib.linux-x86_64-cpython-312/snapy/snapy
+      copying python/snapy/reconstruction.pyi -> build/lib.linux-x86_64-cpython-312/snapy/snapy
+      copying python/snapy/forcing.pyi -> build/lib.linux-x86_64-cpython-312/snapy/snapy
+      copying python/snapy/output.pyi -> build/lib.linux-x86_64-cpython-312/snapy/snapy
+      copying python/snapy/mesh.pyi -> build/lib.linux-x86_64-cpython-312/snapy/snapy
+      copying python/snapy/coordinate.pyi -> build/lib.linux-x86_64-cpython-312/snapy/snapy
+      copying python/snapy/hydro.pyi -> build/lib.linux-x86_64-cpython-312/snapy/snapy
+      creating build/lib.linux-x86_64-cpython-312/snapy/api
+      copying python/api/pd_inspect.py -> build/lib.linux-x86_64-cpython-312/snapy/api
+      copying python/api/__init__.py -> build/lib.linux-x86_64-cpython-312/snapy/api
+      copying python/api/pd_combine.py -> build/lib.linux-x86_64-cpython-312/snapy/api
+      running build_ext
+      building 'snapy.snapy' extension
+      creating $WS/dev/snapy-480-noreuse/build/temp.linux-x86_64-cpython-312/python/csrc
+      [1/13] c++ -MMD -MF $WS/dev/snapy-480-noreuse/build/temp.linux-x86_64-cpython-312/python/csrc/snapy.o.d -pthread -fno-strict-overflow -Wsign-compare -Wunreachable-code -DNDEBUG -g -O3 -Wall -O3 -fstack-protector -fstack-clash-protection -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=2 -fno-omit-frame-pointer -mno-omit-leaf-frame-pointer -fPIC -fPIC -I$WS/dev/snapy-480-noreuse -I$WS/dev/snapy-480-noreuse/build -I$WS/dev/snapy-480-noreuse/build/_deps/fmt-src/include -I$WS/dev/snapy-480-noreuse/build/_deps/yaml-cpp-src/include -I$WS/aam/r469/pkg_kintera_cu278/kintera -I$WS/.venv/lib/python3.12/site-packages/pyharp -I$WS/.venv/lib/python3.12/site-packages/commux/include -I$WS/.venv/lib/python3.12/site-packages/torch/include -I$WS/.venv/lib/python3.12/site-packages/torch/include/torch/csrc/api/include -I$WS/.venv/include -I$WS/.uv-python/cpython-3.12.16-linux-x86_64-gnu/include/python3.12 -c -c $WS/dev/snapy-480-noreuse/python/csrc/snapy.cpp -o $WS/dev/snapy-480-noreuse/build/temp.linux-x86_64-cpython-312/python/csrc/snapy.o -Wno-attributes -DTORCH_API_INCLUDE_EXTENSION_H -DTORCH_EXTENSION_NAME=snapy -std=c++17
+      [2/13] c++ -MMD -MF $WS/dev/snapy-480-noreuse/build/temp.linux-x86_64-cpython-312/python/csrc/pyforcing.o.d -pthread -fno-strict-overflow -Wsign-compare -Wunreachable-code -DNDEBUG -g -O3 -Wall -O3 -fstack-protector -fstack-clash-protection -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=2 -fno-omit-frame-pointer -mno-omit-leaf-frame-pointer -fPIC -fPIC -I$WS/dev/snapy-480-noreuse -I$WS/dev/snapy-480-noreuse/build -I$WS/dev/snapy-480-noreuse/build/_deps/fmt-src/include -I$WS/dev/snapy-480-noreuse/build/_deps/yaml-cpp-src/include -I$WS/aam/r469/pkg_kintera_cu278/kintera -I$WS/.venv/lib/python3.12/site-packages/pyharp -I$WS/.venv/lib/python3.12/site-packages/commux/include -I$WS/.venv/lib/python3.12/site-packages/torch/include -I$WS/.venv/lib/python3.12/site-packages/torch/include/torch/csrc/api/include -I$WS/.venv/include -I$WS/.uv-python/cpython-3.12.16-linux-x86_64-gnu/include/python3.12 -c -c $WS/dev/snapy-480-noreuse/python/csrc/pyforcing.cpp -o $WS/dev/snapy-480-noreuse/build/temp.linux-x86_64-cpython-312/python/csrc/pyforcing.o -Wno-attributes -DTORCH_API_INCLUDE_EXTENSION_H -DTORCH_EXTENSION_NAME=snapy -std=c++17
+      [3/13] c++ -MMD -MF $WS/dev/snapy-480-noreuse/build/temp.linux-x86_64-cpython-312/python/csrc/pyrecon.o.d -pthread -fno-strict-overflow -Wsign-compare -Wunreachable-code -DNDEBUG -g -O3 -Wall -O3 -fstack-protector -fstack-clash-protection -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=2 -fno-omit-frame-pointer -mno-omit-leaf-frame-pointer -fPIC -fPIC -I$WS/dev/snapy-480-noreuse -I$WS/dev/snapy-480-noreuse/build -I$WS/dev/snapy-480-noreuse/build/_deps/fmt-src/include -I$WS/dev/snapy-480-noreuse/build/_deps/yaml-cpp-src/include -I$WS/aam/r469/pkg_kintera_cu278/kintera -I$WS/.venv/lib/python3.12/site-packages/pyharp -I$WS/.venv/lib/python3.12/site-packages/commux/include -I$WS/.venv/lib/python3.12/site-packages/torch/include -I$WS/.venv/lib/python3.12/site-packages/torch/include/torch/csrc/api/include -I$WS/.venv/include -I$WS/.uv-python/cpython-3.12.16-linux-x86_64-gnu/include/python3.12 -c -c $WS/dev/snapy-480-noreuse/python/csrc/pyrecon.cpp -o $WS/dev/snapy-480-noreuse/build/temp.linux-x86_64-cpython-312/python/csrc/pyrecon.o -Wno-attributes -DTORCH_API_INCLUDE_EXTENSION_H -DTORCH_EXTENSION_NAME=snapy -std=c++17
+      [4/13] c++ -MMD -MF $WS/dev/snapy-480-noreuse/build/temp.linux-x86_64-cpython-312/python/csrc/pybc.o.d -pthread -fno-strict-overflow -Wsign-compare -Wunreachable-code -DNDEBUG -g -O3 -Wall -O3 -fstack-protector -fstack-clash-protection -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=2 -fno-omit-frame-pointer -mno-omit-leaf-frame-pointer -fPIC -fPIC -I$WS/dev/snapy-480-noreuse -I$WS/dev/snapy-480-noreuse/build -I$WS/dev/snapy-480-noreuse/build/_deps/fmt-src/include -I$WS/dev/snapy-480-noreuse/build/_deps/yaml-cpp-src/include -I$WS/aam/r469/pkg_kintera_cu278/kintera -I$WS/.venv/lib/python3.12/site-packages/pyharp -I$WS/.venv/lib/python3.12/site-packages/commux/include -I$WS/.venv/lib/python3.12/site-packages/torch/include -I$WS/.venv/lib/python3.12/site-packages/torch/include/torch/csrc/api/include -I$WS/.venv/include -I$WS/.uv-python/cpython-3.12.16-linux-x86_64-gnu/include/python3.12 -c -c $WS/dev/snapy-480-noreuse/python/csrc/pybc.cpp -o $WS/dev/snapy-480-noreuse/build/temp.linux-x86_64-cpython-312/python/csrc/pybc.o -Wno-attributes -DTORCH_API_INCLUDE_EXTENSION_H -DTORCH_EXTENSION_NAME=snapy -std=c++17
+      [5/13] c++ -MMD -MF $WS/dev/snapy-480-noreuse/build/temp.linux-x86_64-cpython-312/python/csrc/pyimplicit.o.d -pthread -fno-strict-overflow -Wsign-compare -Wunreachable-code -DNDEBUG -g -O3 -Wall -O3 -fstack-protector -fstack-clash-protection -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=2 -fno-omit-frame-pointer -mno-omit-leaf-frame-pointer -fPIC -fPIC -I$WS/dev/snapy-480-noreuse -I$WS/dev/snapy-480-noreuse/build -I$WS/dev/snapy-480-noreuse/build/_deps/fmt-src/include -I$WS/dev/snapy-480-noreuse/build/_deps/yaml-cpp-src/include -I$WS/aam/r469/pkg_kintera_cu278/kintera -I$WS/.venv/lib/python3.12/site-packages/pyharp -I$WS/.venv/lib/python3.12/site-packages/commux/include -I$WS/.venv/lib/python3.12/site-packages/torch/include -I$WS/.venv/lib/python3.12/site-packages/torch/include/torch/csrc/api/include -I$WS/.venv/include -I$WS/.uv-python/cpython-3.12.16-linux-x86_64-gnu/include/python3.12 -c -c $WS/dev/snapy-480-noreuse/python/csrc/pyimplicit.cpp -o $WS/dev/snapy-480-noreuse/build/temp.linux-x86_64-cpython-312/python/csrc/pyimplicit.o -Wno-attributes -DTORCH_API_INCLUDE_EXTENSION_H -DTORCH_EXTENSION_NAME=snapy -std=c++17
+      [6/13] c++ -MMD -MF $WS/dev/snapy-480-noreuse/build/temp.linux-x86_64-cpython-312/python/csrc/pycoord.o.d -pthread -fno-strict-overflow -Wsign-compare -Wunreachable-code -DNDEBUG -g -O3 -Wall -O3 -fstack-protector -fstack-clash-protection -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=2 -fno-omit-frame-pointer -mno-omit-leaf-frame-pointer -fPIC -fPIC -I$WS/dev/snapy-480-noreuse -I$WS/dev/snapy-480-noreuse/build -I$WS/dev/snapy-480-noreuse/build/_deps/fmt-src/include -I$WS/dev/snapy-480-noreuse/build/_deps/yaml-cpp-src/include -I$WS/aam/r469/pkg_kintera_cu278/kintera -I$WS/.venv/lib/python3.12/site-packages/pyharp -I$WS/.venv/lib/python3.12/site-packages/commux/include -I$WS/.venv/lib/python3.12/site-packages/torch/include -I$WS/.venv/lib/python3.12/site-packages/torch/include/torch/csrc/api/include -I$WS/.venv/include -I$WS/.uv-python/cpython-3.12.16-linux-x86_64-gnu/include/python3.12 -c -c $WS/dev/snapy-480-noreuse/python/csrc/pycoord.cpp -o $WS/dev/snapy-480-noreuse/build/temp.linux-x86_64-cpython-312/python/csrc/pycoord.o -Wno-attributes -DTORCH_API_INCLUDE_EXTENSION_H -DTORCH_EXTENSION_NAME=snapy -std=c++17
+      [7/13] c++ -MMD -MF $WS/dev/snapy-480-noreuse/build/temp.linux-x86_64-cpython-312/python/csrc/pyriemann.o.d -pthread -fno-strict-overflow -Wsign-compare -Wunreachable-code -DNDEBUG -g -O3 -Wall -O3 -fstack-protector -fstack-clash-protection -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=2 -fno-omit-frame-pointer -mno-omit-leaf-frame-pointer -fPIC -fPIC -I$WS/dev/snapy-480-noreuse -I$WS/dev/snapy-480-noreuse/build -I$WS/dev/snapy-480-noreuse/build/_deps/fmt-src/include -I$WS/dev/snapy-480-noreuse/build/_deps/yaml-cpp-src/include -I$WS/aam/r469/pkg_kintera_cu278/kintera -I$WS/.venv/lib/python3.12/site-packages/pyharp -I$WS/.venv/lib/python3.12/site-packages/commux/include -I$WS/.venv/lib/python3.12/site-packages/torch/include -I$WS/.venv/lib/python3.12/site-packages/torch/include/torch/csrc/api/include -I$WS/.venv/include -I$WS/.uv-python/cpython-3.12.16-linux-x86_64-gnu/include/python3.12 -c -c $WS/dev/snapy-480-noreuse/python/csrc/pyriemann.cpp -o $WS/dev/snapy-480-noreuse/build/temp.linux-x86_64-cpython-312/python/csrc/pyriemann.o -Wno-attributes -DTORCH_API_INCLUDE_EXTENSION_H -DTORCH_EXTENSION_NAME=snapy -std=c++17
+      [8/13] c++ -MMD -MF $WS/dev/snapy-480-noreuse/build/temp.linux-x86_64-cpython-312/python/csrc/pyscalar.o.d -pthread -fno-strict-overflow -Wsign-compare -Wunreachable-code -DNDEBUG -g -O3 -Wall -O3 -fstack-protector -fstack-clash-protection -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=2 -fno-omit-frame-pointer -mno-omit-leaf-frame-pointer -fPIC -fPIC -I$WS/dev/snapy-480-noreuse -I$WS/dev/snapy-480-noreuse/build -I$WS/dev/snapy-480-noreuse/build/_deps/fmt-src/include -I$WS/dev/snapy-480-noreuse/build/_deps/yaml-cpp-src/include -I$WS/aam/r469/pkg_kintera_cu278/kintera -I$WS/.venv/lib/python3.12/site-packages/pyharp -I$WS/.venv/lib/python3.12/site-packages/commux/include -I$WS/.venv/lib/python3.12/site-packages/torch/include -I$WS/.venv/lib/python3.12/site-packages/torch/include/torch/csrc/api/include -I$WS/.venv/include -I$WS/.uv-python/cpython-3.12.16-linux-x86_64-gnu/include/python3.12 -c -c $WS/dev/snapy-480-noreuse/python/csrc/pyscalar.cpp -o $WS/dev/snapy-480-noreuse/build/temp.linux-x86_64-cpython-312/python/csrc/pyscalar.o -Wno-attributes -DTORCH_API_INCLUDE_EXTENSION_H -DTORCH_EXTENSION_NAME=snapy -std=c++17
+      [9/13] c++ -MMD -MF $WS/dev/snapy-480-noreuse/build/temp.linux-x86_64-cpython-312/python/csrc/pyhydro.o.d -pthread -fno-strict-overflow -Wsign-compare -Wunreachable-code -DNDEBUG -g -O3 -Wall -O3 -fstack-protector -fstack-clash-protection -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=2 -fno-omit-frame-pointer -mno-omit-leaf-frame-pointer -fPIC -fPIC -I$WS/dev/snapy-480-noreuse -I$WS/dev/snapy-480-noreuse/build -I$WS/dev/snapy-480-noreuse/build/_deps/fmt-src/include -I$WS/dev/snapy-480-noreuse/build/_deps/yaml-cpp-src/include -I$WS/aam/r469/pkg_kintera_cu278/kintera -I$WS/.venv/lib/python3.12/site-packages/pyharp -I$WS/.venv/lib/python3.12/site-packages/commux/include -I$WS/.venv/lib/python3.12/site-packages/torch/include -I$WS/.venv/lib/python3.12/site-packages/torch/include/torch/csrc/api/include -I$WS/.venv/include -I$WS/.uv-python/cpython-3.12.16-linux-x86_64-gnu/include/python3.12 -c -c $WS/dev/snapy-480-noreuse/python/csrc/pyhydro.cpp -o $WS/dev/snapy-480-noreuse/build/temp.linux-x86_64-cpython-312/python/csrc/pyhydro.o -Wno-attributes -DTORCH_API_INCLUDE_EXTENSION_H -DTORCH_EXTENSION_NAME=snapy -std=c++17
+      [10/13] c++ -MMD -MF $WS/dev/snapy-480-noreuse/build/temp.linux-x86_64-cpython-312/python/csrc/pyoutput.o.d -pthread -fno-strict-overflow -Wsign-compare -Wunreachable-code -DNDEBUG -g -O3 -Wall -O3 -fstack-protector -fstack-clash-protection -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=2 -fno-omit-frame-pointer -mno-omit-leaf-frame-pointer -fPIC -fPIC -I$WS/dev/snapy-480-noreuse -I$WS/dev/snapy-480-noreuse/build -I$WS/dev/snapy-480-noreuse/build/_deps/fmt-src/include -I$WS/dev/snapy-480-noreuse/build/_deps/yaml-cpp-src/include -I$WS/aam/r469/pkg_kintera_cu278/kintera -I$WS/.venv/lib/python3.12/site-packages/pyharp -I$WS/.venv/lib/python3.12/site-packages/commux/include -I$WS/.venv/lib/python3.12/site-packages/torch/include -I$WS/.venv/lib/python3.12/site-packages/torch/include/torch/csrc/api/include -I$WS/.venv/include -I$WS/.uv-python/cpython-3.12.16-linux-x86_64-gnu/include/python3.12 -c -c $WS/dev/snapy-480-noreuse/python/csrc/pyoutput.cpp -o $WS/dev/snapy-480-noreuse/build/temp.linux-x86_64-cpython-312/python/csrc/pyoutput.o -Wno-attributes -DTORCH_API_INCLUDE_EXTENSION_H -DTORCH_EXTENSION_NAME=snapy -std=c++17
+      [11/13] c++ -MMD -MF $WS/dev/snapy-480-noreuse/build/temp.linux-x86_64-cpython-312/python/csrc/pyeos.o.d -pthread -fno-strict-overflow -Wsign-compare -Wunreachable-code -DNDEBUG -g -O3 -Wall -O3 -fstack-protector -fstack-clash-protection -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=2 -fno-omit-frame-pointer -mno-omit-leaf-frame-pointer -fPIC -fPIC -I$WS/dev/snapy-480-noreuse -I$WS/dev/snapy-480-noreuse/build -I$WS/dev/snapy-480-noreuse/build/_deps/fmt-src/include -I$WS/dev/snapy-480-noreuse/build/_deps/yaml-cpp-src/include -I$WS/aam/r469/pkg_kintera_cu278/kintera -I$WS/.venv/lib/python3.12/site-packages/pyharp -I$WS/.venv/lib/python3.12/site-packages/commux/include -I$WS/.venv/lib/python3.12/site-packages/torch/include -I$WS/.venv/lib/python3.12/site-packages/torch/include/torch/csrc/api/include -I$WS/.venv/include -I$WS/.uv-python/cpython-3.12.16-linux-x86_64-gnu/include/python3.12 -c -c $WS/dev/snapy-480-noreuse/python/csrc/pyeos.cpp -o $WS/dev/snapy-480-noreuse/build/temp.linux-x86_64-cpython-312/python/csrc/pyeos.o -Wno-attributes -DTORCH_API_INCLUDE_EXTENSION_H -DTORCH_EXTENSION_NAME=snapy -std=c++17
+      [12/13] c++ -MMD -MF $WS/dev/snapy-480-noreuse/build/temp.linux-x86_64-cpython-312/python/csrc/pylayout.o.d -pthread -fno-strict-overflow -Wsign-compare -Wunreachable-code -DNDEBUG -g -O3 -Wall -O3 -fstack-protector -fstack-clash-protection -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=2 -fno-omit-frame-pointer -mno-omit-leaf-frame-pointer -fPIC -fPIC -I$WS/dev/snapy-480-noreuse -I$WS/dev/snapy-480-noreuse/build -I$WS/dev/snapy-480-noreuse/build/_deps/fmt-src/include -I$WS/dev/snapy-480-noreuse/build/_deps/yaml-cpp-src/include -I$WS/aam/r469/pkg_kintera_cu278/kintera -I$WS/.venv/lib/python3.12/site-packages/pyharp -I$WS/.venv/lib/python3.12/site-packages/commux/include -I$WS/.venv/lib/python3.12/site-packages/torch/include -I$WS/.venv/lib/python3.12/site-packages/torch/include/torch/csrc/api/include -I$WS/.venv/include -I$WS/.uv-python/cpython-3.12.16-linux-x86_64-gnu/include/python3.12 -c -c $WS/dev/snapy-480-noreuse/python/csrc/pylayout.cpp -o $WS/dev/snapy-480-noreuse/build/temp.linux-x86_64-cpython-312/python/csrc/pylayout.o -Wno-attributes -DTORCH_API_INCLUDE_EXTENSION_H -DTORCH_EXTENSION_NAME=snapy -std=c++17
+      [13/13] c++ -MMD -MF $WS/dev/snapy-480-noreuse/build/temp.linux-x86_64-cpython-312/python/csrc/pymesh.o.d -pthread -fno-strict-overflow -Wsign-compare -Wunreachable-code -DNDEBUG -g -O3 -Wall -O3 -fstack-protector -fstack-clash-protection -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=2 -fno-omit-frame-pointer -mno-omit-leaf-frame-pointer -fPIC -fPIC -I$WS/dev/snapy-480-noreuse -I$WS/dev/snapy-480-noreuse/build -I$WS/dev/snapy-480-noreuse/build/_deps/fmt-src/include -I$WS/dev/snapy-480-noreuse/build/_deps/yaml-cpp-src/include -I$WS/aam/r469/pkg_kintera_cu278/kintera -I$WS/.venv/lib/python3.12/site-packages/pyharp -I$WS/.venv/lib/python3.12/site-packages/commux/include -I$WS/.venv/lib/python3.12/site-packages/torch/include -I$WS/.venv/lib/python3.12/site-packages/torch/include/torch/csrc/api/include -I$WS/.venv/include -I$WS/.uv-python/cpython-3.12.16-linux-x86_64-gnu/include/python3.12 -c -c $WS/dev/snapy-480-noreuse/python/csrc/pymesh.cpp -o $WS/dev/snapy-480-noreuse/build/temp.linux-x86_64-cpython-312/python/csrc/pymesh.o -Wno-attributes -DTORCH_API_INCLUDE_EXTENSION_H -DTORCH_EXTENSION_NAME=snapy -std=c++17
+      c++ -pthread -fno-strict-overflow -Wsign-compare -Wunreachable-code -DNDEBUG -g -O3 -Wall -O3 -fstack-protector -fstack-clash-protection -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=2 -fno-omit-frame-pointer -mno-omit-leaf-frame-pointer -fPIC -pthread -shared -Wl,-z,noexecstack -Wl,-z,relro -Wl,-z,now -Wl,--build-id=sha1 -Wl,--exclude-libs,ALL $WS/dev/snapy-480-noreuse/build/temp.linux-x86_64-cpython-312/python/csrc/pybc.o $WS/dev/snapy-480-noreuse/build/temp.linux-x86_64-cpython-312/python/csrc/pycoord.o $WS/dev/snapy-480-noreuse/build/temp.linux-x86_64-cpython-312/python/csrc/pyeos.o $WS/dev/snapy-480-noreuse/build/temp.linux-x86_64-cpython-312/python/csrc/pyforcing.o $WS/dev/snapy-480-noreuse/build/temp.linux-x86_64-cpython-312/python/csrc/pyhydro.o $WS/dev/snapy-480-noreuse/build/temp.linux-x86_64-cpython-312/python/csrc/pyimplicit.o $WS/dev/snapy-480-noreuse/build/temp.linux-x86_64-cpython-312/python/csrc/pylayout.o $WS/dev/snapy-480-noreuse/build/temp.linux-x86_64-cpython-312/python/csrc/pymesh.o $WS/dev/snapy-480-noreuse/build/temp.linux-x86_64-cpython-312/python/csrc/pyoutput.o $WS/dev/snapy-480-noreuse/build/temp.linux-x86_64-cpython-312/python/csrc/pyrecon.o $WS/dev/snapy-480-noreuse/build/temp.linux-x86_64-cpython-312/python/csrc/pyriemann.o $WS/dev/snapy-480-noreuse/build/temp.linux-x86_64-cpython-312/python/csrc/pyscalar.o $WS/dev/snapy-480-noreuse/build/temp.linux-x86_64-cpython-312/python/csrc/snapy.o -L$WS/dev/snapy-480-noreuse/build/lib -L$WS/.venv/lib/python3.12/site-packages/commux/lib -L/lib64/ -L/usr/lib/x86_64-linux-gnu/ -LNone/lib -L$WS/.venv/lib/python3.12/site-packages/torch/lib -L$WS/.uv-python/cpython-3.12.16-linux-x86_64-gnu/lib -lsnap_release -lgmock_main -lgtest -lgmock -lyaml-cpp -lfmt -lgtest_main -lnetcdf -lc10 -ltorch -ltorch_cpu -ltorch_python -o build/lib.linux-x86_64-cpython-312/snapy/snapy.cpython-312-x86_64-linux-gnu.so -Wl,-rpath,$ORIGIN/lib -Wl,-rpath,$ORIGIN/../torch/lib -Wl,-rpath,$ORIGIN/../pydisort/lib -Wl,-rpath,$ORIGIN/../pyharp/lib -Wl,-rpath,$ORIGIN/../kintera/lib -Wl,-rpath,$ORIGIN/../commux/lib -Wl,--no-as-needed -lsnap_cuda_release -Wl,--as-needed
+      /usr/bin/ld: cannot find -lnetcdf: No such file or directory
+      collect2: error: ld returned 1 exit status
+      error: command '/usr/bin/c++' failed with exit code 1
+      [end of output]
+  
+  note: This error originates from a subprocess, and is likely not a problem with pip.
+  ERROR: Failed building wheel for snapy
+Failed to build snapy
+
+[notice] A new release of pip is available: 26.3 -> 26.3.1
+[notice] To update, run: pip install --upgrade pip
+error: failed-wheel-build-for-install
+
+× Failed to build installable wheels for some pyproject.toml based projects
+╰─> snapy

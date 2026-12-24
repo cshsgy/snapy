@@ -1,0 +1,626 @@
+[  0%] Building CUDA object src/CMakeFiles/snap_cuda_release.dir/coord/coord_dispatch.cu.o
+[  0%] Building CXX object _deps/fmt-build/CMakeFiles/fmt.dir/src/format.cc.o
+[  0%] Building CUDA object src/CMakeFiles/snap_cuda_release.dir/eos/eos_dispatch.cu.o
+[  0%] Building CXX object tests/CMakeFiles/test_acoustic_filter.dir/test_acoustic_filter.cpp.o
+[  0%] Building CUDA object src/CMakeFiles/snap_cuda_release.dir/hydro/acoustic_filter.cu.o
+[  0%] Building CUDA object src/CMakeFiles/snap_cuda_release.dir/eos/species_sum.cu.o
+[  0%] Building CXX object _deps/gtest-build/googletest/CMakeFiles/gtest.dir/src/gtest-all.cc.o
+[  0%] Building CXX object _deps/fmt-build/CMakeFiles/fmt.dir/src/os.cc.o
+[  0%] Building CUDA object src/CMakeFiles/snap_cuda_release.dir/hydro/hydro_dispatch.cu.o
+[  0%] Building CUDA object src/CMakeFiles/snap_cuda_release.dir/mesh/rk_stage.cu.o
+nvcc warning : Support for offline compilation for architectures prior to '<compute/sm/lto>_75' will be removed in a future release (Use -Wno-deprecated-gpu-targets to suppress warning).
+[  0%] Building CUDA object src/CMakeFiles/snap_cuda_release.dir/implicit/implicit_dispatch.cu.o
+[  0%] Building CXX object _deps/yaml-cpp-build/CMakeFiles/yaml-cpp.dir/src/contrib/graphbuilder.cpp.o
+nvcc warning : Support for offline compilation for architectures prior to '<compute/sm/lto>_75' will be removed in a future release (Use -Wno-deprecated-gpu-targets to suppress warning).
+nvcc warning : Support for offline compilation for architectures prior to '<compute/sm/lto>_75' will be removed in a future release (Use -Wno-deprecated-gpu-targets to suppress warning).
+nvcc warning : Support for offline compilation for architectures prior to '<compute/sm/lto>_75' will be removed in a future release (Use -Wno-deprecated-gpu-targets to suppress warning).
+nvcc warning : Support for offline compilation for architectures prior to '<compute/sm/lto>_75' will be removed in a future release (Use -Wno-deprecated-gpu-targets to suppress warning).
+nvcc warning : Support for offline compilation for architectures prior to '<compute/sm/lto>_75' will be removed in a future release (Use -Wno-deprecated-gpu-targets to suppress warning).
+nvcc warning : Support for offline compilation for architectures prior to '<compute/sm/lto>_75' will be removed in a future release (Use -Wno-deprecated-gpu-targets to suppress warning).
+[  0%] Building CXX object _deps/yaml-cpp-build/CMakeFiles/yaml-cpp.dir/src/contrib/graphbuilderadapter.cpp.o
+[  0%] Building CXX object _deps/yaml-cpp-build/CMakeFiles/yaml-cpp.dir/src/binary.cpp.o
+[  0%] Building CXX object _deps/yaml-cpp-build/CMakeFiles/yaml-cpp.dir/src/convert.cpp.o
+[  0%] Building CXX object _deps/yaml-cpp-build/CMakeFiles/yaml-cpp.dir/src/depthguard.cpp.o
+[  0%] Building CXX object _deps/yaml-cpp-build/CMakeFiles/yaml-cpp.dir/src/directives.cpp.o
+[  0%] Building CXX object _deps/yaml-cpp-build/CMakeFiles/yaml-cpp.dir/src/emit.cpp.o
+[  0%] Building CXX object _deps/yaml-cpp-build/CMakeFiles/yaml-cpp.dir/src/emitfromevents.cpp.o
+[  0%] Building CXX object _deps/yaml-cpp-build/CMakeFiles/yaml-cpp.dir/src/emitter.cpp.o
+[  0%] Building CXX object _deps/yaml-cpp-build/CMakeFiles/yaml-cpp.dir/src/emitterstate.cpp.o
+[  0%] Building CXX object _deps/yaml-cpp-build/CMakeFiles/yaml-cpp.dir/src/emitterutils.cpp.o
+[  0%] Building CXX object _deps/yaml-cpp-build/CMakeFiles/yaml-cpp.dir/src/exceptions.cpp.o
+[  0%] Building CXX object _deps/yaml-cpp-build/CMakeFiles/yaml-cpp.dir/src/exp.cpp.o
+[  9%] Linking CXX executable test_acoustic_filter
+[ 18%] Building CXX object _deps/yaml-cpp-build/CMakeFiles/yaml-cpp.dir/src/memory.cpp.o
+[ 18%] Linking CXX static library ../../lib/libfmt.a
+[ 18%] Built target test_acoustic_filter
+[ 18%] Building CXX object _deps/yaml-cpp-build/CMakeFiles/yaml-cpp.dir/src/node.cpp.o
+[ 18%] Built target fmt
+[ 18%] Building CXX object _deps/yaml-cpp-build/CMakeFiles/yaml-cpp.dir/src/node_data.cpp.o
+[ 18%] Building CXX object _deps/yaml-cpp-build/CMakeFiles/yaml-cpp.dir/src/nodebuilder.cpp.o
+[ 18%] Building CXX object _deps/yaml-cpp-build/CMakeFiles/yaml-cpp.dir/src/nodeevents.cpp.o
+[ 18%] Building CXX object _deps/yaml-cpp-build/CMakeFiles/yaml-cpp.dir/src/null.cpp.o
+[ 18%] Building CXX object _deps/yaml-cpp-build/CMakeFiles/yaml-cpp.dir/src/ostream_wrapper.cpp.o
+[ 18%] Building CXX object _deps/yaml-cpp-build/CMakeFiles/yaml-cpp.dir/src/parse.cpp.o
+[ 18%] Building CXX object _deps/yaml-cpp-build/CMakeFiles/yaml-cpp.dir/src/parser.cpp.o
+[ 18%] Building CXX object _deps/yaml-cpp-build/CMakeFiles/yaml-cpp.dir/src/regex_yaml.cpp.o
+[ 18%] Building CUDA object src/CMakeFiles/snap_cuda_release.dir/recon/recon_dispatch.cu.o
+nvcc warning : Support for offline compilation for architectures prior to '<compute/sm/lto>_75' will be removed in a future release (Use -Wno-deprecated-gpu-targets to suppress warning).
+[ 18%] Building CXX object _deps/yaml-cpp-build/CMakeFiles/yaml-cpp.dir/src/scanner.cpp.o
+[ 18%] Building CXX object _deps/yaml-cpp-build/CMakeFiles/yaml-cpp.dir/src/scanscalar.cpp.o
+[ 18%] Building CXX object _deps/yaml-cpp-build/CMakeFiles/yaml-cpp.dir/src/scantag.cpp.o
+[ 18%] Building CXX object _deps/yaml-cpp-build/CMakeFiles/yaml-cpp.dir/src/scantoken.cpp.o
+[ 18%] Building CXX object _deps/yaml-cpp-build/CMakeFiles/yaml-cpp.dir/src/simplekey.cpp.o
+[ 18%] Building CXX object _deps/yaml-cpp-build/CMakeFiles/yaml-cpp.dir/src/singledocparser.cpp.o
+[ 18%] Building CXX object _deps/yaml-cpp-build/CMakeFiles/yaml-cpp.dir/src/stream.cpp.o
+[ 18%] Building CXX object _deps/yaml-cpp-build/CMakeFiles/yaml-cpp.dir/src/tag.cpp.o
+[ 18%] Building CUDA object src/CMakeFiles/snap_cuda_release.dir/riemann/riemann_dispatch.cu.o
+nvcc warning : Support for offline compilation for architectures prior to '<compute/sm/lto>_75' will be removed in a future release (Use -Wno-deprecated-gpu-targets to suppress warning).
+[ 18%] Building CUDA object src/CMakeFiles/snap_cuda_release.dir/sedimentation/sed_hydro_dispatch.cu.o
+nvcc warning : Support for offline compilation for architectures prior to '<compute/sm/lto>_75' will be removed in a future release (Use -Wno-deprecated-gpu-targets to suppress warning).
+[ 18%] Linking CXX static library ../../../lib/libgtest.a
+[ 18%] Built target gtest
+[ 18%] Building CUDA object src/CMakeFiles/snap_cuda_release.dir/utils/step_dt.cu.o
+nvcc warning : Support for offline compilation for architectures prior to '<compute/sm/lto>_75' will be removed in a future release (Use -Wno-deprecated-gpu-targets to suppress warning).
+[ 18%] Linking CXX static library ../../lib/libyaml-cpp.a
+[ 18%] Built target yaml-cpp
+[ 18%] Building CXX object _deps/gtest-build/googlemock/CMakeFiles/gmock.dir/src/gmock-all.cc.o
+[ 18%] Linking CXX static library ../../../lib/libgmock.a
+[ 18%] Built target gmock
+[ 18%] Building CXX object _deps/gtest-build/googletest/CMakeFiles/gtest_main.dir/src/gtest_main.cc.o
+[ 18%] Linking CXX static library ../../../lib/libgtest_main.a
+[ 18%] Built target gtest_main
+[ 18%] Building CXX object _deps/yaml-cpp-build/util/CMakeFiles/yaml-cpp-sandbox.dir/sandbox.cpp.o
+[ 18%] Linking CXX executable sandbox
+[ 18%] Built target yaml-cpp-sandbox
+[ 18%] Building CXX object _deps/yaml-cpp-build/util/CMakeFiles/yaml-cpp-parse.dir/parse.cpp.o
+[ 18%] Linking CXX executable parse
+[ 18%] Built target yaml-cpp-parse
+[ 18%] Building CXX object _deps/yaml-cpp-build/util/CMakeFiles/yaml-cpp-read.dir/read.cpp.o
+[ 18%] Linking CXX executable read
+[ 18%] Built target yaml-cpp-read
+[ 18%] Building CXX object src/CMakeFiles/snap_release.dir/bc/bc_func.cpp.o
+[ 18%] Building CXX object src/CMakeFiles/snap_release.dir/chemistry/chemistry_source.cpp.o
+[ 18%] Building CXX object src/CMakeFiles/snap_release.dir/coord/cartesian.cpp.o
+[ 18%] Building CXX object src/CMakeFiles/snap_release.dir/coord/coord_dispatch.cpp.o
+[ 18%] Building CXX object src/CMakeFiles/snap_release.dir/coord/coord_rotation.cpp.o
+[ 18%] Building CXX object src/CMakeFiles/snap_release.dir/coord/coord_utils.cpp.o
+[ 18%] Building CXX object src/CMakeFiles/snap_release.dir/coord/coordinate.cpp.o
+[ 18%] Building CXX object src/CMakeFiles/snap_release.dir/coord/cubed_sphere_utils.cpp.o
+[ 18%] Building CXX object src/CMakeFiles/snap_release.dir/coord/gnomonic_equiangle.cpp.o
+[ 18%] Building CXX object src/CMakeFiles/snap_release.dir/coord/spherical_polar.cpp.o
+[ 18%] Building CXX object src/CMakeFiles/snap_release.dir/coord/spherical_utils.cpp.o
+[ 18%] Building CXX object src/CMakeFiles/snap_release.dir/coord/x1_centroid.cpp.o
+[ 18%] Building CXX object src/CMakeFiles/snap_release.dir/diagnostics/budget.cpp.o
+[ 18%] Building CXX object src/CMakeFiles/snap_release.dir/eb/cubed_sphere_geometry.cpp.o
+[ 18%] Building CXX object src/CMakeFiles/snap_release.dir/eb/geometry.cpp.o
+[ 18%] Building CXX object src/CMakeFiles/snap_release.dir/eb/gravity.cpp.o
+[ 18%] Building CXX object src/CMakeFiles/snap_release.dir/eb/redistribution.cpp.o
+[ 18%] Building CXX object src/CMakeFiles/snap_release.dir/eb/sphere_exchange.cpp.o
+[ 27%] Building CXX object src/CMakeFiles/snap_release.dir/eb/sphere_reconstruction.cpp.o
+[ 27%] Building CXX object src/CMakeFiles/snap_release.dir/eb/sphere_transport.cpp.o
+[ 27%] Building CXX object src/CMakeFiles/snap_release.dir/eb/topography.cpp.o
+[ 27%] Building CXX object src/CMakeFiles/snap_release.dir/eos/aneos.cpp.o
+[ 27%] Building CXX object src/CMakeFiles/snap_release.dir/eos/aneos/aneos_thermo_dummy.cpp.o
+[ 27%] Building CXX object src/CMakeFiles/snap_release.dir/eos/eos_dispatch.cpp.o
+[ 27%] Building CXX object src/CMakeFiles/snap_release.dir/eos/equation_of_state.cpp.o
+[ 27%] Building CXX object src/CMakeFiles/snap_release.dir/eos/ideal_gas.cpp.o
+[ 27%] Building CXX object src/CMakeFiles/snap_release.dir/eos/ideal_moist.cpp.o
+[ 27%] Building CXX object src/CMakeFiles/snap_release.dir/eos/moist_base.cpp.o
+[ 27%] Building CXX object src/CMakeFiles/snap_release.dir/eos/moist_mixture.cpp.o
+[ 27%] Building CXX object src/CMakeFiles/snap_release.dir/eos/shallow_water.cpp.o
+[ 27%] Building CXX object src/CMakeFiles/snap_release.dir/forcing/axial_momentum.cpp.o
+[ 27%] Building CXX object src/CMakeFiles/snap_release.dir/forcing/body_heat.cpp.o
+[ 27%] Building CXX object src/CMakeFiles/snap_release.dir/forcing/const_gravity.cpp.o
+[ 27%] Building CXX object src/CMakeFiles/snap_release.dir/forcing/coriolis.cpp.o
+[ 27%] Building CXX object src/CMakeFiles/snap_release.dir/forcing/diffusion.cpp.o
+[ 27%] Building CXX object src/CMakeFiles/snap_release.dir/forcing/diffusion_cubed_sphere.cpp.o
+[ 27%] Building CXX object src/CMakeFiles/snap_release.dir/forcing/diffusion_radial.cpp.o
+[ 27%] Building CXX object src/CMakeFiles/snap_release.dir/forcing/layer_heat.cpp.o
+[ 27%] Building CXX object src/CMakeFiles/snap_release.dir/forcing/relax_bot_comp.cpp.o
+[ 27%] Building CXX object src/CMakeFiles/snap_release.dir/forcing/relax_bot_temp.cpp.o
+[ 27%] Building CXX object src/CMakeFiles/snap_release.dir/forcing/relax_bot_velo.cpp.o
+[ 27%] Building CXX object src/CMakeFiles/snap_release.dir/forcing/sponge.cpp.o
+[ 27%] Building CXX object src/CMakeFiles/snap_release.dir/forcing/x1_momentum.cpp.o
+[ 27%] Building CXX object src/CMakeFiles/snap_release.dir/hydro/acoustic_filter.cpp.o
+[ 27%] Building CXX object src/CMakeFiles/snap_release.dir/hydro/balance_column.cpp.o
+[ 27%] Building CXX object src/CMakeFiles/snap_release.dir/hydro/flux_positivity.cpp.o
+[ 27%] Building CXX object src/CMakeFiles/snap_release.dir/hydro/flux_register.cpp.o
+[ 27%] Building CXX object src/CMakeFiles/snap_release.dir/hydro/hydro.cpp.o
+[ 27%] Building CXX object src/CMakeFiles/snap_release.dir/hydro/hydro_dispatch.cpp.o
+[ 27%] Building CXX object src/CMakeFiles/snap_release.dir/hydro/hydro_forward.cpp.o
+[ 36%] Building CXX object src/CMakeFiles/snap_release.dir/hydro/hydro_options.cpp.o
+[ 36%] Building CXX object src/CMakeFiles/snap_release.dir/hydro/reference_column.cpp.o
+[ 36%] Building CXX object src/CMakeFiles/snap_release.dir/hydro/register_forcing_modules.cpp.o
+[ 36%] Building CXX object src/CMakeFiles/snap_release.dir/hydro/sweep.cpp.o
+[ 36%] Building CXX object src/CMakeFiles/snap_release.dir/implicit/implicit_dispatch.cpp.o
+[ 36%] Building CXX object src/CMakeFiles/snap_release.dir/implicit/implicit_hydro.cpp.o
+[ 36%] Building CXX object src/CMakeFiles/snap_release.dir/input/check_keys.cpp.o
+[ 36%] Building CXX object src/CMakeFiles/snap_release.dir/input/report.cpp.o
+[ 36%] Building CXX object src/CMakeFiles/snap_release.dir/layout/connectivity.cpp.o
+[ 36%] Building CXX object src/CMakeFiles/snap_release.dir/layout/cubed_layout.cpp.o
+[ 36%] Building CXX object src/CMakeFiles/snap_release.dir/layout/cubed_sphere_layout.cpp.o
+[ 36%] Building CXX object src/CMakeFiles/snap_release.dir/layout/distributed.cpp.o
+[ 36%] Building CXX object src/CMakeFiles/snap_release.dir/layout/exchange.cpp.o
+[ 36%] Building CXX object src/CMakeFiles/snap_release.dir/layout/layout.cpp.o
+[ 36%] Building CXX object src/CMakeFiles/snap_release.dir/layout/process_group.cpp.o
+[ 36%] Building CXX object src/CMakeFiles/snap_release.dir/layout/seam_register.cpp.o
+[ 36%] Building CXX object src/CMakeFiles/snap_release.dir/layout/slab_layout.cpp.o
+[ 36%] Building CXX object src/CMakeFiles/snap_release.dir/mesh/mesh.cpp.o
+[ 36%] Building CXX object src/CMakeFiles/snap_release.dir/mesh/meshblock.cpp.o
+[ 36%] Building CXX object src/CMakeFiles/snap_release.dir/mesh/meshblock_advance.cpp.o
+[ 36%] Building CXX object src/CMakeFiles/snap_release.dir/mesh/meshblock_eb.cpp.o
+[ 36%] Building CXX object src/CMakeFiles/snap_release.dir/mesh/meshblock_exchange.cpp.o
+[ 36%] Building CXX object src/CMakeFiles/snap_release.dir/mesh/meshblock_options.cpp.o
+[ 36%] Building CXX object src/CMakeFiles/snap_release.dir/mesh/meshblock_output.cpp.o
+[ 36%] Building CXX object src/CMakeFiles/snap_release.dir/mesh/meshblock_redo.cpp.o
+[ 36%] Building CXX object src/CMakeFiles/snap_release.dir/mesh/meshblock_restart.cpp.o
+[ 36%] Building CXX object src/CMakeFiles/snap_release.dir/mesh/segment.cpp.o
+[ 36%] Building CXX object src/CMakeFiles/snap_release.dir/mesh/signal_handler.cpp.o
+[ 36%] Building CXX object src/CMakeFiles/snap_release.dir/mesh/stage_executor.cpp.o
+[ 36%] Building CXX object src/CMakeFiles/snap_release.dir/output/adios2.cpp.o
+[ 36%] Building CXX object src/CMakeFiles/snap_release.dir/output/budget_series.cpp.o
+[ 36%] Building CXX object src/CMakeFiles/snap_release.dir/output/combine_netcdf.cpp.o
+[ 45%] Building CXX object src/CMakeFiles/snap_release.dir/output/combine_parts.cpp.o
+[ 45%] Building CXX object src/CMakeFiles/snap_release.dir/output/load_diag_output_data.cpp.o
+[ 45%] Building CXX object src/CMakeFiles/snap_release.dir/output/load_hydro_output_data.cpp.o
+[ 45%] Building CXX object src/CMakeFiles/snap_release.dir/output/load_scalar_output_data.cpp.o
+[ 45%] Building CXX object src/CMakeFiles/snap_release.dir/output/load_user_output_data.cpp.o
+[ 45%] Building CXX object src/CMakeFiles/snap_release.dir/output/netcdf.cpp.o
+[ 45%] Building CXX object src/CMakeFiles/snap_release.dir/output/output_type.cpp.o
+[ 45%] Building CXX object src/CMakeFiles/snap_release.dir/output/output_utils.cpp.o
+[ 45%] Building CXX object src/CMakeFiles/snap_release.dir/output/pnetcdf.cpp.o
+[ 45%] Building CXX object src/CMakeFiles/snap_release.dir/output/restart.cpp.o
+[ 45%] Building CXX object src/CMakeFiles/snap_release.dir/output/writer_core.cpp.o
+[ 45%] Building CXX object src/CMakeFiles/snap_release.dir/recon/conversion.cpp.o
+[ 45%] Building CXX object src/CMakeFiles/snap_release.dir/recon/recon_dispatch.cpp.o
+[ 45%] Building CXX object src/CMakeFiles/snap_release.dir/recon/reconstruct.cpp.o
+[ 45%] Building CXX object src/CMakeFiles/snap_release.dir/recon/well_balanced_x1.cpp.o
+[ 45%] Building CXX object src/CMakeFiles/snap_release.dir/recon/x1_reference.cpp.o
+[ 45%] Building CXX object src/CMakeFiles/snap_release.dir/recon/x1_rows.cpp.o
+[ 45%] Building CXX object src/CMakeFiles/snap_release.dir/riemann/riemann.cpp.o
+[ 45%] Building CXX object src/CMakeFiles/snap_release.dir/riemann/riemann_dispatch.cpp.o
+[ 45%] Building CXX object src/CMakeFiles/snap_release.dir/scalar/scalar.cpp.o
+[ 45%] Building CXX object src/CMakeFiles/snap_release.dir/scalar/scalar_options.cpp.o
+[ 45%] Building CXX object src/CMakeFiles/snap_release.dir/sedimentation/sed_hydro.cpp.o
+[ 45%] Building CXX object src/CMakeFiles/snap_release.dir/sedimentation/sed_hydro_dispatch.cpp.o
+[ 45%] Building CXX object src/CMakeFiles/snap_release.dir/sedimentation/sed_options.cpp.o
+[ 45%] Building CXX object src/CMakeFiles/snap_release.dir/utils/step_dt.cpp.o
+[ 45%] Building CXX object src/CMakeFiles/snap_release.dir/layout/stubs/process_group_ucx.cpp.o
+[ 45%] Building CXX object src/CMakeFiles/snap_release.dir/__/snap_options/input_schemas.cpp.o
+[ 45%] Linking CXX shared library ../lib/libsnap_release.so
+[ 45%] Built target snap_release
+[ 45%] Building CXX object _deps/gtest-build/googlemock/CMakeFiles/gmock_main.dir/src/gmock_main.cc.o
+[ 45%] Linking CXX static library ../../../lib/libgmock_main.a
+[ 45%] Built target gmock_main
+[ 45%] Linking CUDA device code CMakeFiles/snap_cuda_release.dir/cmake_device_link.o
+[ 45%] Linking CUDA shared library ../lib/libsnap_cuda_release.so
+[ 45%] Built target snap_cuda_release
+[ 45%] Building CXX object tests/CMakeFiles/test_acoustic_filter_increment.release.dir/test_acoustic_filter_increment.cpp.o
+[ 45%] Building CXX object tests/CMakeFiles/test_acoustic_mesh.release.dir/test_acoustic_mesh.cpp.o
+[ 45%] Building CXX object tests/CMakeFiles/test_eos.release.dir/test_eos.cpp.o
+[ 45%] Building CXX object tests/CMakeFiles/test_shallow_water_limiter.release.dir/test_shallow_water_limiter.cpp.o
+[ 45%] Building CXX object tests/CMakeFiles/test_aneos_gamma.release.dir/test_aneos_gamma.cpp.o
+[ 45%] Building CXX object tests/CMakeFiles/test_aneos_metric.release.dir/test_aneos_metric.cpp.o
+[ 45%] Building CXX object tests/CMakeFiles/test_eos_io_core.release.dir/test_eos_io_core.cpp.o
+[ 45%] Building CXX object tests/CMakeFiles/test_split_reference.release.dir/test_split_reference.cpp.o
+[ 45%] Building CXX object tests/CMakeFiles/test_rk_stage_dtypes.release.dir/test_rk_stage_dtypes.cpp.o
+[ 45%] Building CXX object tests/CMakeFiles/test_precision_policy.release.dir/test_precision_policy.cpp.o
+[ 45%] Building CXX object tests/CMakeFiles/test_moist_mixture_temp_alias.release.dir/test_moist_mixture_temp_alias.cpp.o
+[ 45%] Building CXX object tests/CMakeFiles/test_rk_stage_eager.release.dir/test_rk_stage_eager.cpp.o
+[ 45%] Linking CXX executable test_rk_stage_dtypes.release
+[ 45%] Linking CXX executable test_split_reference.release
+[ 45%] Built target test_rk_stage_dtypes.release
+[ 45%] Building CXX object tests/CMakeFiles/test_fp32_typed_constants.release.dir/test_fp32_typed_constants.cpp.o
+[ 45%] Built target test_split_reference.release
+[ 45%] Building CXX object tests/CMakeFiles/test_state_store.release.dir/test_state_store.cpp.o
+[ 45%] Linking CXX executable test_rk_stage_eager.release
+[ 45%] Linking CXX executable test_shallow_water_limiter.release
+[ 45%] Linking CXX executable test_eos_io_core.release
+[ 45%] Built target test_rk_stage_eager.release
+[ 45%] Building CXX object tests/CMakeFiles/test_ideal_gas_cons2prim_layout.release.dir/test_ideal_gas_cons2prim_layout.cpp.o
+[ 45%] Built target test_shallow_water_limiter.release
+[ 45%] Building CXX object tests/CMakeFiles/test_pressure_scan_x1.release.dir/test_pressure_scan_x1.cpp.o
+[ 45%] Linking CXX executable test_precision_policy.release
+[ 45%] Linking CXX executable test_moist_mixture_temp_alias.release
+[ 45%] Built target test_eos_io_core.release
+[ 45%] Building CXX object tests/CMakeFiles/test_implicit_cfl.release.dir/test_implicit_cfl.cpp.o
+[ 45%] Linking CXX executable test_aneos_metric.release
+[ 45%] Built target test_precision_policy.release
+[ 45%] Building CXX object tests/CMakeFiles/test_implicit_face_work_jacobian.release.dir/test_implicit_face_work_jacobian.cpp.o
+[ 45%] Built target test_moist_mixture_temp_alias.release
+[ 45%] Building CXX object tests/CMakeFiles/test_vic_partial_tangential.release.dir/test_vic_partial_tangential.cpp.o
+[ 45%] Linking CXX executable test_aneos_gamma.release
+[ 45%] Built target test_aneos_metric.release
+[ 45%] Building CXX object tests/CMakeFiles/test_radiating_boundary.release.dir/test_radiating_boundary.cpp.o
+[ 45%] Built target test_aneos_gamma.release
+[ 45%] Building CXX object tests/CMakeFiles/test_plm.release.dir/test_plm.cpp.o
+[ 45%] Linking CXX executable test_acoustic_mesh.release
+[ 45%] Linking CXX executable test_acoustic_filter_increment.release
+[ 45%] Built target test_acoustic_mesh.release
+[ 45%] Building CXX object tests/CMakeFiles/test_weno.release.dir/test_weno.cpp.o
+[ 45%] Built target test_acoustic_filter_increment.release
+[ 45%] Building CXX object tests/CMakeFiles/test_x1_coeffs.release.dir/test_x1_coeffs.cpp.o
+[ 45%] Linking CXX executable test_eos.release
+[ 45%] Built target test_eos.release
+[ 45%] Building CXX object tests/CMakeFiles/test_x1_dim_guard.release.dir/test_x1_dim_guard.cpp.o
+[ 45%] Linking CXX executable test_implicit_face_work_jacobian.release
+[ 45%] Built target test_implicit_face_work_jacobian.release
+[ 45%] Building CXX object tests/CMakeFiles/test_x1_stretched_refusal.release.dir/test_x1_stretched_refusal.cpp.o
+[ 45%] Linking CXX executable test_vic_partial_tangential.release
+[ 45%] Built target test_vic_partial_tangential.release
+[ 45%] Building CXX object tests/CMakeFiles/test_x1_qmax_guard.release.dir/test_x1_qmax_guard.cpp.o
+[ 45%] Linking CXX executable test_fp32_typed_constants.release
+[ 45%] Built target test_fp32_typed_constants.release
+[ 45%] Building CXX object tests/CMakeFiles/test_hydro_ref_x1_rf_wall.release.dir/test_hydro_ref_x1_rf_wall.cpp.o
+[ 45%] Linking CXX executable test_implicit_cfl.release
+[ 45%] Built target test_implicit_cfl.release
+[ 45%] Building CXX object tests/CMakeFiles/test_uniform_module_tree.release.dir/test_uniform_module_tree.cpp.o
+[ 45%] Linking CXX executable test_state_store.release
+[ 54%] Linking CXX executable test_pressure_scan_x1.release
+[ 54%] Built target test_state_store.release
+[ 54%] Building CXX object tests/CMakeFiles/test_riemann.release.dir/test_riemann.cpp.o
+[ 54%] Built target test_pressure_scan_x1.release
+[ 54%] Building CXX object tests/CMakeFiles/test_dry_flux_covariance.release.dir/test_dry_flux_covariance.cpp.o
+[ 54%] Linking CXX executable test_x1_dim_guard.release
+[ 54%] Linking CXX executable test_plm.release
+[ 54%] Built target test_x1_dim_guard.release
+[ 54%] Building CXX object tests/CMakeFiles/test_weno5_cuda_line.release.dir/test_weno5_cuda_line.cpp.o
+[ 54%] Linking CXX executable test_ideal_gas_cons2prim_layout.release
+[ 54%] Built target test_plm.release
+[ 54%] Building CXX object tests/CMakeFiles/test_species_sum_cuda.release.dir/test_species_sum_cuda.cpp.o
+[ 54%] Built target test_ideal_gas_cons2prim_layout.release
+[ 54%] Building CXX object tests/CMakeFiles/test_backward_substitution.release.dir/test_backward_substitution.cpp.o
+[ 54%] Linking CXX executable test_x1_coeffs.release
+[ 54%] Built target test_x1_coeffs.release
+[ 54%] Building CXX object tests/CMakeFiles/test_lu_failure.release.dir/test_lu_failure.cpp.o
+[ 54%] Linking CXX executable test_x1_qmax_guard.release
+[ 54%] Linking CXX executable test_weno.release
+[ 54%] Built target test_x1_qmax_guard.release
+[ 54%] Building CXX object tests/CMakeFiles/test_redo_causes.release.dir/test_redo_causes.cpp.o
+[ 54%] Linking CXX executable test_radiating_boundary.release
+[ 54%] Built target test_weno.release
+[ 54%] Building CXX object tests/CMakeFiles/test_scalar.release.dir/test_scalar.cpp.o
+[ 54%] Built target test_radiating_boundary.release
+[ 54%] Building CXX object tests/CMakeFiles/test_eb_geometry.release.dir/test_eb_geometry.cpp.o
+[ 54%] Linking CXX executable test_x1_stretched_refusal.release
+[ 54%] Built target test_x1_stretched_refusal.release
+[ 54%] Building CXX object tests/CMakeFiles/test_weighted_srd.release.dir/test_weighted_srd.cpp.o
+[ 54%] Linking CXX executable test_hydro_ref_x1_rf_wall.release
+[ 54%] Built target test_hydro_ref_x1_rf_wall.release
+[ 54%] Building CXX object tests/CMakeFiles/test_eb_transport.release.dir/test_eb_transport.cpp.o
+[ 54%] Linking CXX executable test_dry_flux_covariance.release
+[ 54%] Linking CXX executable test_eb_geometry.release
+[ 54%] Built target test_dry_flux_covariance.release
+[ 54%] Building CXX object tests/CMakeFiles/test_eb_sphere_transport.release.dir/test_eb_sphere_transport.cpp.o
+[ 54%] Built target test_eb_geometry.release
+[ 54%] Building CXX object tests/CMakeFiles/test_eb_sphere_rotation.release.dir/test_eb_sphere_rotation.cpp.o
+$WS/dev/snapy-480-noreuse/tests/test_riemann.cpp: In member function ‘virtual void RiemannSolver_hllc_writes_face_pressure_output_Test::TestBody()’:
+$WS/dev/snapy-480-noreuse/tests/test_riemann.cpp:174:10: warning: ignoring return value of ‘int mkstemp(char*)’ declared with attribute ‘warn_unused_result’ [-Wunused-result]
+  174 |   mkstemp(fname);
+      |   ~~~~~~~^~~~~~~
+$WS/dev/snapy-480-noreuse/tests/test_riemann.cpp: In member function ‘virtual void RiemannSolver_lmars_writes_face_pressure_output_Test::TestBody()’:
+$WS/dev/snapy-480-noreuse/tests/test_riemann.cpp:233:10: warning: ignoring return value of ‘int mkstemp(char*)’ declared with attribute ‘warn_unused_result’ [-Wunused-result]
+  233 |   mkstemp(fname);
+      |   ~~~~~~~^~~~~~~
+$WS/dev/snapy-480-noreuse/tests/test_riemann.cpp: In member function ‘virtual void RiemannSolver_roe_writes_face_pressure_output_Test::TestBody()’:
+$WS/dev/snapy-480-noreuse/tests/test_riemann.cpp:279:10: warning: ignoring return value of ‘int mkstemp(char*)’ declared with attribute ‘warn_unused_result’ [-Wunused-result]
+  279 |   mkstemp(fname);
+      |   ~~~~~~~^~~~~~~
+$WS/dev/snapy-480-noreuse/tests/test_riemann.cpp: In member function ‘virtual void RiemannSolver_roe_writes_face_pressure_output_ideal_moist_Test::TestBody()’:
+$WS/dev/snapy-480-noreuse/tests/test_riemann.cpp:335:10: warning: ignoring return value of ‘int mkstemp(char*)’ declared with attribute ‘warn_unused_result’ [-Wunused-result]
+  335 |   mkstemp(fname);
+      |   ~~~~~~~^~~~~~~
+$WS/dev/snapy-480-noreuse/tests/test_riemann.cpp: In member function ‘virtual void DeviceTest_hllc_perturbation_central_matches_total_central_Test::TestBody()’:
+$WS/dev/snapy-480-noreuse/tests/test_riemann.cpp:775:10: warning: ignoring return value of ‘int mkstemp(char*)’ declared with attribute ‘warn_unused_result’ [-Wunused-result]
+  775 |   mkstemp(fname);
+      |   ~~~~~~~^~~~~~~
+[ 54%] Linking CXX executable test_species_sum_cuda.release
+[ 54%] Built target test_species_sum_cuda.release
+[ 54%] Building CXX object tests/CMakeFiles/test_eb_vic.release.dir/test_eb_vic.cpp.o
+[ 54%] Linking CXX executable test_weno5_cuda_line.release
+[ 54%] Linking CXX executable test_backward_substitution.release
+[ 54%] Built target test_weno5_cuda_line.release
+[ 54%] Building CXX object tests/CMakeFiles/test_cubed_sphere_exchange.release.dir/test_cubed_sphere_exchange.cpp.o
+[ 54%] Built target test_backward_substitution.release
+[ 54%] Building CXX object tests/CMakeFiles/test_coordinate.release.dir/test_coordinate.cpp.o
+[ 54%] Linking CXX executable test_uniform_module_tree.release
+[ 54%] Built target test_uniform_module_tree.release
+[ 54%] Building CXX object tests/CMakeFiles/test_cubed_sphere_seams.release.dir/test_cubed_sphere_seams.cpp.o
+[ 54%] Linking CXX executable test_redo_causes.release
+[ 54%] Linking CXX executable test_weighted_srd.release
+[ 54%] Built target test_redo_causes.release
+[ 54%] Building CXX object tests/CMakeFiles/test_eb_sphere_slope.release.dir/test_eb_sphere_slope.cpp.o
+[ 54%] Built target test_weighted_srd.release
+[ 54%] Building CXX object tests/CMakeFiles/test_eb_sphere_limiter.release.dir/test_eb_sphere_limiter.cpp.o
+[ 54%] Linking CXX executable test_scalar.release
+[ 54%] Built target test_scalar.release
+[ 54%] Building CXX object tests/CMakeFiles/test_eb_sphere_cfl_warning.release.dir/test_eb_sphere_cfl_warning.cpp.o
+[ 54%] Linking CXX executable test_riemann.release
+[ 54%] Built target test_riemann.release
+[ 54%] Building CXX object tests/CMakeFiles/test_panel_rotation.release.dir/test_panel_rotation.cpp.o
+[ 54%] Linking CXX executable test_eb_transport.release
+[ 54%] Built target test_eb_transport.release
+[ 54%] Building CXX object tests/CMakeFiles/test_cp5_nghost.release.dir/test_cp5_nghost.cpp.o
+[ 54%] Linking CXX executable test_lu_failure.release
+[ 54%] Built target test_lu_failure.release
+[ 54%] Building CXX object tests/CMakeFiles/test_stretched_x1.release.dir/test_stretched_x1.cpp.o
+[ 54%] Linking CXX executable test_eb_sphere_rotation.release
+[ 54%] Built target test_eb_sphere_rotation.release
+[ 54%] Building CXX object tests/CMakeFiles/test_deck_x1_wiring.release.dir/test_deck_x1_wiring.cpp.o
+[ 54%] Linking CXX executable test_eb_sphere_transport.release
+[ 54%] Built target test_eb_sphere_transport.release
+[ 54%] Building CXX object tests/CMakeFiles/test_stretched_x1_ref.release.dir/test_stretched_x1_ref.cpp.o
+[ 54%] Linking CXX executable test_eb_vic.release
+[ 54%] Linking CXX executable test_cubed_sphere_exchange.release
+[ 54%] Built target test_eb_vic.release
+[ 54%] Building CXX object tests/CMakeFiles/test_radial_face_moments.release.dir/test_radial_face_moments.cpp.o
+[ 54%] Built target test_cubed_sphere_exchange.release
+[ 54%] Building CXX object tests/CMakeFiles/test_hydrostatic.release.dir/test_hydrostatic.cpp.o
+[ 54%] Linking CXX executable test_cubed_sphere_seams.release
+[ 54%] Built target test_cubed_sphere_seams.release
+[ 54%] Building CXX object tests/CMakeFiles/test_hydro_options.release.dir/test_hydro_options.cpp.o
+[ 54%] Linking CXX executable test_coordinate.release
+[ 54%] Built target test_coordinate.release
+[ 54%] Building CXX object tests/CMakeFiles/test_options_defaults.release.dir/test_options_defaults.cpp.o
+[ 54%] Linking CXX executable test_panel_rotation.release
+[ 54%] Built target test_panel_rotation.release
+[ 54%] Building CXX object tests/CMakeFiles/test_cycle_diagnostics.release.dir/test_cycle_diagnostics.cpp.o
+[ 63%] Linking CXX executable test_eb_sphere_slope.release
+[ 63%] Built target test_eb_sphere_slope.release
+[ 63%] Building CXX object tests/CMakeFiles/test_flux_positivity_carry.release.dir/test_flux_positivity_carry.cpp.o
+[ 63%] Linking CXX executable test_eb_sphere_cfl_warning.release
+[ 63%] Built target test_eb_sphere_cfl_warning.release
+[ 63%] Building CXX object tests/CMakeFiles/test_yaml_keys.release.dir/test_yaml_keys.cpp.o
+[ 63%] Linking CXX executable test_eb_sphere_limiter.release
+[ 63%] Built target test_eb_sphere_limiter.release
+[ 63%] Building CXX object tests/CMakeFiles/test_input_report.release.dir/test_input_report.cpp.o
+[ 63%] Linking CXX executable test_input_report.release
+[ 63%] Linking CXX executable test_stretched_x1.release
+[ 72%] Linking CXX executable test_cp5_nghost.release
+[ 72%] Built target test_input_report.release
+[ 72%] Building CXX object tests/CMakeFiles/test_options_table.release.dir/test_options_table.cpp.o
+[ 72%] Built target test_stretched_x1.release
+[ 72%] Building CXX object tests/CMakeFiles/test_sedimentation_guards.release.dir/test_sedimentation_guards.cpp.o
+[ 72%] Built target test_cp5_nghost.release
+[ 72%] Building CXX object tests/CMakeFiles/test_sedimentation_cutcell.release.dir/test_sedimentation_cutcell.cpp.o
+[ 72%] Linking CXX executable test_radial_face_moments.release
+[ 72%] Linking CXX executable test_deck_x1_wiring.release
+[ 72%] Built target test_radial_face_moments.release
+[ 72%] Building CXX object tests/CMakeFiles/test_balance_column.release.dir/test_balance_column.cpp.o
+[ 72%] Built target test_deck_x1_wiring.release
+[ 72%] Building CXX object tests/CMakeFiles/test_hydro_ref_x1.release.dir/test_hydro_ref_x1.cpp.o
+[ 72%] Linking CXX executable test_hydrostatic.release
+[ 72%] Built target test_hydrostatic.release
+[ 72%] Building CXX object tests/CMakeFiles/test_uranus_cycle1_abort.release.dir/test_uranus_cycle1_abort.cpp.o
+[ 72%] Linking CXX executable test_uranus_cycle1_abort.release
+[ 72%] Linking CXX executable test_stretched_x1_ref.release
+[ 72%] Built target test_uranus_cycle1_abort.release
+[ 72%] Building CXX object tests/CMakeFiles/test_pref_local_seam.release.dir/test_pref_local_seam.cpp.o
+[ 72%] Built target test_stretched_x1_ref.release
+[ 72%] Building CXX object tests/CMakeFiles/test_gravity_work_cache_to.release.dir/test_gravity_work_cache_to.cpp.o
+[ 72%] Linking CXX executable test_hydro_options.release
+[ 72%] Linking CXX executable test_options_defaults.release
+[ 72%] Built target test_hydro_options.release
+[ 72%] Building CXX object tests/CMakeFiles/test_gravity_work_rows.release.dir/test_gravity_work_rows.cpp.o
+[ 72%] Built target test_options_defaults.release
+[ 72%] Building CXX object tests/CMakeFiles/test_x1_seam_split.release.dir/test_x1_seam_split.cpp.o
+[ 72%] Linking CXX executable test_cycle_diagnostics.release
+[ 72%] Built target test_cycle_diagnostics.release
+[ 72%] Building CXX object tests/CMakeFiles/test_x1_seam_split_mp.release.dir/test_x1_seam_split_mp.cpp.o
+[ 72%] Linking CXX executable test_yaml_keys.release
+[ 72%] Built target test_yaml_keys.release
+[ 72%] Building CXX object tests/CMakeFiles/test_wb_wall_corner.release.dir/test_wb_wall_corner.cpp.o
+[ 72%] Linking CXX executable test_sedimentation_cutcell.release
+[ 72%] Linking CXX executable test_flux_positivity_carry.release
+[ 72%] Built target test_sedimentation_cutcell.release
+[ 72%] Building CXX object tests/CMakeFiles/test_face_floor.release.dir/test_face_floor.cpp.o
+[ 72%] Built target test_flux_positivity_carry.release
+[ 72%] Building CXX object tests/CMakeFiles/test_wb_ref_wall.release.dir/test_wb_ref_wall.cpp.o
+[ 72%] Linking CXX executable test_hydro_ref_x1.release
+[ 72%] Linking CXX executable test_sedimentation_guards.release
+[ 72%] Built target test_hydro_ref_x1.release
+[ 72%] Building CXX object tests/CMakeFiles/test_netcdf_utils.release.dir/test_netcdf_utils.cpp.o
+[ 72%] Built target test_sedimentation_guards.release
+[ 72%] Building CXX object tests/CMakeFiles/test_combine_parts.release.dir/test_combine_parts.cpp.o
+[ 72%] Linking CXX executable test_options_table.release
+[ 72%] Built target test_options_table.release
+[ 72%] Building CXX object tests/CMakeFiles/test_restart_bundle.release.dir/test_restart_bundle.cpp.o
+[ 72%] Linking CXX executable test_balance_column.release
+[ 72%] Built target test_balance_column.release
+[ 72%] Building CXX object tests/CMakeFiles/test_budget.release.dir/test_budget.cpp.o
+[ 72%] Linking CXX executable test_gravity_work_cache_to.release
+[ 72%] Built target test_gravity_work_cache_to.release
+[ 72%] Building CXX object tests/CMakeFiles/test_user_output.release.dir/test_user_output.cpp.o
+[ 72%] Linking CXX executable test_pref_local_seam.release
+[ 72%] Built target test_pref_local_seam.release
+[ 72%] Building CXX object tests/CMakeFiles/test_output_stream.release.dir/test_output_stream.cpp.o
+[ 72%] Linking CXX executable test_gravity_work_rows.release
+[ 72%] Built target test_gravity_work_rows.release
+[ 72%] Building CXX object tests/CMakeFiles/test_process_group.release.dir/test_process_group.cpp.o
+[ 72%] Linking CXX executable test_x1_seam_split_mp.release
+[ 72%] Built target test_x1_seam_split_mp.release
+[ 72%] Building CXX object tests/CMakeFiles/test_diffusion.release.dir/test_diffusion.cpp.o
+[ 72%] Linking CXX executable test_x1_seam_split.release
+[ 72%] Built target test_x1_seam_split.release
+[ 72%] Building CXX object tests/CMakeFiles/test_diffusion_cubed_sphere.release.dir/test_diffusion_cubed_sphere.cpp.o
+[ 72%] Linking CXX executable test_wb_wall_corner.release
+[ 72%] Linking CXX executable test_combine_parts.release
+[ 72%] Linking CXX executable test_netcdf_utils.release
+[ 72%] Built target test_wb_wall_corner.release
+[ 72%] Building CXX object tests/CMakeFiles/test_diffusion_cubed_sphere_two_gpu.release.dir/test_diffusion_cubed_sphere_two_gpu.cpp.o
+[ 72%] Linking CXX executable test_face_floor.release
+[ 72%] Built target test_combine_parts.release
+[ 72%] Building CXX object tests/CMakeFiles/test_diffusion_moist.release.dir/test_diffusion_moist.cpp.o
+[ 72%] Built target test_netcdf_utils.release
+[ 72%] Building CXX object tests/CMakeFiles/test_diffusion_x1_scale.release.dir/test_diffusion_x1_scale.cpp.o
+[ 72%] Built target test_face_floor.release
+[ 72%] Building CXX object tests/CMakeFiles/test_condensate_conservation.release.dir/test_condensate_conservation.cpp.o
+[ 81%] Linking CXX executable test_wb_ref_wall.release
+[ 81%] Built target test_wb_ref_wall.release
+[ 81%] Building CXX object tests/CMakeFiles/test_parentless_cloud.release.dir/test_parentless_cloud.cpp.o
+[ 81%] Linking CXX executable test_restart_bundle.release
+[ 81%] Built target test_restart_bundle.release
+[ 81%] Building CXX object tests/CMakeFiles/test_fix_vapor_volume.release.dir/test_fix_vapor_volume.cpp.o
+[ 81%] Linking CXX executable test_budget.release
+[ 81%] Built target test_budget.release
+[ 81%] Building CXX object tests/CMakeFiles/test_fix_vapor_deficit.release.dir/test_fix_vapor_deficit.cpp.o
+[ 81%] Linking CXX executable test_process_group.release
+[ 81%] Built target test_process_group.release
+[ 81%] Building CXX object tests/CMakeFiles/test_check_redo_vapor_deficit.release.dir/test_check_redo_vapor_deficit.cpp.o
+[ 81%] Linking CXX executable test_user_output.release
+[ 81%] Built target test_user_output.release
+[ 81%] Building CXX object tests/CMakeFiles/test_reference_column.release.dir/test_reference_column.cpp.o
+[ 81%] Linking CXX executable test_output_stream.release
+[ 81%] Built target test_output_stream.release
+[ 81%] Building CXX object tests/CMakeFiles/test_perturbation_moist.release.dir/test_perturbation_moist.cpp.o
+[ 81%] Linking CXX executable test_diffusion_cubed_sphere_two_gpu.release
+[ 81%] Built target test_diffusion_cubed_sphere_two_gpu.release
+[ 81%] Building CXX object tests/CMakeFiles/test_flux_register.release.dir/test_flux_register.cpp.o
+[ 81%] Linking CXX executable test_diffusion.release
+[ 81%] Built target test_diffusion.release
+[ 81%] Building CXX object tests/CMakeFiles/test_prescribed_after_sources.release.dir/test_prescribed_after_sources.cpp.o
+[ 81%] Linking CXX executable test_diffusion_moist.release
+[ 81%] Built target test_diffusion_moist.release
+[ 81%] Building CXX object tests/CMakeFiles/test_species_face_clamp.release.dir/test_species_face_clamp.cpp.o
+[ 81%] Linking CXX executable test_parentless_cloud.release
+[ 81%] Linking CXX executable test_condensate_conservation.release
+[ 81%] Built target test_parentless_cloud.release
+[ 81%] Building CXX object tests/CMakeFiles/test_parentless_cloud_nb1.release.dir/test_parentless_cloud_nb1.cpp.o
+[ 81%] Built target test_condensate_conservation.release
+[ 81%] Building CXX object tests/CMakeFiles/test_global_phase.release.dir/test_global_phase.cpp.o
+[ 81%] Linking CXX executable test_diffusion_x1_scale.release
+[ 81%] Built target test_diffusion_x1_scale.release
+[ 81%] Building CXX object tests/CMakeFiles/test_global_phase_closure.release.dir/test_global_phase_closure.cpp.o
+[ 81%] Linking CXX executable test_diffusion_cubed_sphere.release
+[ 81%] Built target test_diffusion_cubed_sphere.release
+[ 81%] Building CXX object tests/CMakeFiles/test_mesh_executor.release.dir/test_mesh_executor.cpp.o
+[ 81%] Linking CXX executable test_fix_vapor_volume.release
+$WS/dev/snapy-480-noreuse/tests/test_reference_column.cpp: In destructor ‘{anonymous}::Restart::~Restart()’:
+$WS/dev/snapy-480-noreuse/tests/test_reference_column.cpp:117:16: warning: ignoring return value of ‘int system(const char*)’ declared with attribute ‘warn_unused_result’ [-Wunused-result]
+  117 |     std::system(("rm -rf " + dir).c_str());
+      |     ~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~
+[ 81%] Built target test_fix_vapor_volume.release
+[ 81%] Building CXX object tests/CMakeFiles/test_mesh_capture.release.dir/test_mesh_capture.cpp.o
+[ 81%] Linking CXX executable test_check_redo_vapor_deficit.release
+[ 81%] Built target test_check_redo_vapor_deficit.release
+[ 81%] Building CXX object tests/CMakeFiles/test_mesh_disagree.release.dir/test_mesh_disagree.cpp.o
+[ 81%] Linking CXX executable test_fix_vapor_deficit.release
+[ 81%] Built target test_fix_vapor_deficit.release
+[ 81%] Building CXX object tests/CMakeFiles/test_mesh_worker_streams.release.dir/test_mesh_worker_streams.cpp.o
+$WS/dev/snapy-480-noreuse/tests/test_perturbation_moist.cpp: In destructor ‘{anonymous}::Restart::~Restart()’:
+$WS/dev/snapy-480-noreuse/tests/test_perturbation_moist.cpp:90:16: warning: ignoring return value of ‘int system(const char*)’ declared with attribute ‘warn_unused_result’ [-Wunused-result]
+   90 |     std::system(("rm -rf " + dir).c_str());
+      |     ~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~
+[ 81%] Linking CXX executable test_reference_column.release
+[ 81%] Built target test_reference_column.release
+[ 81%] Building CXX object tests/CMakeFiles/test_graph_monitor_amounts.release.dir/test_graph_monitor_amounts.cpp.o
+[ 81%] Linking CXX executable test_perturbation_moist.release
+[ 81%] Built target test_perturbation_moist.release
+[ 81%] Building CXX object tests/CMakeFiles/test_stage_schedule.release.dir/test_stage_schedule.cpp.o
+[ 81%] Linking CXX executable test_prescribed_after_sources.release
+[ 81%] Built target test_prescribed_after_sources.release
+[ 81%] Building CXX object tests/CMakeFiles/test_stage_segments.release.dir/test_stage_segments.cpp.o
+[ 81%] Linking CXX executable test_species_face_clamp.release
+[ 81%] Built target test_species_face_clamp.release
+[ 81%] Building CXX object tests/CMakeFiles/test_vapor_column_nb1.release.dir/test_vapor_column_nb1.cpp.o
+[ 81%] Linking CXX executable test_parentless_cloud_nb1.release
+[ 81%] Built target test_parentless_cloud_nb1.release
+[ 81%] Building CXX object tests/CMakeFiles/test_wall_saturation.release.dir/test_wall_saturation.cpp.o
+[ 81%] Linking CXX executable test_flux_register.release
+[ 81%] Linking CXX executable test_global_phase_closure.release
+[ 81%] Built target test_flux_register.release
+[ 81%] Building CXX object tests/CMakeFiles/test_cloud_parent_slots.release.dir/test_cloud_parent_slots.cpp.o
+[ 81%] Built target test_global_phase_closure.release
+[ 81%] Building CXX object tests/CMakeFiles/test_two_cards_species.release.dir/test_two_cards_species.cpp.o
+[ 81%] Linking CXX executable test_global_phase.release
+[ 81%] Built target test_global_phase.release
+[ 81%] Building CXX object tests/CMakeFiles/test_forcing.release.dir/test_forcing.cpp.o
+[ 81%] Linking CXX executable test_mesh_executor.release
+[ 81%] Built target test_mesh_executor.release
+[ 81%] Building CXX object tests/CMakeFiles/test_source_registry.release.dir/test_source_registry.cpp.o
+[ 81%] Linking CXX executable test_mesh_disagree.release
+[ 81%] Linking CXX executable test_mesh_capture.release
+[ 81%] Built target test_mesh_disagree.release
+[ 81%] Building CXX object tests/CMakeFiles/test_axial_momentum.release.dir/test_axial_momentum.cpp.o
+[ 90%] Linking CXX executable test_mesh_worker_streams.release
+[ 90%] Built target test_mesh_capture.release
+[ 90%] Building CXX object tests/CMakeFiles/test_conservation_budget.release.dir/test_conservation_budget.cpp.o
+[ 90%] Built target test_mesh_worker_streams.release
+[ 90%] Building CXX object tests/CMakeFiles/test_exchange.release.dir/test_exchange.cpp.o
+[ 90%] Linking CXX executable test_stage_schedule.release
+[ 90%] Built target test_stage_schedule.release
+[ 90%] Building CXX object tests/CMakeFiles/test_output_barrier.release.dir/test_output_barrier.cpp.o
+[100%] Linking CXX executable test_graph_monitor_amounts.release
+[100%] Built target test_graph_monitor_amounts.release
+[100%] Building CXX object tests/CMakeFiles/test_check_redo_parallel.release.dir/test_check_redo_parallel.cpp.o
+[100%] Linking CXX executable test_stage_segments.release
+[100%] Linking CXX executable test_vapor_column_nb1.release
+[100%] Built target test_stage_segments.release
+[100%] Building CXX object tests/CMakeFiles/test_cycle_diagnostics_parallel.release.dir/test_cycle_diagnostics_parallel.cpp.o
+[100%] Built target test_vapor_column_nb1.release
+[100%] Building CXX object tests/CMakeFiles/test_sedimentation_cubed_seam.release.dir/test_sedimentation_cubed_seam.cpp.o
+[100%] Linking CXX executable test_wall_saturation.release
+[100%] Built target test_wall_saturation.release
+[100%] Building CXX object tests/CMakeFiles/test_parentless_cloud_nb1_mp.release.dir/test_parentless_cloud_nb1_mp.cpp.o
+[100%] Linking CXX executable test_cloud_parent_slots.release
+[100%] Built target test_cloud_parent_slots.release
+[100%] Building CXX object tests/CMakeFiles/test_mesh_multi_block.release.dir/test_mesh_multi_block.cpp.o
+[100%] Linking CXX executable test_output_barrier.release
+[100%] Linking CXX executable test_two_cards_species.release
+[100%] Built target test_output_barrier.release
+[100%] Building CXX object examples/CMakeFiles/shock.release.dir/shock.cpp.o
+[100%] Built target test_two_cards_species.release
+[100%] Building CXX object examples/CMakeFiles/double_mach.release.dir/double_mach.cpp.o
+[100%] Linking CXX executable test_exchange.release
+[100%] Built target test_exchange.release
+[100%] Building CXX object examples/CMakeFiles/straka.release.dir/straka.cpp.o
+[100%] Linking CXX executable test_source_registry.release
+[100%] Built target test_source_registry.release
+[100%] Building CXX object examples/CMakeFiles/bryan.release.dir/bryan.cpp.o
+[100%] Linking CXX executable test_conservation_budget.release
+[100%] Linking CXX executable test_axial_momentum.release
+[100%] Built target test_conservation_budget.release
+[100%] Building CXX object examples/CMakeFiles/jupiter_evap_precip_1d.release.dir/jupiter_evap_precip_1d.cpp.o
+[100%] Linking CXX executable test_forcing.release
+[100%] Built target test_axial_momentum.release
+[100%] Building CXX object examples/CMakeFiles/run_hydro.release.dir/run_hydro.cpp.o
+[100%] Built target test_forcing.release
+[100%] Building CXX object examples/CMakeFiles/run_hydro.release.dir/command_line.cpp.o
+[100%] Linking CXX executable test_check_redo_parallel.release
+[100%] Built target test_check_redo_parallel.release
+[100%] Building CXX object examples/CMakeFiles/cubed_sphere_convection.release.dir/cubed_sphere_convection.cpp.o
+[100%] Linking CXX executable test_sedimentation_cubed_seam.release
+[100%] Built target test_sedimentation_cubed_seam.release
+[100%] Building CXX object examples/CMakeFiles/jupiter_evap_precip_1d.release.dir/command_line.cpp.o
+[100%] Linking CXX executable test_cycle_diagnostics_parallel.release
+[100%] Built target test_cycle_diagnostics_parallel.release
+[100%] Building CXX object examples/CMakeFiles/planar_convection.release.dir/planar_convection.cpp.o
+[100%] Linking CXX executable test_parentless_cloud_nb1_mp.release
+[100%] Built target test_parentless_cloud_nb1_mp.release
+[100%] Building CXX object examples/CMakeFiles/spherical_convection.release.dir/spherical_convection.cpp.o
+[100%] Linking CXX executable test_mesh_multi_block.release
+[100%] Building CXX object examples/CMakeFiles/shallow_xy.release.dir/shallow_xy.cpp.o
+[100%] Linking CXX executable ../bin/shock.release
+[100%] Built target test_mesh_multi_block.release
+[100%] Building CXX object examples/CMakeFiles/shallow_splash.release.dir/shallow_splash.cpp.o
+[100%] Built target shock.release
+[100%] Linking CXX executable ../bin/double_mach.release
+[100%] Built target double_mach.release
+[100%] Linking CXX executable ../bin/straka.release
+[100%] Built target straka.release
+[100%] Linking CXX executable ../bin/bryan.release
+[100%] Linking CXX executable ../bin/run_hydro.release
+[100%] Built target bryan.release
+[100%] Built target run_hydro.release
+[100%] Linking CXX executable ../bin/jupiter_evap_precip_1d.release
+[100%] Built target jupiter_evap_precip_1d.release
+[100%] Linking CXX executable ../bin/cubed_sphere_convection.release
+[100%] Built target cubed_sphere_convection.release
+[100%] Linking CXX executable ../bin/planar_convection.release
+[100%] Built target planar_convection.release
+[100%] Linking CXX executable ../bin/spherical_convection.release
+[100%] Built target spherical_convection.release
+[100%] Linking CXX executable ../bin/shallow_xy.release
+[100%] Linking CXX executable ../bin/shallow_splash.release
+[100%] Built target shallow_xy.release
+[100%] Built target shallow_splash.release

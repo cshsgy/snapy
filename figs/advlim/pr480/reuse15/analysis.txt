@@ -1,0 +1,60 @@
+ON  nsys_on_r1.sqlite: steps 3679..3688 (10): total 155.7 (sd 3.2, min 148.1, max 160.1) | solve 0.0 | assembly 56.9 | rest 98.7 | launches/step 20268
+    void at::native::elementwise_kernel< | 99.47 ms/step (9138 launches/step, over 12 steps)
+    void at::native::vectorized_elementwise_kernel< | 34.43 ms/step (10668 launches/step, over 12 steps)
+    void at::native::reduce_kernel< | 8.45 ms/step (486 launches/step, over 12 steps)
+    void snap::hydro_ref_x1_cuda_kernel<double> | 5.62 ms/step (18 launches/step, over 12 steps)
+    void snap::reconstruct_cells<snap::ReconstructCell< | 4.24 ms/step (126 launches/step, over 12 steps)
+    void at::native::_scatter_gather_elementwise_kernel< | 1.98 ms/step (342 launches/step, over 12 steps)
+    void at::native::index_elementwise_kernel< | 1.38 ms/step (397 launches/step, over 12 steps)
+    void <unnamed>::acoustic_kernel<double> | 1.17 ms/step (90 launches/step, over 12 steps)
+ON  nsys_on_r2.sqlite: steps 3679..3688 (10): total 156.2 (sd 3.7, min 148.0, max 160.8) | solve 0.0 | assembly 57.9 | rest 98.3 | launches/step 20268
+    void at::native::elementwise_kernel< | 99.46 ms/step (9138 launches/step, over 12 steps)
+    void at::native::vectorized_elementwise_kernel< | 34.93 ms/step (10668 launches/step, over 12 steps)
+    void at::native::reduce_kernel< | 8.46 ms/step (486 launches/step, over 12 steps)
+    void snap::hydro_ref_x1_cuda_kernel<double> | 5.61 ms/step (18 launches/step, over 12 steps)
+    void snap::reconstruct_cells<snap::ReconstructCell< | 4.09 ms/step (126 launches/step, over 12 steps)
+    void at::native::_scatter_gather_elementwise_kernel< | 1.94 ms/step (342 launches/step, over 12 steps)
+    void at::native::index_elementwise_kernel< | 1.22 ms/step (397 launches/step, over 12 steps)
+    void <unnamed>::acoustic_kernel<double> | 1.16 ms/step (90 launches/step, over 12 steps)
+OFF nsys_off_r1.sqlite: steps 3679..3688 (10): total 207.9 (sd 6.2, min 197.0, max 217.5) | solve 0.0 | assembly 98.4 | rest 109.4 | launches/step 20394
+    void at::native::elementwise_kernel< | 147.35 ms/step (9210 launches/step, over 12 steps)
+    void at::native::vectorized_elementwise_kernel< | 37.37 ms/step (10722 launches/step, over 12 steps)
+    void at::native::reduce_kernel< | 8.81 ms/step (486 launches/step, over 12 steps)
+    void snap::hydro_ref_x1_cuda_kernel<double> | 5.56 ms/step (18 launches/step, over 12 steps)
+    void snap::reconstruct_cells<snap::ReconstructCell< | 4.04 ms/step (126 launches/step, over 12 steps)
+    void at::native::_scatter_gather_elementwise_kernel< | 2.06 ms/step (342 launches/step, over 12 steps)
+    void at::native::index_elementwise_kernel< | 1.21 ms/step (397 launches/step, over 12 steps)
+    void <unnamed>::acoustic_kernel<double> | 1.16 ms/step (90 launches/step, over 12 steps)
+OFF nsys_off_r2.sqlite: steps 3679..3688 (10): total 213.1 (sd 4.8, min 206.8, max 221.1) | solve 0.0 | assembly 100.8 | rest 112.3 | launches/step 20394
+    void at::native::elementwise_kernel< | 149.92 ms/step (9210 launches/step, over 12 steps)
+    void at::native::vectorized_elementwise_kernel< | 38.02 ms/step (10722 launches/step, over 12 steps)
+    void at::native::reduce_kernel< | 8.81 ms/step (486 launches/step, over 12 steps)
+    void snap::hydro_ref_x1_cuda_kernel<double> | 5.59 ms/step (18 launches/step, over 12 steps)
+    void snap::reconstruct_cells<snap::ReconstructCell< | 4.29 ms/step (126 launches/step, over 12 steps)
+    void at::native::_scatter_gather_elementwise_kernel< | 2.08 ms/step (342 launches/step, over 12 steps)
+    void at::native::index_elementwise_kernel< | 1.21 ms/step (397 launches/step, over 12 steps)
+    void <unnamed>::acoustic_kernel<double> | 1.16 ms/step (90 launches/step, over 12 steps)
+KERNEL  on 155.9 ms/step (repeats 155.7, 156.2) | off 210.5 (repeats 207.9, 213.1) | saving 54.5 ms = 25.9 % of off
+SPLIT   solve +0.0 | assembly +42.2 | rest +12.4 ms/step (off minus on) | launches/step on 20268 off 20394
+WALL eager eager_on_r1: {"steps": 14, "wall_s": 2.359, "retries": 0, "ms_per_step_after2": 138.18, "sd": 11.13, "n": 11}
+WALL eager eager_on_r2: {"steps": 14, "wall_s": 3.027, "retries": 0, "ms_per_step_after2": 184.55, "sd": 22.31, "n": 11}
+WALL eager eager_on_r3: {"steps": 14, "wall_s": 2.095, "retries": 0, "ms_per_step_after2": 119.09, "sd": 6.68, "n": 11}
+WALL eager eager_on_r4: {"steps": 14, "wall_s": 2.096, "retries": 0, "ms_per_step_after2": 113.64, "sd": 8.81, "n": 11}
+WALL eager eager_on_r5: {"steps": 14, "wall_s": 2.281, "retries": 0, "ms_per_step_after2": 130.91, "sd": 13.11, "n": 11}
+WALL eager eager_off_r1: {"steps": 14, "wall_s": 2.837, "retries": 0, "ms_per_step_after2": 172.73, "sd": 20.93, "n": 11}
+WALL eager eager_off_r2: {"steps": 14, "wall_s": 2.527, "retries": 0, "ms_per_step_after2": 149.09, "sd": 12.4, "n": 11}
+WALL eager eager_off_r3: {"steps": 14, "wall_s": 2.485, "retries": 0, "ms_per_step_after2": 146.36, "sd": 8.81, "n": 11}
+WALL eager eager_off_r4: {"steps": 14, "wall_s": 2.294, "retries": 0, "ms_per_step_after2": 133.64, "sd": 9.79, "n": 11}
+WALL eager eager_off_r5: {"steps": 14, "wall_s": 2.397, "retries": 0, "ms_per_step_after2": 146.36, "sd": 12.98, "n": 11}
+WALL-SUMMARY eager: on median 130.9 ms/step (min 113.6, max 184.6) | off median 146.4 (min 133.6, max 172.7) | saving 15.5 ms = 10.6 % of off
+WALL graph graph_on_r1: {"steps": 139, "wall_s": 9.79, "retries": 0, "ms_per_step_after2": 62.72, "sd": 5.07, "n": 136}
+WALL graph graph_on_r2: {"steps": 139, "wall_s": 10.067, "retries": 0, "ms_per_step_after2": 64.41, "sd": 5.66, "n": 136}
+WALL graph graph_on_r3: {"steps": 139, "wall_s": 10.797, "retries": 0, "ms_per_step_after2": 69.63, "sd": 25.42, "n": 136}
+WALL graph graph_on_r4: {"steps": 139, "wall_s": 9.856, "retries": 0, "ms_per_step_after2": 62.35, "sd": 5.18, "n": 136}
+WALL graph graph_on_r5: {"steps": 139, "wall_s": 9.607, "retries": 0, "ms_per_step_after2": 61.99, "sd": 4.51, "n": 136}
+WALL graph graph_off_r1: {"steps": 139, "wall_s": 10.707, "retries": 0, "ms_per_step_after2": 69.34, "sd": 3.25, "n": 136}
+WALL graph graph_off_r2: {"steps": 139, "wall_s": 13.242, "retries": 0, "ms_per_step_after2": 88.38, "sd": 19.75, "n": 136}
+WALL graph graph_off_r3: {"steps": 139, "wall_s": 10.756, "retries": 0, "ms_per_step_after2": 69.78, "sd": 4.28, "n": 136}
+WALL graph graph_off_r4: {"steps": 139, "wall_s": 10.587, "retries": 0, "ms_per_step_after2": 69.12, "sd": 3.53, "n": 136}
+WALL graph graph_off_r5: {"steps": 139, "wall_s": 10.627, "retries": 0, "ms_per_step_after2": 68.75, "sd": 3.52, "n": 136}
+WALL-SUMMARY graph: on median 62.7 ms/step (min 62.0, max 69.6) | off median 69.3 (min 68.8, max 88.4) | saving 6.6 ms = 9.5 % of off

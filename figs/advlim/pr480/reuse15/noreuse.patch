@@ -1,0 +1,13 @@
+diff --git a/src/implicit/implicit_hydro.cpp b/src/implicit/implicit_hydro.cpp
+index bcfc6af4..d4ac3ed8 100644
+--- a/src/implicit/implicit_hydro.cpp
++++ b/src/implicit/implicit_hydro.cpp
+@@ -360,7 +360,7 @@ torch::Tensor ImplicitHydroImpl::forward_stage(
+   ensure_workspace(w.sizes(), w.options());
+   // one use per kept factorisation: the second solve of the same stage
+   bool keep = !retry.defined() && !base.defined() && keeps_factors();
+-  bool reuse = !retry.defined() && base.defined() && _factored;
++  bool reuse = false;  // timing arm only: factor reuse disabled (Xi 1798123505)
+   if (keep) ensure_factors_();
+   if (!retry.defined()) _factored = keep;
+   _du0.copy_(du);

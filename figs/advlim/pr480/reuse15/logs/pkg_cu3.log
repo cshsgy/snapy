@@ -1,0 +1,43 @@
+Processing ./.
+  Preparing metadata (pyproject.toml): started
+  Preparing metadata (pyproject.toml): finished with status 'done'
+  $WS/.venv/lib/python3.12/site-packages/setuptools/config/_apply_pyprojecttoml.py:82: BuildBackendWarning: `project.license` as a TOML table is deprecated
+  !!
+  
+          ********************************************************************************
+          Please use a simple string containing a SPDX expression for `project.license`. You can also use `project.license-files`. (Both options available on setuptools>=77.0.0).
+  
+          This deprecation is overdue, please update your project and remove deprecated
+          calls to avoid build errors in the future.
+  
+          See https://packaging.python.org/en/latest/guides/writing-pyproject-toml/#license for details.
+          ********************************************************************************
+  
+  !!
+    corresp(dist, value, root_dir)
+Building wheels for collected packages: snapy
+  Building wheel for snapy (pyproject.toml): started
+  Building wheel for snapy (pyproject.toml): still running...
+  Building wheel for snapy (pyproject.toml): finished with status 'done'
+  $WS/.venv/lib/python3.12/site-packages/setuptools/config/_apply_pyprojecttoml.py:82: BuildBackendWarning: `project.license` as a TOML table is deprecated
+  !!
+  
+          ********************************************************************************
+          Please use a simple string containing a SPDX expression for `project.license`. You can also use `project.license-files`. (Both options available on setuptools>=77.0.0).
+  
+          This deprecation is overdue, please update your project and remove deprecated
+          calls to avoid build errors in the future.
+  
+          See https://packaging.python.org/en/latest/guides/writing-pyproject-toml/#license for details.
+          ********************************************************************************
+  
+  !!
+    corresp(dist, value, root_dir)
+  Created wheel for snapy: filename=snapy-3.2.13.dev25+g25cf3931.d20261224-cp312-cp312-linux_x86_64.whl size=76487161 sha256=bb605404a577f4dc7d41484eaf7c434b0d0e69bed0a0b69c31f0d8391ef46ae0
+  Stored in directory: /tmp/pip-ephem-wheel-cache-yq0c4x87/wheels/f2/bb/62/b4b63a5bd484807bc1a8d1f43b10cbd729aa55cf276be565cc
+Successfully built snapy
+Installing collected packages: snapy
+Successfully installed snapy-3.2.13.dev25+g25cf3931.d20261224
+
+[notice] A new release of pip is available: 26.3 -> 26.3.1
+[notice] To update, run: pip install --upgrade pip

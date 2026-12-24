@@ -1,0 +1,13 @@
+{
+ "steps": 12,
+ "cycle_end": 3688,
+ "t_start": 777727.1364654463,
+ "t_end": 785291.5852156896,
+ "model_days": 0.08755149016485289,
+ "wall_seconds": 2.6519687259569764,
+ "wall_per_model_day": 30.290389357891204,
+ "day_wall": [],
+ "retries": 0,
+ "dt0": 630.9272921584665,
+ "peak_allocated_bytes": 1203579392
+}

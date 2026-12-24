@@ -1,0 +1,102 @@
+R480CD_START 2026-12-24T15:33:27Z
+R480CD_RUN graph_on_r1 try1 rc=0 before=[] after=[] {"steps": 139, "cycle_end": 3815, "t_start": 777727.1364654463, "t_end": 864127.1364654463, "model_days": 1.0, "wall_sec
+R480CD_CLEAN graph_on_r1
+R480CD_RUN graph_off_r1 try1 rc=0 before=[] after=[] {"steps": 139, "cycle_end": 3815, "t_start": 777727.1364654463, "t_end": 864127.1364654463, "model_days": 1.0, "wall_sec
+R480CD_CLEAN graph_off_r1
+R480CD_RUN graph_on_r2 try1 rc=0 before=[] after=[] {"steps": 139, "cycle_end": 3815, "t_start": 777727.1364654463, "t_end": 864127.1364654463, "model_days": 1.0, "wall_sec
+R480CD_CLEAN graph_on_r2
+R480CD_RUN graph_off_r2 try1 rc=0 before=[] after=[] {"steps": 139, "cycle_end": 3815, "t_start": 777727.1364654463, "t_end": 864127.1364654463, "model_days": 1.0, "wall_sec
+R480CD_CLEAN graph_off_r2
+R480CD_RUN graph_on_r3 try1 rc=0 before=[] after=[] {"steps": 139, "cycle_end": 3815, "t_start": 777727.1364654463, "t_end": 864127.1364654463, "model_days": 1.0, "wall_sec
+R480CD_CLEAN graph_on_r3
+R480CD_RUN graph_off_r3 try1 rc=0 before=[] after=[] {"steps": 139, "cycle_end": 3815, "t_start": 777727.1364654463, "t_end": 864127.1364654463, "model_days": 1.0, "wall_sec
+R480CD_CLEAN graph_off_r3
+R480CD_RUN graph_on_r4 try1 rc=0 before=[] after=[] {"steps": 139, "cycle_end": 3815, "t_start": 777727.1364654463, "t_end": 864127.1364654463, "model_days": 1.0, "wall_sec
+R480CD_CLEAN graph_on_r4
+R480CD_RUN graph_off_r4 try1 rc=0 before=[] after=[] {"steps": 139, "cycle_end": 3815, "t_start": 777727.1364654463, "t_end": 864127.1364654463, "model_days": 1.0, "wall_sec
+R480CD_CLEAN graph_off_r4
+R480CD_RUN graph_on_r5 try1 rc=0 before=[] after=[204597 ] {"steps": 139, "cycle_end": 3815, "t_start": 777727.1364654463, "t_end": 864127.1364654463, "model_days": 1.0, "wall_sec
+R480CD_REDO graph_on_r5 (try 1 not clean)
+R480CD_WAITED graph_on_r5 100s
+R480CD_RUN graph_on_r5 try2 rc=0 before=[] after=[] {"steps": 139, "cycle_end": 3815, "t_start": 777727.1364654463, "t_end": 864127.1364654463, "model_days": 1.0, "wall_sec
+R480CD_CLEAN graph_on_r5
+R480CD_RUN graph_off_r5 try1 rc=0 before=[] after=[221732 ] {"steps": 139, "cycle_end": 3815, "t_start": 777727.1364654463, "t_end": 864127.1364654463, "model_days": 1.0, "wall_sec
+R480CD_REDO graph_off_r5 (try 1 not clean)
+R480CD_RUN graph_off_r5 try2 rc=0 before=[] after=[223050 ] {"steps": 139, "cycle_end": 3815, "t_start": 777727.1364654463, "t_end": 864127.1364654463, "model_days": 1.0, "wall_sec
+R480CD_REDO graph_off_r5 (try 2 not clean)
+R480CD_WAITED graph_off_r5 40s
+R480CD_RUN graph_off_r5 try3 rc=0 before=[] after=[] {"steps": 139, "cycle_end": 3815, "t_start": 777727.1364654463, "t_end": 864127.1364654463, "model_days": 1.0, "wall_sec
+R480CD_CLEAN graph_off_r5
+R480CD_GRAPH_DONE 2026-12-24T15:39:52Z
+R480CD_RUN nsys_on_r1 try1 rc=0 before=[] after=[] {"steps": 12, "cycle_end": 3688, "t_start": 777727.1364654463, "t_end": 785291.5852156896, "model_days": 0.0875514901648
+R480CD_CLEAN nsys_on_r1
+R480CD_STATS nsys_on_r1 rc=0 sqlite=46133248
+R480CD_RUN nsys_off_r1 try1 rc=0 before=[] after=[] {"steps": 12, "cycle_end": 3688, "t_start": 777727.1364654463, "t_end": 785291.5852156896, "model_days": 0.0875514901648
+R480CD_CLEAN nsys_off_r1
+R480CD_STATS nsys_off_r1 rc=0 sqlite=46338048
+R480CD_RUN nsys_on_r2 try1 rc=0 before=[] after=[] {"steps": 12, "cycle_end": 3688, "t_start": 777727.1364654463, "t_end": 785291.5852156896, "model_days": 0.0875514901648
+R480CD_CLEAN nsys_on_r2
+R480CD_STATS nsys_on_r2 rc=0 sqlite=46129152
+R480CD_RUN nsys_off_r2 try1 rc=0 before=[] after=[] {"steps": 12, "cycle_end": 3688, "t_start": 777727.1364654463, "t_end": 785291.5852156896, "model_days": 0.0875514901648
+R480CD_CLEAN nsys_off_r2
+R480CD_STATS nsys_off_r2 rc=0 sqlite=46325760
+R480CD_NSYS_DONE 2026-12-24T15:41:01Z
+R480CD_ANALYSIS rc=0
+R480CD_A ON  nsys_on_r1.sqlite: steps 3679..3688 (10): total 161.9 (sd 6.4, min 147.6, max 169.6) | solve (columns<>) 53.9 | assembly (cells<>) 7.2 | rest 100.8 | launches/step 20268
+R480CD_A     at::native::elementwise_kernel | 42.44 ms/step (8916 launches/step, mean over steps 3679..3688)
+R480CD_A     CudaColumns::columns<18,64> | 35.86 ms/step (18 launches/step, mean over steps 3679..3688)
+R480CD_A     at::native::vectorized_elementwise_kernel | 32.81 ms/step (8994 launches/step, mean over steps 3679..3688)
+R480CD_A     CudaColumns::columns<18,128> | 11.80 ms/step (18 launches/step, mean over steps 3679..3688)
+R480CD_A     at::native::reduce_kernel | 8.63 ms/step (486 launches/step, mean over steps 3679..3688)
+R480CD_A     CudaColumns::cells<13> | 7.17 ms/step (54 launches/step, mean over steps 3679..3688)
+R480CD_A     CudaColumns::columns<13,128> | 6.26 ms/step (36 launches/step, mean over steps 3679..3688)
+R480CD_A     void snap::hydro_ref_x1_cuda_kernel<double>(const T1 *, const T1 *, co | 5.65 ms/step (18 launches/step, mean over steps 3679..3688)
+R480CD_A     snap::reconstruct_cells | 4.39 ms/step (126 launches/step, mean over steps 3679..3688)
+R480CD_A     at::native::_scatter_gather_elementwise_kernel | 2.06 ms/step (342 launches/step, mean over steps 3679..3688)
+R480CD_A ON  nsys_on_r2.sqlite: steps 3679..3688 (10): total 167.6 (sd 6.5, min 156.6, max 177.0) | solve (columns<>) 55.6 | assembly (cells<>) 7.5 | rest 104.6 | launches/step 20268
+R480CD_A     at::native::elementwise_kernel | 44.48 ms/step (8916 launches/step, mean over steps 3679..3688)
+R480CD_A     CudaColumns::columns<18,64> | 36.83 ms/step (18 launches/step, mean over steps 3679..3688)
+R480CD_A     at::native::vectorized_elementwise_kernel | 34.34 ms/step (8994 launches/step, mean over steps 3679..3688)
+R480CD_A     CudaColumns::columns<18,128> | 12.01 ms/step (18 launches/step, mean over steps 3679..3688)
+R480CD_A     at::native::reduce_kernel | 8.58 ms/step (486 launches/step, mean over steps 3679..3688)
+R480CD_A     CudaColumns::cells<13> | 7.47 ms/step (54 launches/step, mean over steps 3679..3688)
+R480CD_A     CudaColumns::columns<13,128> | 6.72 ms/step (36 launches/step, mean over steps 3679..3688)
+R480CD_A     void snap::hydro_ref_x1_cuda_kernel<double>(const T1 *, const T1 *, co | 5.68 ms/step (18 launches/step, mean over steps 3679..3688)
+R480CD_A     snap::reconstruct_cells | 4.51 ms/step (126 launches/step, mean over steps 3679..3688)
+R480CD_A     at::native::_scatter_gather_elementwise_kernel | 2.13 ms/step (342 launches/step, mean over steps 3679..3688)
+R480CD_A OFF nsys_off_r1.sqlite: steps 3679..3688 (10): total 221.2 (sd 6.8, min 203.7, max 230.2) | solve (columns<>) 88.5 | assembly (cells<>) 16.7 | rest 116.1 | launches/step 20394
+R480CD_A     CudaColumns::columns<18,64> | 81.89 ms/step (36 launches/step, mean over steps 3679..3688)
+R480CD_A     at::native::elementwise_kernel | 52.26 ms/step (8970 launches/step, mean over steps 3679..3688)
+R480CD_A     at::native::vectorized_elementwise_kernel | 37.20 ms/step (9048 launches/step, mean over steps 3679..3688)
+R480CD_A     CudaColumns::cells<13> | 16.66 ms/step (72 launches/step, mean over steps 3679..3688)
+R480CD_A     at::native::reduce_kernel | 9.01 ms/step (486 launches/step, mean over steps 3679..3688)
+R480CD_A     CudaColumns::columns<13,128> | 6.58 ms/step (36 launches/step, mean over steps 3679..3688)
+R480CD_A     void snap::hydro_ref_x1_cuda_kernel<double>(const T1 *, const T1 *, co | 5.64 ms/step (18 launches/step, mean over steps 3679..3688)
+R480CD_A     snap::reconstruct_cells | 4.81 ms/step (126 launches/step, mean over steps 3679..3688)
+R480CD_A     at::native::_scatter_gather_elementwise_kernel | 2.14 ms/step (342 launches/step, mean over steps 3679..3688)
+R480CD_A     at::native::unrolled_elementwise_kernel | 1.36 ms/step (612 launches/step, mean over steps 3679..3688)
+R480CD_A OFF nsys_off_r2.sqlite: steps 3679..3688 (10): total 212.5 (sd 4.7, min 205.4, max 219.1) | solve (columns<>) 82.0 | assembly (cells<>) 16.5 | rest 114.0 | launches/step 20394
+R480CD_A     CudaColumns::columns<18,64> | 75.65 ms/step (36 launches/step, mean over steps 3679..3688)
+R480CD_A     at::native::elementwise_kernel | 51.32 ms/step (8970 launches/step, mean over steps 3679..3688)
+R480CD_A     at::native::vectorized_elementwise_kernel | 36.69 ms/step (9048 launches/step, mean over steps 3679..3688)
+R480CD_A     CudaColumns::cells<13> | 16.48 ms/step (72 launches/step, mean over steps 3679..3688)
+R480CD_A     at::native::reduce_kernel | 8.87 ms/step (486 launches/step, mean over steps 3679..3688)
+R480CD_A     CudaColumns::columns<13,128> | 6.38 ms/step (36 launches/step, mean over steps 3679..3688)
+R480CD_A     void snap::hydro_ref_x1_cuda_kernel<double>(const T1 *, const T1 *, co | 5.65 ms/step (18 launches/step, mean over steps 3679..3688)
+R480CD_A     snap::reconstruct_cells | 4.40 ms/step (126 launches/step, mean over steps 3679..3688)
+R480CD_A     at::native::_scatter_gather_elementwise_kernel | 2.12 ms/step (342 launches/step, mean over steps 3679..3688)
+R480CD_A     at::native::unrolled_elementwise_kernel | 1.39 ms/step (612 launches/step, mean over steps 3679..3688)
+R480CD_A KERNEL  on 164.8 ms/step (repeats 161.9, 167.6) | off 216.8 (repeats 221.2, 212.5) | saving 52.1 ms = 24.0 % of off
+R480CD_A SPLIT   solve (columns<>) +30.5 | assembly (cells<>) +9.3 | rest +12.3 ms/step (off minus on) | per arm: on solve 54.7 asm 7.3 rest 102.7; off solve 85.2 asm 16.6 rest 115.0 | launches/step on 20268 off 20394
+R480CD_A WALL graph graph_on_r1: {"steps": 139, "wall_s": 9.512, "retries": 0, "ms_per_step_after2": 61.76, "sd": 4.68, "n": 136}
+R480CD_A WALL graph graph_on_r2: {"steps": 139, "wall_s": 9.948, "retries": 0, "ms_per_step_after2": 63.53, "sd": 5.88, "n": 136}
+R480CD_A WALL graph graph_on_r3: {"steps": 139, "wall_s": 9.546, "retries": 0, "ms_per_step_after2": 60.96, "sd": 3.81, "n": 136}
+R480CD_A WALL graph graph_on_r4: {"steps": 139, "wall_s": 10.18, "retries": 0, "ms_per_step_after2": 65.59, "sd": 6.62, "n": 136}
+R480CD_A WALL graph graph_on_r5: {"steps": 139, "wall_s": 9.876, "retries": 0, "ms_per_step_after2": 30.62, "sd": 555.86, "n": 275}
+R480CD_A WALL graph graph_off_r1: {"steps": 139, "wall_s": 10.609, "retries": 0, "ms_per_step_after2": 68.97, "sd": 3.69, "n": 136}
+R480CD_A WALL graph graph_off_r2: {"steps": 139, "wall_s": 10.773, "retries": 0, "ms_per_step_after2": 69.63, "sd": 3.3, "n": 136}
+R480CD_A WALL graph graph_off_r3: {"steps": 139, "wall_s": 10.764, "retries": 0, "ms_per_step_after2": 69.26, "sd": 2.88, "n": 136}
+R480CD_A WALL graph graph_off_r4: {"steps": 139, "wall_s": 10.772, "retries": 0, "ms_per_step_after2": 69.34, "sd": 3.02, "n": 136}
+R480CD_A WALL graph graph_off_r5: {"steps": 139, "wall_s": 10.627, "retries": 0, "ms_per_step_after2": 22.46, "sd": 673.43, "n": 414}
+R480CD_A WALL-SUMMARY graph: on median 61.8 ms/step (min 30.6, max 65.6) | off median 69.3 (min 22.5, max 69.6) | saving 7.5 ms = 10.8 % of off
+R480CD_DONE 2026-12-24T15:41:07Z

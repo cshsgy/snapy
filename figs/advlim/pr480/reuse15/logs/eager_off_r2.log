@@ -1,0 +1,11 @@
+[HydroOptions] forcing:
+  const-gravity:
+    grav1: -9.80616
+  coriolis:
+    omega1: 7.29212e-05
+    traditional: true
+    type: xyz
+    omega2: 0.0
+    omega3: 0.0
+{"dt0": 630.9272921584665, "t0": 777727.1364654463, "cycle0": 3676, "bottom": 113, "dynamics": {"acoustic-filter": true}, "integration": {"implicit-scheme": 9, "cfl": 1.5}, "stages": 3, "device": "cuda", "restart": "$WS/aam/jw06earth/run_s9/state_d09.pt"}
+{"steps": 14, "cycle_end": 3690, "t_start": 777727.1364654463, "t_end": 786551.0616720228, "model_days": 0.10212876396500549, "wall_seconds": 2.5270333662629128, "wall_per_model_day": 24.74360080504649, "day_wall": [], "retries": 0, "dt0": 630.9272921584665, "peak_allocated_bytes": 1194662400}
