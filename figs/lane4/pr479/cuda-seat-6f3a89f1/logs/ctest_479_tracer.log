@@ -1,0 +1,99 @@
+Test project $WS/dev/snapy-479/build-cu
+      Start  932: test_acoustic_filter_tracer_pair
+ 1/37 Test  #932: test_acoustic_filter_tracer_pair ...................   Passed    0.00 sec
+      Start  960: test_fp32_typed_constants.release
+ 2/37 Test  #960: test_fp32_typed_constants.release ..................   Passed    0.97 sec
+      Start  974: test_hydro_ref_x1_rf_wall.release
+ 3/37 Test  #974: test_hydro_ref_x1_rf_wall.release ..................   Passed    0.60 sec
+      Start 1040: test_wb_wall_corner.release
+ 4/37 Test #1040: test_wb_wall_corner.release ........................   Passed    7.04 sec
+      Start 1042: test_wb_ref_wall.release
+ 5/37 Test #1042: test_wb_ref_wall.release ...........................   Passed    2.74 sec
+      Start 1080: test_wall_saturation.release
+ 6/37 Test #1080: test_wall_saturation.release .......................   Passed   13.47 sec
+      Start 1114: test_fp32_face_floor_counts_python
+ 7/37 Test #1114: test_fp32_face_floor_counts_python .................   Passed    3.28 sec
+      Start 1148: test_wall4_sphere_python
+ 8/37 Test #1148: test_wall4_sphere_python ...........................   Passed    6.85 sec
+      Start 1152: test_tracer_dry_convention_python
+ 9/37 Test #1152: test_tracer_dry_convention_python ..................   Passed    4.66 sec
+      Start 1156: test_stage_forcing_dry_tracer_python
+10/37 Test #1156: test_stage_forcing_dry_tracer_python ...............   Passed    4.61 sec
+      Start 1170: test_fp32_split_python
+11/37 Test #1170: test_fp32_split_python .............................   Passed    4.55 sec
+      Start 1171: test_fp32_compute_python
+12/37 Test #1171: test_fp32_compute_python ...........................   Passed    4.47 sec
+      Start 1172: test_fp32_horizontal_sweep_python
+13/37 Test #1172: test_fp32_horizontal_sweep_python ..................   Passed    5.24 sec
+      Start 1173: test_fp32_science_python
+14/37 Test #1173: test_fp32_science_python ...........................   Passed   22.84 sec
+      Start 1178: test_cubed_sphere_fp32_rest_python
+15/37 Test #1178: test_cubed_sphere_fp32_rest_python .................   Passed    5.69 sec
+      Start 1203: test_fp32_restart_python
+16/37 Test #1203: test_fp32_restart_python ...........................   Passed   18.45 sec
+      Start 1204: test_fp32_policy_python
+17/37 Test #1204: test_fp32_policy_python ............................   Passed   20.29 sec
+      Start 1205: test_fp32_implicit_python
+18/37 Test #1205: test_fp32_implicit_python ..........................   Passed    3.37 sec
+      Start 1206: test_fp32_vic_pivot_python
+19/37 Test #1206: test_fp32_vic_pivot_python .........................   Passed   13.77 sec
+      Start 1207: test_fp32_compute_1000_python
+20/37 Test #1207: test_fp32_compute_1000_python ......................   Passed  109.19 sec
+      Start 1208: test_fp32_jupiter_python
+21/37 Test #1208: test_fp32_jupiter_python ...........................   Passed   84.13 sec
+      Start 1209: test_perturbation_flux_split_python
+22/37 Test #1209: test_perturbation_flux_split_python ................   Passed    2.71 sec
+      Start 1216: test_lmars_fp32_admission_python
+23/37 Test #1216: test_lmars_fp32_admission_python ...................   Passed    2.08 sec
+      Start 1217: test_lmars_fp32_nocast_python
+24/37 Test #1217: test_lmars_fp32_nocast_python ......................   Passed    3.54 sec
+      Start 1218: test_lmars_fp32_rest_python
+25/37 Test #1218: test_lmars_fp32_rest_python ........................   Passed    9.53 sec
+      Start 1219: test_perturbation_tracer_precision_python
+26/37 Test #1219: test_perturbation_tracer_precision_python ..........   Passed    2.34 sec
+      Start 1220: test_perturbation_tracer_register_python
+27/37 Test #1220: test_perturbation_tracer_register_python ...........   Passed    2.43 sec
+      Start 1224: test_fp32_init_departures_python
+28/37 Test #1224: test_fp32_init_departures_python ...................   Passed    2.79 sec
+      Start 1225: test_perturbation_flux_python
+29/37 Test #1225: test_perturbation_flux_python ......................   Passed    6.01 sec
+      Start 1226: test_perturbation_flux_x1_mass_covariance_python
+30/37 Test #1226: test_perturbation_flux_x1_mass_covariance_python ...   Passed    6.10 sec
+      Start 1233: test_vic_sphere_fp32_python
+31/37 Test #1233: test_vic_sphere_fp32_python ........................   Passed   54.24 sec
+      Start 1234: test_vic_sphere_fp32_refusal_python
+32/37 Test #1234: test_vic_sphere_fp32_refusal_python ................   Passed    2.26 sec
+      Start 1235: test_pert_tracer_walls_python
+33/37 Test #1235: test_pert_tracer_walls_python ......................   Passed    4.45 sec
+      Start 1257: test_tracer_ratio_python
+34/37 Test #1257: test_tracer_ratio_python ...........................   Passed    2.44 sec
+      Start 1261: test_fp32_horizontal_sweep_cuda_python
+35/37 Test #1261: test_fp32_horizontal_sweep_cuda_python .............   Passed    4.63 sec
+      Start 1283: test_tracer_ratio_cuda_python
+36/37 Test #1283: test_tracer_ratio_cuda_python ......................   Passed    7.43 sec
+      Start 1284: test_tracer_dry_convention_cuda_python
+37/37 Test #1284: test_tracer_dry_convention_cuda_python .............   Passed    5.57 sec
+
+100% tests passed, 0 tests failed out of 37
+
+Label Time Summary:
+cubed-sphere        =  12.54 sec*proc (2 tests)
+cuda                =  17.64 sec*proc (3 tests)
+forcing             =  14.85 sec*proc (3 tests)
+fp32-acceptance     = 193.33 sec*proc (2 tests)
+fp32-compute        =  56.32 sec*proc (7 tests)
+fp32-dynamics       =  37.52 sec*proc (9 tests)
+fp32-foundations    = 112.34 sec*proc (18 tests)
+fp32-restart        =  18.45 sec*proc (1 test)
+fp32-science        =  22.84 sec*proc (1 test)
+hydro               = 455.60 sec*proc (25 tests)
+implicit            = 120.98 sec*proc (4 tests)
+parallel            = 108.48 sec*proc (1 test)
+perturbation        = 137.89 sec*proc (9 tests)
+positivity          =   9.87 sec*proc (2 tests)
+python              = 484.17 sec*proc (31 tests)
+recon               =   0.97 sec*proc (1 test)
+riemann             =   0.97 sec*proc (1 test)
+scalar              =  31.59 sec*proc (7 tests)
+
+Total Test time (real) = 454.82 sec

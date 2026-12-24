@@ -1,0 +1,4 @@
+T479_START 2026-12-24T19:33:21Z
+T479_CFG rc=0 -- python ctests import snapy from $WS/aam/lane4c/pkg_479
+T479_TRACER rc=0 100% tests passed, 0 tests failed out of 37
+T479_DONE 2026-12-24T19:41:31Z

@@ -1,0 +1,22 @@
+{
+ "precision": "float32",
+ "device": "cuda",
+ "steps": 100,
+ "t_end": 172.97298216819763,
+ "cfl": 1.5,
+ "scheme": 9,
+ "filter": "on",
+ "hydro_u_dtype": "torch.float32",
+ "scalar_s_dtype": "torch.float64",
+ "tracer_register": "torch.float32",
+ "negative_cell_stages": 19,
+ "smin": -1.8000872043046934e-24,
+ "rejected_steps": 0,
+ "amount_rel_drift": -3.004563481930476e-14,
+ "amount_abs_drift": -2.0691004465334117e-11,
+ "amount0": 688.6525976159387,
+ "old_density_weighted_rel_drift": -0.006529671464308989,
+ "wall_s": 7.563012346625328,
+ "snapy_file": "$WS/aam/lane4c/pkg_main5812/snapy/__init__.py",
+ "deck": "$WS/aam/lane4c/arm/test_reference_column.yaml"
+}

@@ -1,0 +1,19 @@
+{
+ "precision": "float64",
+ "device": "cpu",
+ "steps": 10,
+ "t_end": 17.295566331573262,
+ "cfl": 1.5,
+ "scheme": 9,
+ "filter": "on",
+ "hydro_u_dtype": "torch.float64",
+ "scalar_s_dtype": "torch.float64",
+ "tracer_register": "torch.float64",
+ "negative_cell_stages": 0,
+ "smin": 0.0,
+ "rejected_steps": 0,
+ "amount_rel_drift": -0.0038312357283799103,
+ "wall_s": 0.3657298618927598,
+ "snapy_file": "$WS/aam/lane4c/pkg_479/snapy/__init__.py",
+ "deck": "$WS/aam/lane4c/arm/test_reference_column.yaml"
+}

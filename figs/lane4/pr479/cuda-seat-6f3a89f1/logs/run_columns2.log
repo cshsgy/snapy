@@ -1,0 +1,70 @@
+COL2_START 2026-12-24T19:55:13Z main=5812a1fa8f138adb90dd49c12c30a77c9487c600 head=6f3a89f136ff49fcbdbc0216d45adf1d74f04b3b
+COL2_RUN fp32_main_cuda_10 rc=0 {'negative_cell_stages': 10, 'smin': -1.8000872043046934e-24, 'rejected_steps': 0, 'amount_rel_drift': -4.440810860655484e-14, 'amount_abs_drift': -3.058175934711471e-11, 'amount0': 688.6525976159387, 'old_density_weighted_rel_drift': -0.004459099602620888, 'tracer_register': 'torch.float32', 'hydro_u_dtype': 'torch.float32', 'wall_s': 0.8223600466735661}
+COL2_RUN fp32_head_cuda_10 rc=0 {'negative_cell_stages': 0, 'smin': 0.0, 'rejected_steps': 0, 'amount_rel_drift': -4.424302270095426e-14, 'amount_abs_drift': -3.0468072509393096e-11, 'amount0': 688.6525976159387, 'old_density_weighted_rel_drift': -0.004459099602620237, 'tracer_register': 'torch.float64', 'hydro_u_dtype': 'torch.float32', 'wall_s': 0.8659871160052717}
+COL2_RUN fp64_main_cuda_10 rc=0 {'negative_cell_stages': 0, 'smin': 0.0, 'rejected_steps': 0, 'amount_rel_drift': -1.650859056005756e-16, 'amount_abs_drift': -1.1368683772161603e-13, 'amount0': 688.6525976159387, 'old_density_weighted_rel_drift': -0.00445906014059274, 'tracer_register': 'torch.float64', 'hydro_u_dtype': 'torch.float64', 'wall_s': 0.5852995030581951}
+COL2_RUN fp64_head_cuda_10 rc=0 {'negative_cell_stages': 0, 'smin': 0.0, 'rejected_steps': 0, 'amount_rel_drift': -1.650859056005756e-16, 'amount_abs_drift': -1.1368683772161603e-13, 'amount0': 688.6525976159387, 'old_density_weighted_rel_drift': -0.00445906014059274, 'tracer_register': 'torch.float64', 'hydro_u_dtype': 'torch.float64', 'wall_s': 0.5764970029704273}
+COL2_CMP cuda 10:
+| pair | max|Δ scalar_s| | max|Δ rho|/rho | max|Δ p|/p | max|Δ v1| m/s |
+|---|---|---|---|---|
+| fp32_main vs fp32_head | 1.507e-16 | 0.000e+00 | 0.000e+00 | 0.000e+00 |
+| fp32_main vs fp64_main | 2.987e-11 | 1.672e-07 | 1.985e-07 | 7.140e-06 |
+| fp32_main vs fp64_head | 2.987e-11 | 1.672e-07 | 1.985e-07 | 7.140e-06 |
+| fp32_head vs fp64_main | 2.987e-11 | 1.672e-07 | 1.985e-07 | 7.140e-06 |
+| fp32_head vs fp64_head | 2.987e-11 | 1.672e-07 | 1.985e-07 | 7.140e-06 |
+| fp64_main vs fp64_head | 0.000e+00 | 0.000e+00 | 0.000e+00 | 0.000e+00 |
+fp32_main: neg 10, smin -1.800e-24, rejected 0, amount drift -4.441e-14, register torch.float32, hydro_u torch.float32
+fp32_head: neg 0, smin 0.000e+00, rejected 0, amount drift -4.424e-14, register torch.float64, hydro_u torch.float32
+fp64_main: neg 0, smin 0.000e+00, rejected 0, amount drift -1.651e-16, register torch.float64, hydro_u torch.float64
+fp64_head: neg 0, smin 0.000e+00, rejected 0, amount drift -1.651e-16, register torch.float64, hydro_u torch.float64
+COL2_RUN fp32_main_cuda_100 rc=0 {'negative_cell_stages': 19, 'smin': -1.8000872043046934e-24, 'rejected_steps': 0, 'amount_rel_drift': -3.004563481930476e-14, 'amount_abs_drift': -2.0691004465334117e-11, 'amount0': 688.6525976159387, 'old_density_weighted_rel_drift': -0.006529671464308989, 'tracer_register': 'torch.float32', 'hydro_u_dtype': 'torch.float32', 'wall_s': 7.563012346625328}
+COL2_RUN fp32_head_cuda_100 rc=0 {'negative_cell_stages': 0, 'smin': 0.0, 'rejected_steps': 0, 'amount_rel_drift': -3.004563481930476e-14, 'amount_abs_drift': -2.0691004465334117e-11, 'amount0': 688.6525976159387, 'old_density_weighted_rel_drift': -0.006529671464308337, 'tracer_register': 'torch.float64', 'hydro_u_dtype': 'torch.float32', 'wall_s': 7.618507205042988}
+COL2_RUN fp64_main_cuda_100 rc=0 {'negative_cell_stages': 0, 'smin': 0.0, 'rejected_steps': 0, 'amount_rel_drift': -1.650859056005756e-16, 'amount_abs_drift': -1.1368683772161603e-13, 'amount0': 688.6525976159387, 'old_density_weighted_rel_drift': -0.006529685314462046, 'tracer_register': 'torch.float64', 'hydro_u_dtype': 'torch.float64', 'wall_s': 5.097265633754432}
+COL2_RUN fp64_head_cuda_100 rc=0 {'negative_cell_stages': 0, 'smin': 0.0, 'rejected_steps': 0, 'amount_rel_drift': -1.650859056005756e-16, 'amount_abs_drift': -1.1368683772161603e-13, 'amount0': 688.6525976159387, 'old_density_weighted_rel_drift': -0.006529685314462046, 'tracer_register': 'torch.float64', 'hydro_u_dtype': 'torch.float64', 'wall_s': 5.287267299834639}
+COL2_CMP cuda 100:
+| pair | max|Δ scalar_s| | max|Δ rho|/rho | max|Δ p|/p | max|Δ v1| m/s |
+|---|---|---|---|---|
+| fp32_main vs fp32_head | 1.476e-16 | 0.000e+00 | 0.000e+00 | 0.000e+00 |
+| fp32_main vs fp64_main | 3.420e-10 | 1.592e-07 | 1.858e-07 | 3.786e-06 |
+| fp32_main vs fp64_head | 3.420e-10 | 1.592e-07 | 1.858e-07 | 3.786e-06 |
+| fp32_head vs fp64_main | 3.420e-10 | 1.592e-07 | 1.858e-07 | 3.786e-06 |
+| fp32_head vs fp64_head | 3.420e-10 | 1.592e-07 | 1.858e-07 | 3.786e-06 |
+| fp64_main vs fp64_head | 0.000e+00 | 0.000e+00 | 0.000e+00 | 0.000e+00 |
+fp32_main: neg 19, smin -1.800e-24, rejected 0, amount drift -3.005e-14, register torch.float32, hydro_u torch.float32
+fp32_head: neg 0, smin 0.000e+00, rejected 0, amount drift -3.005e-14, register torch.float64, hydro_u torch.float32
+fp64_main: neg 0, smin 0.000e+00, rejected 0, amount drift -1.651e-16, register torch.float64, hydro_u torch.float64
+fp64_head: neg 0, smin 0.000e+00, rejected 0, amount drift -1.651e-16, register torch.float64, hydro_u torch.float64
+COL2_RUN fp32_main_cpu_10 rc=0 {'negative_cell_stages': 17, 'smin': -4.0772791111126718e-25, 'rejected_steps': 0, 'amount_rel_drift': -4.78749126241669e-14, 'amount_abs_drift': -3.296918293926865e-11, 'amount0': 688.652597615939, 'old_density_weighted_rel_drift': -0.004459103425668866, 'tracer_register': 'torch.float32', 'hydro_u_dtype': 'torch.float32', 'wall_s': 0.30661155190318823}
+COL2_RUN fp32_head_cpu_10 rc=0 {'negative_cell_stages': 0, 'smin': 0.0, 'rejected_steps': 0, 'amount_rel_drift': -4.7709826718566323e-14, 'amount_abs_drift': -3.285549610154703e-11, 'amount0': 688.652597615939, 'old_density_weighted_rel_drift': -0.00445910342566854, 'tracer_register': 'torch.float64', 'hydro_u_dtype': 'torch.float32', 'wall_s': 0.31685501197353005}
+COL2_RUN fp64_main_cpu_10 rc=0 {'negative_cell_stages': 0, 'smin': 0.0, 'rejected_steps': 0, 'amount_rel_drift': 1.6508590560057552e-16, 'amount_abs_drift': 1.1368683772161603e-13, 'amount0': 688.652597615939, 'old_density_weighted_rel_drift': -0.004459060140591923, 'tracer_register': 'torch.float64', 'hydro_u_dtype': 'torch.float64', 'wall_s': 0.21972281392663717}
+COL2_RUN fp64_head_cpu_10 rc=0 {'negative_cell_stages': 0, 'smin': 0.0, 'rejected_steps': 0, 'amount_rel_drift': 1.6508590560057552e-16, 'amount_abs_drift': 1.1368683772161603e-13, 'amount0': 688.652597615939, 'old_density_weighted_rel_drift': -0.004459060140591923, 'tracer_register': 'torch.float64', 'hydro_u_dtype': 'torch.float64', 'wall_s': 0.21669583301991224}
+COL2_CMP cpu 10:
+| pair | max|Δ scalar_s| | max|Δ rho|/rho | max|Δ p|/p | max|Δ v1| m/s |
+|---|---|---|---|---|
+| fp32_main vs fp32_head | 1.056e-16 | 0.000e+00 | 0.000e+00 | 0.000e+00 |
+| fp32_main vs fp64_main | 5.084e-11 | 1.672e-07 | 1.985e-07 | 7.288e-06 |
+| fp32_main vs fp64_head | 5.084e-11 | 1.672e-07 | 1.985e-07 | 7.288e-06 |
+| fp32_head vs fp64_main | 5.084e-11 | 1.672e-07 | 1.985e-07 | 7.288e-06 |
+| fp32_head vs fp64_head | 5.084e-11 | 1.672e-07 | 1.985e-07 | 7.288e-06 |
+| fp64_main vs fp64_head | 0.000e+00 | 0.000e+00 | 0.000e+00 | 0.000e+00 |
+fp32_main: neg 17, smin -4.077e-25, rejected 0, amount drift -4.787e-14, register torch.float32, hydro_u torch.float32
+fp32_head: neg 0, smin 0.000e+00, rejected 0, amount drift -4.771e-14, register torch.float64, hydro_u torch.float32
+fp64_main: neg 0, smin 0.000e+00, rejected 0, amount drift 1.651e-16, register torch.float64, hydro_u torch.float64
+fp64_head: neg 0, smin 0.000e+00, rejected 0, amount drift 1.651e-16, register torch.float64, hydro_u torch.float64
+COL2_RUN fp32_main_cpu_100 rc=0 {'negative_cell_stages': 29, 'smin': -4.0772791111126718e-25, 'rejected_steps': 0, 'amount_rel_drift': -5.827532467700316e-14, 'amount_abs_drift': -4.013145371573046e-11, 'amount0': 688.652597615939, 'old_density_weighted_rel_drift': -0.006529673474205828, 'tracer_register': 'torch.float32', 'hydro_u_dtype': 'torch.float32', 'wall_s': 2.937775454018265}
+COL2_RUN fp32_head_cpu_100 rc=0 {'negative_cell_stages': 0, 'smin': 0.0, 'rejected_steps': 0, 'amount_rel_drift': -5.827532467700316e-14, 'amount_abs_drift': -4.013145371573046e-11, 'amount0': 688.652597615939, 'old_density_weighted_rel_drift': -0.006529673474205665, 'tracer_register': 'torch.float64', 'hydro_u_dtype': 'torch.float32', 'wall_s': 2.9452946237288415}
+COL2_RUN fp64_main_cpu_100 rc=0 {'negative_cell_stages': 0, 'smin': 0.0, 'rejected_steps': 0, 'amount_rel_drift': 1.6508590560057552e-16, 'amount_abs_drift': 1.1368683772161603e-13, 'amount0': 688.652597615939, 'old_density_weighted_rel_drift': -0.006529685314458134, 'tracer_register': 'torch.float64', 'hydro_u_dtype': 'torch.float64', 'wall_s': 2.157003846950829}
+COL2_RUN fp64_head_cpu_100 rc=0 {'negative_cell_stages': 0, 'smin': 0.0, 'rejected_steps': 0, 'amount_rel_drift': 1.6508590560057552e-16, 'amount_abs_drift': 1.1368683772161603e-13, 'amount0': 688.652597615939, 'old_density_weighted_rel_drift': -0.006529685314458134, 'tracer_register': 'torch.float64', 'hydro_u_dtype': 'torch.float64', 'wall_s': 2.089970616158098}
+COL2_CMP cpu 100:
+| pair | max|Δ scalar_s| | max|Δ rho|/rho | max|Δ p|/p | max|Δ v1| m/s |
+|---|---|---|---|---|
+| fp32_main vs fp32_head | 1.198e-16 | 0.000e+00 | 0.000e+00 | 0.000e+00 |
+| fp32_main vs fp64_main | 6.002e-10 | 1.592e-07 | 1.858e-07 | 2.147e-06 |
+| fp32_main vs fp64_head | 6.002e-10 | 1.592e-07 | 1.858e-07 | 2.147e-06 |
+| fp32_head vs fp64_main | 6.002e-10 | 1.592e-07 | 1.858e-07 | 2.147e-06 |
+| fp32_head vs fp64_head | 6.002e-10 | 1.592e-07 | 1.858e-07 | 2.147e-06 |
+| fp64_main vs fp64_head | 0.000e+00 | 0.000e+00 | 0.000e+00 | 0.000e+00 |
+fp32_main: neg 29, smin -4.077e-25, rejected 0, amount drift -5.828e-14, register torch.float32, hydro_u torch.float32
+fp32_head: neg 0, smin 0.000e+00, rejected 0, amount drift -5.828e-14, register torch.float64, hydro_u torch.float32
+fp64_main: neg 0, smin 0.000e+00, rejected 0, amount drift 1.651e-16, register torch.float64, hydro_u torch.float64
+fp64_head: neg 0, smin 0.000e+00, rejected 0, amount drift 1.651e-16, register torch.float64, hydro_u torch.float64
+COL2_DONE 2026-12-24T19:56:38Z

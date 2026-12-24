@@ -1,0 +1,14 @@
+[HydroOptions] forcing:
+  const-gravity:
+    grav1: -9.8
+STEP 1 dt=1.729 redo=0 neg_cum=1 smin=-6.024e-32 smax=1.504e-03 amount_rel=-2.103e-04
+STEP 2 dt=1.729 redo=0 neg_cum=5 smin=-1.651e-25 smax=1.503e-03 amount_rel=-5.506e-04
+STEP 3 dt=1.729 redo=0 neg_cum=10 smin=-5.938e-25 smax=1.502e-03 amount_rel=-9.714e-04
+STEP 4 dt=1.729 redo=0 neg_cum=18 smin=-5.938e-25 smax=1.501e-03 amount_rel=-1.442e-03
+STEP 5 dt=1.729 redo=0 neg_cum=19 smin=-5.938e-25 smax=1.500e-03 amount_rel=-1.941e-03
+STEP 6 dt=1.730 redo=0 neg_cum=19 smin=-5.938e-25 smax=1.500e-03 amount_rel=-2.445e-03
+STEP 7 dt=1.730 redo=0 neg_cum=19 smin=-5.938e-25 smax=1.499e-03 amount_rel=-2.922e-03
+STEP 8 dt=1.730 redo=0 neg_cum=19 smin=-5.938e-25 smax=1.498e-03 amount_rel=-3.332e-03
+STEP 9 dt=1.730 redo=0 neg_cum=19 smin=-5.938e-25 smax=1.497e-03 amount_rel=-3.642e-03
+STEP 10 dt=1.730 redo=0 neg_cum=20 smin=-5.938e-25 smax=1.496e-03 amount_rel=-3.831e-03
+SUMMARY {"precision": "float32", "device": "cpu", "steps": 10, "t_end": 17.295565600818012, "cfl": 1.5, "scheme": 9, "filter": "on", "hydro_u_dtype": "torch.float64", "scalar_s_dtype": "torch.float64", "tracer_register": "torch.float32", "negative_cell_stages": 20, "smin": -5.938243956394387e-25, "rejected_steps": 0, "amount_rel_drift": -0.003831224238015354, "wall_s": 0.3620533752255142, "snapy_file": "$WS/aam/lane4c/pkg_main5812/snapy/__init__.py", "deck": "$WS/aam/lane4c/arm/test_reference_column.yaml"}
