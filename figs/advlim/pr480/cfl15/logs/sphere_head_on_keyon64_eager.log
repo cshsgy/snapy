@@ -1,0 +1,126 @@
+[HydroOptions] forcing:
+  const-gravity:
+    grav1: -9.8
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.00832917
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.00832917
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.00832917
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.00832917
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.00832917
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.00832917
+{
+ "arm": "keyon64",
+ "deck_sha256": "8546479a55933dc8f90f86155414c6ef33c8f6a9bddbc5f518a4497f63ca9336",
+ "steps": 10,
+ "execution": "eager",
+ "report_end": {
+  "captures": 0,
+  "cuts": 0,
+  "eager": 180,
+  "graphs": 0,
+  "host": 0,
+  "pools": 0,
+  "replays": 0,
+  "seam_captures": 0,
+  "seam_replays": 0
+ },
+ "per_step": [
+  {
+   "n": 1,
+   "dt": 1987.835359009815,
+   "ms": 314.4559860229492,
+   "captures": 0,
+   "replays": 0,
+   "eager": 18,
+   "graphs": 0
+  },
+  {
+   "n": 2,
+   "dt": 1987.298771390578,
+   "ms": 126.7397403717041,
+   "captures": 0,
+   "replays": 0,
+   "eager": 36,
+   "graphs": 0
+  },
+  {
+   "n": 3,
+   "dt": 1986.9686266040762,
+   "ms": 128.59201431274414,
+   "captures": 0,
+   "replays": 0,
+   "eager": 54,
+   "graphs": 0
+  },
+  {
+   "n": 4,
+   "dt": 1986.7245481424334,
+   "ms": 127.0442008972168,
+   "captures": 0,
+   "replays": 0,
+   "eager": 72,
+   "graphs": 0
+  },
+  {
+   "n": 5,
+   "dt": 1986.5112894330903,
+   "ms": 126.922607421875,
+   "captures": 0,
+   "replays": 0,
+   "eager": 90,
+   "graphs": 0
+  },
+  {
+   "n": 6,
+   "dt": 1986.3065966036456,
+   "ms": 124.6786117553711,
+   "captures": 0,
+   "replays": 0,
+   "eager": 108,
+   "graphs": 0
+  },
+  {
+   "n": 7,
+   "dt": 1986.1031199770082,
+   "ms": 132.31968879699707,
+   "captures": 0,
+   "replays": 0,
+   "eager": 126,
+   "graphs": 0
+  },
+  {
+   "n": 8,
+   "dt": 1985.899462775048,
+   "ms": 124.97878074645996,
+   "captures": 0,
+   "replays": 0,
+   "eager": 144,
+   "graphs": 0
+  },
+  {
+   "n": 9,
+   "dt": 1985.6956242321448,
+   "ms": 124.60088729858398,
+   "captures": 0,
+   "replays": 0,
+   "eager": 162,
+   "graphs": 0
+  },
+  {
+   "n": 10,
+   "dt": 1985.4910729112896,
+   "ms": 127.15959548950195,
+   "captures": 0,
+   "replays": 0,
+   "eager": 180,
+   "graphs": 0
+  }
+ ],
+ "hydro_u_dtype": "torch.float64",
+ "scalar_s_dtype": "torch.float64",
+ "ms_per_step_after_warmup": 126.81491034371513,
+ "wall_s": 1.5227165222167969,
+ "negative_tracer_cells": 0,
+ "nan_cells": 0
+}
+FILTERSPHERE filter=on cfl=1.5 scheme=9 exec=eager
+L4SEAM_RESULT keyon64 steps=10 captures 0 replays 0 eager 180 graphs 0 ms/step 126.81 neg 0 nan 0
