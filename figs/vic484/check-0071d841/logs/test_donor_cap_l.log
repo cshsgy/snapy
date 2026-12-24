@@ -1,0 +1,39 @@
+Running main() from $WS/dev/snapy-484/build-cu/_deps/gtest-src/googletest/src/gtest_main.cc
+[==========] Running 12 tests from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 12 tests from donor_cap
+[ RUN      ] donor_cap.downward_fills_the_shortfall_first_cpu
+[       OK ] donor_cap.downward_fills_the_shortfall_first_cpu (1 ms)
+[ RUN      ] donor_cap.upward_starts_from_the_cut_content_cpu
+[       OK ] donor_cap.upward_starts_from_the_cut_content_cpu (0 ms)
+[ RUN      ] donor_cap.downward_fills_the_shortfall_first_cuda
+[       OK ] donor_cap.downward_fills_the_shortfall_first_cuda (181 ms)
+[ RUN      ] donor_cap.upward_starts_from_the_cut_content_cuda
+[       OK ] donor_cap.upward_starts_from_the_cut_content_cuda (0 ms)
+[ RUN      ] donor_cap.relay_passes_the_need_on_cpu
+[       OK ] donor_cap.relay_passes_the_need_on_cpu (0 ms)
+[ RUN      ] donor_cap.relay_passes_the_need_on_cuda
+[       OK ] donor_cap.relay_passes_the_need_on_cuda (0 ms)
+[ RUN      ] donor_cap.two_sided_and_passed_on_cpu
+[       OK ] donor_cap.two_sided_and_passed_on_cpu (0 ms)
+[ RUN      ] donor_cap.two_sided_and_passed_on_cuda
+[       OK ] donor_cap.two_sided_and_passed_on_cuda (0 ms)
+[ RUN      ] donor_cap.five_cells_reserve_both_ends_cpu
+[       OK ] donor_cap.five_cells_reserve_both_ends_cpu (0 ms)
+[ RUN      ] donor_cap.five_cells_reserve_both_ends_cuda
+[       OK ] donor_cap.five_cells_reserve_both_ends_cuda (0 ms)
+[ RUN      ] donor_cap.upward_send_nets_the_shortfall
+[HydroOptions] forcing:
+  const-gravity:
+    grav1: -10.
+[       OK ] donor_cap.upward_send_nets_the_shortfall (26 ms)
+[ RUN      ] donor_cap.upward_send_nets_the_shortfall_cuda
+[HydroOptions] forcing:
+  const-gravity:
+    grav1: -10.
+[       OK ] donor_cap.upward_send_nets_the_shortfall_cuda (383 ms)
+[----------] 12 tests from donor_cap (595 ms total)
+
+[----------] Global test environment tear-down
+[==========] 12 tests from 1 test suite ran. (595 ms total)
+[  PASSED  ] 12 tests.

@@ -1,0 +1,71 @@
+[HydroOptions] forcing:
+  const-gravity:
+    grav1: -9.8
+[HydroOptions] forcing:
+  const-gravity:
+    grav1: -9.8
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] Density/pressure at or within 0.1% of the floor, the VIC dry-gas clamp emptied a cell, the limiter patched one or found a NaN, or the saturation adjustment left a cell unadjusted, or the VIC solve rejected a singular/near-singular or nonfinite column, or a passive tracer ended clearly negative (#489). Redoing the step with smaller dt (causes: tracer).
+[MeshBlock] Density/pressure at or within 0.1% of the floor, the VIC dry-gas clamp emptied a cell, the limiter patched one or found a NaN, or the saturation adjustment left a cell unadjusted, or the VIC solve rejected a singular/near-singular or nonfinite column, or a passive tracer ended clearly negative (#489). Redoing the step with smaller dt (causes: tracer).
+[MeshBlock] Density/pressure at or within 0.1% of the floor, the VIC dry-gas clamp emptied a cell, the limiter patched one or found a NaN, or the saturation adjustment left a cell unadjusted, or the VIC solve rejected a singular/near-singular or nonfinite column, or a passive tracer ended clearly negative (#489). Redoing the step with smaller dt (causes: tracer).
+[MeshBlock] Density/pressure at or within 0.1% of the floor, the VIC dry-gas clamp emptied a cell, the limiter patched one or found a NaN, or the saturation adjustment left a cell unadjusted, or the VIC solve rejected a singular/near-singular or nonfinite column, or a passive tracer ended clearly negative (#489). Redoing the step with smaller dt (causes: tracer).
+[MeshBlock] Density/pressure at or within 0.1% of the floor, the VIC dry-gas clamp emptied a cell, the limiter patched one or found a NaN, or the saturation adjustment left a cell unadjusted, or the VIC solve rejected a singular/near-singular or nonfinite column, or a passive tracer ended clearly negative (#489). Redoing the step with smaller dt (causes: tracer).
+[MeshBlock] Density/pressure at or within 0.1% of the floor, the VIC dry-gas clamp emptied a cell, the limiter patched one or found a NaN, or the saturation adjustment left a cell unadjusted, or the VIC solve rejected a singular/near-singular or nonfinite column, or a passive tracer ended clearly negative (#489). Redoing the step with smaller dt (causes: tracer).
+eager      step 1 attempt 0 scale 1 dt 3500: lowest -1.24621e+00 redo 1
+eager      step 1 attempt 1 scale 1 dt 1750: lowest +9.99998e-04 redo 0
+eager      step 2 attempt 0 scale 1000 dt 3500: lowest +1.00000e+00 redo 0
+[MeshBlock] Density/pressure at or within 0.1% of the floor, the VIC dry-gas clamp emptied a cell, the limiter patched one or found a NaN, or the saturation adjustment left a cell unadjusted, or the VIC solve rejected a singular/near-singular or nonfinite column, or a passive tracer ended clearly negative (#489). Redoing the step with smaller dt (causes: floor clamp tracer).
+[MeshBlock] Density/pressure at or within 0.1% of the floor, the VIC dry-gas clamp emptied a cell, the limiter patched one or found a NaN, or the saturation adjustment left a cell unadjusted, or the VIC solve rejected a singular/near-singular or nonfinite column, or a passive tracer ended clearly negative (#489). Redoing the step with smaller dt (causes: floor clamp tracer).
+[MeshBlock] Density/pressure at or within 0.1% of the floor, the VIC dry-gas clamp emptied a cell, the limiter patched one or found a NaN, or the saturation adjustment left a cell unadjusted, or the VIC solve rejected a singular/near-singular or nonfinite column, or a passive tracer ended clearly negative (#489). Redoing the step with smaller dt (causes: floor clamp tracer).
+[MeshBlock] Density/pressure at or within 0.1% of the floor, the VIC dry-gas clamp emptied a cell, the limiter patched one or found a NaN, or the saturation adjustment left a cell unadjusted, or the VIC solve rejected a singular/near-singular or nonfinite column, or a passive tracer ended clearly negative (#489). Redoing the step with smaller dt (causes: floor clamp tracer).
+[MeshBlock] Density/pressure at or within 0.1% of the floor, the VIC dry-gas clamp emptied a cell, the limiter patched one or found a NaN, or the saturation adjustment left a cell unadjusted, or the VIC solve rejected a singular/near-singular or nonfinite column, or a passive tracer ended clearly negative (#489). Redoing the step with smaller dt (causes: floor clamp tracer).
+[MeshBlock] Density/pressure at or within 0.1% of the floor, the VIC dry-gas clamp emptied a cell, the limiter patched one or found a NaN, or the saturation adjustment left a cell unadjusted, or the VIC solve rejected a singular/near-singular or nonfinite column, or a passive tracer ended clearly negative (#489). Redoing the step with smaller dt (causes: floor clamp tracer).
+eager      step 3 attempt 0 scale 0.001 dt 3500: lowest -7.15512e-02 redo 1
+eager      step 3 attempt 1 scale 0.001 dt 1750: lowest +1.00000e-03 redo 0
+[HydroOptions] forcing:
+  const-gravity:
+    grav1: -9.8
+[HydroOptions] forcing:
+  const-gravity:
+    grav1: -9.8
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] Density/pressure at or within 0.1% of the floor, the VIC dry-gas clamp emptied a cell, the limiter patched one or found a NaN, or the saturation adjustment left a cell unadjusted, or the VIC solve rejected a singular/near-singular or nonfinite column, or a passive tracer ended clearly negative (#489). Redoing the step with smaller dt (causes: tracer).
+[MeshBlock] Density/pressure at or within 0.1% of the floor, the VIC dry-gas clamp emptied a cell, the limiter patched one or found a NaN, or the saturation adjustment left a cell unadjusted, or the VIC solve rejected a singular/near-singular or nonfinite column, or a passive tracer ended clearly negative (#489). Redoing the step with smaller dt (causes: tracer).
+[MeshBlock] Density/pressure at or within 0.1% of the floor, the VIC dry-gas clamp emptied a cell, the limiter patched one or found a NaN, or the saturation adjustment left a cell unadjusted, or the VIC solve rejected a singular/near-singular or nonfinite column, or a passive tracer ended clearly negative (#489). Redoing the step with smaller dt (causes: tracer).
+[MeshBlock] Density/pressure at or within 0.1% of the floor, the VIC dry-gas clamp emptied a cell, the limiter patched one or found a NaN, or the saturation adjustment left a cell unadjusted, or the VIC solve rejected a singular/near-singular or nonfinite column, or a passive tracer ended clearly negative (#489). Redoing the step with smaller dt (causes: tracer).
+[MeshBlock] Density/pressure at or within 0.1% of the floor, the VIC dry-gas clamp emptied a cell, the limiter patched one or found a NaN, or the saturation adjustment left a cell unadjusted, or the VIC solve rejected a singular/near-singular or nonfinite column, or a passive tracer ended clearly negative (#489). Redoing the step with smaller dt (causes: tracer).
+[MeshBlock] Density/pressure at or within 0.1% of the floor, the VIC dry-gas clamp emptied a cell, the limiter patched one or found a NaN, or the saturation adjustment left a cell unadjusted, or the VIC solve rejected a singular/near-singular or nonfinite column, or a passive tracer ended clearly negative (#489). Redoing the step with smaller dt (causes: tracer).
+cuda-graph step 1 attempt 0 scale 1 dt 3500: lowest -1.24621e+00 redo 1
+cuda-graph step 1 attempt 1 scale 1 dt 1750: lowest +9.99998e-04 redo 0
+cuda-graph step 2 attempt 0 scale 1000 dt 3500: lowest +1.00000e+00 redo 0
+[MeshBlock] Density/pressure at or within 0.1% of the floor, the VIC dry-gas clamp emptied a cell, the limiter patched one or found a NaN, or the saturation adjustment left a cell unadjusted, or the VIC solve rejected a singular/near-singular or nonfinite column, or a passive tracer ended clearly negative (#489). Redoing the step with smaller dt (causes: floor clamp tracer).
+[MeshBlock] Density/pressure at or within 0.1% of the floor, the VIC dry-gas clamp emptied a cell, the limiter patched one or found a NaN, or the saturation adjustment left a cell unadjusted, or the VIC solve rejected a singular/near-singular or nonfinite column, or a passive tracer ended clearly negative (#489). Redoing the step with smaller dt (causes: floor clamp tracer).
+[MeshBlock] Density/pressure at or within 0.1% of the floor, the VIC dry-gas clamp emptied a cell, the limiter patched one or found a NaN, or the saturation adjustment left a cell unadjusted, or the VIC solve rejected a singular/near-singular or nonfinite column, or a passive tracer ended clearly negative (#489). Redoing the step with smaller dt (causes: floor clamp tracer).
+[MeshBlock] Density/pressure at or within 0.1% of the floor, the VIC dry-gas clamp emptied a cell, the limiter patched one or found a NaN, or the saturation adjustment left a cell unadjusted, or the VIC solve rejected a singular/near-singular or nonfinite column, or a passive tracer ended clearly negative (#489). Redoing the step with smaller dt (causes: floor clamp tracer).
+[MeshBlock] Density/pressure at or within 0.1% of the floor, the VIC dry-gas clamp emptied a cell, the limiter patched one or found a NaN, or the saturation adjustment left a cell unadjusted, or the VIC solve rejected a singular/near-singular or nonfinite column, or a passive tracer ended clearly negative (#489). Redoing the step with smaller dt (causes: floor clamp tracer).
+[MeshBlock] Density/pressure at or within 0.1% of the floor, the VIC dry-gas clamp emptied a cell, the limiter patched one or found a NaN, or the saturation adjustment left a cell unadjusted, or the VIC solve rejected a singular/near-singular or nonfinite column, or a passive tracer ended clearly negative (#489). Redoing the step with smaller dt (causes: floor clamp tracer).
+cuda-graph step 3 attempt 0 scale 0.001 dt 3500: lowest -7.15512e-02 redo 1
+cuda-graph step 3 attempt 1 scale 0.001 dt 1750: lowest +1.00000e-03 redo 0
+DECISIONS MATCH [(1, 0, 1), (1, 1, 0), (2, 0, 0), (3, 0, 1), (3, 1, 0)] [(1, 0, 1), (1, 1, 0), (2, 0, 0), (3, 0, 1), (3, 1, 0)]

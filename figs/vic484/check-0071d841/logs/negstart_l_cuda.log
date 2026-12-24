@@ -1,0 +1,19 @@
+[HydroOptions] forcing:
+  const-gravity:
+    grav1: -9.8
+[HydroOptions] forcing:
+  const-gravity:
+    grav1: -9.8
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+dt 100.0 lowest -0.02 redo 0

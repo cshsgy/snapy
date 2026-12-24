@@ -1,0 +1,248 @@
+[HydroOptions] forcing:
+  const-gravity:
+    grav1: -9.8
+[HydroOptions] forcing:
+  const-gravity:
+    grav1: -9.8
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+upper_half   float32 dt=5215: redo=0 min scalar_r=+3.0188e-04 (end of step +3.0188e-04) uniform scalar_r departs by 4.817e-06 |total change|=1.3e-06
+[HydroOptions] forcing:
+  const-gravity:
+    grav1: -9.8
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+alternating  float32 dt=5215: redo=0 min scalar_r=+8.3885e-04 (end of step +9.9986e-04) uniform scalar_r departs by 4.817e-06 |total change|=4.3e-07
+[HydroOptions] forcing:
+  const-gravity:
+    grav1: -9.8
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+pairs        float32 dt=7000: redo=0 min scalar_r=+0.0000e+00 (end of step +9.9856e-04) uniform scalar_r departs by 9.239e-07 |total change|=8.3e-07
+[HydroOptions] forcing:
+  const-gravity:
+    grav1: -9.8
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+zero_tracer  float32 dt=7000: redo=0 min scalar_r=+0.0000e+00 (end of step +0.0000e+00) uniform scalar_r departs by 9.239e-07 |total change|=0.0e+00
+[HydroOptions] forcing:
+  const-gravity:
+    grav1: -9.8
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+relay        float32 dt=8825: redo=0 min scalar_r=+3.0560e-04 (end of step +3.0560e-04) uniform scalar_r departs by 4.076e-05 |total change|=2.7e-07
+[HydroOptions] forcing:
+  const-gravity:
+    grav1: -9.8
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] Density/pressure at or within 0.1% of the floor, the VIC dry-gas clamp emptied a cell, the limiter patched one or found a NaN, or the saturation adjustment left a cell unadjusted, or the VIC solve rejected a singular/near-singular or nonfinite column, or a passive tracer ended clearly negative (#489). Redoing the step with smaller dt (causes: tracer).
+[MeshBlock] Density/pressure at or within 0.1% of the floor, the VIC dry-gas clamp emptied a cell, the limiter patched one or found a NaN, or the saturation adjustment left a cell unadjusted, or the VIC solve rejected a singular/near-singular or nonfinite column, or a passive tracer ended clearly negative (#489). Redoing the step with smaller dt (causes: tracer).
+[MeshBlock] Density/pressure at or within 0.1% of the floor, the VIC dry-gas clamp emptied a cell, the limiter patched one or found a NaN, or the saturation adjustment left a cell unadjusted, or the VIC solve rejected a singular/near-singular or nonfinite column, or a passive tracer ended clearly negative (#489). Redoing the step with smaller dt (causes: tracer).
+[MeshBlock] Density/pressure at or within 0.1% of the floor, the VIC dry-gas clamp emptied a cell, the limiter patched one or found a NaN, or the saturation adjustment left a cell unadjusted, or the VIC solve rejected a singular/near-singular or nonfinite column, or a passive tracer ended clearly negative (#489). Redoing the step with smaller dt (causes: tracer).
+[MeshBlock] Density/pressure at or within 0.1% of the floor, the VIC dry-gas clamp emptied a cell, the limiter patched one or found a NaN, or the saturation adjustment left a cell unadjusted, or the VIC solve rejected a singular/near-singular or nonfinite column, or a passive tracer ended clearly negative (#489). Redoing the step with smaller dt (causes: tracer).
+[MeshBlock] Density/pressure at or within 0.1% of the floor, the VIC dry-gas clamp emptied a cell, the limiter patched one or found a NaN, or the saturation adjustment left a cell unadjusted, or the VIC solve rejected a singular/near-singular or nonfinite column, or a passive tracer ended clearly negative (#489). Redoing the step with smaller dt (causes: tracer).
+nan_tracer   float32 dt=7000: redo=1 min scalar_r=-1.4537e-02 (end of step +nan) uniform scalar_r departs by 9.239e-07 |total change|=nan
+[HydroOptions] forcing:
+  const-gravity:
+    grav1: -9.8
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+positive_start_drop float32 dt=5215: redo=0 min scalar_r=+4.2545e-01 (end of step +4.2545e-01) uniform scalar_r departs by 4.817e-06 |total change|=3.3e-07
+positive_start_drop float32: cell set to +0.400 -> redo=0 (expected 0)
+[MeshBlock] Density/pressure at or within 0.1% of the floor, the VIC dry-gas clamp emptied a cell, the limiter patched one or found a NaN, or the saturation adjustment left a cell unadjusted, or the VIC solve rejected a singular/near-singular or nonfinite column, or a passive tracer ended clearly negative (#489). Redoing the step with smaller dt (causes: tracer).
+[MeshBlock] Density/pressure at or within 0.1% of the floor, the VIC dry-gas clamp emptied a cell, the limiter patched one or found a NaN, or the saturation adjustment left a cell unadjusted, or the VIC solve rejected a singular/near-singular or nonfinite column, or a passive tracer ended clearly negative (#489). Redoing the step with smaller dt (causes: tracer).
+[MeshBlock] Density/pressure at or within 0.1% of the floor, the VIC dry-gas clamp emptied a cell, the limiter patched one or found a NaN, or the saturation adjustment left a cell unadjusted, or the VIC solve rejected a singular/near-singular or nonfinite column, or a passive tracer ended clearly negative (#489). Redoing the step with smaller dt (causes: tracer).
+[MeshBlock] Density/pressure at or within 0.1% of the floor, the VIC dry-gas clamp emptied a cell, the limiter patched one or found a NaN, or the saturation adjustment left a cell unadjusted, or the VIC solve rejected a singular/near-singular or nonfinite column, or a passive tracer ended clearly negative (#489). Redoing the step with smaller dt (causes: tracer).
+[MeshBlock] Density/pressure at or within 0.1% of the floor, the VIC dry-gas clamp emptied a cell, the limiter patched one or found a NaN, or the saturation adjustment left a cell unadjusted, or the VIC solve rejected a singular/near-singular or nonfinite column, or a passive tracer ended clearly negative (#489). Redoing the step with smaller dt (causes: tracer).
+[MeshBlock] Density/pressure at or within 0.1% of the floor, the VIC dry-gas clamp emptied a cell, the limiter patched one or found a NaN, or the saturation adjustment left a cell unadjusted, or the VIC solve rejected a singular/near-singular or nonfinite column, or a passive tracer ended clearly negative (#489). Redoing the step with smaller dt (causes: tracer).
+positive_start_drop float32: cell set to -0.011 -> redo=1 (expected 1)
+[HydroOptions] forcing:
+  const-gravity:
+    grav1: -9.8
+[HydroOptions] forcing:
+  const-gravity:
+    grav1: -9.8
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+negative_start float64 dt=100: redo=0 min scalar_r=-2.0000e-02 (end of step -2.0000e-02) uniform scalar_r departs by 1.110e-16 |total change|=0.0e+00
+[HydroOptions] forcing:
+  const-gravity:
+    grav1: -9.8
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] Density/pressure at or within 0.1% of the floor, the VIC dry-gas clamp emptied a cell, the limiter patched one or found a NaN, or the saturation adjustment left a cell unadjusted, or the VIC solve rejected a singular/near-singular or nonfinite column, or a passive tracer ended clearly negative (#489). Redoing the step with smaller dt (causes: tracer).
+[MeshBlock] Density/pressure at or within 0.1% of the floor, the VIC dry-gas clamp emptied a cell, the limiter patched one or found a NaN, or the saturation adjustment left a cell unadjusted, or the VIC solve rejected a singular/near-singular or nonfinite column, or a passive tracer ended clearly negative (#489). Redoing the step with smaller dt (causes: tracer).
+[MeshBlock] Density/pressure at or within 0.1% of the floor, the VIC dry-gas clamp emptied a cell, the limiter patched one or found a NaN, or the saturation adjustment left a cell unadjusted, or the VIC solve rejected a singular/near-singular or nonfinite column, or a passive tracer ended clearly negative (#489). Redoing the step with smaller dt (causes: tracer).
+[MeshBlock] Density/pressure at or within 0.1% of the floor, the VIC dry-gas clamp emptied a cell, the limiter patched one or found a NaN, or the saturation adjustment left a cell unadjusted, or the VIC solve rejected a singular/near-singular or nonfinite column, or a passive tracer ended clearly negative (#489). Redoing the step with smaller dt (causes: tracer).
+[MeshBlock] Density/pressure at or within 0.1% of the floor, the VIC dry-gas clamp emptied a cell, the limiter patched one or found a NaN, or the saturation adjustment left a cell unadjusted, or the VIC solve rejected a singular/near-singular or nonfinite column, or a passive tracer ended clearly negative (#489). Redoing the step with smaller dt (causes: tracer).
+[MeshBlock] Density/pressure at or within 0.1% of the floor, the VIC dry-gas clamp emptied a cell, the limiter patched one or found a NaN, or the saturation adjustment left a cell unadjusted, or the VIC solve rejected a singular/near-singular or nonfinite column, or a passive tracer ended clearly negative (#489). Redoing the step with smaller dt (causes: tracer).
+negative_start_rejected float64 dt=3500: redo=1 min scalar_r=-1.2486e+00 (end of step -1.2486e+00) uniform scalar_r departs by 6.883e-15 |total change|=0.0e+00
+negative_start_rejected float64 dt=1750: redo=0 min scalar_r=-1.3033e-02 (end of step -6.0768e-03) uniform scalar_r departs by 3.331e-16 |total change|=1.5e-08
+[HydroOptions] forcing:
+  const-gravity:
+    grav1: -9.8
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+upper_half   float64 dt=5215: redo=0 min scalar_r=+3.0188e-04 (end of step +3.0188e-04) uniform scalar_r departs by 2.665e-15 |total change|=1.3e-06
+[HydroOptions] forcing:
+  const-gravity:
+    grav1: -9.8
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+alternating  float64 dt=5215: redo=0 min scalar_r=+8.3885e-04 (end of step +9.9986e-04) uniform scalar_r departs by 2.665e-15 |total change|=4.3e-07
+[HydroOptions] forcing:
+  const-gravity:
+    grav1: -9.8
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+pairs        float64 dt=7000: redo=0 min scalar_r=+0.0000e+00 (end of step +9.9856e-04) uniform scalar_r departs by 2.998e-15 |total change|=8.3e-07
+[HydroOptions] forcing:
+  const-gravity:
+    grav1: -9.8
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+zero_tracer  float64 dt=7000: redo=0 min scalar_r=+0.0000e+00 (end of step +0.0000e+00) uniform scalar_r departs by 2.998e-15 |total change|=0.0e+00
+[HydroOptions] forcing:
+  const-gravity:
+    grav1: -9.8
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+relay        float64 dt=8825: redo=0 min scalar_r=+3.0560e-04 (end of step +3.0560e-04) uniform scalar_r departs by 1.321e-14 |total change|=2.7e-07
+[HydroOptions] forcing:
+  const-gravity:
+    grav1: -9.8
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] Density/pressure at or within 0.1% of the floor, the VIC dry-gas clamp emptied a cell, the limiter patched one or found a NaN, or the saturation adjustment left a cell unadjusted, or the VIC solve rejected a singular/near-singular or nonfinite column, or a passive tracer ended clearly negative (#489). Redoing the step with smaller dt (causes: tracer).
+[MeshBlock] Density/pressure at or within 0.1% of the floor, the VIC dry-gas clamp emptied a cell, the limiter patched one or found a NaN, or the saturation adjustment left a cell unadjusted, or the VIC solve rejected a singular/near-singular or nonfinite column, or a passive tracer ended clearly negative (#489). Redoing the step with smaller dt (causes: tracer).
+[MeshBlock] Density/pressure at or within 0.1% of the floor, the VIC dry-gas clamp emptied a cell, the limiter patched one or found a NaN, or the saturation adjustment left a cell unadjusted, or the VIC solve rejected a singular/near-singular or nonfinite column, or a passive tracer ended clearly negative (#489). Redoing the step with smaller dt (causes: tracer).
+[MeshBlock] Density/pressure at or within 0.1% of the floor, the VIC dry-gas clamp emptied a cell, the limiter patched one or found a NaN, or the saturation adjustment left a cell unadjusted, or the VIC solve rejected a singular/near-singular or nonfinite column, or a passive tracer ended clearly negative (#489). Redoing the step with smaller dt (causes: tracer).
+[MeshBlock] Density/pressure at or within 0.1% of the floor, the VIC dry-gas clamp emptied a cell, the limiter patched one or found a NaN, or the saturation adjustment left a cell unadjusted, or the VIC solve rejected a singular/near-singular or nonfinite column, or a passive tracer ended clearly negative (#489). Redoing the step with smaller dt (causes: tracer).
+[MeshBlock] Density/pressure at or within 0.1% of the floor, the VIC dry-gas clamp emptied a cell, the limiter patched one or found a NaN, or the saturation adjustment left a cell unadjusted, or the VIC solve rejected a singular/near-singular or nonfinite column, or a passive tracer ended clearly negative (#489). Redoing the step with smaller dt (causes: tracer).
+nan_tracer   float64 dt=7000: redo=1 min scalar_r=-1.4537e-02 (end of step +nan) uniform scalar_r departs by 2.998e-15 |total change|=nan
+[HydroOptions] forcing:
+  const-gravity:
+    grav1: -9.8
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+positive_start_drop float64 dt=5215: redo=0 min scalar_r=+4.2545e-01 (end of step +4.2545e-01) uniform scalar_r departs by 2.665e-15 |total change|=3.3e-07
+positive_start_drop float64: cell set to +0.400 -> redo=0 (expected 0)
+[MeshBlock] Density/pressure at or within 0.1% of the floor, the VIC dry-gas clamp emptied a cell, the limiter patched one or found a NaN, or the saturation adjustment left a cell unadjusted, or the VIC solve rejected a singular/near-singular or nonfinite column, or a passive tracer ended clearly negative (#489). Redoing the step with smaller dt (causes: tracer).
+[MeshBlock] Density/pressure at or within 0.1% of the floor, the VIC dry-gas clamp emptied a cell, the limiter patched one or found a NaN, or the saturation adjustment left a cell unadjusted, or the VIC solve rejected a singular/near-singular or nonfinite column, or a passive tracer ended clearly negative (#489). Redoing the step with smaller dt (causes: tracer).
+[MeshBlock] Density/pressure at or within 0.1% of the floor, the VIC dry-gas clamp emptied a cell, the limiter patched one or found a NaN, or the saturation adjustment left a cell unadjusted, or the VIC solve rejected a singular/near-singular or nonfinite column, or a passive tracer ended clearly negative (#489). Redoing the step with smaller dt (causes: tracer).
+[MeshBlock] Density/pressure at or within 0.1% of the floor, the VIC dry-gas clamp emptied a cell, the limiter patched one or found a NaN, or the saturation adjustment left a cell unadjusted, or the VIC solve rejected a singular/near-singular or nonfinite column, or a passive tracer ended clearly negative (#489). Redoing the step with smaller dt (causes: tracer).
+[MeshBlock] Density/pressure at or within 0.1% of the floor, the VIC dry-gas clamp emptied a cell, the limiter patched one or found a NaN, or the saturation adjustment left a cell unadjusted, or the VIC solve rejected a singular/near-singular or nonfinite column, or a passive tracer ended clearly negative (#489). Redoing the step with smaller dt (causes: tracer).
+[MeshBlock] Density/pressure at or within 0.1% of the floor, the VIC dry-gas clamp emptied a cell, the limiter patched one or found a NaN, or the saturation adjustment left a cell unadjusted, or the VIC solve rejected a singular/near-singular or nonfinite column, or a passive tracer ended clearly negative (#489). Redoing the step with smaller dt (causes: tracer).
+positive_start_drop float64: cell set to -0.011 -> redo=1 (expected 1)
+[HydroOptions] forcing:
+  const-gravity:
+    grav1: -9.8
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] Density/pressure at or within 0.1% of the floor, the VIC dry-gas clamp emptied a cell, the limiter patched one or found a NaN, or the saturation adjustment left a cell unadjusted, or the VIC solve rejected a singular/near-singular or nonfinite column, or a passive tracer ended clearly negative (#489). Redoing the step with smaller dt (causes: tracer).
+[MeshBlock] Density/pressure at or within 0.1% of the floor, the VIC dry-gas clamp emptied a cell, the limiter patched one or found a NaN, or the saturation adjustment left a cell unadjusted, or the VIC solve rejected a singular/near-singular or nonfinite column, or a passive tracer ended clearly negative (#489). Redoing the step with smaller dt (causes: tracer).
+[MeshBlock] Density/pressure at or within 0.1% of the floor, the VIC dry-gas clamp emptied a cell, the limiter patched one or found a NaN, or the saturation adjustment left a cell unadjusted, or the VIC solve rejected a singular/near-singular or nonfinite column, or a passive tracer ended clearly negative (#489). Redoing the step with smaller dt (causes: tracer).
+[MeshBlock] Density/pressure at or within 0.1% of the floor, the VIC dry-gas clamp emptied a cell, the limiter patched one or found a NaN, or the saturation adjustment left a cell unadjusted, or the VIC solve rejected a singular/near-singular or nonfinite column, or a passive tracer ended clearly negative (#489). Redoing the step with smaller dt (causes: tracer).
+[MeshBlock] Density/pressure at or within 0.1% of the floor, the VIC dry-gas clamp emptied a cell, the limiter patched one or found a NaN, or the saturation adjustment left a cell unadjusted, or the VIC solve rejected a singular/near-singular or nonfinite column, or a passive tracer ended clearly negative (#489). Redoing the step with smaller dt (causes: tracer).
+[MeshBlock] Density/pressure at or within 0.1% of the floor, the VIC dry-gas clamp emptied a cell, the limiter patched one or found a NaN, or the saturation adjustment left a cell unadjusted, or the VIC solve rejected a singular/near-singular or nonfinite column, or a passive tracer ended clearly negative (#489). Redoing the step with smaller dt (causes: tracer).
+low_inflow   float32 dt=3500: redo=1 min scalar_r=-1.2462e+00 (end of step -1.2462e+00) uniform scalar_r departs by 5.811e-06 |total change|=0.0e+00
+low_inflow   float32 dt=1750: redo=0 min scalar_r=+9.9784e-04 (end of step +1.0000e-03) uniform scalar_r departs by 1.173e-07 |total change|=1.5e-08
+[HydroOptions] forcing:
+  const-gravity:
+    grav1: -9.8
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] Density/pressure at or within 0.1% of the floor, the VIC dry-gas clamp emptied a cell, the limiter patched one or found a NaN, or the saturation adjustment left a cell unadjusted, or the VIC solve rejected a singular/near-singular or nonfinite column, or a passive tracer ended clearly negative (#489). Redoing the step with smaller dt (causes: tracer).
+[MeshBlock] Density/pressure at or within 0.1% of the floor, the VIC dry-gas clamp emptied a cell, the limiter patched one or found a NaN, or the saturation adjustment left a cell unadjusted, or the VIC solve rejected a singular/near-singular or nonfinite column, or a passive tracer ended clearly negative (#489). Redoing the step with smaller dt (causes: tracer).
+[MeshBlock] Density/pressure at or within 0.1% of the floor, the VIC dry-gas clamp emptied a cell, the limiter patched one or found a NaN, or the saturation adjustment left a cell unadjusted, or the VIC solve rejected a singular/near-singular or nonfinite column, or a passive tracer ended clearly negative (#489). Redoing the step with smaller dt (causes: tracer).
+[MeshBlock] Density/pressure at or within 0.1% of the floor, the VIC dry-gas clamp emptied a cell, the limiter patched one or found a NaN, or the saturation adjustment left a cell unadjusted, or the VIC solve rejected a singular/near-singular or nonfinite column, or a passive tracer ended clearly negative (#489). Redoing the step with smaller dt (causes: tracer).
+[MeshBlock] Density/pressure at or within 0.1% of the floor, the VIC dry-gas clamp emptied a cell, the limiter patched one or found a NaN, or the saturation adjustment left a cell unadjusted, or the VIC solve rejected a singular/near-singular or nonfinite column, or a passive tracer ended clearly negative (#489). Redoing the step with smaller dt (causes: tracer).
+[MeshBlock] Density/pressure at or within 0.1% of the floor, the VIC dry-gas clamp emptied a cell, the limiter patched one or found a NaN, or the saturation adjustment left a cell unadjusted, or the VIC solve rejected a singular/near-singular or nonfinite column, or a passive tracer ended clearly negative (#489). Redoing the step with smaller dt (causes: tracer).
+low_inflow   float64 dt=3500: redo=1 min scalar_r=-1.2460e+00 (end of step -1.2460e+00) uniform scalar_r departs by 6.883e-15 |total change|=0.0e+00
+low_inflow   float64 dt=1750: redo=0 min scalar_r=+9.9784e-04 (end of step +1.0000e-03) uniform scalar_r departs by 3.331e-16 |total change|=1.5e-08
+PASS

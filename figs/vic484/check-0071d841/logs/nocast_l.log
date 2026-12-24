@@ -1,0 +1,16 @@
+[HydroOptions] forcing:
+  const-gravity:
+    grav1: -9.8
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 1.89883e-05
+no cross-dtype op in one FP32 perturbation step besides the 3 energy-reference folds
+[HydroOptions] forcing:
+  const-gravity:
+    grav1: -9.8
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 1.89883e-05
+[HydroOptions] forcing:
+  const-gravity:
+    grav1: -9.8
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 1.89883e-05
+$WS/.venv/lib/python3.12/site-packages/torch/cuda/__init__.py:1216: UserWarning: Synchronization debug mode is a prototype feature and does not yet detect all synchronizing operations (Triggered internally at /pytorch/torch/csrc/cuda/Module.cpp:989.)
+  torch._C._cuda_set_sync_debug_mode(debug_mode)
+captured FP32 perturbation steps replay bitwise against eager: {'captures': 3, 'cuts': 0, 'eager': 0, 'graphs': 3, 'host': 9, 'pools': 1, 'replays': 9, 'seam_captures': 0, 'seam_replays': 0}

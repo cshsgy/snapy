@@ -1,0 +1,43 @@
+[HydroOptions] forcing:
+  const-gravity:
+    grav1: -9.8
+[HydroOptions] forcing:
+  const-gravity:
+    grav1: -9.8
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+eager      step 1 attempt 0 scale 1 dt 100: lowest -2.00000e-02 redo 0
+eager      step 2 attempt 0 scale 1000 dt 100: lowest -2.00000e+01 redo 0
+eager      step 3 attempt 0 scale 0.001 dt 100: lowest -2.00000e-02 redo 0
+[HydroOptions] forcing:
+  const-gravity:
+    grav1: -9.8
+[HydroOptions] forcing:
+  const-gravity:
+    grav1: -9.8
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+cuda-graph step 1 attempt 0 scale 1 dt 100: lowest -2.00000e-02 redo 0
+cuda-graph step 2 attempt 0 scale 1000 dt 100: lowest -2.00000e+01 redo 0
+cuda-graph step 3 attempt 0 scale 0.001 dt 100: lowest -2.00000e-02 redo 0
+DECISIONS MATCH [(1, 0, 0), (2, 0, 0), (3, 0, 0)] [(1, 0, 0), (2, 0, 0), (3, 0, 0)]

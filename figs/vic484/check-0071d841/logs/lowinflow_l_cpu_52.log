@@ -1,0 +1,22 @@
+[HydroOptions] forcing:
+  const-gravity:
+    grav1: -9.8
+[HydroOptions] forcing:
+  const-gravity:
+    grav1: -9.8
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 0.0210607
+RESULT cpu case 52 float32 stage 0: lowest scalar_r +5.66384e-04 at block 1 (x3,x2,x1) [0, 2, 5], cells below 0 0, below -1e-6 0
+RESULT cpu case 52 float32 stage 1: lowest scalar_r +7.29675e-04 at block 1 (x3,x2,x1) [0, 2, 6], cells below 0 0, below -1e-6 0
+RESULT cpu case 52 float32 stage 2: lowest scalar_r -2.65576e-04 at block 1 (x3,x2,x1) [0, 2, 7], cells below 0 1, below -1e-6 1
+RESULT redo 0 | block 1 column (0,2) start [1.001, 1.001, 1.001, 0.001, 0.001, 0.001, 0.001, 0.001] end ['+9.8990e-01', '+7.1599e-01', '+3.1102e-01', '+1.4978e+00', '+1.1571e-01', '+2.7199e-03', '+4.1554e-04', '-2.6558e-04']
