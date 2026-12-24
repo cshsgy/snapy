@@ -8,3 +8,5 @@ Diagnostic tree and package as in `../README.md` (`ebd8d2ac` + `c30dc092` + the 
 - `swap/`: `swap_stages.py` runs stage 0 at dt0 and stages 1-2 at dt12 (`run_swap.sh`: 412/412, 550/550, 412/550, 550/412), net change per stage and the whole step.
 
 Correction (23:16Z): the first clamp tables took the donor dry fraction from the hydro_w saved with the dump, which at the last stage is post-saturation; with the dry fraction from the conserved state entering each stage the request equals the applied transfer to 3e-16 at every face and stage of all four steps: the clamp never acted. The tables here are the corrected ones.
+
+Wording (Xi 1798153360): at stage 0 of the 412/550 s steps the piece that grows faster than dt at level 57 is the energy net (x1.67 against the dt ratio 1.335); the density net at 57 shrinks (x0.55), at 58 it is x1.06. The density rows of every split table are the DRY density (u[IDN]); the energy row is the total energy with the species offset counted.
