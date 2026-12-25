@@ -21,9 +21,9 @@ g = -10 m/s2, 384 layers, 2200 s, seeds 21-23. Peak over all steps / last step, 
 |---|---|---:|---:|---:|---:|---|---|
 | 0.80/0.05 | 0.02 m/s, 27.5 s | 0.829 / 0.829 | 0.202 / 0.0419 | 0.00045 / 0.00008 | 0.0014 / 0.00008 | pass | pass |
 | | 0.02 m/s, 110 s | 1.03 / 0.0917 | 1.92 / 1.91 | 0.00013 / 0.00002 | 0.00037 / 0.00002 | pass | pass |
-| | 0.1 m/s, 27.5 s | 4.09 / 4.09 | 1.76 / 1.22 | 0.0023 / 0.0004 | 0.0069 / 0.0004 | pass | pass |
+| | 0.1 m/s, 27.5 s | 4.09 / 4.09 | 1.76 / 1.22 | 0.0022 / 0.0004 | 0.0069 / 0.0004 | pass | pass |
 | | 0.1 m/s, 110 s | 4.48 / 0.245 | 13.4 / 13.4 | 0.00066 / 0.00011 | 0.0018 / 0.00011 | pass | pass |
-| 0.90/0.05 | 0.02 m/s, 27.5 s | 1.39 / 1.29 | 0.986 / 0.828 | 0.00062 / 0.00016 | 0.0029 / 0.00016 | pass | pass |
+| 0.90/0.05 | 0.02 m/s, 27.5 s | 1.39 / 1.29 | 0.986 / 0.828 | 0.00062 / 0.00016 | 0.0029 / 0.00015 | pass | pass |
 | | 0.02 m/s, 110 s | 149 / 95.7 | 70.7 / 70.7 | 0.00019 / 0.00004 | 0.00052 / 0.00004 | pass | pass |
 | | 0.1 m/s, 27.5 s | 6.48 / 6.20 | 4.45 / 4.22 | 0.0031 / 0.00075 | 0.014 / 0.00075 | pass | pass |
 | | 0.1 m/s, 110 s | 68.7 / 67.2 | 85.8 / 85.8 | 0.00096 / 0.0002 | 0.0025 / 0.00019 | pass | pass |
@@ -89,6 +89,8 @@ Last-step errors are in `results4.txt`; for A and B1c with an open gate they equ
 - A at 0.005 m/s with the gate at 0.01 is invalid because one or two faces cross the gate now and then. Its 51-60 K is therefore not scored, but it is no support for that gate.
 - Gate 0 at 0.005 m/s lies outside the "gate closed" condition of the validity rule by construction. As RULE4.md says, the other conditions were applied.
 - The comparison with the explicit scheme in this set-up is held back.
+
+*Corrected in part 2: two roundings in the table of section 2 (0.0023 to 0.0022, 0.00016 to 0.00015).*
 
 ## 5. What this means
 

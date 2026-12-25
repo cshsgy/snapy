@@ -78,7 +78,7 @@ Single column, filter off, 6 seeds each. Growth per step, range over the seeds.
 | solve | contact, step | g | as is | density reference off | consistent face density |
 |---|---|---:|---:|---:|---:|
 | **A, B1 and B1c** | 0.80 and 0.90, 110 and 200 s | -10 | 1.0000 | 1.0000 | 1.0000 |
-| **A, B1 and B1c** | same | -1e-6 | 1.0000 | below 0.6 | below 0.6 |
+| **A, B1 and B1c** | same | -1e-6 | 1.0000 (corrected: A and B1c only; B1 0.37-0.45) | below 0.6 | below 0.6 |
 | current | 0.80, 110 s | -10 | 1.000 | 1.44 | 1.45 |
 | current | 0.80, 200 s | -10 | 1.004-1.339 | 24.3 | 24.5 |
 | current | 0.90, 110 s | -10 | 2.41 | 15.7 | 15.8 |

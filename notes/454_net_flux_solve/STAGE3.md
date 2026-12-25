@@ -137,7 +137,7 @@ By the saved rule **the enthalpy is the input that produces the error**, and the
 | current, 0.80, 110 / 200 s | 0.995-1.011 / 1.10-1.12 | 1.19-1.30 / 24.5 |
 | current, 0.90, 110 / 200 s | 2.28 / 3.59 | 15.9 / 479 |
 
-With the gate at 0.01 no face acts at rest, so that column says nothing about the closure. The gate-0 column does: 23 to 44 faces acted per stage in A and B1c. **A and B1c pass**, with less temporary growth than without the closure (below 1, against up to 4.3).
+With the gate at 0.01 no face acts at rest, so that column says nothing about the closure. The gate-0 column does: 10 to 44 faces acted per stage in A and B1c (corrected; this said 23 to 44). **A and B1c pass**, with less temporary growth than without the closure (below 1, against up to 4.3).
 
 **Moving contact**, 0.65/0.05, -40 m/s, 384 layers, 25 s. Peak error in K; implicit step 1.25 s, explicit 0.3125 s:
 
