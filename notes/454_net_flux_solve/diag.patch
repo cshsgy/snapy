@@ -1,0 +1,78 @@
+diff --git a/src/hydro/hydro_forward.cpp b/src/hydro/hydro_forward.cpp
+index 9db45c1..0969b48 100644
+--- a/src/hydro/hydro_forward.cpp
++++ b/src/hydro/hydro_forward.cpp
+@@ -1,4 +1,5 @@
+ // C/C++
++#include <cstdlib>
+ #include <algorithm>
+ #include <chrono>
+ #include <limits>
+@@ -625,6 +626,11 @@ torch::Tensor HydroImpl::forward_into(StepDt dt, torch::Tensor u,
+     // with a distributed scan, so WB now engages under x1 decomposition too.
+     bool wb_x1 =
+         grav1 && w.size(0) > IPR && options->eos()->type() != "shallow-water";
++    // PRIVATE DIAGNOSTIC, never to be pushed. SNAP_DIAG_WB: 1 balanced x1
++    // reconstruction off; 2 density reference off; 3 pressure reference off.
++    static int const diag_wb =
++        std::getenv("SNAP_DIAG_WB") ? std::atoi(std::getenv("SNAP_DIAG_WB")) : 0;
++    if (diag_wb == 1) wb_x1 = false;
+ 
+     // SNAP_X1_CENTROID_EXACT (spherical-polar): a cell value is the r^2 dr
+     // average, but the reconstruction, the hydrostatic scan and the reference
+@@ -706,6 +712,14 @@ torch::Tensor HydroImpl::forward_into(StepDt dt, torch::Tensor u,
+         input.dp = perturb.pressure_delta;
+       }
+       auto ref = _hydro_ref_x1(input);
++      if (diag_wb == 2) {
++        ref.dref = torch::zeros_like(ref.dref);
++        ref.dsf_lr = torch::zeros_like(ref.dsf_lr);
++      }
++      if (diag_wb == 3) {
++        ref.pref = torch::zeros_like(ref.pref);
++        ref.psf_lo = torch::zeros_like(ref.psf_lo);
++      }
+       if (split_flux) {
+         pressure_base1 = ref.face0;
+         // The unclamped scan satisfies grad(p0)=g*rho0 analytically. Retain
+@@ -738,6 +752,16 @@ torch::Tensor HydroImpl::forward_into(StepDt dt, torch::Tensor u,
+         wb.pressure_delta = perturb.pressure_delta;
+       }
+       wtmp = wb.forward(wx1, ref, *precon1, monitor);
++      if (diag_wb == 4) {  // face density from p, composition and a reconstructed T
++        auto q = wx1.clone();
++        q[IDN] = peos->compute("W->T", {wx1});
++        auto tf = precon1->forward(q, DIM1);
++        for (int side : {ILT, IRT}) {
++          auto f = wtmp[side];
++          auto t0 = peos->compute("W->T", {f});
++          f[IDN].mul_(torch::where(tf[side][IDN] > 0., t0 / tf[side][IDN], 1.));
++        }
++      }
+     } else {
+       if (pmb->policy.fp32() && split_flux) {
+         wtmp = reconstruct_faces(*this, {DIM1, 0, options->disable_flux_x1()},
+diff --git a/src/implicit/implicit_hydro.cpp b/src/implicit/implicit_hydro.cpp
+index faa405a..6d5fea1 100644
+--- a/src/implicit/implicit_hydro.cpp
++++ b/src/implicit/implicit_hydro.cpp
+@@ -455,6 +455,19 @@ torch::Tensor ImplicitHydroImpl::forward_stage(
+   bool reuse = !retry.defined() && base.defined() && _factored;
+   if (keep) ensure_factors_();
+   if (!retry.defined()) _factored = keep;
++  // PRIVATE DIAGNOSTIC, never to be pushed: inputs of both solves
++  auto keep_ = [&](char const* n, torch::Tensor const& t) {
++    auto p = named_buffers().find(n);
++    if (p == nullptr) register_buffer(n, t.clone());
++    else p->copy_(t);
++  };
++  if (base.defined()) {
++    keep_("diag_change", du);
++    keep_("diag_x", base);
++  } else {
++    keep_("diag_l", du);
++    if (reg) keep_("diag_f1", reg->total(1));
++  }
+   _du0.copy_(du);
+   _mass_corr.zero_();
+ 

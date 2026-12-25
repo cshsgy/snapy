@@ -1,0 +1,1 @@
+for w in 0 2 4; do for sch in on A B1 B1c; do for yl in .8 .9; do for g in -10 -1e-6; do for dt in 110 200; do echo "SNAP_DIAG_WB=$w python face.py $sch $yl $g $dt 0 1 6"; done; done; done; done; done

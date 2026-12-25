@@ -1,0 +1,653 @@
+# filter on, first run: current scheme (C/own), B1/net; A rows here use the short averaging and are replaced by the next block
+RES,0.8,-10,110,C/own,filter 1,eps 0.001,G 1.0061 (r1),median 1.0002,min 0.9998,transient 957,peak 4.69e-01,broken 0,drift 3e-15,1/0,MARGINAL
+RES,0.8,-10,110,A/net,filter 1,eps 0.001,G 1.0028 (r1),median 1.0000,min 1.0000,transient 7.69,peak 4.07e-04,broken 0,drift 3e-15,3/0,MARGINAL
+RES,0.8,-10,110,B1/net,filter 1,eps 0.001,G 1.0000 (T1),median 1.0000,min 0.9983,transient 1,peak 1.25e-05,broken 0,drift 3e-15,3/0,STABLE
+RES,0.8,-10,110,A/own,filter 1,eps 0.001,G 1.0027 (r2),median 1.0000,min 1.0000,transient 7.73,peak 4.07e-04,broken 0,drift 3e-15,3/0,MARGINAL
+RES,0.8,-10,110,B1/own,filter 1,eps 0.001,G 1.0000 (T1),median 1.0000,min 0.9983,transient 1,peak 1.25e-05,broken 0,drift 3e-15,3/0,STABLE
+RES,0.9,-10,110,C/own,filter 1,eps 0.001,G 2.6359 (p1),median 2.5676,min 2.0344,transient 4.31e+21,peak 5.79e+01,broken 0,drift 3e-15,1/0,UNSTABLE
+RES,0.9,-10,110,A/net,filter 1,eps 0.001,G 1.0029 (r1),median 1.0000,min 1.0000,transient 10.7,peak 6.22e-04,broken 0,drift 3e-15,3/0,MARGINAL
+RES,0.9,-10,110,B1/net,filter 1,eps 0.001,G 1.0000 (T1),median 1.0000,min 0.9984,transient 1,peak 1.64e-05,broken 0,drift 3e-15,3/0,STABLE
+RES,0.9,-10,110,A/own,filter 1,eps 0.001,G 1.0030 (r1),median 1.0000,min 1.0000,transient 10.6,peak 6.09e-04,broken 0,drift 3e-15,3/0,MARGINAL
+RES,0.9,-10,110,B1/own,filter 1,eps 0.001,G 1.0000 (T1),median 1.0000,min 0.9984,transient 1,peak 1.64e-05,broken 0,drift 3e-15,3/0,STABLE
+RES,0.65,-10,110,C/own,filter 1,eps 0.001,G 1.0001 (T1),median 1.0000,min 0.9994,transient 35,peak 2.11e-03,broken 0,drift 2e-15,1/0,MARGINAL
+RES,0.65,-10,110,A/net,filter 1,eps 0.001,G 1.0030 (r2),median 1.0000,min 1.0000,transient 4.88,peak 2.31e-04,broken 0,drift 2e-15,3/0,MARGINAL
+RES,0.65,-10,110,B1/net,filter 1,eps 0.001,G 1.0000 (T1),median 1.0000,min 0.9986,transient 1,peak 8.22e-06,broken 0,drift 2e-15,3/0,STABLE
+RES,0.65,-10,110,A/own,filter 1,eps 0.001,G 1.0030 (r2),median 1.0000,min 1.0000,transient 4.91,peak 2.28e-04,broken 0,drift 2e-15,3/0,MARGINAL
+RES,0.65,-10,110,B1/own,filter 1,eps 0.001,G 1.0000 (T1),median 1.0000,min 0.9986,transient 1,peak 8.22e-06,broken 0,drift 2e-15,3/0,STABLE
+RES,0.8,-10,150,C/own,filter 1,eps 0.001,G 2.1031 (T1),median 2.0460,min 1.0001,transient 1.43e+17,peak 6.77e+01,broken 0,drift 3e-15,1/0,UNSTABLE
+RES,0.8,-10,150,A/net,filter 1,eps 0.001,G 1.0020 (r1),median 1.0000,min 1.0000,transient 7.99,peak 3.69e-04,broken 0,drift 3e-15,3/0,MARGINAL
+RES,0.8,-10,150,B1/net,filter 1,eps 0.001,G 1.0000 (T1),median 1.0000,min 0.9983,transient 1,peak 1.26e-05,broken 0,drift 3e-15,3/0,STABLE
+RES,0.8,-10,150,A/own,filter 1,eps 0.001,G 1.0020 (r1),median 1.0000,min 1.0000,transient 7.94,peak 3.72e-04,broken 0,drift 3e-15,3/0,MARGINAL
+RES,0.8,-10,150,B1/own,filter 1,eps 0.001,G 1.0000 (T1),median 1.0000,min 0.9983,transient 1,peak 1.26e-05,broken 0,drift 3e-15,3/0,STABLE
+RES,0.9,-10,150,C/own,filter 1,eps 0.001,G 1.0747 (T0),median 1.0746,min 1.0698,transient 3.93e+05,peak 6.85e-01,broken 0,drift 3e-15,1/0,UNSTABLE
+RES,0.9,-10,150,A/net,filter 1,eps 0.001,G 1.0021 (r1),median 1.0000,min 1.0000,transient 10.1,peak 5.32e-04,broken 0,drift 3e-15,3/0,MARGINAL
+RES,0.9,-10,150,B1/net,filter 1,eps 0.001,G 1.0000 (T1),median 1.0000,min 0.9983,transient 1,peak 1.65e-05,broken 0,drift 3e-15,3/0,STABLE
+RES,0.9,-10,150,A/own,filter 1,eps 0.001,G 1.0020 (r1),median 1.0000,min 1.0000,transient 9.69,peak 5.34e-04,broken 0,drift 3e-15,3/0,MARGINAL
+RES,0.9,-10,150,B1/own,filter 1,eps 0.001,G 1.0000 (T1),median 1.0000,min 0.9984,transient 1,peak 1.65e-05,broken 0,drift 3e-15,3/0,STABLE
+RES,0.65,-10,150,C/own,filter 1,eps 0.001,G 1.0001 (u1),median 1.0000,min 0.9990,transient 57.1,peak 3.70e-03,broken 0,drift 2e-15,1/0,MARGINAL
+RES,0.65,-10,150,A/net,filter 1,eps 0.001,G 1.0025 (r2),median 1.0000,min 1.0000,transient 4.87,peak 1.97e-04,broken 0,drift 2e-15,3/0,MARGINAL
+RES,0.65,-10,150,B1/net,filter 1,eps 0.001,G 1.0000 (T1),median 1.0000,min 0.9986,transient 1,peak 8.28e-06,broken 0,drift 2e-15,3/0,STABLE
+RES,0.65,-10,150,A/own,filter 1,eps 0.001,G 1.0025 (r2),median 1.0000,min 1.0000,transient 4.89,peak 1.94e-04,broken 0,drift 2e-15,3/0,MARGINAL
+RES,0.65,-10,150,B1/own,filter 1,eps 0.001,G 1.0000 (T1),median 1.0000,min 0.9986,transient 1,peak 8.28e-06,broken 0,drift 2e-15,3/0,STABLE
+RES,0.8,-10,200,C/own,filter 1,eps 0.001,G 1.1976 (p1),median 1.0706,min 1.0010,transient 1.92e+07,peak 1.30e+02,broken 0,drift 3e-15,1/0,UNSTABLE
+RES,0.8,-10,200,A/net,filter 1,eps 0.001,G 1.0016 (r2),median 1.0000,min 1.0000,transient 7.35,peak 2.82e-04,broken 0,drift 3e-15,3/0,MARGINAL
+RES,0.8,-10,200,B1/net,filter 1,eps 0.001,G 1.0000 (T1),median 1.0000,min 0.9983,transient 1,peak 1.26e-05,broken 0,drift 3e-15,3/0,STABLE
+RES,0.8,-10,200,A/own,filter 1,eps 0.001,G 1.0015 (r2),median 1.0000,min 1.0000,transient 7.34,peak 2.85e-04,broken 0,drift 3e-15,3/0,MARGINAL
+RES,0.8,-10,200,B1/own,filter 1,eps 0.001,G 1.0000 (T1),median 1.0000,min 0.9983,transient 1,peak 1.26e-05,broken 0,drift 3e-15,3/0,STABLE
+RES,0.9,-10,200,C/own,filter 1,eps 0.001,G 3.4036 (u1),median 3.4036,min 3.4036,transient 1.34e+30,peak 8.75e+01,broken 4,drift 1e-15,1/0,UNSTABLE
+RES,0.9,-10,200,A/net,filter 1,eps 0.001,G 1.0011 (r2),median 1.0000,min 1.0000,transient 9.68,peak 3.87e-04,broken 0,drift 3e-15,3/0,MARGINAL
+RES,0.9,-10,200,B1/net,filter 1,eps 0.001,G 1.0000 (T1),median 1.0000,min 0.9983,transient 1,peak 1.65e-05,broken 0,drift 3e-15,3/0,STABLE
+RES,0.9,-10,200,A/own,filter 1,eps 0.001,G 1.0012 (r2),median 1.0000,min 1.0000,transient 8.98,peak 3.28e-04,broken 0,drift 3e-15,3/0,MARGINAL
+RES,0.9,-10,200,B1/own,filter 1,eps 0.001,G 1.0000 (T1),median 1.0000,min 0.9983,transient 1,peak 1.65e-05,broken 0,drift 3e-15,3/0,STABLE
+RES,0.65,-10,200,C/own,filter 1,eps 0.001,G 1.0006 (r2),median 1.0000,min 0.9994,transient 120,peak 7.30e-03,broken 0,drift 2e-15,1/0,MARGINAL
+RES,0.65,-10,200,A/net,filter 1,eps 0.001,G 1.0019 (r1),median 1.0000,min 1.0000,transient 5.44,peak 1.74e-04,broken 0,drift 2e-15,3/0,MARGINAL
+RES,0.65,-10,200,B1/net,filter 1,eps 0.001,G 1.0000 (T1),median 1.0000,min 0.9986,transient 1,peak 8.32e-06,broken 0,drift 2e-15,3/0,STABLE
+RES,0.65,-10,200,A/own,filter 1,eps 0.001,G 1.0019 (r1),median 1.0000,min 1.0000,transient 5.36,peak 1.70e-04,broken 0,drift 2e-15,3/0,MARGINAL
+RES,0.65,-10,200,B1/own,filter 1,eps 0.001,G 1.0000 (T1),median 1.0000,min 0.9986,transient 1,peak 8.32e-06,broken 0,drift 2e-15,3/0,STABLE
+RES,0.8,-10,250,C/own,filter 1,eps 0.001,G 2.2834 (p0),median 1.6233,min 1.0063,transient 5.88e+19,peak 1.61e+02,broken 4,drift 2e-15,1/0,UNSTABLE
+RES,0.8,-10,250,A/net,filter 1,eps 0.001,G 1.0007 (r2),median 1.0000,min 1.0000,transient 7.58,peak 1.41e-04,broken 0,drift 3e-15,3/0,STABLE
+RES,0.8,-10,250,B1/net,filter 1,eps 0.001,G 1.0000 (T1),median 1.0000,min 0.9983,transient 1,peak 1.26e-05,broken 0,drift 3e-15,3/0,STABLE
+RES,0.8,-10,250,A/own,filter 1,eps 0.001,G 1.0008 (r2),median 1.0000,min 1.0000,transient 7.42,peak 1.41e-04,broken 0,drift 3e-15,3/0,STABLE
+RES,0.8,-10,250,B1/own,filter 1,eps 0.001,G 1.0000 (T1),median 1.0000,min 0.9983,transient 1,peak 1.26e-05,broken 0,drift 3e-15,3/0,STABLE
+RES,0.9,-10,250,C/own,filter 1,eps 0.001,G 44.4287 (v0),median 44.4286,min 44.3033,transient 4.08e+85,peak 2.67e+01,broken 4,drift 2e-16,1/0,UNSTABLE
+RES,0.9,-10,250,A/net,filter 1,eps 0.001,G 1.0010 (r1),median 1.0000,min 1.0000,transient 7.89,peak 2.60e-04,broken 0,drift 3e-15,3/0,MARGINAL
+RES,0.9,-10,250,B1/net,filter 1,eps 0.001,G 1.0000 (T1),median 1.0000,min 0.9983,transient 1,peak 1.65e-05,broken 0,drift 3e-15,3/0,STABLE
+RES,0.9,-10,250,A/own,filter 1,eps 0.001,G 1.0010 (r1),median 1.0000,min 1.0000,transient 6.98,peak 2.37e-04,broken 0,drift 3e-15,3/0,MARGINAL
+RES,0.9,-10,250,B1/own,filter 1,eps 0.001,G 1.0000 (T1),median 1.0000,min 0.9983,transient 1,peak 1.65e-05,broken 0,drift 2e-15,3/0,STABLE
+RES,0.65,-10,250,C/own,filter 1,eps 0.001,G 1.0020 (r3),median 1.0002,min 1.0001,transient 853,peak 1.44e-01,broken 0,drift 2e-15,1/0,MARGINAL
+RES,0.65,-10,250,A/net,filter 1,eps 0.001,G 1.0014 (r1),median 1.0000,min 1.0000,transient 5.23,peak 7.94e-05,broken 0,drift 2e-15,3/0,MARGINAL
+RES,0.65,-10,250,B1/net,filter 1,eps 0.001,G 1.0000 (T1),median 1.0000,min 0.9986,transient 1,peak 8.35e-06,broken 0,drift 2e-15,3/0,STABLE
+RES,0.65,-10,250,A/own,filter 1,eps 0.001,G 1.0015 (r1),median 1.0000,min 1.0000,transient 5.17,peak 8.19e-05,broken 0,drift 2e-15,3/0,MARGINAL
+RES,0.65,-10,250,B1/own,filter 1,eps 0.001,G 1.0000 (T1),median 1.0000,min 0.9986,transient 1,peak 8.35e-06,broken 0,drift 2e-15,3/0,STABLE
+
+# filter on, 1e-3 K: A, B1c
+RES,0.8,-10,110,A/net,filter 1,eps 0.001,G 1.0000 (r2+),median 1.0000,min 1.0000,transient 7.69,peak 4.07e-04,broken 0,drift 3e-15,3/0,STABLE
+RES,0.8,-10,110,B1c/net,filter 1,eps 0.001,G 1.0000 (r1+),median 1.0000,min 1.0000,transient 9.75,peak 4.93e-04,broken 0,drift 3e-15,3/0,STABLE
+RES,0.9,-10,110,A/net,filter 1,eps 0.001,G 1.0005 (r3),median 1.0000,min 1.0000,transient 10.7,peak 6.22e-04,broken 0,drift 3e-15,3/0,MARGINAL
+RES,0.9,-10,110,B1c/net,filter 1,eps 0.001,G 1.0000 (r0+),median 1.0000,min 1.0000,transient 15,peak 7.33e-04,broken 0,drift 3e-15,3/0,MARGINAL
+RES,0.65,-10,110,A/net,filter 1,eps 0.001,G 1.0000 (r2+),median 1.0000,min 1.0000,transient 4.88,peak 2.31e-04,broken 0,drift 2e-15,3/0,STABLE
+RES,0.65,-10,110,B1c/net,filter 1,eps 0.001,G 1.0000 (r2+),median 1.0000,min 1.0000,transient 5.32,peak 2.77e-04,broken 0,drift 2e-15,3/0,STABLE
+RES,0.8,-10,150,A/net,filter 1,eps 0.001,G 1.0007 (r0),median 1.0000,min 1.0000,transient 7.99,peak 3.69e-04,broken 0,drift 3e-15,3/0,STABLE
+RES,0.8,-10,150,B1c/net,filter 1,eps 0.001,G 1.0000 (r2+),median 1.0000,min 1.0000,transient 9.75,peak 4.87e-04,broken 0,drift 3e-15,3/0,STABLE
+RES,0.9,-10,150,A/net,filter 1,eps 0.001,G 1.0006 (r0),median 1.0000,min 1.0000,transient 10.1,peak 5.32e-04,broken 0,drift 3e-15,3/0,MARGINAL
+RES,0.9,-10,150,B1c/net,filter 1,eps 0.001,G 1.0006 (r3),median 1.0000,min 1.0000,transient 14.7,peak 6.93e-04,broken 0,drift 3e-15,3/0,MARGINAL
+RES,0.65,-10,150,A/net,filter 1,eps 0.001,G 1.0000 (r2+),median 1.0000,min 1.0000,transient 4.87,peak 1.97e-04,broken 0,drift 2e-15,3/0,STABLE
+RES,0.65,-10,150,B1c/net,filter 1,eps 0.001,G 1.0000 (r2+),median 1.0000,min 1.0000,transient 5.32,peak 2.73e-04,broken 0,drift 2e-15,3/0,STABLE
+RES,0.8,-10,200,A/net,filter 1,eps 0.001,G 1.0003 (r0),median 1.0000,min 1.0000,transient 7.35,peak 2.82e-04,broken 0,drift 3e-15,3/0,STABLE
+RES,0.8,-10,200,B1c/net,filter 1,eps 0.001,G 1.0000 (r2+),median 1.0000,min 1.0000,transient 9.68,peak 4.19e-04,broken 0,drift 3e-15,3/0,STABLE
+RES,0.9,-10,200,A/net,filter 1,eps 0.001,G 1.0007 (r1),median 1.0000,min 1.0000,transient 9.68,peak 3.87e-04,broken 0,drift 3e-15,3/0,STABLE
+RES,0.9,-10,200,B1c/net,filter 1,eps 0.001,G 1.0003 (r3),median 1.0000,min 1.0000,transient 12.5,peak 5.21e-04,broken 0,drift 3e-15,3/0,MARGINAL
+RES,0.65,-10,200,A/net,filter 1,eps 0.001,G 1.0009 (r3),median 1.0000,min 1.0000,transient 5.44,peak 1.74e-04,broken 0,drift 2e-15,3/0,STABLE
+RES,0.65,-10,200,B1c/net,filter 1,eps 0.001,G 1.0000 (r2+),median 1.0000,min 1.0000,transient 5.29,peak 2.55e-04,broken 0,drift 2e-15,3/0,STABLE
+RES,0.8,-10,250,A/net,filter 1,eps 0.001,G 1.0007 (r2),median 1.0000,min 1.0000,transient 7.58,peak 1.41e-04,broken 0,drift 3e-15,3/0,STABLE
+RES,0.8,-10,250,B1c/net,filter 1,eps 0.001,G 1.0006 (r3),median 1.0000,min 1.0000,transient 9.01,peak 3.44e-04,broken 0,drift 3e-15,3/0,STABLE
+RES,0.9,-10,250,A/net,filter 1,eps 0.001,G 1.0008 (r2),median 1.0000,min 1.0000,transient 7.89,peak 2.60e-04,broken 0,drift 3e-15,3/0,STABLE
+RES,0.9,-10,250,B1c/net,filter 1,eps 0.001,G 1.0004 (r3),median 1.0000,min 1.0000,transient 10.6,peak 4.71e-04,broken 0,drift 3e-15,3/0,MARGINAL
+RES,0.65,-10,250,A/net,filter 1,eps 0.001,G 1.0007 (r3),median 1.0000,min 1.0000,transient 5.23,peak 7.94e-05,broken 0,drift 2e-15,3/0,STABLE
+RES,0.65,-10,250,B1c/net,filter 1,eps 0.001,G 1.0000 (r2+),median 1.0000,min 1.0000,transient 5.28,peak 2.37e-04,broken 0,drift 2e-15,3/0,STABLE
+
+# filter on, 1e-4 K
+RES,0.9,-10,110,A/net,filter 1,eps 0.0001,G 1.0001 (r1),median 1.0000,min 1.0000,transient 6.57,peak 0.00e+00,broken 0,drift 0e+00,3/0,STABLE
+RES,0.9,-10,110,B1c/net,filter 1,eps 0.0001,G 1.0008 (r1),median 1.0000,min 1.0000,transient 11.8,peak 0.00e+00,broken 0,drift 0e+00,3/0,MARGINAL
+RES,0.8,-10,110,A/net,filter 1,eps 0.0001,G 1.0002 (r2),median 1.0000,min 1.0000,transient 4.53,peak 0.00e+00,broken 0,drift 0e+00,3/0,STABLE
+RES,0.8,-10,110,B1c/net,filter 1,eps 0.0001,G 1.0008 (r1),median 1.0000,min 1.0000,transient 8.71,peak 0.00e+00,broken 0,drift 0e+00,3/0,STABLE
+RES,0.9,-10,200,A/net,filter 1,eps 0.0001,G 1.0000 (r0),median 1.0000,min 1.0000,transient 6.47,peak 0.00e+00,broken 0,drift 0e+00,3/0,STABLE
+RES,0.9,-10,200,B1c/net,filter 1,eps 0.0001,G 1.0008 (r2),median 1.0000,min 1.0000,transient 7.47,peak 0.00e+00,broken 0,drift 0e+00,3/0,STABLE
+RES,0.8,-10,200,A/net,filter 1,eps 0.0001,G 1.0000 (r0),median 1.0000,min 1.0000,transient 3.39,peak 0.00e+00,broken 0,drift 0e+00,3/0,STABLE
+RES,0.8,-10,200,B1c/net,filter 1,eps 0.0001,G 1.0008 (r1),median 1.0000,min 1.0000,transient 4.92,peak 0.00e+00,broken 0,drift 0e+00,3/0,STABLE
+
+# filter on, 1e-4 K, continued
+RES,0.9,-10,150,A/net,filter 1,eps 0.0001,G 1.0000 (r0),median 1.0000,min 1.0000,transient 6.48,peak 0.00e+00,broken 0,drift 0e+00,3/0,STABLE
+RES,0.9,-10,150,B1c/net,filter 1,eps 0.0001,G 1.0003 (r0),median 1.0000,min 1.0000,transient 8.15,peak 0.00e+00,broken 0,drift 0e+00,3/0,STABLE
+RES,0.8,-10,150,A/net,filter 1,eps 0.0001,G 1.0001 (r1),median 1.0000,min 1.0000,transient 3.38,peak 0.00e+00,broken 0,drift 0e+00,3/0,STABLE
+RES,0.8,-10,150,B1c/net,filter 1,eps 0.0001,G 1.0004 (r1),median 1.0000,min 1.0000,transient 8,peak 0.00e+00,broken 0,drift 0e+00,3/0,STABLE
+RES,0.65,-10,150,A/net,filter 1,eps 0.0001,G 1.0003 (r1),median 1.0000,min 1.0000,transient 3.05,peak 0.00e+00,broken 0,drift 0e+00,3/0,STABLE
+RES,0.65,-10,150,B1c/net,filter 1,eps 0.0001,G 1.0007 (r2),median 1.0000,min 1.0000,transient 4.76,peak 0.00e+00,broken 0,drift 0e+00,3/0,STABLE
+RES,0.9,-10,250,A/net,filter 1,eps 0.0001,G 1.0000 (r3),median 1.0000,min 1.0000,transient 6.44,peak 0.00e+00,broken 0,drift 0e+00,3/0,STABLE
+RES,0.9,-10,250,B1c/net,filter 1,eps 0.0001,G 1.0007 (r2),median 1.0000,min 1.0000,transient 7.11,peak 0.00e+00,broken 0,drift 0e+00,3/0,STABLE
+RES,0.8,-10,250,A/net,filter 1,eps 0.0001,G 1.0000 (r0),median 1.0000,min 1.0000,transient 3.38,peak 0.00e+00,broken 0,drift 0e+00,3/0,STABLE
+RES,0.8,-10,250,B1c/net,filter 1,eps 0.0001,G 1.0007 (r2),median 1.0000,min 1.0000,transient 4.58,peak 0.00e+00,broken 0,drift 0e+00,3/0,STABLE
+RES,0.65,-10,250,A/net,filter 1,eps 0.0001,G 1.0003 (r1),median 1.0000,min 1.0000,transient 2.07,peak 0.00e+00,broken 0,drift 0e+00,3/0,STABLE
+RES,0.65,-10,250,B1c/net,filter 1,eps 0.0001,G 1.0002 (r1),median 1.0000,min 1.0000,transient 3.91,peak 0.00e+00,broken 0,drift 0e+00,3/0,STABLE
+
+# filter on, 1e-4 K, continued
+RES,0.65,-10,110,A/net,filter 1,eps 0.0001,G 1.0003 (r2),median 1.0000,min 1.0000,transient 3.76,peak 0.00e+00,broken 0,drift 0e+00,3/0,STABLE
+RES,0.65,-10,110,B1c/net,filter 1,eps 0.0001,G 1.0006 (r0),median 1.0000,min 1.0000,transient 5.07,peak 0.00e+00,broken 0,drift 0e+00,3/0,STABLE
+RES,0.65,-10,200,A/net,filter 1,eps 0.0001,G 1.0002 (r1),median 1.0000,min 1.0000,transient 2.52,peak 0.00e+00,broken 0,drift 0e+00,3/0,STABLE
+RES,0.65,-10,200,B1c/net,filter 1,eps 0.0001,G 1.0003 (r2),median 1.0000,min 1.0000,transient 4.41,peak 0.00e+00,broken 0,drift 0e+00,3/0,STABLE
+
+# filter on, g=-1e-6
+RES,0.9,-1e-06,110,A/net,filter 1,eps 0.001,G 1.0000 (r0+),median 1.0000,min 1.0000,transient 15.3,peak 8.97e-04,broken 0,drift 3e-15,3/0,MARGINAL
+RES,0.9,-1e-06,110,B1c/net,filter 1,eps 0.001,G 1.0000 (r3+),median 1.0000,min 1.0000,transient 26.1,peak 1.27e-03,broken 0,drift 3e-15,3/0,MARGINAL
+RES,0.8,-1e-06,110,A/net,filter 1,eps 0.001,G 1.0007 (r1),median 1.0000,min 1.0000,transient 12.7,peak 7.33e-04,broken 0,drift 3e-15,3/0,MARGINAL
+RES,0.8,-1e-06,110,B1c/net,filter 1,eps 0.001,G 1.0000 (r3+),median 1.0000,min 1.0000,transient 15.6,peak 7.66e-04,broken 0,drift 3e-15,3/0,MARGINAL
+RES,0.65,-1e-06,110,A/net,filter 1,eps 0.001,G 1.0006 (r1),median 1.0000,min 1.0000,transient 6.65,peak 3.90e-04,broken 0,drift 3e-15,3/0,STABLE
+RES,0.65,-1e-06,110,B1c/net,filter 1,eps 0.001,G 1.0000 (r1+),median 1.0000,min 1.0000,transient 7.89,peak 3.96e-04,broken 0,drift 3e-15,3/0,STABLE
+RES,0.9,-1e-06,150,A/net,filter 1,eps 0.001,G 1.0010 (r1),median 1.0000,min 1.0000,transient 14.8,peak 8.56e-04,broken 0,drift 3e-15,3/0,MARGINAL
+RES,0.9,-1e-06,150,B1c/net,filter 1,eps 0.001,G 1.0000 (r0+),median 1.0000,min 1.0000,transient 26.1,peak 1.26e-03,broken 0,drift 3e-15,3/0,MARGINAL
+RES,0.8,-1e-06,150,A/net,filter 1,eps 0.001,G 1.0004 (r1),median 1.0000,min 1.0000,transient 12.3,peak 5.97e-04,broken 0,drift 3e-15,3/0,MARGINAL
+RES,0.8,-1e-06,150,B1c/net,filter 1,eps 0.001,G 1.0000 (r3+),median 1.0000,min 1.0000,transient 15.7,peak 7.64e-04,broken 0,drift 3e-15,3/0,MARGINAL
+RES,0.65,-1e-06,150,A/net,filter 1,eps 0.001,G 1.0009 (r3),median 1.0000,min 1.0000,transient 7.48,peak 3.40e-04,broken 0,drift 3e-15,3/0,STABLE
+RES,0.65,-1e-06,150,B1c/net,filter 1,eps 0.001,G 1.0000 (r1+),median 1.0000,min 1.0000,transient 7.92,peak 3.99e-04,broken 0,drift 3e-15,3/0,STABLE
+RES,0.9,-1e-06,200,A/net,filter 1,eps 0.001,G 1.0006 (r0),median 1.0000,min 1.0000,transient 14.1,peak 7.88e-04,broken 0,drift 3e-15,3/0,MARGINAL
+RES,0.9,-1e-06,200,B1c/net,filter 1,eps 0.001,G 1.0000 (r3+),median 1.0000,min 1.0000,transient 26,peak 1.22e-03,broken 0,drift 3e-15,3/0,MARGINAL
+RES,0.8,-1e-06,200,A/net,filter 1,eps 0.001,G 1.0008 (r2),median 1.0000,min 1.0000,transient 11.2,peak 4.71e-04,broken 0,drift 3e-15,3/0,MARGINAL
+RES,0.8,-1e-06,200,B1c/net,filter 1,eps 0.001,G 1.0000 (r3+),median 1.0000,min 1.0000,transient 15.6,peak 7.49e-04,broken 0,drift 3e-15,3/0,MARGINAL
+RES,0.65,-1e-06,200,A/net,filter 1,eps 0.001,G 1.0005 (r3),median 1.0000,min 1.0000,transient 6.89,peak 2.78e-04,broken 0,drift 3e-15,3/0,STABLE
+RES,0.65,-1e-06,200,B1c/net,filter 1,eps 0.001,G 1.0000 (r3+),median 1.0000,min 1.0000,transient 7.93,peak 3.88e-04,broken 0,drift 3e-15,3/0,STABLE
+RES,0.9,-1e-06,250,A/net,filter 1,eps 0.001,G 1.0008 (r0),median 1.0000,min 1.0000,transient 14,peak 6.15e-04,broken 0,drift 3e-15,3/0,MARGINAL
+RES,0.9,-1e-06,250,B1c/net,filter 1,eps 0.001,G 1.0009 (r2),median 1.0000,min 1.0000,transient 25.5,peak 1.19e-03,broken 0,drift 3e-15,3/0,MARGINAL
+RES,0.8,-1e-06,250,A/net,filter 1,eps 0.001,G 1.0009 (r0),median 1.0000,min 1.0000,transient 10.7,peak 3.61e-04,broken 0,drift 3e-15,3/0,MARGINAL
+RES,0.8,-1e-06,250,B1c/net,filter 1,eps 0.001,G 1.0008 (r1),median 1.0000,min 1.0000,transient 15.6,peak 7.20e-04,broken 0,drift 3e-15,3/0,MARGINAL
+RES,0.65,-1e-06,250,A/net,filter 1,eps 0.001,G 1.0009 (r0),median 1.0000,min 1.0000,transient 6.86,peak 1.61e-04,broken 0,drift 3e-15,3/0,STABLE
+RES,0.65,-1e-06,250,B1c/net,filter 1,eps 0.001,G 1.0000 (r1+),median 1.0000,min 1.0000,transient 7.94,peak 3.64e-04,broken 0,drift 3e-15,3/0,STABLE
+
+# filter on, B1c with the second solve as in #480
+RES,0.9,-10,110,B1c/own,filter 1,eps 0.001,G 1.0000 (r0+),median 1.0000,min 1.0000,transient 14.4,peak 7.40e-04,broken 0,drift 3e-15,3/0,MARGINAL
+RES,0.8,-10,110,B1c/own,filter 1,eps 0.001,G 1.0000 (r2+),median 1.0000,min 1.0000,transient 9.57,peak 4.94e-04,broken 0,drift 3e-15,3/0,STABLE
+RES,0.9,-10,200,B1c/own,filter 1,eps 0.001,G 1.0004 (r3),median 1.0000,min 1.0000,transient 12.2,peak 5.34e-04,broken 0,drift 3e-15,3/0,MARGINAL
+RES,0.8,-10,200,B1c/own,filter 1,eps 0.001,G 1.0000 (r2+),median 1.0000,min 1.0000,transient 9.47,peak 4.20e-04,broken 0,drift 3e-15,3/0,STABLE
+
+# filter on, consistent face density (SNAP_DIAG_WB=4)
+RES,0.9,-10,110,A/net,filter 1,eps 0.001,G 1.0000 (v1),median 1.0000,min 0.9984,transient 1,peak 9.41e-06,broken 0,drift 3e-15,3/0,STABLE
+RES,0.9,-10,110,B1c/net,filter 1,eps 0.001,G 1.0000 (T1),median 1.0000,min 0.9983,transient 1.71,peak 1.18e-05,broken 0,drift 3e-15,3/0,STABLE
+RES,0.9,-10,110,C/own,filter 1,eps 0.001,G 17.6757 (r0),median 16.0820,min 15.8000,transient 3.75e+63,peak 7.90e+01,broken 0,drift 3e-15,1/0,UNSTABLE
+RES,0.8,-10,110,A/net,filter 1,eps 0.001,G 1.0000 (v1),median 1.0000,min 0.9983,transient 1,peak 8.27e-06,broken 0,drift 3e-15,3/0,STABLE
+RES,0.8,-10,110,B1c/net,filter 1,eps 0.001,G 1.0000 (T1),median 1.0000,min 0.9983,transient 1.24,peak 9.55e-06,broken 0,drift 3e-15,3/0,STABLE
+RES,0.8,-10,110,C/own,filter 1,eps 0.001,G 1.4514 (p1),median 1.4500,min 1.4500,transient 2.64e+10,peak 1.26e+01,broken 0,drift 3e-15,1/0,UNSTABLE
+RES,0.9,-10,200,A/net,filter 1,eps 0.001,G 1.0000 (v1),median 1.0000,min 0.9983,transient 1,peak 9.21e-06,broken 0,drift 3e-15,3/0,STABLE
+RES,0.9,-10,200,B1c/net,filter 1,eps 0.001,G 1.0000 (T1),median 1.0000,min 0.9983,transient 1.71,peak 1.19e-05,broken 0,drift 3e-15,3/0,STABLE
+RES,0.9,-10,200,C/own,filter 1,eps 0.001,G 596.0986 (r0),median 520.7755,min 477.1212,transient 4.22e+139,peak 8.78e+01,broken 4,drift 2e-16,1/0,UNSTABLE
+RES,0.8,-10,200,A/net,filter 1,eps 0.001,G 1.0000 (v1),median 1.0000,min 0.9983,transient 1,peak 8.12e-06,broken 0,drift 3e-15,3/0,STABLE
+RES,0.8,-10,200,B1c/net,filter 1,eps 0.001,G 1.0000 (T1),median 1.0000,min 0.9983,transient 1.24,peak 9.65e-06,broken 0,drift 3e-15,3/0,STABLE
+RES,0.8,-10,200,C/own,filter 1,eps 0.001,G 26.1748 (r2),median 24.7095,min 24.4659,transient 1.95e+72,peak 9.17e+01,broken 0,drift 3e-15,1/0,UNSTABLE
+
+# filter off
+RES,0.65,-10,110,A/net,filter 0,eps 0.001,G 1.0000 (u0),median 1.0000,min 1.0000,transient 1.01,peak 1.48e-05,broken 0,drift 2e-15,3/0,STABLE
+RES,0.65,-10,110,B1/net,filter 0,eps 0.001,G 1.0000 (u1),median 1.0000,min 1.0000,transient 1,peak 5.59e-06,broken 0,drift 2e-15,3/0,STABLE
+RES,0.65,-10,110,B1c/net,filter 0,eps 0.001,G 1.0000 (v1),median 1.0000,min 1.0000,transient 1.01,peak 1.77e-05,broken 0,drift 2e-15,3/0,STABLE
+RES,0.65,-10,110,Bc/net,filter 0,eps 0.001,G 1.0000 (p1),median 1.0000,min 1.0000,transient 1.01,peak 2.21e-05,broken 0,drift 2e-15,3/0,STABLE
+RES,0.8,-10,110,A/net,filter 0,eps 0.001,G 1.0000 (p1),median 1.0000,min 1.0000,transient 1.01,peak 9.88e-06,broken 0,drift 3e-15,3/0,STABLE
+RES,0.8,-10,110,B1/net,filter 0,eps 0.001,G 1.0000 (u0),median 1.0000,min 1.0000,transient 1,peak 6.46e-06,broken 0,drift 3e-15,3/0,STABLE
+RES,0.8,-10,110,B1c/net,filter 0,eps 0.001,G 1.0000 (p1),median 1.0000,min 1.0000,transient 1.85,peak 5.61e-05,broken 0,drift 3e-15,3/0,STABLE
+RES,0.8,-10,110,Bc/net,filter 0,eps 0.001,G 1.5735 (r2),median 1.0000,min 1.0000,transient 6.56e+08,peak 7.77e-05,broken 0,drift 3e-15,3/0,UNSTABLE
+RES,0.9,-10,110,A/net,filter 0,eps 0.001,G 1.0000 (u0),median 1.0000,min 1.0000,transient 2.64,peak 1.30e-05,broken 0,drift 2e-15,3/0,STABLE
+RES,0.9,-10,110,B1/net,filter 0,eps 0.001,G 1.0000 (u1),median 1.0000,min 1.0000,transient 1,peak 8.35e-06,broken 0,drift 3e-15,3/0,STABLE
+RES,0.9,-10,110,B1c/net,filter 0,eps 0.001,G 1.0000 (r1),median 1.0000,min 1.0000,transient 4.23,peak 1.12e-04,broken 0,drift 3e-15,3/0,STABLE
+RES,0.9,-10,110,Bc/net,filter 0,eps 0.001,G 2.2911 (v1),median 1.6460,min 1.0000,transient 6.02e+16,peak 6.60e+01,broken 0,drift 3e-15,3/0,UNSTABLE
+RES,0.65,-10,150,A/net,filter 0,eps 0.001,G 1.0000 (u0),median 1.0000,min 1.0000,transient 1.01,peak 1.49e-05,broken 0,drift 2e-15,3/0,STABLE
+RES,0.65,-10,150,B1/net,filter 0,eps 0.001,G 1.0000 (u1),median 1.0000,min 1.0000,transient 1,peak 5.59e-06,broken 0,drift 2e-15,3/0,STABLE
+RES,0.65,-10,150,B1c/net,filter 0,eps 0.001,G 1.0000 (u1),median 1.0000,min 1.0000,transient 1.01,peak 1.65e-05,broken 0,drift 2e-15,3/0,STABLE
+RES,0.65,-10,150,Bc/net,filter 0,eps 0.001,G 1.0000 (p1),median 1.0000,min 1.0000,transient 1.01,peak 2.04e-05,broken 0,drift 2e-15,3/0,STABLE
+RES,0.8,-10,150,A/net,filter 0,eps 0.001,G 1.0000 (v1),median 1.0000,min 1.0000,transient 1.01,peak 1.04e-05,broken 0,drift 3e-15,3/0,STABLE
+RES,0.8,-10,150,B1/net,filter 0,eps 0.001,G 1.0000 (u0),median 1.0000,min 1.0000,transient 1,peak 6.48e-06,broken 0,drift 3e-15,3/0,STABLE
+RES,0.8,-10,150,B1c/net,filter 0,eps 0.001,G 1.0000 (p1),median 1.0000,min 1.0000,transient 1.79,peak 5.23e-05,broken 0,drift 3e-15,3/0,STABLE
+RES,0.8,-10,150,Bc/net,filter 0,eps 0.001,G 1.5902 (r2),median 1.0000,min 1.0000,transient 9.96e+08,peak 7.50e-05,broken 0,drift 2e-15,3/0,UNSTABLE
+RES,0.9,-10,150,A/net,filter 0,eps 0.001,G 1.0000 (v1),median 1.0000,min 1.0000,transient 2.69,peak 1.39e-05,broken 0,drift 3e-15,3/0,STABLE
+RES,0.9,-10,150,B1/net,filter 0,eps 0.001,G 1.0000 (u1),median 1.0000,min 1.0000,transient 1,peak 8.35e-06,broken 0,drift 3e-15,3/0,STABLE
+RES,0.9,-10,150,B1c/net,filter 0,eps 0.001,G 1.0000 (u1),median 1.0000,min 1.0000,transient 4.46,peak 1.03e-04,broken 0,drift 3e-15,3/0,STABLE
+RES,0.9,-10,150,Bc/net,filter 0,eps 0.001,G 2.3043 (u0),median 2.3043,min 1.0000,transient 7.23e+16,peak 1.04e+02,broken 2,drift 2e-15,3/0,UNSTABLE
+RES,0.65,-10,200,A/net,filter 0,eps 0.001,G 1.0000 (u1),median 1.0000,min 1.0000,transient 1.01,peak 1.48e-05,broken 0,drift 3e-15,3/0,STABLE
+RES,0.65,-10,200,B1/net,filter 0,eps 0.001,G 1.0000 (T1),median 1.0000,min 1.0000,transient 1,peak 5.58e-06,broken 0,drift 2e-15,3/0,STABLE
+RES,0.65,-10,200,B1c/net,filter 0,eps 0.001,G 1.0000 (T1),median 1.0000,min 1.0000,transient 1.01,peak 1.54e-05,broken 0,drift 2e-15,3/0,STABLE
+RES,0.65,-10,200,Bc/net,filter 0,eps 0.001,G 1.0000 (r1),median 1.0000,min 1.0000,transient 1.01,peak 1.93e-05,broken 0,drift 2e-15,3/0,STABLE
+RES,0.8,-10,200,A/net,filter 0,eps 0.001,G 1.0000 (u0),median 1.0000,min 1.0000,transient 1.01,peak 1.79e-05,broken 0,drift 2e-15,3/0,STABLE
+RES,0.8,-10,200,B1/net,filter 0,eps 0.001,G 1.0000 (u0),median 1.0000,min 1.0000,transient 1,peak 6.47e-06,broken 0,drift 3e-15,3/0,STABLE
+RES,0.8,-10,200,B1c/net,filter 0,eps 0.001,G 1.0000 (p1),median 1.0000,min 1.0000,transient 1.92,peak 4.97e-05,broken 0,drift 3e-15,3/0,STABLE
+RES,0.8,-10,200,Bc/net,filter 0,eps 0.001,G 1.6197 (r2),median 1.0000,min 1.0000,transient 1.58e+09,peak 8.70e-05,broken 0,drift 3e-15,3/0,UNSTABLE
+RES,0.9,-10,200,A/net,filter 0,eps 0.001,G 1.0000 (v1),median 1.0000,min 1.0000,transient 2.74,peak 1.44e-05,broken 0,drift 3e-15,3/0,STABLE
+RES,0.9,-10,200,B1/net,filter 0,eps 0.001,G 1.0000 (u1),median 1.0000,min 1.0000,transient 1,peak 8.35e-06,broken 0,drift 3e-15,3/0,STABLE
+RES,0.9,-10,200,B1c/net,filter 0,eps 0.001,G 1.0000 (r2),median 1.0000,min 1.0000,transient 4.59,peak 9.64e-05,broken 0,drift 3e-15,3/0,STABLE
+RES,0.9,-10,200,Bc/net,filter 0,eps 0.001,G 2.3127 (r1),median 2.3127,min 1.0008,transient 8.12e+16,peak 1.83e+02,broken 2,drift 3e-15,3/0,UNSTABLE
+RES,0.65,-10,250,A/net,filter 0,eps 0.001,G 1.0000 (u0),median 1.0000,min 1.0000,transient 1.01,peak 1.47e-05,broken 0,drift 2e-15,3/0,STABLE
+RES,0.65,-10,250,B1/net,filter 0,eps 0.001,G 1.0000 (v1),median 1.0000,min 1.0000,transient 1,peak 5.57e-06,broken 0,drift 2e-15,3/0,STABLE
+RES,0.65,-10,250,B1c/net,filter 0,eps 0.001,G 1.0000 (v1),median 1.0000,min 1.0000,transient 1.01,peak 1.51e-05,broken 0,drift 2e-15,3/0,STABLE
+RES,0.65,-10,250,Bc/net,filter 0,eps 0.001,G 1.0000 (v1),median 1.0000,min 1.0000,transient 1.01,peak 1.87e-05,broken 0,drift 2e-15,3/0,STABLE
+RES,0.8,-10,250,A/net,filter 0,eps 0.001,G 1.0000 (u0),median 1.0000,min 1.0000,transient 1.01,peak 1.81e-05,broken 0,drift 3e-15,3/0,STABLE
+RES,0.8,-10,250,B1/net,filter 0,eps 0.001,G 1.0000 (u0),median 1.0000,min 1.0000,transient 1,peak 6.47e-06,broken 0,drift 3e-15,3/0,STABLE
+RES,0.8,-10,250,B1c/net,filter 0,eps 0.001,G 1.0000 (p1),median 1.0000,min 1.0000,transient 1.94,peak 4.82e-05,broken 0,drift 3e-15,3/0,STABLE
+RES,0.8,-10,250,Bc/net,filter 0,eps 0.001,G 1.5458 (v1),median 1.0000,min 1.0000,transient 9.09e+06,peak 8.47e-05,broken 0,drift 3e-15,3/0,UNSTABLE
+RES,0.9,-10,250,A/net,filter 0,eps 0.001,G 1.0000 (v1),median 1.0000,min 1.0000,transient 2.77,peak 1.36e-05,broken 0,drift 3e-15,3/0,STABLE
+RES,0.9,-10,250,B1/net,filter 0,eps 0.001,G 1.0000 (u1),median 1.0000,min 1.0000,transient 1,peak 8.35e-06,broken 0,drift 3e-15,3/0,STABLE
+RES,0.9,-10,250,B1c/net,filter 0,eps 0.001,G 1.0000 (r3),median 1.0000,min 1.0000,transient 4.66,peak 9.25e-05,broken 0,drift 3e-15,3/0,STABLE
+RES,0.9,-10,250,Bc/net,filter 0,eps 0.001,G 2.3174 (v1),median 2.3174,min 1.0008,transient 8.69e+16,peak 3.22e+01,broken 3,drift 3e-15,3/0,UNSTABLE
+RES,0.65,0,110,A/net,filter 0,eps 0.001,G 1.0000 (T1),median 1.0000,min 0.3979,transient 1,peak 4.50e-06,broken 0,drift 3e-15,2/0,STABLE
+RES,0.65,0,110,B1/net,filter 0,eps 0.001,G 1.0000 (p1),median 1.0000,min 0.4014,transient 1,peak 4.51e-06,broken 0,drift 3e-15,3/0,STABLE
+RES,0.65,0,110,B1c/net,filter 0,eps 0.001,G 1.0000 (p1),median 1.0000,min 0.4014,transient 1,peak 4.51e-06,broken 0,drift 3e-15,3/0,STABLE
+RES,0.65,0,110,Bc/net,filter 0,eps 0.001,G 1.0000 (p1),median 1.0000,min 0.4229,transient 1,peak 4.50e-06,broken 0,drift 3e-15,3/0,STABLE
+RES,0.8,0,110,A/net,filter 0,eps 0.001,G 1.0000 (p1),median 1.0000,min 0.3973,transient 1,peak 5.03e-06,broken 0,drift 3e-15,2/0,STABLE
+RES,0.8,0,110,B1/net,filter 0,eps 0.001,G 1.0000 (p1),median 1.0000,min 0.4306,transient 1,peak 5.00e-06,broken 0,drift 3e-15,3/0,STABLE
+RES,0.8,0,110,B1c/net,filter 0,eps 0.001,G 1.0000 (p1),median 1.0000,min 0.4306,transient 1,peak 5.00e-06,broken 0,drift 3e-15,3/0,STABLE
+RES,0.8,0,110,Bc/net,filter 0,eps 0.001,G 1.0000 (p1),median 1.0000,min 0.4298,transient 1.1,peak 5.07e-06,broken 0,drift 3e-15,3/0,STABLE
+RES,0.9,0,110,A/net,filter 0,eps 0.001,G 1.0000 (p1),median 1.0000,min 0.4001,transient 1,peak 5.68e-06,broken 0,drift 2e-15,2/0,STABLE
+RES,0.9,0,110,B1/net,filter 0,eps 0.001,G 1.0000 (p1),median 1.0000,min 0.4301,transient 1,peak 5.66e-06,broken 0,drift 2e-15,3/0,STABLE
+RES,0.9,0,110,B1c/net,filter 0,eps 0.001,G 1.0000 (p1),median 1.0000,min 0.4301,transient 1,peak 5.66e-06,broken 0,drift 2e-15,3/0,STABLE
+RES,0.9,0,110,Bc/net,filter 0,eps 0.001,G 1.0000 (p1),median 1.0000,min 0.4371,transient 1.88,peak 5.78e-06,broken 0,drift 2e-15,3/0,STABLE
+RES,0.65,0,150,A/net,filter 0,eps 0.001,G 1.0000 (T1),median 1.0000,min 0.3970,transient 1,peak 4.53e-06,broken 0,drift 3e-15,2/0,STABLE
+RES,0.65,0,150,B1/net,filter 0,eps 0.001,G 1.0000 (p1),median 1.0000,min 0.4036,transient 1,peak 4.54e-06,broken 0,drift 3e-15,3/0,STABLE
+RES,0.65,0,150,B1c/net,filter 0,eps 0.001,G 1.0000 (p1),median 1.0000,min 0.4036,transient 1,peak 4.54e-06,broken 0,drift 3e-15,3/0,STABLE
+RES,0.65,0,150,Bc/net,filter 0,eps 0.001,G 1.0000 (p1),median 1.0000,min 0.4223,transient 1,peak 4.53e-06,broken 0,drift 3e-15,3/0,STABLE
+RES,0.8,0,150,A/net,filter 0,eps 0.001,G 1.0000 (p1),median 1.0000,min 0.3981,transient 1,peak 5.02e-06,broken 0,drift 3e-15,2/0,STABLE
+RES,0.8,0,150,B1/net,filter 0,eps 0.001,G 1.0000 (p1),median 1.0000,min 0.4289,transient 1,peak 5.00e-06,broken 0,drift 3e-15,3/0,STABLE
+RES,0.8,0,150,B1c/net,filter 0,eps 0.001,G 1.0000 (p1),median 1.0000,min 0.4289,transient 1,peak 5.00e-06,broken 0,drift 3e-15,3/0,STABLE
+RES,0.8,0,150,Bc/net,filter 0,eps 0.001,G 1.0000 (p1),median 1.0000,min 0.4289,transient 1.11,peak 5.07e-06,broken 0,drift 3e-15,3/0,STABLE
+RES,0.9,0,150,A/net,filter 0,eps 0.001,G 1.0000 (p1),median 1.0000,min 0.4001,transient 1,peak 5.68e-06,broken 0,drift 2e-15,2/0,STABLE
+RES,0.9,0,150,B1/net,filter 0,eps 0.001,G 1.0000 (p1),median 1.0000,min 0.4302,transient 1,peak 5.66e-06,broken 0,drift 3e-15,3/0,STABLE
+RES,0.9,0,150,B1c/net,filter 0,eps 0.001,G 1.0000 (p1),median 1.0000,min 0.4302,transient 1,peak 5.66e-06,broken 0,drift 2e-15,3/0,STABLE
+RES,0.9,0,150,Bc/net,filter 0,eps 0.001,G 1.0000 (p1),median 1.0000,min 0.4350,transient 1.9,peak 5.79e-06,broken 0,drift 2e-15,3/0,STABLE
+RES,0.65,0,200,A/net,filter 0,eps 0.001,G 1.0000 (T1),median 1.0000,min 0.3961,transient 1,peak 4.55e-06,broken 0,drift 3e-15,2/0,STABLE
+RES,0.65,0,200,B1/net,filter 0,eps 0.001,G 1.0000 (p1),median 1.0000,min 0.4047,transient 1,peak 4.56e-06,broken 0,drift 3e-15,3/0,STABLE
+RES,0.65,0,200,B1c/net,filter 0,eps 0.001,G 1.0000 (p1),median 1.0000,min 0.4047,transient 1,peak 4.56e-06,broken 0,drift 3e-15,3/0,STABLE
+RES,0.65,0,200,Bc/net,filter 0,eps 0.001,G 1.0000 (p1),median 1.0000,min 0.4017,transient 1,peak 4.55e-06,broken 0,drift 3e-15,3/0,STABLE
+RES,0.8,0,200,A/net,filter 0,eps 0.001,G 1.0000 (p1),median 1.0000,min 0.3978,transient 1,peak 5.00e-06,broken 0,drift 3e-15,2/0,STABLE
+RES,0.8,0,200,B1/net,filter 0,eps 0.001,G 1.0000 (p1),median 1.0000,min 0.4291,transient 1,peak 4.98e-06,broken 0,drift 3e-15,3/0,STABLE
+RES,0.8,0,200,B1c/net,filter 0,eps 0.001,G 1.0000 (p1),median 1.0000,min 0.4291,transient 1,peak 4.98e-06,broken 0,drift 3e-15,2/0,STABLE
+RES,0.8,0,200,Bc/net,filter 0,eps 0.001,G 1.0000 (p1),median 1.0000,min 0.4293,transient 1.11,peak 5.06e-06,broken 0,drift 3e-15,3/0,STABLE
+RES,0.9,0,200,A/net,filter 0,eps 0.001,G 1.0000 (p1),median 1.0000,min 0.4001,transient 1,peak 5.67e-06,broken 0,drift 2e-15,2/0,STABLE
+RES,0.9,0,200,B1/net,filter 0,eps 0.001,G 1.0000 (p1),median 1.0000,min 0.4288,transient 1,peak 5.64e-06,broken 0,drift 2e-15,3/0,STABLE
+RES,0.9,0,200,B1c/net,filter 0,eps 0.001,G 1.0000 (p1),median 1.0000,min 0.4288,transient 1,peak 5.64e-06,broken 0,drift 2e-15,3/0,STABLE
+RES,0.9,0,200,Bc/net,filter 0,eps 0.001,G 1.0000 (p1),median 1.0000,min 0.4380,transient 1.91,peak 5.79e-06,broken 0,drift 3e-15,3/0,STABLE
+RES,0.65,0,250,A/net,filter 0,eps 0.001,G 1.0000 (T1),median 1.0000,min 0.3955,transient 1,peak 4.56e-06,broken 0,drift 3e-15,2/0,STABLE
+RES,0.65,0,250,B1/net,filter 0,eps 0.001,G 1.0000 (p1),median 1.0000,min 0.4050,transient 1,peak 4.56e-06,broken 0,drift 3e-15,2/0,STABLE
+RES,0.65,0,250,B1c/net,filter 0,eps 0.001,G 1.0000 (p1),median 1.0000,min 0.4050,transient 1,peak 4.56e-06,broken 0,drift 3e-15,3/0,STABLE
+RES,0.65,0,250,Bc/net,filter 0,eps 0.001,G 1.0000 (p1),median 1.0000,min 0.4018,transient 1,peak 4.56e-06,broken 0,drift 3e-15,3/0,STABLE
+RES,0.8,0,250,A/net,filter 0,eps 0.001,G 1.0000 (p1),median 1.0000,min 0.3980,transient 1,peak 4.99e-06,broken 0,drift 3e-15,2/0,STABLE
+RES,0.8,0,250,B1/net,filter 0,eps 0.001,G 1.0000 (p1),median 1.0000,min 0.4294,transient 1,peak 4.96e-06,broken 0,drift 3e-15,3/0,STABLE
+RES,0.8,0,250,B1c/net,filter 0,eps 0.001,G 1.0000 (p1),median 1.0000,min 0.4295,transient 1,peak 4.96e-06,broken 0,drift 3e-15,3/0,STABLE
+RES,0.8,0,250,Bc/net,filter 0,eps 0.001,G 1.0000 (p1),median 1.0000,min 0.4294,transient 1.12,peak 5.05e-06,broken 0,drift 3e-15,3/0,STABLE
+RES,0.9,0,250,A/net,filter 0,eps 0.001,G 1.0000 (p1),median 1.0000,min 0.4001,transient 1,peak 5.65e-06,broken 0,drift 2e-15,2/0,STABLE
+RES,0.9,0,250,B1/net,filter 0,eps 0.001,G 1.0000 (p1),median 1.0000,min 0.4288,transient 1,peak 5.63e-06,broken 0,drift 2e-15,3/0,STABLE
+RES,0.9,0,250,B1c/net,filter 0,eps 0.001,G 1.0000 (p1),median 1.0000,min 0.4288,transient 1,peak 5.63e-06,broken 0,drift 2e-15,3/0,STABLE
+RES,0.9,0,250,Bc/net,filter 0,eps 0.001,G 1.0000 (p1),median 1.0000,min 0.4308,transient 1.92,peak 5.78e-06,broken 0,drift 2e-15,2/0,STABLE
+
+# V2
+RES V2 C/own eps 0.001 dt110 seed 1: G 1.0049
+RES V2 C/own eps 0.001 dt110 seed 2: G 1.0056
+RES V2 C/own eps 0.001 dt110 seed 3: G 1.0048
+RES V2 C/own eps 0.001 dt150 seed 1: G 2.0697
+RES V2 C/own eps 0.001 dt150 seed 2: G 2.0877
+RES V2 C/own eps 0.001 dt150 seed 3: G 2.0702
+RES V2 C/own eps 0.001 dt200 seed 1: G 1.1258
+RES V2 C/own eps 0.001 dt200 seed 2: G 1.0992
+RES V2 C/own eps 0.001 dt200 seed 3: G 1.0960
+RES V2 C/own eps 0.001 dt250 seed 1: G 1.6159
+RES V2 C/own eps 0.001 dt250 seed 2: G 1.6159
+RES V2 C/own eps 0.001 dt250 seed 3: G 1.6165
+
+# V3
+RES V2 C/own eps 0.0001 dt110 seed 1: G 1.0007
+RES V2 C/own eps 0.0001 dt110 seed 2: G 1.0015
+RES V2 C/own eps 0.0001 dt110 seed 3: G 1.0010
+RES V2 C/own eps 0.0001 dt150 seed 1: G 2.0585
+RES V2 C/own eps 0.0001 dt150 seed 2: G 2.0819
+RES V2 C/own eps 0.0001 dt150 seed 3: G 2.0596
+RES V2 C/own eps 0.0001 dt200 seed 1: G 1.0825
+RES V2 C/own eps 0.0001 dt200 seed 2: G 1.0728
+RES V2 C/own eps 0.0001 dt200 seed 3: G 1.0832
+RES V2 C/own eps 0.0001 dt250 seed 1: G 1.1883
+RES V2 C/own eps 0.0001 dt250 seed 2: G 1.2130
+RES V2 C/own eps 0.0001 dt250 seed 3: G 1.2119
+
+# V1, 1e-2 K; columns: mass, momentum, energy, He, H2O
+RES 0.8 g-10 dt110 cfl1.2 filter True: first solve 1.5e-05, filter on the code's X 2.8e-15, whole step |model-code|/|change| [4.1e-05 1.3e-05 1.3e-05 4.1e-05 2.6e-05] redo 0
+RES 0.8 g-10 dt200 cfl1.5 filter True: first solve 8.2e-06, filter on the code's X 6.8e-15, whole step |model-code|/|change| [1.6e-05 3.7e-06 1.1e-05 1.6e-05 9.3e-06] redo 0
+RES 0.9 g-10 dt150 cfl1.2 filter True: first solve 1.0e-05, filter on the code's X 3.8e-15, whole step |model-code|/|change| [2.0e-05 2.7e-06 1.0e-05 2.0e-05 7.9e-06] redo 0
+RES 0.65 g-10 dt250 cfl1.2 filter True: first solve 1.3e-05, filter on the code's X 5.7e-15, whole step |model-code|/|change| [3.5e-05 1.9e-05 4.5e-05 3.5e-05 4.5e-05] redo 0
+RES 0.8 g-1e-06 dt110 cfl1.2 filter True: first solve 1.7e-05, filter on the code's X 3.5e-15, whole step |model-code|/|change| [4.0e-05 5.5e-06 1.4e-05 4.0e-05 3.1e-05] redo 0
+RES 0.8 g-10 dt200 cfl1.2 filter False: whole step |model-code|/|change| [1.4e-05 9.2e-06 1.4e-05 1.4e-05 8.4e-06] redo 0
+
+# V1, 1e-3 K
+RES 0.8 g-10 dt110 cfl1.2 filter True: first solve 1.5e-06, filter on the code's X 2.5e-15, whole step |model-code|/|change| [4.1e-06 1.3e-06 1.5e-06 4.1e-06 2.7e-06] redo 0
+RES 0.8 g-10 dt200 cfl1.5 filter True: first solve 8.1e-07, filter on the code's X 5.4e-15, whole step |model-code|/|change| [1.7e-06 4.7e-07 1.7e-06 1.7e-06 1.0e-06] redo 0
+RES 0.9 g-10 dt150 cfl1.2 filter True: first solve 1.0e-06, filter on the code's X 3.3e-15, whole step |model-code|/|change| [2.3e-06 4.6e-07 1.6e-06 2.3e-06 8.6e-07] redo 0
+RES 0.65 g-10 dt250 cfl1.2 filter True: first solve 1.3e-06, filter on the code's X 2.9e-15, whole step |model-code|/|change| [3.1e-06 1.6e-06 4.7e-06 3.1e-06 4.5e-06] redo 0
+RES 0.8 g-1e-06 dt110 cfl1.2 filter True: first solve 1.7e-06, filter on the code's X 5.7e-15, whole step |model-code|/|change| [3.9e-06 5.6e-07 1.6e-06 3.9e-06 3.2e-06] redo 0
+RES 0.8 g-10 dt200 cfl1.2 filter False: whole step |model-code|/|change| [1.5e-06 9.7e-07 2.1e-06 1.5e-06 8.6e-07] redo 0
+
+# V1, 1e-4 K
+RES 0.8 g-10 dt110 cfl1.2 filter True: first solve 1.5e-07, filter on the code's X 7.5e-15, whole step |model-code|/|change| [4.1e-07 1.3e-07 1.5e-07 4.1e-07 2.7e-07] redo 0
+RES 0.8 g-10 dt200 cfl1.5 filter True: first solve 8.1e-08, filter on the code's X 3.9e-15, whole step |model-code|/|change| [1.7e-07 4.9e-08 1.8e-07 1.7e-07 1.0e-07] redo 0
+RES 0.9 g-10 dt150 cfl1.2 filter True: first solve 1.0e-07, filter on the code's X 3.8e-15, whole step |model-code|/|change| [2.4e-07 5.2e-08 1.6e-07 2.4e-07 8.8e-08] redo 0
+RES 0.65 g-10 dt250 cfl1.2 filter True: first solve 1.3e-07, filter on the code's X 4.4e-15, whole step |model-code|/|change| [3.1e-07 1.6e-07 4.7e-07 3.1e-07 4.5e-07] redo 0
+RES 0.8 g-1e-06 dt110 cfl1.2 filter True: first solve 1.7e-07, filter on the code's X 5.4e-15, whole step |model-code|/|change| [3.8e-07 5.7e-08 1.6e-07 3.8e-07 3.2e-07] redo 0
+RES 0.8 g-10 dt200 cfl1.2 filter False: whole step |model-code|/|change| [1.5e-07 9.7e-08 2.1e-07 1.5e-07 8.6e-08] redo 0
+
+# section 3: faceN = SNAP_DIAG_WB N
+RES face0 on/net 0.9 g-10 dt200 filt0: G 3.4036-3.4036 all [3.4036 3.4036 3.4036 3.4036 3.4036 3.4036] | rest step 2.2e-09, 40 steps from rest 4.2e+04 K, from 1e-3 K noise 7.4e+02 K
+RES face0 on/net 0.8 g-1e-06 dt110 filt0: G 1.0000-1.0000 all [1. 1. 1. 1. 1. 1.] | rest step 1.6e-12, 40 steps from rest 6.4e-09 K, from 1e-3 K noise 2.2e-01 K
+RES face0 on/net 0.8 g-1e-06 dt200 filt0: G 1.0000-1.0000 all [1. 1. 1. 1. 1. 1.] | rest step 1.8e-12, 40 steps from rest 6.8e-09 K, from 1e-3 K noise 1.7e-01 K
+RES face0 on/net 0.9 g-1e-06 dt110 filt0: G 1.0000-1.0000 all [1. 1. 1. 1. 1. 1.] | rest step 9.1e-13, 40 steps from rest 6.6e-09 K, from 1e-3 K noise 7.6e-01 K
+RES face0 on/net 0.9 g-1e-06 dt200 filt0: G 2.0093-2.0101 all [2.0101 2.0093 2.0093 2.0093 2.0093 2.0093] | rest step 4.5e-12, 40 steps from rest 1.1e+01 K, from 1e-3 K noise 2.2e+01 K
+RES face0 A/net 0.8 g-10 dt110 filt0: G 1.0000-1.0000 all [1. 1. 1. 1. 1. 1.] | rest step 2.4e-10, 40 steps from rest 6.5e-09 K, from 1e-3 K noise 2.2e-03 K
+RES face0 A/net 0.8 g-10 dt200 filt0: G 1.0000-1.0000 all [1. 1. 1. 1. 1. 1.] | rest step 2.4e-10, 40 steps from rest 6.5e-09 K, from 1e-3 K noise 2.2e-03 K
+RES face0 A/net 0.8 g-1e-06 dt200 filt0: G 1.0000-1.0000 all [1. 1. 1. 1. 1. 1.] | rest step 3.5e-13, 40 steps from rest 6.4e-09 K, from 1e-3 K noise 2.1e-03 K
+RES face0 A/net 0.8 g-1e-06 dt110 filt0: G 1.0000-1.0000 all [1. 1. 1. 1. 1. 1.] | rest step 2.3e-13, 40 steps from rest 6.4e-09 K, from 1e-3 K noise 2.1e-03 K
+RES face0 on/net 0.8 g-10 dt110 filt0: G 1.0000-1.0002 all [1.     1.0001 1.0001 1.0002 1.0001 1.    ] | rest step 7.0e-10, 40 steps from rest 6.8e-06 K, from 1e-3 K noise 3.2e-01 K
+RES face0 on/net 0.8 g-10 dt200 filt0: G 1.0035-1.3390 all [1.0044 1.339  1.0037 1.0041 1.0035 1.339 ] | rest step 1.5e-09, 40 steps from rest 1.6e-04 K, from 1e-3 K noise 9.5e+01 K
+RES face0 A/net 0.9 g-10 dt110 filt0: G 1.0000-1.0000 all [1. 1. 1. 1. 1. 1.] | rest step 1.8e-10, 40 steps from rest 6.5e-09 K, from 1e-3 K noise 4.7e-03 K
+RES face0 on/net 0.9 g-10 dt110 filt0: G 2.4045-2.4055 all [2.4055 2.4055 2.4055 2.4045 2.4055 2.4055] | rest step 9.9e-10, 40 steps from rest 2.8e-07 K, from 1e-3 K noise 1.8e+00 K
+RES face0 B1/net 0.8 g-1e-06 dt110 filt0: G 0.3722-0.4274 all [0.3722 0.3823 0.3984 0.382  0.3922 0.4274] | rest step 2.3e-13, 40 steps from rest 6.4e-09 K, from 1e-3 K noise 1.9e-04 K
+RES face0 B1/net 0.8 g-1e-06 dt200 filt0: G 0.3683-0.4406 all [0.374  0.3846 0.3996 0.3683 0.3867 0.4406] | rest step 3.5e-13, 40 steps from rest 6.4e-09 K, from 1e-3 K noise 1.9e-04 K
+RES face0 A/net 0.9 g-1e-06 dt110 filt0: G 1.0000-1.0000 all [1. 1. 1. 1. 1. 1.] | rest step 3.5e-13, 40 steps from rest 6.4e-09 K, from 1e-3 K noise 4.5e-03 K
+RES face0 A/net 0.9 g-10 dt200 filt0: G 1.0000-1.0000 all [1. 1. 1. 1. 1. 1.] | rest step 1.8e-10, 40 steps from rest 6.5e-09 K, from 1e-3 K noise 4.7e-03 K
+RES face0 A/net 0.9 g-1e-06 dt200 filt0: G 1.0000-1.0000 all [1. 1. 1. 1. 1. 1.] | rest step 3.9e-13, 40 steps from rest 6.4e-09 K, from 1e-3 K noise 4.4e-03 K
+RES face0 B1/net 0.8 g-10 dt110 filt0: G 1.0000-1.0000 all [1. 1. 1. 1. 1. 1.] | rest step 2.4e-10, 40 steps from rest 6.5e-09 K, from 1e-3 K noise 2.0e-04 K
+RES face0 B1/net 0.9 g-1e-06 dt110 filt0: G 0.3816-0.4289 all [0.3845 0.3816 0.3963 0.3972 0.4192 0.4289] | rest step 3.5e-13, 40 steps from rest 6.4e-09 K, from 1e-3 K noise 2.7e-04 K
+RES face0 B1/net 0.8 g-10 dt200 filt0: G 1.0000-1.0000 all [1. 1. 1. 1. 1. 1.] | rest step 2.4e-10, 40 steps from rest 6.5e-09 K, from 1e-3 K noise 2.0e-04 K
+RES face0 B1/net 0.9 g-10 dt110 filt0: G 1.0000-1.0000 all [1. 1. 1. 1. 1. 1.] | rest step 1.8e-10, 40 steps from rest 6.5e-09 K, from 1e-3 K noise 2.8e-04 K
+RES face0 B1/net 0.9 g-1e-06 dt200 filt0: G 0.3762-0.4528 all [0.3762 0.3851 0.3952 0.3916 0.4222 0.4528] | rest step 3.9e-13, 40 steps from rest 6.4e-09 K, from 1e-3 K noise 2.7e-04 K
+RES face0 B1/net 0.9 g-10 dt200 filt0: G 1.0000-1.0000 all [1. 1. 1. 1. 1. 1.] | rest step 1.8e-10, 40 steps from rest 6.5e-09 K, from 1e-3 K noise 2.8e-04 K
+RES face2 on/net 0.8 g-10 dt200 filt0: G 24.2835-24.2835 all [24.2835 24.2835 24.2835 24.2835 24.2835 24.2835] | rest step 3.0e-09, 40 steps from rest 5.5e+01 K, from 1e-3 K noise 4.1e+03 K
+RES face2 on/net 0.8 g-1e-06 dt200 filt0: G 9.5799-9.5799 all [9.5799 9.5799 9.5799 9.5799 9.5799 9.5799] | rest step 6.5e-12, 40 steps from rest 4.2e+01 K, from 1e-3 K noise 4.1e+01 K
+RES face2 on/net 0.9 g-10 dt110 filt0: G 15.6547-15.6547 all [15.6547 15.6547 15.6547 15.6547 15.6547 15.6547] | rest step 2.0e-09, 40 steps from rest 7.4e+01 K, from 1e-3 K noise 3.6e+01 K
+RES face2 on/net 0.9 g-10 dt200 filt0: G 473.2796-473.2796 all [473.2796 473.2796 473.2796 473.2796 473.2796 473.2796] | rest step 5.7e-09, 40 steps from rest 9.5e+03 K, from 1e-3 K noise 6.3e+03 K
+RES face2 on/net 0.9 g-1e-06 dt110 filt0: G 8.5019-8.5019 all [8.5019 8.5019 8.5019 8.5019 8.5019 8.5019] | rest step 9.8e-12, 40 steps from rest 4.3e+01 K, from 1e-3 K noise 5.2e+01 K
+RES face2 on/net 0.9 g-1e-06 dt200 filt0: G 59.0171-59.0171 all [59.0171 59.0171 59.0171 59.0171 59.0171 59.0171] | rest step 5.9e-12, 40 steps from rest 4.2e+04 K, from 1e-3 K noise 2.2e+15 K
+RES face2 A/net 0.8 g-1e-06 dt110 filt0: G 0.3810-0.4277 all [0.381  0.383  0.4048 0.386  0.4041 0.4277] | rest step 4.6e-13, 40 steps from rest 6.4e-09 K, from 1e-3 K noise 1.0e-04 K
+RES face2 A/net 0.8 g-1e-06 dt200 filt0: G 0.3730-0.4405 all [0.373  0.3853 0.3952 0.383  0.3993 0.4405] | rest step 3.5e-13, 40 steps from rest 6.4e-09 K, from 1e-3 K noise 1.0e-04 K
+RES face2 A/net 0.8 g-10 dt110 filt0: G 1.0000-1.0000 all [1. 1. 1. 1. 1. 1.] | rest step 2.4e-10, 40 steps from rest 6.5e-09 K, from 1e-3 K noise 1.0e-04 K
+RES face2 A/net 0.9 g-1e-06 dt110 filt0: G 0.3698-0.4293 all [0.3698 0.382  0.4077 0.3928 0.4124 0.4293] | rest step 3.9e-13, 40 steps from rest 6.4e-09 K, from 1e-3 K noise 1.2e-04 K
+RES face2 on/net 0.8 g-10 dt110 filt0: G 1.4393-1.4393 all [1.4393 1.4393 1.4393 1.4393 1.4393 1.4393] | rest step 1.3e-09, 40 steps from rest 7.3e-03 K, from 1e-3 K noise 1.0e+01 K
+RES face2 A/net 0.8 g-10 dt200 filt0: G 1.0000-1.0000 all [1. 1. 1. 1. 1. 1.] | rest step 2.4e-10, 40 steps from rest 6.5e-09 K, from 1e-3 K noise 1.0e-04 K
+RES face2 A/net 0.9 g-1e-06 dt200 filt0: G 0.3692-0.4502 all [0.3692 0.3844 0.411  0.3924 0.4061 0.4502] | rest step 3.9e-13, 40 steps from rest 6.4e-09 K, from 1e-3 K noise 1.2e-04 K
+RES face2 on/net 0.8 g-1e-06 dt110 filt0: G 1.4747-1.4998 all [1.4881 1.48   1.4747 1.4998 1.4782 1.48  ] | rest step 4.1e-12, 40 steps from rest 3.9e-05 K, from 1e-3 K noise 1.3e+01 K
+RES face2 A/net 0.9 g-10 dt110 filt0: G 1.0000-1.0000 all [1. 1. 1. 1. 1. 1.] | rest step 1.8e-10, 40 steps from rest 6.5e-09 K, from 1e-3 K noise 1.2e-04 K
+RES face2 B1/net 0.8 g-1e-06 dt110 filt0: G 0.3857-0.4971 all [0.4971 0.3857 0.4388 0.4225 0.4618 0.4281] | rest step 4.6e-13, 40 steps from rest 6.4e-09 K, from 1e-3 K noise 9.3e-05 K
+RES face2 B1/net 0.8 g-1e-06 dt200 filt0: G 0.3893-0.5188 all [0.5188 0.3893 0.4304 0.3966 0.4521 0.4286] | rest step 3.5e-13, 40 steps from rest 6.4e-09 K, from 1e-3 K noise 9.2e-05 K
+RES face2 A/net 0.9 g-10 dt200 filt0: G 1.0000-1.0000 all [1. 1. 1. 1. 1. 1.] | rest step 1.8e-10, 40 steps from rest 6.5e-09 K, from 1e-3 K noise 1.2e-04 K
+RES face2 B1/net 0.9 g-1e-06 dt110 filt0: G 0.4271-0.5734 all [0.5734 0.4288 0.4271 0.5163 0.4768 0.4331] | rest step 3.9e-13, 40 steps from rest 6.4e-09 K, from 1e-3 K noise 1.1e-04 K
+RES face2 B1/net 0.8 g-10 dt110 filt0: G 1.0000-1.0000 all [1. 1. 1. 1. 1. 1.] | rest step 2.4e-10, 40 steps from rest 6.5e-09 K, from 1e-3 K noise 9.2e-05 K
+RES face2 B1/net 0.9 g-1e-06 dt200 filt0: G 0.4206-0.5561 all [0.5561 0.4206 0.4387 0.5104 0.5105 0.4483] | rest step 3.9e-13, 40 steps from rest 6.4e-09 K, from 1e-3 K noise 1.1e-04 K
+RES face2 B1/net 0.8 g-10 dt200 filt0: G 1.0000-1.0000 all [1. 1. 1. 1. 1. 1.] | rest step 2.4e-10, 40 steps from rest 6.5e-09 K, from 1e-3 K noise 9.1e-05 K
+RES face2 B1/net 0.9 g-10 dt110 filt0: G 1.0000-1.0000 all [1. 1. 1. 1. 1. 1.] | rest step 1.8e-10, 40 steps from rest 6.5e-09 K, from 1e-3 K noise 1.1e-04 K
+RES face2 B1/net 0.9 g-10 dt200 filt0: G 1.0000-1.0000 all [1. 1. 1. 1. 1. 1.] | rest step 1.8e-10, 40 steps from rest 6.5e-09 K, from 1e-3 K noise 1.1e-04 K
+RES face4 on/net 0.8 g-10 dt200 filt0: G 24.4659-24.4659 all [24.4659 24.4659 24.4659 24.4659 24.4659 24.4659] | rest step 2.9e-09, 40 steps from rest 8.0e+01 K, from 1e-3 K noise 3.2e+02 K
+RES face4 on/net 0.8 g-1e-06 dt200 filt0: G 9.5810-9.5810 all [9.581 9.581 9.581 9.581 9.581 9.581] | rest step 7.8e-12, 40 steps from rest 8.2e+01 K, from 1e-3 K noise 8.1e+01 K
+RES face4 on/net 0.9 g-10 dt110 filt0: G 15.8000-15.8000 all [15.8 15.8 15.8 15.8 15.8 15.8] | rest step 2.0e-09, 40 steps from rest 7.5e+01 K, from 1e-3 K noise 7.2e+01 K
+RES face4 on/net 0.9 g-10 dt200 filt0: G 477.1212-477.1212 all [477.1212 477.1212 477.1212 477.1212 477.1212 477.1212] | rest step 5.5e-09, 40 steps from rest 3.9e+04 K, from 1e-3 K noise 2.6e+02 K
+RES face4 on/net 0.9 g-1e-06 dt110 filt0: G 8.5026-8.5026 all [8.5026 8.5026 8.5026 8.5026 8.5026 8.5026] | rest step 7.1e-12, 40 steps from rest 7.6e+01 K, from 1e-3 K noise 7.2e+01 K
+RES face4 on/net 0.9 g-1e-06 dt200 filt0: G 59.0284-59.0284 all [59.0284 59.0284 59.0284 59.0284 59.0284 59.0284] | rest step 2.6e-11, 40 steps from rest 5.0e+03 K, from 1e-3 K noise 2.3e+02 K
+RES face4 A/net 0.8 g-1e-06 dt110 filt0: G 0.3810-0.4277 all [0.381  0.383  0.4048 0.386  0.4041 0.4277] | rest step 3.1e-13, 40 steps from rest 6.4e-09 K, from 1e-3 K noise 1.0e-04 K
+RES face4 A/net 0.8 g-10 dt110 filt0: G 1.0000-1.0000 all [1. 1. 1. 1. 1. 1.] | rest step 2.4e-10, 40 steps from rest 6.5e-09 K, from 1e-3 K noise 1.0e-04 K
+RES face4 A/net 0.8 g-1e-06 dt200 filt0: G 0.3730-0.4405 all [0.373  0.3853 0.3952 0.383  0.3993 0.4405] | rest step 3.1e-13, 40 steps from rest 6.4e-09 K, from 1e-3 K noise 1.0e-04 K
+RES face4 on/net 0.8 g-10 dt110 filt0: G 1.4500-1.4500 all [1.45 1.45 1.45 1.45 1.45 1.45] | rest step 1.3e-09, 40 steps from rest 9.3e-03 K, from 1e-3 K noise 1.3e+01 K
+RES face4 A/net 0.9 g-1e-06 dt110 filt0: G 0.3698-0.4293 all [0.3698 0.382  0.4077 0.3928 0.4124 0.4293] | rest step 3.1e-13, 40 steps from rest 6.4e-09 K, from 1e-3 K noise 1.2e-04 K
+RES face4 A/net 0.8 g-10 dt200 filt0: G 1.0000-1.0000 all [1. 1. 1. 1. 1. 1.] | rest step 2.4e-10, 40 steps from rest 6.5e-09 K, from 1e-3 K noise 1.0e-04 K
+RES face4 A/net 0.9 g-1e-06 dt200 filt0: G 0.3692-0.4502 all [0.3692 0.3844 0.411  0.3923 0.4061 0.4502] | rest step 3.5e-13, 40 steps from rest 6.4e-09 K, from 1e-3 K noise 1.2e-04 K
+RES face4 on/net 0.8 g-1e-06 dt110 filt0: G 1.4748-1.4999 all [1.4882 1.4801 1.4748 1.4999 1.4783 1.4801] | rest step 2.3e-13, 40 steps from rest 1.2e-04 K, from 1e-3 K noise 1.7e+01 K
+RES face4 A/net 0.9 g-10 dt110 filt0: G 1.0000-1.0000 all [1. 1. 1. 1. 1. 1.] | rest step 1.8e-10, 40 steps from rest 6.5e-09 K, from 1e-3 K noise 1.2e-04 K
+RES face4 A/net 0.9 g-10 dt200 filt0: G 1.0000-1.0000 all [1. 1. 1. 1. 1. 1.] | rest step 1.8e-10, 40 steps from rest 6.5e-09 K, from 1e-3 K noise 1.2e-04 K
+RES face4 B1/net 0.8 g-1e-06 dt110 filt0: G 0.3857-0.4971 all [0.4971 0.3857 0.4388 0.4225 0.4619 0.4281] | rest step 2.7e-13, 40 steps from rest 6.4e-09 K, from 1e-3 K noise 9.3e-05 K
+RES face4 B1/net 0.8 g-1e-06 dt200 filt0: G 0.3893-0.5188 all [0.5188 0.3893 0.4305 0.3966 0.4521 0.4286] | rest step 3.1e-13, 40 steps from rest 6.4e-09 K, from 1e-3 K noise 9.2e-05 K
+RES face4 B1/net 0.8 g-10 dt110 filt0: G 1.0000-1.0000 all [1. 1. 1. 1. 1. 1.] | rest step 2.4e-10, 40 steps from rest 6.5e-09 K, from 1e-3 K noise 9.2e-05 K
+RES face4 B1/net 0.9 g-1e-06 dt110 filt0: G 0.4272-0.5734 all [0.5734 0.4288 0.4272 0.5163 0.4769 0.4331] | rest step 3.1e-13, 40 steps from rest 6.4e-09 K, from 1e-3 K noise 1.1e-04 K
+RES face4 B1/net 0.9 g-1e-06 dt200 filt0: G 0.4206-0.5562 all [0.5562 0.4206 0.4386 0.5105 0.5104 0.4483] | rest step 3.5e-13, 40 steps from rest 6.4e-09 K, from 1e-3 K noise 1.1e-04 K
+RES face4 B1/net 0.8 g-10 dt200 filt0: G 1.0000-1.0000 all [1. 1. 1. 1. 1. 1.] | rest step 2.4e-10, 40 steps from rest 6.5e-09 K, from 1e-3 K noise 9.1e-05 K
+RES face4 B1/net 0.9 g-10 dt110 filt0: G 1.0000-1.0000 all [1. 1. 1. 1. 1. 1.] | rest step 1.8e-10, 40 steps from rest 6.5e-09 K, from 1e-3 K noise 1.1e-04 K
+RES face4 B1/net 0.9 g-10 dt200 filt0: G 1.0000-1.0000 all [1. 1. 1. 1. 1. 1.] | rest step 1.8e-10, 40 steps from rest 6.5e-09 K, from 1e-3 K noise 1.1e-04 K
+
+# section 3, B1c
+RES face0 B1c/net 0.8 g-10 dt110 filt0: G 1.0000-1.0000 all [1. 1. 1. 1. 1. 1.] | rest step 2.4e-10, 40 steps from rest 6.5e-09 K, from 1e-3 K noise 2.0e-03 K
+RES face0 B1c/net 0.8 g-10 dt200 filt0: G 1.0000-1.0000 all [1. 1. 1. 1. 1. 1.] | rest step 2.4e-10, 40 steps from rest 6.5e-09 K, from 1e-3 K noise 2.1e-03 K
+RES face0 B1c/net 0.9 g-10 dt110 filt0: G 1.0000-1.0000 all [1. 1. 1. 1. 1. 1.] | rest step 1.8e-10, 40 steps from rest 6.5e-09 K, from 1e-3 K noise 4.5e-03 K
+RES face0 B1c/net 0.8 g-1e-06 dt110 filt0: G 1.0000-1.0000 all [1. 1. 1. 1. 1. 1.] | rest step 2.3e-13, 40 steps from rest 6.4e-09 K, from 1e-3 K noise 2.0e-03 K
+RES face0 B1c/net 0.9 g-1e-06 dt110 filt0: G 1.0000-1.0000 all [1. 1. 1. 1. 1. 1.] | rest step 3.5e-13, 40 steps from rest 6.4e-09 K, from 1e-3 K noise 4.3e-03 K
+RES face0 B1c/net 0.9 g-1e-06 dt200 filt0: G 1.0000-1.0000 all [1. 1. 1. 1. 1. 1.] | rest step 3.9e-13, 40 steps from rest 6.4e-09 K, from 1e-3 K noise 4.2e-03 K
+RES face0 B1c/net 0.9 g-10 dt200 filt0: G 1.0000-1.0000 all [1. 1. 1. 1. 1. 1.] | rest step 1.8e-10, 40 steps from rest 6.5e-09 K, from 1e-3 K noise 4.5e-03 K
+RES face0 B1c/net 0.8 g-1e-06 dt200 filt0: G 1.0000-1.0000 all [1. 1. 1. 1. 1. 1.] | rest step 3.5e-13, 40 steps from rest 6.4e-09 K, from 1e-3 K noise 2.0e-03 K
+RES face2 B1c/net 0.8 g-1e-06 dt110 filt0: G 0.3857-0.4971 all [0.4971 0.3857 0.4387 0.4224 0.4618 0.4281] | rest step 4.6e-13, 40 steps from rest 6.4e-09 K, from 1e-3 K noise 9.3e-05 K
+RES face2 B1c/net 0.8 g-1e-06 dt200 filt0: G 0.3893-0.5188 all [0.5188 0.3893 0.4304 0.3966 0.452  0.4286] | rest step 3.5e-13, 40 steps from rest 6.4e-09 K, from 1e-3 K noise 9.2e-05 K
+RES face2 B1c/net 0.9 g-1e-06 dt110 filt0: G 0.4270-0.5734 all [0.5734 0.4288 0.427  0.5163 0.4768 0.4331] | rest step 3.9e-13, 40 steps from rest 6.4e-09 K, from 1e-3 K noise 1.1e-04 K
+RES face2 B1c/net 0.9 g-1e-06 dt200 filt0: G 0.4205-0.5561 all [0.5561 0.4205 0.4389 0.5105 0.5105 0.4483] | rest step 3.9e-13, 40 steps from rest 6.4e-09 K, from 1e-3 K noise 1.1e-04 K
+RES face2 B1c/net 0.8 g-10 dt110 filt0: G 1.0000-1.0000 all [1. 1. 1. 1. 1. 1.] | rest step 2.4e-10, 40 steps from rest 6.5e-09 K, from 1e-3 K noise 9.3e-05 K
+RES face2 B1c/net 0.8 g-10 dt200 filt0: G 1.0000-1.0000 all [1. 1. 1. 1. 1. 1.] | rest step 2.4e-10, 40 steps from rest 6.5e-09 K, from 1e-3 K noise 9.2e-05 K
+RES face4 B1c/net 0.8 g-1e-06 dt110 filt0: G 0.3857-0.4971 all [0.4971 0.3857 0.4387 0.4224 0.4618 0.4281] | rest step 2.7e-13, 40 steps from rest 6.4e-09 K, from 1e-3 K noise 9.3e-05 K
+RES face2 B1c/net 0.9 g-10 dt110 filt0: G 1.0000-1.0000 all [1. 1. 1. 1. 1. 1.] | rest step 1.8e-10, 40 steps from rest 6.5e-09 K, from 1e-3 K noise 1.1e-04 K
+RES face4 B1c/net 0.8 g-1e-06 dt200 filt0: G 0.3893-0.5188 all [0.5188 0.3893 0.4305 0.3966 0.452  0.4286] | rest step 3.1e-13, 40 steps from rest 6.4e-09 K, from 1e-3 K noise 9.2e-05 K
+RES face2 B1c/net 0.9 g-10 dt200 filt0: G 1.0000-1.0000 all [1. 1. 1. 1. 1. 1.] | rest step 1.8e-10, 40 steps from rest 6.5e-09 K, from 1e-3 K noise 1.1e-04 K
+RES face4 B1c/net 0.9 g-1e-06 dt110 filt0: G 0.4271-0.5734 all [0.5734 0.4288 0.4271 0.5163 0.4768 0.4331] | rest step 3.1e-13, 40 steps from rest 6.4e-09 K, from 1e-3 K noise 1.1e-04 K
+RES face4 B1c/net 0.9 g-1e-06 dt200 filt0: G 0.4205-0.5562 all [0.5562 0.4205 0.4388 0.5106 0.5104 0.4483] | rest step 3.5e-13, 40 steps from rest 6.4e-09 K, from 1e-3 K noise 1.1e-04 K
+RES face4 B1c/net 0.8 g-10 dt200 filt0: G 1.0000-1.0000 all [1. 1. 1. 1. 1. 1.] | rest step 2.4e-10, 40 steps from rest 6.5e-09 K, from 1e-3 K noise 9.1e-05 K
+RES face4 B1c/net 0.8 g-10 dt110 filt0: G 1.0000-1.0000 all [1. 1. 1. 1. 1. 1.] | rest step 2.4e-10, 40 steps from rest 6.5e-09 K, from 1e-3 K noise 9.2e-05 K
+RES face4 B1c/net 0.9 g-10 dt110 filt0: G 1.0000-1.0000 all [1. 1. 1. 1. 1. 1.] | rest step 1.8e-10, 40 steps from rest 6.5e-09 K, from 1e-3 K noise 1.1e-04 K
+RES face4 B1c/net 0.9 g-10 dt200 filt0: G 1.0000-1.0000 all [1. 1. 1. 1. 1. 1.] | rest step 1.8e-10, 40 steps from rest 6.5e-09 K, from 1e-3 K noise 1.1e-04 K
+
+# section 4, 0.65/0.05; scheme:step[:g[:speed]]
+RES expl:0.3125: steps 80 peak 3.5084 K, end 3.4996 K, whole-column peak 6.56, rejected 0, drift 2e-14 {}
+RES expl:0.15625: steps 160 peak 3.5084 K, end 3.4996 K, whole-column peak 6.56, rejected 0, drift 3e-14 {}
+RES expl:0.390625: steps 64 peak 3.5084 K, end 3.4996 K, whole-column peak 6.57, rejected 0, drift 1e-14 {}
+RES expl:0.5: steps 50 peak 3.5070 K, end 3.4997 K, whole-column peak 6.57, rejected 0, drift 1e-14 {}
+RES on:0.3125: steps 80 peak 4.7030 K, end 4.5531 K, whole-column peak 6.65, rejected 0, drift 1e-14 {}
+RES on:0.15625: steps 160 peak 4.0973 K, end 4.0329 K, whole-column peak 6.61, rejected 0, drift 3e-14 {}
+RES on:0.625: steps 40 peak 5.8983 K, end 5.6705 K, whole-column peak 6.72, rejected 0, drift 7e-15 {}
+RES on:1.25: steps 20 peak 9.8343 K, end 9.8343 K, whole-column peak 9.83, rejected 0, drift 3e-15 {}
+RES off:0.3125: steps 80 peak 4.4867 K, end 4.3381 K, whole-column peak 6.65, rejected 0, drift 1e-14 {}
+RES off:0.625: steps 40 peak 5.4748 K, end 5.1900 K, whole-column peak 6.72, rejected 0, drift 7e-15 {}
+RES off:1.25: steps 20 peak 8.9552 K, end 8.9366 K, whole-column peak 8.94, rejected 0, drift 3e-15 {}
+
+# section 4, continued
+RES expl:0.625: steps 40 peak 3.5032 K, end 3.4997 K, whole-column peak 6.58, rejected 0, drift 8e-15 {}
+RES expl:0.78125: not finite at step 16
+RES A:1.25: steps 20 peak 3.6050 K, end 3.6050 K, whole-column peak 6.61, rejected 0, drift 2e-15 {'it': 2}
+RES B1:1.25: steps 20 peak 37.5774 K, end 33.3060 K, whole-column peak 33.31, rejected 0, drift 1e-15 {'it': 2}
+RES C:1.25: steps 20 peak 9.8343 K, end 9.8343 K, whole-column peak 9.83, rejected 0, drift 2e-15 {'it': 1}
+RES A:0.625: steps 40 peak 3.5283 K, end 3.5272 K, whole-column peak 6.60, rejected 0, drift 3e-15 {'it': 2}
+RES B1:0.625: steps 40 peak 37.5953 K, end 33.2690 K, whole-column peak 33.27, rejected 0, drift 2e-15 {'it': 2}
+RES A:1.25:-0.001: steps 20 peak 95.9819 K, end 61.1728 K, whole-column peak 61.17, rejected 0, drift 1e-15 {'it': 2}
+RES B1:1.25:-0.001: steps 20 peak 37.7642 K, end 33.4477 K, whole-column peak 33.45, rejected 0, drift 1e-15 {'it': 2}
+RES on:1.25:-0.001: steps 20 peak 94.3249 K, end 44.0285 K, whole-column peak 44.03, rejected 0, drift 3e-15 {}
+RES expl:0.3125:-0.001: steps 80 peak 95.8674 K, end 61.3892 K, whole-column peak 61.39, rejected 0, drift 1e-14 {}
+
+# section 4, continued
+RES A:0.3125: steps 80 peak 3.5085 K, end 3.5010 K, whole-column peak 6.59, rejected 0, drift 4e-15 {'it': 2}
+RES B1:0.3125: steps 80 peak 37.6154 K, end 33.2410 K, whole-column peak 33.24, rejected 0, drift 4e-15 {'it': 2}
+RES A:2.5: steps 10 peak 3.7413 K, end 3.7413 K, whole-column peak 6.61, rejected 0, drift 9e-16 {'it': 2}
+RES B1:2.5: steps 10 peak 37.4584 K, end 33.3535 K, whole-column peak 33.35, rejected 0, drift 8e-16 {'it': 2}
+RES on:2.5: steps 10 peak 16.9671 K, end 16.7069 K, whole-column peak 16.71, rejected 0, drift 2e-15 {}
+RES off:2.5: steps 10 peak 15.2775 K, end 15.1355 K, whole-column peak 15.14, rejected 0, drift 2e-15 {}
+
+# section 4, continued
+RES .65 B1c:1.25: steps 20 peak 3.4683 K, end 3.4683 K, whole-column peak 6.61, rejected 0, drift 1e-15 {'it': 2}
+RES .65 B1c:0.625: steps 40 peak 3.4904 K, end 3.4886 K, whole-column peak 6.60, rejected 0, drift 3e-15 {'it': 2}
+RES .65 B1c:0.3125: steps 80 peak 3.5027 K, end 3.4947 K, whole-column peak 6.58, rejected 0, drift 4e-15 {'it': 2}
+RES .65 B1c:2.5: steps 10 peak 3.4234 K, end 3.4234 K, whole-column peak 6.61, rejected 0, drift 8e-16 {'it': 2}
+RES .65 Bc:1.25: steps 20 peak 3.4663 K, end 3.4663 K, whole-column peak 6.61, rejected 0, drift 1e-15 {'it': 2}
+RES .65 B1c:1.25:-0.001: steps 20 peak 96.2352 K, end 61.5503 K, whole-column peak 61.55, rejected 0, drift 1e-15 {'it': 2}
+RES .65 A:12.5: steps 2 peak 5.7639 K, end 5.0490 K, whole-column peak 6.60, rejected 0, drift 3e-16 {'it': 2}
+RES .65 B1c:12.5: steps 2 peak 4.0917 K, end 4.0917 K, whole-column peak 6.60, rejected 0, drift 5e-16 {'it': 2}
+RES .65 on:12.5: steps 2 peak 52.8183 K, end 52.8183 K, whole-column peak 52.82, rejected 0, drift 7e-16 {}
+RES .65 expl:0.3125:0:40: steps 80 peak 3.2861 K, end 1.7268 K, whole-column peak 6.42, rejected 0, drift 2e-14 {}
+RES .65 off:1.25:0:40: steps 20 peak 8.9576 K, end 8.4509 K, whole-column peak 8.45, rejected 0, drift 3e-15 {}
+RES .65 on:1.25:0:40: steps 20 peak 8.8260 K, end 8.5038 K, whole-column peak 8.50, rejected 0, drift 3e-15 {}
+RES .65 A:1.25:0:40: steps 20 peak 3.2276 K, end 1.6038 K, whole-column peak 6.38, rejected 0, drift 1e-15 {'it': 2}
+RES .65 B1c:1.25:0:40: steps 20 peak 3.3227 K, end 1.6982 K, whole-column peak 6.38, rejected 0, drift 1e-15 {'it': 2}
+
+# section 4, 0.90/0.05
+RES .90 expl:0.3125: steps 80 peak 9.4362 K, end 9.3872 K, whole-column peak 9.39, rejected 0, drift 6e-15 {}
+RES .90 off:1.25: steps 20 peak 16.2081 K, end 12.8259 K, whole-column peak 12.83, rejected 0, drift 1e-15 {}
+RES .90 on:1.25: steps 20 peak 18.8444 K, end 15.2970 K, whole-column peak 15.30, rejected 0, drift 1e-15 {}
+RES .90 A:1.25: steps 20 peak 9.6410 K, end 9.6410 K, whole-column peak 9.64, rejected 0, drift 1e-15 {'it': 2}
+RES .90 B1c:1.25: steps 20 peak 9.4618 K, end 9.3829 K, whole-column peak 9.38, rejected 0, drift 1e-15 {'it': 2}
+
+# moving, density reference off
+RES .65 on:1.25:-0.001: steps 20 peak 9.8665 K, end 9.8665 K, whole-column peak 9.87, rejected 0, drift 3e-15 {}
+RES .65 A:1.25:-0.001: steps 20 peak 3.6287 K, end 3.6287 K, whole-column peak 6.61, rejected 0, drift 1e-15 {'it': 2}
+RES .65 B1c:1.25:-0.001: steps 20 peak 3.5124 K, end 3.5124 K, whole-column peak 6.61, rejected 0, drift 1e-15 {'it': 2}
+RES .65 expl:0.3125:-0.001: steps 80 peak 3.5084 K, end 3.4996 K, whole-column peak 6.56, rejected 0, drift 1e-14 {}
+RES .65 A:1.25:-10: steps 20 peak 3.6673 K, end 3.6673 K, whole-column peak 6.47, rejected 0, drift 1e-15 {'it': 2}
+RES .65 B1c:1.25:-10: steps 20 peak 3.5536 K, end 3.5536 K, whole-column peak 6.47, rejected 0, drift 1e-15 {'it': 2}
+
+# moving, consistent face density
+RES .65 on:1.25:-0.001: steps 20 peak 7.2225 K, end 6.5691 K, whole-column peak 6.86, rejected 0, drift 3e-15 {}
+RES .65 A:1.25:-0.001: steps 20 peak 0.2003 K, end 0.1193 K, whole-column peak 6.61, rejected 0, drift 1e-15 {'it': 2}
+RES .65 B1c:1.25:-0.001: steps 20 peak 0.1281 K, end 0.0581 K, whole-column peak 6.61, rejected 0, drift 1e-15 {'it': 2}
+RES .65 expl:0.3125:-0.001: steps 80 peak 0.0000 K, end 0.0000 K, whole-column peak 6.56, rejected 0, drift 1e-14 {}
+RES .65 A:1.25:-10: steps 20 peak 0.2233 K, end 0.1243 K, whole-column peak 6.47, rejected 0, drift 1e-15 {'it': 2}
+RES .65 B1c:1.25:-10: steps 20 peak 0.1479 K, end 0.0689 K, whole-column peak 6.47, rejected 0, drift 1e-15 {'it': 2}
+
+# strong noise
+RES strong A:.8:-10:110:1:0: peak [0.133 2.338 0.13 ] end [0.133 2.338 0.052] K, min partial density/rho 5.0e-02, broken 0, drift 3e-15, passes {2: 357, 3: 3} cycles 0
+RES strong B1c:.8:-10:110:1:0: peak [0.34  1.558 0.246] end [0.34  1.558 0.246] K, min partial density/rho 5.0e-02, broken 0, drift 3e-15, passes {2: 354, 3: 6} cycles 0
+RES strong on:.8:-10:110:1:0: peak [14.371 16.527 48.993] end [ 5.652  4.05  25.135] K, min partial density/rho 5.0e-02, broken 0, drift 5e-15, passes {} cycles 0
+RES strong A:.8:-10:200:1:0: peak [0.1   2.388 0.134] end [0.022 2.388 0.053] K, min partial density/rho 5.0e-02, broken 0, drift 3e-15, passes {2: 357, 3: 3} cycles 0
+RES strong B1c:.8:-10:200:1:0: peak [0.547 1.632 0.252] end [0.547 1.632 0.252] K, min partial density/rho 5.0e-02, broken 0, drift 3e-15, passes {2: 356, 3: 4} cycles 0
+RES strong on:.8:-10:200:1:0: peak [ 84.356 275.558 118.417] end [9750.13   221.079   53.437] K, min partial density/rho 4.5e-02, broken 1, drift 5e-15, passes {} cycles 0
+
+# hypothesis 1
+RES H1b wb0 Bc 0.8 g-10 momentum-row gravity 1: G 1.5735 median 1.0000
+RES H1b wb0 Bc 0.8 g-10 momentum-row gravity 0: G 1.5484 median 1.0000
+RES H1b wb0 Bc 0.8 g-1 momentum-row gravity 1: G 1.5316 median 1.0000
+RES H1b wb0 Bc 0.8 g-1e-06 momentum-row gravity 1: G 1.5258 median 1.0000
+RES H1b wb0 Bc 0.8 g0 momentum-row gravity 1: G 1.0000 median 1.0000
+RES H1b wb0 B 0.8 g-10 momentum-row gravity 1: G 1.5765 median 1.0000
+RES H1b wb0 B 0.8 g-10 momentum-row gravity 0: G 1.5569 median 1.0000
+RES H1b wb0 B 0.8 g-1 momentum-row gravity 1: G 1.5396 median 1.0000
+RES H1b wb0 B 0.8 g-1e-06 momentum-row gravity 1: G 1.5338 median 1.0000
+RES H1b wb0 B 0.8 g0 momentum-row gravity 1: G 1.0000 median 1.0000
+RES H1b wb0 Bc 0.9 g-10 momentum-row gravity 1: G 2.2911 median 1.6460
+RES H1b wb0 Bc 0.9 g-10 momentum-row gravity 0: G 2.2717 median 1.6364
+RES H1b wb0 Bc 0.9 g-1 momentum-row gravity 1: G 2.2433 median 1.0000
+RES H1b wb0 Bc 0.9 g-1e-06 momentum-row gravity 1: G 2.2379 median 1.0000
+RES H1b wb0 Bc 0.9 g0 momentum-row gravity 1: G 1.0000 median 1.0000
+RES H1b wb0 B 0.9 g-10 momentum-row gravity 1: G 2.2992 median 2.2992
+RES H1b wb0 B 0.9 g-10 momentum-row gravity 0: G 2.2853 median 2.2853
+RES H1b wb0 B 0.9 g-1 momentum-row gravity 1: G 2.2504 median 2.2504
+RES H1b wb0 B 0.9 g-1e-06 momentum-row gravity 1: G 2.2448 median 1.6224
+RES H1b wb0 B 0.9 g0 momentum-row gravity 1: G 1.0000 median 1.0000
+
+# hypothesis 1, density reference off
+RES H1b wb2 Bc 0.8 g-10 momentum-row gravity 1: G 1.0000 median 1.0000
+RES H1b wb2 Bc 0.8 g-10 momentum-row gravity 0: G 1.0000 median 1.0000
+RES H1b wb2 Bc 0.8 g-1 momentum-row gravity 1: G 1.0000 median 1.0000
+RES H1b wb2 Bc 0.8 g-1e-06 momentum-row gravity 1: G 1.0000 median 1.0000
+RES H1b wb2 Bc 0.8 g0 momentum-row gravity 1: G 1.0000 median 1.0000
+RES H1b wb2 B 0.8 g-10 momentum-row gravity 1: G 1.0000 median 1.0000
+RES H1b wb2 B 0.8 g-10 momentum-row gravity 0: G 1.0000 median 1.0000
+RES H1b wb2 B 0.8 g-1 momentum-row gravity 1: G 1.0000 median 1.0000
+RES H1b wb2 B 0.8 g-1e-06 momentum-row gravity 1: G 1.0000 median 1.0000
+RES H1b wb2 B 0.8 g0 momentum-row gravity 1: G 1.0000 median 1.0000
+RES H1b wb2 Bc 0.9 g-10 momentum-row gravity 1: G 1.0000 median 1.0000
+RES H1b wb2 Bc 0.9 g-10 momentum-row gravity 0: G 1.0000 median 1.0000
+RES H1b wb2 Bc 0.9 g-1 momentum-row gravity 1: G 1.0000 median 1.0000
+RES H1b wb2 Bc 0.9 g-1e-06 momentum-row gravity 1: G 1.0000 median 1.0000
+RES H1b wb2 Bc 0.9 g0 momentum-row gravity 1: G 1.0000 median 1.0000
+RES H1b wb2 B 0.9 g-10 momentum-row gravity 1: G 1.0000 median 1.0000
+RES H1b wb2 B 0.9 g-10 momentum-row gravity 0: G 1.0000 median 1.0000
+RES H1b wb2 B 0.9 g-1 momentum-row gravity 1: G 1.0000 median 1.0000
+RES H1b wb2 B 0.9 g-1e-06 momentum-row gravity 1: G 1.0000 median 1.0000
+RES H1b wb2 B 0.9 g0 momentum-row gravity 1: G 1.0000 median 1.0000
+
+# hypothesis 1, consistent face density
+RES H1b wb4 Bc 0.8 g-10 momentum-row gravity 1: G 1.0000 median 1.0000
+RES H1b wb4 Bc 0.8 g-10 momentum-row gravity 0: G 1.0000 median 1.0000
+RES H1b wb4 Bc 0.8 g-1 momentum-row gravity 1: G 1.0000 median 1.0000
+RES H1b wb4 Bc 0.8 g-1e-06 momentum-row gravity 1: G 1.0000 median 1.0000
+RES H1b wb4 Bc 0.8 g0 momentum-row gravity 1: G 1.0000 median 1.0000
+RES H1b wb4 B 0.8 g-10 momentum-row gravity 1: G 1.0000 median 1.0000
+RES H1b wb4 B 0.8 g-10 momentum-row gravity 0: G 1.0000 median 1.0000
+RES H1b wb4 B 0.8 g-1 momentum-row gravity 1: G 1.0000 median 1.0000
+RES H1b wb4 B 0.8 g-1e-06 momentum-row gravity 1: G 1.0000 median 1.0000
+RES H1b wb4 B 0.8 g0 momentum-row gravity 1: G 1.0000 median 1.0000
+RES H1b wb4 Bc 0.9 g-10 momentum-row gravity 1: G 1.0000 median 1.0000
+RES H1b wb4 Bc 0.9 g-10 momentum-row gravity 0: G 1.0000 median 1.0000
+RES H1b wb4 Bc 0.9 g-1 momentum-row gravity 1: G 1.0000 median 1.0000
+RES H1b wb4 Bc 0.9 g-1e-06 momentum-row gravity 1: G 1.0000 median 1.0000
+RES H1b wb4 Bc 0.9 g0 momentum-row gravity 1: G 1.0000 median 1.0000
+RES H1b wb4 B 0.9 g-10 momentum-row gravity 1: G 1.0000 median 1.0000
+RES H1b wb4 B 0.9 g-10 momentum-row gravity 0: G 1.0000 median 1.0000
+RES H1b wb4 B 0.9 g-1 momentum-row gravity 1: G 1.0000 median 1.0000
+RES H1b wb4 B 0.9 g-1e-06 momentum-row gravity 1: G 1.0000 median 1.0000
+RES H1b wb4 B 0.9 g0 momentum-row gravity 1: G 1.0000 median 1.0000
+
+# hypothesis 2
+RES H2 P 0.8 dt200 g-10 reset 0: G 1.5068 median 1.5068
+RES H2 P 0.8 dt200 g-10 reset 1: G 2.1403 median 2.1402
+RES H2 P 0.8 dt200 g-1e-06 reset 0: G 1.0000 median 1.0000
+RES H2 P 0.8 dt250 g-10 reset 0: G 2.5210 median 2.5210
+RES H2 P 0.8 dt250 g-10 reset 1: G 3.6582 median 3.6582
+RES H2 P 0.8 dt250 g-1e-06 reset 0: G 1.0000 median 1.0000
+RES H2 P 0.9 dt110 g-10 reset 0: G 1.1514 median 1.1511
+RES H2 P 0.9 dt110 g-10 reset 1: G 1.0000 median 1.0000
+RES H2 P 0.9 dt110 g-1e-06 reset 0: G 1.0000 median 1.0000
+RES H2 P 0.9 dt150 g-10 reset 0: G 1.8657 median 1.8657
+RES H2 P 0.9 dt150 g-10 reset 1: G 2.4647 median 2.4647
+RES H2 P 0.9 dt150 g-1e-06 reset 0: G 1.0000 median 1.0000
+RES H2 P 0.9 dt200 g-10 reset 0: G 4.0182 median 4.0182
+RES H2 P 0.9 dt200 g-10 reset 1: G 5.4804 median 5.4804
+RES H2 P 0.9 dt200 g-1e-06 reset 0: G 1.0000 median 1.0000
+
+# hypothesis 2, wb2 / wb4
+RES H2b wb2 P 0.8 dt200 g-10 reset 0: G 1.0000 median 1.0000
+RES H2b wb2 P 0.9 dt200 g-10 reset 0: G 1.0000 median 1.0000
+RES H2b wb4 P 0.8 dt200 g-10 reset 0: G 1.0000 median 1.0000
+RES H2b wb4 P 0.9 dt200 g-10 reset 0: G 1.0000 median 1.0000
+
+# hypothesis 3: switch = blend width
+RES H3 C 0.8 dt100 switch 0.0: G 1.0001 median 1.0000
+RES H3 C 0.8 dt100 switch 0.01: G 1.0002 median 1.0000
+RES H3 C 0.8 dt100 switch 0.1: G 1.0000 median 1.0000
+RES H3 C 0.8 dt100 switch 0.5: G 1.0001 median 1.0000
+RES H3 C 0.8 dt110 switch 0.0: G 1.0002 median 1.0001
+RES H3 C 0.8 dt110 switch 0.01: G 1.0002 median 1.0000
+RES H3 C 0.8 dt110 switch 0.1: G 1.0001 median 1.0000
+RES H3 C 0.8 dt110 switch 0.5: G 1.0005 median 1.0000
+RES H3 C 0.8 dt120 switch 0.0: G 1.0008 median 1.0006
+RES H3 C 0.8 dt120 switch 0.01: G 1.0008 median 1.0006
+RES H3 C 0.8 dt120 switch 0.1: G 1.0009 median 1.0001
+RES H3 C 0.8 dt120 switch 0.5: G 1.0005 median 0.9999
+RES H3 C 0.8 dt130 switch 0.0: G 1.6304 median 1.0480
+RES H3 C 0.8 dt130 switch 0.01: G 1.6304 median 1.0503
+RES H3 C 0.8 dt130 switch 0.1: G 1.7901 median 1.5872
+RES H3 C 0.8 dt130 switch 0.5: G 1.8409 median 1.6120
+RES H3 C 0.8 dt140 switch 0.0: G 1.9571 median 1.4633
+RES H3 C 0.8 dt140 switch 0.01: G 1.9578 median 1.7637
+RES H3 C 0.8 dt140 switch 0.1: G 1.9904 median 1.4320
+RES H3 C 0.8 dt140 switch 0.5: G 2.1205 median 2.1202
+RES H3 C 0.8 dt150 switch 0.0: G 2.0718 median 1.5075
+RES H3 C 0.8 dt150 switch 0.01: G 2.0722 median 1.6076
+RES H3 C 0.8 dt150 switch 0.1: G 2.5904 median 1.7953
+RES H3 C 0.8 dt150 switch 0.5: G 2.2870 median 2.2870
+RES H3 C 0.8 dt160 switch 0.0: G 1.8653 median 1.0006
+RES H3 C 0.8 dt160 switch 0.01: G 1.8654 median 1.0005
+RES H3 C 0.8 dt160 switch 0.1: G 2.7116 median 1.0005
+RES H3 C 0.8 dt160 switch 0.5: G 2.8356 median 2.8356
+RES H3 C 0.8 dt170 switch 0.0: G 1.0012 median 1.0010
+RES H3 C 0.8 dt170 switch 0.01: G 1.0013 median 1.0011
+RES H3 C 0.8 dt170 switch 0.1: G 2.3047 median 1.0013
+RES H3 C 0.8 dt170 switch 0.5: G 2.0462 median 1.7609
+RES H3 C 0.8 dt180 switch 0.0: G 1.2032 median 1.0018
+RES H3 C 0.8 dt180 switch 0.01: G 1.2032 median 1.0018
+RES H3 C 0.8 dt180 switch 0.1: G 1.1477 median 1.0017
+RES H3 C 0.8 dt180 switch 0.5: G 2.6918 median 2.5462
+RES H3 C 0.8 dt190 switch 0.0: G 1.0032 median 1.0028
+RES H3 C 0.8 dt190 switch 0.01: G 1.0186 median 1.0024
+RES H3 C 0.8 dt190 switch 0.1: G 1.0534 median 1.0025
+RES H3 C 0.8 dt190 switch 0.5: G 3.8487 median 3.1959
+RES H3 C 0.8 dt200 switch 0.0: G 1.3656 median 1.0036
+RES H3 C 0.8 dt200 switch 0.01: G 1.3443 median 1.0036
+RES H3 C 0.8 dt200 switch 0.1: G 1.3269 median 1.0087
+RES H3 C 0.8 dt200 switch 0.5: G 3.8715 median 3.8333
+RES H3 C 0.8 dt210 switch 0.0: G 1.5018 median 1.0085
+RES H3 C 0.8 dt210 switch 0.01: G 1.5038 median 1.1748
+RES H3 C 0.8 dt210 switch 0.1: G 1.4515 median 1.0091
+RES H3 C 0.8 dt210 switch 0.5: G 6.4889 median 6.4889
+RES H3 C 0.8 dt220 switch 0.0: G 1.6978 median 1.0084
+RES H3 C 0.8 dt220 switch 0.01: G 1.6978 median 1.2918
+RES H3 C 0.8 dt220 switch 0.1: G 1.6200 median 1.5756
+RES H3 C 0.8 dt220 switch 0.5: G 7.9053 median 7.9053
+RES H3 C 0.8 dt230 switch 0.0: G 1.8908 median 1.1980
+RES H3 C 0.8 dt230 switch 0.01: G 1.9075 median 1.8902
+RES H3 C 0.8 dt230 switch 0.1: G 1.7755 median 1.7754
+RES H3 C 0.8 dt230 switch 0.5: G 8.5229 median 8.5229
+RES H3 C 0.8 dt240 switch 0.0: G 2.1286 median 2.0354
+RES H3 C 0.8 dt240 switch 0.01: G 2.1276 median 2.0492
+RES H3 C 0.8 dt240 switch 0.1: G 1.9866 median 1.6027
+RES H3 C 0.8 dt240 switch 0.5: G 8.5389 median 8.5389
+RES H3 C 0.8 dt250 switch 0.0: G 2.2835 median 1.0080
+RES H3 C 0.8 dt250 switch 0.01: G 2.2835 median 1.0066
+RES H3 C 0.8 dt250 switch 0.1: G 2.1981 median 1.0073
+RES H3 C 0.8 dt250 switch 0.5: G 2.1602 median 1.9322
+
+# cost, bench.cpp
+RES bench n 48: snapy assemble 15.64, solve 6.73, species transfer 0.82 us per column | net flux: 2 passes, assemble 5.49, solve 13.39 (all passes), species and energy 0.36 us | check against the Python solve 4.4e-13
+RES bench n 48: snapy assemble 15.62, solve 6.81, species transfer 0.68 us per column | net flux: 1 passes, assemble 2.75, solve 6.69 (all passes), species and energy 0.35 us | check against the Python solve 2.3e-15

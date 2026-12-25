@@ -1,13 +1,19 @@
 # A column solve that carries species and energy by the net flux: derivation and stability (#454 study, part 2, stage 1)
 
-Code read and run at chengcli/snapy `b495250d46ffa780a8ea830daa4243a84991971e` (head of #454, unchanged at the end). CPU, FP64, H2/He/H2O gas, 48 layers of 500 m, 348 K. Nothing here is proposed for merge. Labels: **[proved]**, **[computed]** (sampled cases), **[read]**, **[hypothesis]**.
+Code read and run at chengcli/snapy `b495250d46ffa780a8ea830daa4243a84991971e` (head of #454, unchanged at the end). CPU, FP64, H2/He/H2O gas, 48 layers of 500 m, 348 K. Nothing here is proposed for merge. **Stage 2 is in [STAGE2.md](STAGE2.md)**: filter, face density, step length, cost, test plan and recommendation. Labels: **[proved]**, **[computed]** (sampled cases), **[read]**, **[hypothesis]**.
+
+**Corrected in stage 2** (marked "stage 2" below; growth tables and the proof are unchanged):
+
+- Section 7: option B's 37.57 K at a moving contact does not come from today's matrix. It comes from taking the enthalpy from the donor cell and the species from the WENO flux. With consistent face values the same matrix gives 3.47 K.
+- Section 6: both hypotheses about gravity are refuted. The growth needs the density reference of the balanced reconstruction.
+- Sections 1 and 8: the filter and the second solve are now covered by computed cases.
 
 ## 1. Results
 
 1. **Option B on today's implicit matrix is unstable with gravity**: 1.49 to 2.32 per step at 0.80/0.05 and 0.90/0.05, at all four steps, with the pressure response to composition or without it. [computed]
 2. **One matrix term is responsible.** The Roe-type matrix builds the face pressure from the jump in *momentum*. At a density jump that is not zero for a uniform velocity, and it is not dissipative. [proved] Changing that one entry to the *velocity* jump removes the growth in every case. [computed]
 3. **Proposed design, the "net-flux solve"** (section 2): no growth in all 24 cases, with gravity and without. [computed] Without gravity, with donor-cell reconstruction, it cannot grow at any step or contrast. [proved, for small perturbations of a column at rest]
-4. **Not covered:** the acoustic filter and its second solve with the new design, a proof with gravity, CUDA, clouds. The design exists only in a private column model, not in snapy.
+4. **Not covered:** a proof with gravity, CUDA, clouds. The acoustic filter and its second solve are in stage 2. The design exists only in a private column model, not in snapy.
 
 ## 2. The proposed solve
 
@@ -160,9 +166,9 @@ Checked in the model: norm 1.00000000 (to 3e-9) at 110 and 1000 s, and the step 
 
 ## 6. Open questions
 
-**Why the energy change fails with gravity.** The momentum-jump term. *Evidence:* changing that entry alone takes growth from 1.49-2.30 to 1.000. *A test that could refute it:* the same one-entry change built into snapy still grows. Why gravity is needed to excite it is a [hypothesis]: the weight of the displaced gas feeds the pressure. Test: drop only `h g drho` from the solve's momentum row and its explicit partner.
+**Why the energy change fails with gravity.** The momentum-jump term. *Evidence:* changing that entry alone takes growth from 1.49-2.30 to 1.000. *A test that could refute it:* the same one-entry change built into snapy still grows. Why gravity is needed to excite it is a [hypothesis]: the weight of the displaced gas feeds the pressure. Test: drop only `h g drho` from the solve's momentum row and its explicit partner. **Stage 2: refuted.** Without that term growth is almost the same; without the density reference it is 1.0000.
 
-**Why the pressure change fails with gravity.** A different reason. *Evidence:* the one-entry change does not cure it (4.0 becomes 4.8 at 0.90/0.05, 200 s), and making the energy flux follow does. It is stable up to -3 m/s2 there and grows at -10. [Hypothesis]: the leftover heat error changes the density, and its weight drives the next transfer. Test: reset T to 348 K after each step while keeping p; if it still grows, this is wrong.
+**Why the pressure change fails with gravity.** A different reason. *Evidence:* the one-entry change does not cure it (4.0 becomes 4.8 at 0.90/0.05, 200 s), and making the energy flux follow does. It is stable up to -3 m/s2 there and grows at -10. [Hypothesis]: the leftover heat error changes the density, and its weight drives the next transfer. Test: reset T to 348 K after each step while keeping p; if it still grows, this is wrong. **Stage 2: refuted.** It still grows, faster in four of five cases.
 
 **Why growth is not monotonic in the step.** Growth depends on whether a growing mode stays on its own branch. *Evidence* (0.80/0.05, -10 m/s2, key on):
 
@@ -173,7 +179,7 @@ Checked in the model: norm 1.00000000 (to 3e-9) at 110 and 1000 s, and the step 
 | 170 s | 1.001 | the growing eigenvectors point into another branch (mismatch 49 % or more) |
 | 200, 210, 250 s | 1.37-2.28 | the velocity at the contact reverses every step; factors swing between 0.17 and 16, and the growth is their average |
 
-Starts matter: at 150 s only 8 of 20 grow. *A test that could refute it:* replace the upwind switch by a smooth blend; if the windows stay where they are, this is wrong. I have no formula for the window edges.
+Starts matter: at 150 s only 8 of 20 grow. *A test that could refute it:* replace the upwind switch by a smooth blend; if the windows stay where they are, this is wrong. **Stage 2:** blending the implicit transfer's donor choice leaves the windows in place, so that switch is not the cause; the others were not tested. I have no formula for the window edges.
 
 ## 7. Moving contact, for part 3
 
@@ -186,11 +192,11 @@ Not part of the rule. 384 layers, 20 steps of 1.25 s, peak error in K:
 | 0.90/0.05, -40 m/s, 0 | 18.84 | 67.57 | **9.64** |
 | 0.65/0.05, -40 m/s, -0.001 | 94.3 | not run | 96.0 |
 
-What is left should be the explicit stage's own error. [hypothesis] The #494 error is untouched, as expected.
+What is left is the explicit stage's own error: 3.51 K in the first row (stage 2). [computed] The 37.57 K column has inconsistent face values, see the correction at the top. The #494 error is untouched, as expected.
 
 ## 8. Facts for the next job
 
-- **Second solve:** the filter's solve would have to use the net flux already in the register as its A. Not derived or run.
+- **Second solve:** the filter's solve would have to use the net flux already in the register as its A. Derived and run in the model in stage 2.
 - **#488:** the donor limit must act on F, before species and energy are formed from it.
 - **Cost:** the blocks stay 3x3, but the donor choice needs a second pass, with a new factorisation, unless the first donor is accepted.
 - **Graph capture:** the repeat until the donors agree is data dependent. A fixed number of passes would be needed.
