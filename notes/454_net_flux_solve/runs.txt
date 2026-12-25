@@ -1,0 +1,329 @@
+== v110
+RES 0.8 g-10 dt110 key1 CODE: G max 1.0001 med 1.0000 min 0.9999 step-range [0.992,1.019] | eps/10 1.0000 | rho(M) 1.1548@0 next 1.0000@0 1.0000@0, inc/10 1.1826 | base 4e-12
+RES 0.8 g-10 dt110 key1 code: G max 1.0002 med 1.0001 min 0.9999 step-range [0.985,1.026] | eps/10 1.0011 | rho(M) 1.1220@0 next 1.0000@0 1.0000@0, inc/10 1.2230 | base 1e-12
+RES 0.8 g-10 dt110 key0 CODE: G max 636.7922 med 636.7922 min 636.7922 step-range [636.792,636.792] | eps/10 637.2807 | rho(M) 636.1635@0 next 2.1069@180 1.3888@180, inc/10 636.2239 | base 3e-11
+RES 0.8 g-10 dt110 key0 code: G max 636.7922 med 636.7922 min 636.7922 step-range [636.792,636.792] | eps/10 637.2807 | rho(M) 636.1642@0 next 2.1069@180 1.3888@180, inc/10 636.2238 | base 4e-11
+== v150
+RES 0.8 g-10 dt150 key1 CODE: G max 2.0718 med 1.0002 min 0.9999 step-range [2.070,2.074] | eps/10 2.0625 | rho(M) 2.0797@0 next 1.9505@180 1.7446@180, inc/10 2.0758 | base 3e-12
+RES 0.8 g-10 dt150 key1 code: G max 2.0718 med 1.0001 min 0.9998 step-range [2.070,2.074] | eps/10 2.0625 | rho(M) 2.0962@0 next 1.9530@180 1.7735@180, inc/10 2.0515 | base 3e-12
+RES 0.8 g-10 dt150 key0 CODE: G max 1590.2608 med 1590.2608 min 1590.2608 step-range [1590.261,1590.261] | eps/10 1592.3391 | rho(M) 1587.7821@0 next 2.2243@180 1.7609@180, inc/10 1587.8809 | base 8e-11
+RES 0.8 g-10 dt150 key0 code: G max 1590.2608 med 1590.2608 min 1590.2608 step-range [1590.261,1590.261] | eps/10 1592.3391 | rho(M) 1587.7802@0 next 2.2243@180 1.7609@180, inc/10 1587.8858 | base 8e-11
+== v200
+RES 0.8 g-10 dt200 key1 CODE: G max 1.3680 med 1.0039 min 1.0029 step-range [0.273,7.487] | eps/10 1.0291 | rho(M) 10.7656@180 next 1.0306@0 1.0000@0, inc/10 12.3992 | base 2e-11
+RES 0.8 g-10 dt200 key1 code: G max 1.3703 med 1.0041 min 1.0019 step-range [0.285,7.265] | eps/10 1.0412 | rho(M) 10.4052@180 next 1.0000@-0 1.0000@0, inc/10 10.4427 | base 2e-11
+RES 0.8 g-10 dt200 key0 CODE: G max 3361.9678 med 3361.9678 min 3361.9678 step-range [3361.968,3361.968] | eps/10 3368.7189 | rho(M) 3353.2536@0 next 6.6992@180 2.0773@180, inc/10 3354.3191 | base 1e-10
+RES 0.8 g-10 dt200 key0 code: G max 3361.9678 med 3361.9678 min 3361.9678 step-range [3361.968,3361.968] | eps/10 3368.7189 | rho(M) 3353.2558@0 next 6.6992@180 2.0773@180, inc/10 3354.2757 | base 2e-10
+== v250
+RES 0.8 g-10 dt250 key1 CODE: G max 2.2835 med 1.0067 min 1.0041 step-range [0.323,16.130] | eps/10 1.7593 | rho(M) 7.1510@0 next 2.0392@180 1.0321@10, inc/10 7.1740 | base 1e-11
+RES 0.8 g-10 dt250 key1 code: G max 2.2835 med 1.0066 min 1.0044 step-range [0.323,16.130] | eps/10 1.7593 | rho(M) 7.1510@0 next 2.0392@180 1.0321@10, inc/10 7.1746 | base 1e-11
+RES 0.8 g-10 dt250 key0 CODE: G max 4805.6133 med 4805.6133 min 4805.6133 step-range [4805.613,4805.613] | eps/10 4817.3695 | rho(M) 4792.0361@0 next 26.4892@180 2.0843@180, inc/10 4792.4128 | base 1e-10
+RES 0.8 g-10 dt250 key0 code: G max 4805.6133 med 4805.6133 min 4805.6133 step-range [4805.613,4805.613] | eps/10 4817.3696 | rho(M) 4792.0409@0 next 26.4893@180 2.0843@180, inc/10 4792.3467 | base 9e-11
+== l110
+RES filter on dt 110 seed 12: G 1.0048 | Euler defect median 7.3e-03 90% 1.2e-02 | eig [-1.642+0.j     1.627+0.167j]
+== l150
+RES filter on dt 150 seed 12: G 2.0478 | Euler defect median 8.5e-03 90% 1.6e-02 | eig [ 4.312+0.j    -0.349+2.664j]
+== l200
+RES filter on dt 200 seed 12: G 1.1038 | Euler defect median 4.2e-03 90% 1.9e-02 | eig [1.404+3.548j 1.404-3.548j]
+== l250
+RES filter on dt 250 seed 12: G 1.6157 | Euler defect median 2.5e-03 90% 7.3e-03 | eig [ -3.533+0.j -29.839+0.j]
+== scan
+RES 100 s: G max 1.000 median 1.000 starts>1.02 0/20 | flips 0.00 | leading eigenvalue on 4 states +1.14 +1.14 +2.48+1.23i +1.14 | same state, sign reversed: factor 1.000, forward 1.000
+RES 110 s: G max 1.000 median 1.000 starts>1.02 0/20 | flips 0.00 | leading eigenvalue on 4 states +1.15 +1.15 +1.15 +1.15 | same state, sign reversed: factor 1.000, forward 1.000
+RES 120 s: G max 1.000 median 1.000 starts>1.02 0/20 | flips 0.00 | leading eigenvalue on 4 states +1.17 +1.17 +1.17 +1.17 | same state, sign reversed: factor 1.000, forward 1.000
+RES 130 s: G max 1.635 median 1.040 starts>1.02 15/20 | flips 0.00 | leading eigenvalue on 4 states +2.20 +2.20 +2.20 +2.20 | same state, sign reversed: factor 2.198, forward 0.247
+RES 140 s: G max 1.957 median 1.913 starts>1.02 12/20 | flips 0.00 | leading eigenvalue on 4 states -2.07 -2.07 -2.07 -2.07 | same state, sign reversed: factor 13.409, forward 5.103
+RES 150 s: G max 2.072 median 1.000 starts>1.02 8/20 | flips 0.00 | leading eigenvalue on 4 states +2.10 +2.10 +2.10 +2.10 | same state, sign reversed: factor 0.975, forward 2.070
+RES 160 s: G max 1.865 median 1.000 starts>1.02 5/20 | flips 0.00 | leading eigenvalue on 4 states -2.14 -2.14 -2.14 -2.14 | same state, sign reversed: factor 1.349, forward 2.923
+RES 170 s: G max 1.001 median 1.001 starts>1.02 0/20 | flips 0.00 | leading eigenvalue on 4 states +1.40 -3.35 +3.48 +1.81+0.90i | same state, sign reversed: factor 1.000, forward 1.000
+RES 180 s: G max 1.203 median 1.002 starts>1.02 4/20 | flips 0.00 | leading eigenvalue on 4 states +3.94 +3.93 +3.93 +3.93 | same state, sign reversed: factor 0.500, forward 1.560
+RES 190 s: G max 1.127 median 1.003 starts>1.02 2/20 | flips 0.00 | leading eigenvalue on 4 states +20.40 -4.21 +15.81 +4.51 | same state, sign reversed: factor 0.969, forward 1.020
+RES 200 s: G max 1.368 median 1.004 starts>1.02 7/20 | flips 0.00 | leading eigenvalue on 4 states +7.29 +7.22 +7.29 +7.39 | same state, sign reversed: factor 4.077, forward 3.873
+RES 210 s: G max 1.508 median 1.040 starts>1.02 10/20 | flips 0.00 | leading eigenvalue on 4 states +9.57 +7.66 +8.52 +9.54 | same state, sign reversed: factor 29.499, forward 14.080
+RES 220 s: G max 1.698 median 1.644 starts>1.02 14/20 | flips 0.00 | leading eigenvalue on 4 states +7.24 +7.24 +7.24 +7.24 | same state, sign reversed: factor 9.152, forward 5.118
+RES 230 s: G max 1.891 median 1.358 starts>1.02 11/20 | flips 0.00 | leading eigenvalue on 4 states +9.48 +9.48 +9.48 +9.48 | same state, sign reversed: factor 32.270, forward 12.265
+RES 240 s: G max 2.106 median 1.024 starts>1.02 10/20 | flips 0.00 | leading eigenvalue on 4 states +1.94+1.80i +2.01+1.70i +2.10+1.56i +2.20+1.37i | same state, sign reversed: factor 16.017, forward 6.763
+RES 250 s: G max 2.283 median 1.007 starts>1.02 5/20 | flips 0.00 | leading eigenvalue on 4 states -18.61 -18.61 -18.61 -18.61 | same state, sign reversed: factor 0.620, forward 0.323
+RES 260 s: G max 2.387 median 1.007 starts>1.02 6/20 | flips 0.00 | leading eigenvalue on 4 states +6.05 +6.05 +6.05 +6.05 | same state, sign reversed: factor 42.903, forward 14.901
+RES 280 s: G max 2.438 median 1.012 starts>1.02 3/20 | flips 0.00 | leading eigenvalue on 4 states -19.93 -19.93 -19.93 -19.93 | same state, sign reversed: factor 0.470, forward 0.659
+RES 300 s: G max 1.055 median 1.055 starts>1.02 20/20 | flips 0.00 | leading eigenvalue on 4 states +4.09+3.52i +10.07 +3.64+5.72i +3.15+6.57i | same state, sign reversed: factor 0.994, forward 1.071
+== cone
+RES cone 110 s: G max 1.000 | sign flips per step of v at contact 0.12, of T 0.00 | factor min/max over 60 steps 1.00/1.00 | mismatch (eigenvalue) of best growing eigenvectors 0.06(+1.15) 0.06(+1.15) 0.06(+1.15)
+RES cone 130 s: G max 1.635 | sign flips per step of v at contact 0.00, of T 0.00 | factor min/max over 60 steps 0.25/10.81 | mismatch (eigenvalue) of best growing eigenvectors 0.08(-1.32) 0.08(-1.32) 0.08(-1.32)
+RES cone 140 s: G max 1.957 | sign flips per step of v at contact 0.00, of T 0.51 | factor min/max over 60 steps 0.48/5.10 | mismatch (eigenvalue) of best growing eigenvectors 0.32(-2.07) 0.32(-2.07) 0.32(-2.07)
+RES cone 150 s: G max 2.072 | sign flips per step of v at contact 0.00, of T 0.00 | factor min/max over 60 steps 2.07/2.07 | mismatch (eigenvalue) of best growing eigenvectors 0.01(+2.10) 0.01(+2.10) 0.01(+2.10)
+RES cone 160 s: G max 1.865 | sign flips per step of v at contact 0.00, of T 0.00 | factor min/max over 60 steps 1.18/2.93 | mismatch (eigenvalue) of best growing eigenvectors 0.02(+1.73) 0.02(+1.73) 0.02(+1.73)
+RES cone 170 s: G max 1.001 | sign flips per step of v at contact 0.08, of T 0.00 | factor min/max over 60 steps 1.00/1.02 | mismatch (eigenvalue) of best growing eigenvectors 0.49(+2.32) 0.53(+2.32) 0.58(+4.52)
+RES cone 200 s: G max 1.368 | sign flips per step of v at contact 1.00, of T 0.00 | factor min/max over 60 steps 0.28/7.28 | mismatch (eigenvalue) of best growing eigenvectors 0.61(+1.53) 0.82(+7.36) 0.82(+7.29)
+RES cone 210 s: G max 1.508 | sign flips per step of v at contact 1.00, of T 0.00 | factor min/max over 60 steps 0.17/14.08 | mismatch (eigenvalue) of best growing eigenvectors 0.12(-1.79) 0.16(-1.92) 0.42(-1.90)
+RES cone 250 s: G max 2.283 | sign flips per step of v at contact 1.00, of T 0.00 | factor min/max over 60 steps 0.32/16.13 | mismatch (eigenvalue) of best growing eigenvectors 1.00(-18.61) 1.00(-18.61) 1.00(-18.61)
+== chk
+RES norm 0.8 amp 0.01 K: centred ||step|| 1.000000068
+RES norm 0.8 amp 0.001 K: centred ||step|| 1.000000068
+RES norm 0.8 amp 0.0001 K: centred ||step|| 1.000000068
+RES norm 0.8 amp 1e-05 K: centred ||step|| 1.000000067
+RES exact linear 0.8: smallest eigenvalue of sym part -4.8e-14, ||R(A)|| 1.000000000000, |code step - R(A)| 8.4e-04
+RES norm 0.9 amp 0.01 K: centred ||step|| 1.000000872
+RES norm 0.9 amp 0.001 K: centred ||step|| 1.000000870
+RES norm 0.9 amp 0.0001 K: centred ||step|| 1.000000869
+RES norm 0.9 amp 1e-05 K: centred ||step|| 1.000000871
+RES exact linear 0.9: smallest eigenvalue of sym part 3.5e-14, ||R(A)|| 1.000000000000, |code step - R(A)| 1.8e-03
+RES op g-10 0.8/.05: code/face-operator ratio, faces 20..27 (contact is 23): min [ 0.98   0.616 -0.197  0.2    0.995  0.995  0.993  0.947] max [1.021 1.122 1.018 3.365 1.024 1.013 1.01  1.019]
+RES op g-10 0.05/.05: code/face-operator ratio, faces 20..27 (contact is 23): min [0.993 0.993 0.994 0.993 0.993 0.995 0.993 0.947] max [1.034 1.05  1.006 1.025 1.026 1.013 1.01  1.019]
+== oper
+RES operator 0.8 g0: |code flux - face operator|/max: contact 2.2e-06, all faces 9.4e-06
+RES conserve 0.8 g0: 40 steps, start about 1 K: drift [2.1e-15 1.8e-15 2.8e-15 2.4e-15] (dry,He,H2O,E+PE); max |dT| end 0.00 K; donor iterations at most 2, cycles 0, species sum - mass 6.9e-14, min partial density 4.2e-03
+RES operator 0.8 g-10: |code flux - face operator|/max: contact 2.5e-01, all faces 2.5e-01
+RES conserve 0.8 g-10: 40 steps, start about 1 K: drift [2.0e-15 2.4e-15 2.3e-15 2.1e-15] (dry,He,H2O,E+PE); max |dT| end 0.62 K; donor iterations at most 2, cycles 0, species sum - mass 4.2e-13, min partial density 2.8e-03
+RES operator 0.9 g0: |code flux - face operator|/max: contact 2.2e-06, all faces 1.1e-05
+RES conserve 0.9 g0: 40 steps, start about 1 K: drift [2.4e-15 1.9e-15 2.0e-15 2.4e-15] (dry,He,H2O,E+PE); max |dT| end 0.00 K; donor iterations at most 2, cycles 0, species sum - mass 1.5e-13, min partial density 4.2e-03
+RES operator 0.9 g-10: |code flux - face operator|/max: contact 2.7e-01, all faces 2.7e-01
+RES conserve 0.9 g-10: 40 steps, start about 1 K: drift [2.1e-15 2.6e-15 2.2e-15 2.5e-15] (dry,He,H2O,E+PE); max |dT| end 1.07 K; donor iterations at most 3, cycles 0, species sum - mass 4.2e-13, min partial density 2.4e-03
+RES energy norm 0.65 g0 dt110 donor-cell: ||step|| on (p,v) = 1.000000002, spectral radius 1.000000002
+RES energy norm 0.65 g0 dt1000 donor-cell: ||step|| on (p,v) = 1.000000002, spectral radius 1.000000002
+RES energy norm 0.8 g0 dt110 donor-cell: ||step|| on (p,v) = 0.999999997, spectral radius 0.999999997
+RES energy norm 0.8 g0 dt1000 donor-cell: ||step|| on (p,v) = 1.000000000, spectral radius 1.000000000
+RES energy norm 0.9 g0 dt110 donor-cell: ||step|| on (p,v) = 1.000000001, spectral radius 1.000000001
+RES energy norm 0.9 g0 dt1000 donor-cell: ||step|| on (p,v) = 1.000000001, spectral radius 1.000000001
+== pg
+RES pg P g0 dt200: G max 1.000 median 1.000
+RES pg P g-0.01 dt200: G max 1.000 median 1.000
+RES pg P g-1 dt200: G max 1.000 median 1.000
+RES pg P g-3 dt200: G max 1.000 median 1.000
+RES pg P g-10 dt200: G max 4.018 median 4.018
+RES pg PV g0 dt200: G max 1.000 median 1.000
+RES pg PV g-0.01 dt200: G max 1.000 median 1.000
+RES pg PV g-1 dt200: G max 1.000 median 1.000
+RES pg PV g-3 dt200: G max 1.000 median 1.000
+RES pg PV g-10 dt200: G max 4.819 median 4.819
+== mov
+RES moving 0.65/.05 v-40 g0 CODE: peak 9.83 K, drift 3e-15, donor it None cyc 0
+RES moving 0.65/.05 v-40 g0 EP: peak 37.57 K, drift 2e-15, donor it 3 cyc 0
+RES moving 0.65/.05 v-40 g0 N: peak 3.60 K, drift 2e-15, donor it 2 cyc 0
+RES moving 0.65/.05 v-40 g0 Nf: peak 3.84 K, drift 2e-15, donor it 2 cyc 0
+RES moving 0.65/.05 v+40 g0 CODE: peak 8.83 K, drift 3e-15, donor it None cyc 0
+RES moving 0.65/.05 v+40 g0 EP: peak 40.81 K, drift 1e-15, donor it 3 cyc 0
+RES moving 0.65/.05 v+40 g0 N: peak 3.23 K, drift 2e-15, donor it 2 cyc 0
+RES moving 0.65/.05 v+40 g0 Nf: peak 3.08 K, drift 2e-15, donor it 2 cyc 0
+RES moving 0.9/.05 v-40 g0 CODE: peak 18.84 K, drift 2e-15, donor it None cyc 0
+RES moving 0.9/.05 v-40 g0 EP: peak 67.57 K, drift 1e-15, donor it 3 cyc 0
+RES moving 0.9/.05 v-40 g0 N: peak 9.64 K, drift 1e-15, donor it 2 cyc 0
+RES moving 0.9/.05 v-40 g0 Nf: peak 10.25 K, drift 1e-15, donor it 2 cyc 0
+RES moving 0.65/.05 v-40 g-0.001 CODE: peak 94.32 K, drift 3e-15, donor it None cyc 0
+RES moving 0.65/.05 v-40 g-0.001 N: peak 95.98 K, drift 2e-15, donor it 2 cyc 0
+== t1
+RES 0.8 g-10 dt110 N     hllc  weno5: G max 1.0000 med 1.0000 nan 0 | base 1e-13 
+RES 0.8 g-10 dt110 Na    hllc  weno5: G max 1.0000 med 1.0000 nan 0 | base 1e-13 
+RES 0.8 g-10 dt110 Nj    hllc  weno5: G max 1.0000 med 1.0000 nan 0 | base 1e-13 
+RES 0.8 g-10 dt110 Nr    hllc  weno5: G max 1.0000 med 1.0000 nan 0 | base 1e-13 
+RES 0.8 g-10 dt110 Nd    hllc  weno5: G max 1.0000 med 1.0000 nan 0 | base 1e-13 
+RES 0.8 g-10 dt110 Nk    hllc  weno5: G max 1.0000 med 1.0000 nan 0 | base 1e-13 
+RES 0.8 g-10 dt110 Naj   hllc  weno5: G max 1.0000 med 1.0000 nan 0 | base 1e-13 
+RES 0.8 g-10 dt110 Nar   hllc  weno5: G max 1.0000 med 1.0000 nan 0 | base 1e-13 
+RES 0.8 g-10 dt110 Nad   hllc  weno5: G max 1.0000 med 1.0000 nan 0 | base 1e-13 
+RES 0.8 g-10 dt110 Nak   hllc  weno5: G max 1.0000 med 1.0000 nan 0 | base 1e-13 
+RES 0.8 g-10 dt110 Njr   hllc  weno5: G max 1.0000 med 1.0000 nan 0 | base 1e-13 
+RES 0.8 g-10 dt110 Njd   hllc  weno5: G max 1.0000 med 1.0000 nan 0 | base 1e-13 
+RES 0.8 g-10 dt110 Njk   hllc  weno5: G max 1.0000 med 1.0000 nan 0 | base 1e-13 
+RES 0.8 g-10 dt110 Nrd   hllc  weno5: G max 1.0000 med 1.0000 nan 0 | base 1e-13 
+RES 0.8 g-10 dt110 Nrk   hllc  weno5: G max 1.0000 med 1.0000 nan 0 | base 1e-13 
+RES 0.8 g-10 dt110 Ndk   hllc  weno5: G max 1.0000 med 1.0000 nan 0 | base 1e-13 
+RES 0.8 g-10 dt110 Najr  hllc  weno5: G max 1.1266 med 1.0000 nan 0 | base 1e-13 
+RES 0.8 g-10 dt110 Najd  hllc  weno5: G max 1.0000 med 1.0000 nan 0 | base 1e-13 
+RES 0.8 g-10 dt110 Najk  hllc  weno5: G max 1.0000 med 1.0000 nan 0 | base 1e-13 
+RES 0.8 g-10 dt110 Nard  hllc  weno5: G max 1.0000 med 1.0000 nan 0 | base 1e-13 
+RES 0.8 g-10 dt110 Nark  hllc  weno5: G max 1.0000 med 1.0000 nan 0 | base 1e-13 
+RES 0.8 g-10 dt110 Nadk  hllc  weno5: G max 1.0000 med 1.0000 nan 0 | base 1e-13 
+RES 0.8 g-10 dt110 Njrd  hllc  weno5: G max 1.0000 med 1.0000 nan 0 | base 1e-13 
+RES 0.8 g-10 dt110 Njrk  hllc  weno5: G max 1.0000 med 1.0000 nan 0 | base 1e-13 
+RES 0.8 g-10 dt110 Njdk  hllc  weno5: G max 1.0000 med 1.0000 nan 0 | base 1e-13 
+RES 0.8 g-10 dt110 Nrdk  hllc  weno5: G max 1.0000 med 1.0000 nan 0 | base 1e-13 
+RES 0.8 g-10 dt110 Najrd hllc  weno5: G max 1.5637 med 1.0000 nan 0 | base 1e-13 
+RES 0.8 g-10 dt110 Najrk hllc  weno5: G max 1.1886 med 1.0000 nan 0 | base 1e-13 
+RES 0.8 g-10 dt110 Najdk hllc  weno5: G max 1.0000 med 1.0000 nan 0 | base 1e-13 
+RES 0.8 g-10 dt110 Nardk hllc  weno5: G max 1.0000 med 1.0000 nan 0 | base 1e-13 
+RES 0.8 g-10 dt110 Njrdk hllc  weno5: G max 1.0000 med 1.0000 nan 0 | base 1e-13 
+RES 0.8 g-10 dt110 Najrdk hllc  weno5: G max 1.5738 med 1.0000 nan 0 | base 1e-13 
+== t2
+RES 0.9 g-10 dt110 N     hllc  weno5: G max 1.0000 med 1.0000 nan 0 | base 1e-13 
+RES 0.9 g-10 dt110 Na    hllc  weno5: G max 1.0000 med 1.0000 nan 0 | base 1e-13 
+RES 0.9 g-10 dt110 Nj    hllc  weno5: G max 1.0000 med 1.0000 nan 0 | base 1e-13 
+RES 0.9 g-10 dt110 Nr    hllc  weno5: G max 1.0000 med 1.0000 nan 0 | base 1e-13 
+RES 0.9 g-10 dt110 Nd    hllc  weno5: G max 1.0000 med 1.0000 nan 0 | base 2e-13 
+RES 0.9 g-10 dt110 Nk    hllc  weno5: G max 1.0000 med 1.0000 nan 0 | base 1e-13 
+RES 0.9 g-10 dt110 Naj   hllc  weno5: G max 1.0000 med 1.0000 nan 0 | base 6e-14 
+RES 0.9 g-10 dt110 Nar   hllc  weno5: G max 1.0000 med 1.0000 nan 0 | base 1e-13 
+RES 0.9 g-10 dt110 Nad   hllc  weno5: G max 1.0000 med 1.0000 nan 0 | base 2e-13 
+RES 0.9 g-10 dt110 Nak   hllc  weno5: G max 1.0000 med 1.0000 nan 0 | base 2e-13 
+RES 0.9 g-10 dt110 Njr   hllc  weno5: G max 1.0000 med 1.0000 nan 0 | base 2e-13 
+RES 0.9 g-10 dt110 Njd   hllc  weno5: G max 1.2643 med 1.0000 nan 0 | base 1e-13 
+RES 0.9 g-10 dt110 Njk   hllc  weno5: G max 1.0000 med 1.0000 nan 0 | base 1e-13 
+RES 0.9 g-10 dt110 Nrd   hllc  weno5: G max 1.0000 med 1.0000 nan 0 | base 1e-13 
+RES 0.9 g-10 dt110 Nrk   hllc  weno5: G max 1.0000 med 1.0000 nan 0 | base 1e-13 
+RES 0.9 g-10 dt110 Ndk   hllc  weno5: G max 1.0000 med 1.0000 nan 0 | base 1e-13 
+RES 0.9 g-10 dt110 Najr  hllc  weno5: G max 1.7289 med 1.0000 nan 0 | base 1e-13 
+RES 0.9 g-10 dt110 Najd  hllc  weno5: G max 1.2533 med 1.2518 nan 0 | base 6e-14 
+RES 0.9 g-10 dt110 Najk  hllc  weno5: G max 1.0000 med 1.0000 nan 0 | base 6e-14 
+RES 0.9 g-10 dt110 Nard  hllc  weno5: G max 1.0000 med 1.0000 nan 0 | base 1e-13 
+RES 0.9 g-10 dt110 Nark  hllc  weno5: G max 1.0000 med 1.0000 nan 0 | base 2e-13 
+RES 0.9 g-10 dt110 Nadk  hllc  weno5: G max 1.0000 med 1.0000 nan 0 | base 2e-13 
+RES 0.9 g-10 dt110 Njrd  hllc  weno5: G max 1.0000 med 1.0000 nan 0 | base 2e-13 
+RES 0.9 g-10 dt110 Njrk  hllc  weno5: G max 1.0000 med 1.0000 nan 0 | base 2e-13 
+RES 0.9 g-10 dt110 Njdk  hllc  weno5: G max 1.2707 med 1.0000 nan 0 | base 1e-13 
+RES 0.9 g-10 dt110 Nrdk  hllc  weno5: G max 1.0000 med 1.0000 nan 0 | base 1e-13 
+RES 0.9 g-10 dt110 Najrd hllc  weno5: G max 2.1966 med 1.5959 nan 0 | base 2e-13 
+RES 0.9 g-10 dt110 Najrk hllc  weno5: G max 1.8601 med 1.0000 nan 0 | base 1e-13 
+RES 0.9 g-10 dt110 Najdk hllc  weno5: G max 1.3748 med 1.1299 nan 0 | base 1e-13 
+RES 0.9 g-10 dt110 Nardk hllc  weno5: G max 1.0000 med 1.0000 nan 0 | base 1e-13 
+RES 0.9 g-10 dt110 Njrdk hllc  weno5: G max 1.0000 med 1.0000 nan 0 | base 2e-13 
+RES 0.9 g-10 dt110 Najrdk hllc  weno5: G max 2.2880 med 1.0009 nan 0 | base 2e-13 
+== t3
+RES 0.9 g-10 dt40 N     hllc  weno5: G max 1.0000 med 1.0000 nan 0 | base 2e-13 
+RES 0.9 g-10 dt40 Na    hllc  weno5: G max 1.0000 med 1.0000 nan 0 | base 2e-13 
+RES 0.9 g-10 dt40 Nj    hllc  weno5: G max 1.0000 med 1.0000 nan 0 | base 2e-13 
+RES 0.9 g-10 dt40 Nr    hllc  weno5: G max 1.0000 med 1.0000 nan 0 | base 2e-13 
+RES 0.9 g-10 dt40 Nd    hllc  weno5: G max 1.0000 med 1.0000 nan 0 | base 2e-13 
+RES 0.9 g-10 dt40 Nk    hllc  weno5: G max 1.0000 med 1.0000 nan 0 | base 2e-13 
+RES 0.9 g-10 dt40 Naj   hllc  weno5: G max 1.0000 med 1.0000 nan 0 | base 2e-13 
+RES 0.9 g-10 dt40 Nar   hllc  weno5: G max 1.0000 med 1.0000 nan 0 | base 2e-13 
+RES 0.9 g-10 dt40 Nad   hllc  weno5: G max 1.0000 med 1.0000 nan 0 | base 2e-13 
+RES 0.9 g-10 dt40 Nak   hllc  weno5: G max 1.0000 med 1.0000 nan 0 | base 2e-13 
+RES 0.9 g-10 dt40 Njr   hllc  weno5: G max 1.0000 med 1.0000 nan 0 | base 2e-13 
+RES 0.9 g-10 dt40 Njd   hllc  weno5: G max 1.1417 med 1.0000 nan 0 | base 2e-13 
+RES 0.9 g-10 dt40 Njk   hllc  weno5: G max 1.0000 med 1.0000 nan 0 | base 2e-13 
+RES 0.9 g-10 dt40 Nrd   hllc  weno5: G max 1.0000 med 1.0000 nan 0 | base 2e-13 
+RES 0.9 g-10 dt40 Nrk   hllc  weno5: G max 1.0000 med 1.0000 nan 0 | base 2e-13 
+RES 0.9 g-10 dt40 Ndk   hllc  weno5: G max 1.0000 med 1.0000 nan 0 | base 2e-13 
+RES 0.9 g-10 dt40 Najr  hllc  weno5: G max 1.4471 med 1.0000 nan 0 | base 2e-13 
+RES 0.9 g-10 dt40 Najd  hllc  weno5: G max 1.1171 med 1.0002 nan 0 | base 2e-13 
+RES 0.9 g-10 dt40 Najk  hllc  weno5: G max 1.0000 med 1.0000 nan 0 | base 2e-13 
+RES 0.9 g-10 dt40 Nard  hllc  weno5: G max 1.0000 med 1.0000 nan 0 | base 2e-13 
+RES 0.9 g-10 dt40 Nark  hllc  weno5: G max 1.0000 med 1.0000 nan 0 | base 2e-13 
+RES 0.9 g-10 dt40 Nadk  hllc  weno5: G max 1.0000 med 1.0000 nan 0 | base 2e-13 
+RES 0.9 g-10 dt40 Njrd  hllc  weno5: G max 1.0000 med 1.0000 nan 0 | base 2e-13 
+RES 0.9 g-10 dt40 Njrk  hllc  weno5: G max 1.0000 med 1.0000 nan 0 | base 2e-13 
+RES 0.9 g-10 dt40 Njdk  hllc  weno5: G max 1.1441 med 1.0000 nan 0 | base 2e-13 
+RES 0.9 g-10 dt40 Nrdk  hllc  weno5: G max 1.0000 med 1.0000 nan 0 | base 2e-13 
+RES 0.9 g-10 dt40 Najrd hllc  weno5: G max 2.1165 med 1.0010 nan 0 | base 2e-13 
+RES 0.9 g-10 dt40 Najrk hllc  weno5: G max 1.5782 med 1.0000 nan 0 | base 2e-13 
+RES 0.9 g-10 dt40 Najdk hllc  weno5: G max 1.1190 med 1.0000 nan 0 | base 2e-13 
+RES 0.9 g-10 dt40 Nardk hllc  weno5: G max 1.0000 med 1.0000 nan 0 | base 2e-13 
+RES 0.9 g-10 dt40 Njrdk hllc  weno5: G max 1.0000 med 1.0000 nan 0 | base 2e-13 
+RES 0.9 g-10 dt40 Najrdk hllc  weno5: G max 2.1898 med 1.0010 nan 0 | base 2e-13 
+== w1
+RES 0.8 g-10 dt110 code  hllc  weno5: G max 1.0002 med 1.0001 nan 0 | base 1e-12 
+RES 0.8 g-10 dt110 codeV hllc  weno5: G max 1.0000 med 1.0000 nan 0 | base 3e-12 
+RES 0.8 g-10 dt110 EV    hllc  weno5: G max 1.0000 med 1.0000 nan 0 | base 1e-13 
+RES 0.8 g-10 dt110 PV    hllc  weno5: G max 1.0000 med 1.0000 nan 0 | base 2e-12 
+RES 0.8 g-10 dt110 EPV   hllc  weno5: G max 1.0000 med 1.0000 nan 0 | base 1e-13 
+RES 0.8 g-10 dt200 code  hllc  weno5: G max 1.3916 med 1.0040 nan 0 | base 2e-11 
+RES 0.8 g-10 dt200 codeV hllc  weno5: G max 1.0041 med 1.0034 nan 0 | base 8e-12 
+RES 0.8 g-10 dt200 EV    hllc  weno5: G max 1.0000 med 1.0000 nan 0 | base 1e-13 
+RES 0.8 g-10 dt200 PV    hllc  weno5: G max 1.5627 med 1.5627 nan 0 | base 2e-12 
+RES 0.8 g-10 dt200 EPV   hllc  weno5: G max 1.0000 med 1.0000 nan 0 | base 1e-13 
+RES 0.9 g-10 dt110 code  hllc  weno5: G max 2.4055 med 2.4050 nan 0 | base 6e-12 
+RES 0.9 g-10 dt110 codeV hllc  weno5: G max 1.0016 med 1.0015 nan 0 | base 7e-13 
+RES 0.9 g-10 dt110 EV    hllc  weno5: G max 1.0000 med 1.0000 nan 0 | base 1e-13 
+RES 0.9 g-10 dt110 PV    hllc  weno5: G max 1.0915 med 1.0912 nan 0 | base 4e-12 
+RES 0.9 g-10 dt110 EPV   hllc  weno5: G max 1.0000 med 1.0000 nan 0 | base 1e-13 
+RES 0.9 g-10 dt40 code  hllc  weno5: G max 1.0001 med 1.0000 nan 0 | base 2e-12 
+RES 0.9 g-10 dt40 codeV hllc  weno5: G max 1.0006 med 1.0000 nan 0 | base 2e-13 
+RES 0.9 g-10 dt40 EV    hllc  weno5: G max 1.0000 med 1.0000 nan 0 | base 2e-13 
+RES 0.9 g-10 dt40 PV    hllc  weno5: G max 1.0000 med 1.0000 nan 0 | base 3e-13 
+RES 0.9 g-10 dt40 EPV   hllc  weno5: G max 1.0000 med 1.0000 nan 0 | base 2e-13 
+RES 0.9 g-10 dt250 code  hllc  weno5: G max 44.4287 med 44.4287 nan 0 | base 2e-10 
+RES 0.9 g-10 dt250 codeV hllc  weno5: G max 181.0354 med 181.0354 nan 0 | base 9e-10 
+RES 0.9 g-10 dt250 EV    hllc  weno5: G max 1.0000 med 1.0000 nan 0 | base 2e-13 
+RES 0.9 g-10 dt250 PV    hllc  weno5: G max 305.7001 med 305.7001 nan 0 | base 1e-08 
+RES 0.9 g-10 dt250 EPV   hllc  weno5: G max 1.0000 med 1.0000 nan 0 | base 2e-13 
+== w2
+RES 0.8 g0 dt110 code  hllc  weno5: G max 1.4727 med 1.4727 nan 0 | base 4e-12 
+RES 0.8 g0 dt110 codeV hllc  weno5: G max 1.3828 med 1.3828 nan 0 | base 3e-12 
+RES 0.8 g0 dt110 EV    hllc  weno5: G max 1.0000 med 0.4522 nan 0 | base 1e-13 
+RES 0.8 g0 dt110 PV    hllc  weno5: G max 1.0000 med 1.0000 nan 0 | base 1e-11 
+RES 0.8 g0 dt110 EPV   hllc  weno5: G max 1.0000 med 0.4551 nan 0 | base 1e-13 
+RES 0.8 g0 dt200 code  hllc  weno5: G max 5.9665 med 5.9665 nan 0 | base 1e-11 
+RES 0.8 g0 dt200 codeV hllc  weno5: G max 5.5839 med 5.5839 nan 0 | base 4e-12 
+RES 0.8 g0 dt200 EV    hllc  weno5: G max 1.0000 med 0.4535 nan 0 | base 1e-13 
+RES 0.8 g0 dt200 PV    hllc  weno5: G max 1.0000 med 1.0000 nan 0 | base 6e-12 
+RES 0.8 g0 dt200 EPV   hllc  weno5: G max 1.0000 med 0.4554 nan 0 | base 1e-13 
+RES 0.9 g0 dt110 code  hllc  weno5: G max 5.2190 med 5.2190 nan 0 | base 2e-12 
+RES 0.9 g0 dt110 codeV hllc  weno5: G max 4.6049 med 4.6049 nan 0 | base 8e-12 
+RES 0.9 g0 dt110 EV    hllc  weno5: G max 1.0000 med 0.4686 nan 0 | base 1e-13 
+RES 0.9 g0 dt110 PV    hllc  weno5: G max 1.0000 med 1.0000 nan 0 | base 7e-12 
+RES 0.9 g0 dt110 EPV   hllc  weno5: G max 1.0000 med 0.5033 nan 0 | base 1e-13 
+RES 0.9 g0 dt40 code  hllc  weno5: G max 1.0000 med 1.0000 nan 0 | base 6e-13 
+RES 0.9 g0 dt40 codeV hllc  weno5: G max 1.0000 med 1.0000 nan 0 | base 1e-12 
+RES 0.9 g0 dt40 EV    hllc  weno5: G max 1.0000 med 0.4715 nan 0 | base 1e-13 
+RES 0.9 g0 dt40 PV    hllc  weno5: G max 1.0000 med 1.0000 nan 0 | base 3e-12 
+RES 0.9 g0 dt40 EPV   hllc  weno5: G max 1.0000 med 0.5112 nan 0 | base 2e-13 
+RES 0.9 g0 dt250 code  hllc  weno5: G max 50.3505 med 50.3505 nan 0 | base 8e-11 
+RES 0.9 g0 dt250 codeV hllc  weno5: G max 53.9764 med 53.9764 nan 0 | base 1e-11 
+RES 0.9 g0 dt250 EV    hllc  weno5: G max 1.0000 med 0.4712 nan 0 | base 1e-13 
+RES 0.9 g0 dt250 PV    hllc  weno5: G max 1.0000 med 1.0000 nan 0 | base 1e-11 
+RES 0.9 g0 dt250 EPV   hllc  weno5: G max 1.0000 med 0.5004 nan 0 | base 1e-13 
+== abl_b2
+RES 0.8 g-10 dt110 code  roe   weno5: G max 2.3725 med 2.3719 nan 0 | base 7e-12 
+RES 0.8 g-10 dt110 code  lmars weno5: G max 1.0005 med 1.0000 nan 0 | base 4e-12 
+RES 0.8 g-10 dt110 E     roe   weno5: G max 1.4048 med 1.0000 nan 0 | base 1e-13 
+RES 0.8 g-10 dt110 E     lmars weno5: G max 1.6069 med 1.0000 nan 0 | base 1e-13 
+RES 0.8 g-10 dt110 EP    roe   weno5: G max 1.5704 med 1.0000 nan 0 | base 1e-13 
+RES 0.8 g-10 dt110 EP    lmars weno5: G max 1.4853 med 1.0000 nan 0 | base 1e-13 
+RES 0.8 g-10 dt110 N     roe   weno5: G max 1.0000 med 1.0000 nan 0 | base 1e-13 
+RES 0.8 g-10 dt110 N     lmars weno5: G max 1.0000 med 1.0000 nan 0 | base 1e-13 
+RES 0.8 g-10 dt200 code  roe   weno5: G max 30.7215 med 30.7215 nan 0 | base 7e-12 
+RES 0.8 g-10 dt200 code  lmars weno5: G max 1.7369 med 1.0028 nan 0 | base 3e-12 
+RES 0.8 g-10 dt200 E     roe   weno5: G max 1.5112 med 1.0000 nan 0 | base 1e-13 
+RES 0.8 g-10 dt200 E     lmars weno5: G max 1.4073 med 1.0000 nan 0 | base 1e-13 
+RES 0.8 g-10 dt200 EP    roe   weno5: G max 1.5534 med 1.0000 nan 0 | base 1e-13 
+RES 0.8 g-10 dt200 EP    lmars weno5: G max 1.5537 med 1.0000 nan 0 | base 1e-13 
+RES 0.8 g-10 dt200 N     roe   weno5: G max 1.0000 med 1.0000 nan 0 | base 1e-13 
+RES 0.8 g-10 dt200 N     lmars weno5: G max 1.0000 med 1.0000 nan 0 | base 1e-13 
+RES 0.9 g-10 dt110 code  roe   weno5: G max 21.5897 med 21.5897 nan 0 | base 2e-12 
+RES 0.9 g-10 dt110 code  lmars weno5: G max 1.0030 med 1.0008 nan 0 | base 4e-12 
+RES 0.9 g-10 dt110 E     roe   weno5: G max 2.2497 med 2.2225 nan 0 | base 5e-13 
+RES 0.9 g-10 dt110 E     lmars weno5: G max 2.2347 med 2.2327 nan 0 | base 2e-13 
+RES 0.9 g-10 dt110 EP    roe   weno5: G max 2.3260 med 2.3260 nan 0 | base 5e-13 
+RES 0.9 g-10 dt110 EP    lmars weno5: G max 2.3001 med 2.3000 nan 0 | base 6e-14 
+RES 0.9 g-10 dt110 N     roe   weno5: G max 1.0000 med 1.0000 nan 0 | base 2e-13 
+RES 0.9 g-10 dt110 N     lmars weno5: G max 1.0000 med 1.0000 nan 0 | base 2e-13 
+RES 0.9 g-10 dt200 code  roe   weno5: G max 199.8566 med 124.4231 nan 0 | base 5e-11 
+RES 0.9 g-10 dt200 code  lmars weno5: G max 3.5285 med 3.5285 nan 0 | base 4e-11 
+RES 0.9 g-10 dt200 E     roe   weno5: G max 2.2820 med 1.6301 nan 0 | base 3e-13 
+RES 0.9 g-10 dt200 E     lmars weno5: G max 2.2717 med 2.2705 nan 0 | base 2e-13 
+RES 0.9 g-10 dt200 EP    roe   weno5: G max 2.3427 med 2.3426 nan 0 | base 5e-13 
+RES 0.9 g-10 dt200 EP    lmars weno5: G max 2.3303 med 2.3225 nan 0 | base 2e-13 
+RES 0.9 g-10 dt200 N     roe   weno5: G max 1.0000 med 1.0000 nan 0 | base 2e-13 
+RES 0.9 g-10 dt200 N     lmars weno5: G max 1.0000 med 1.0000 nan 0 | base 1e-13 
+== srch
+RES search (0.8, 110.0, 'N') G max over 40 starts 1.00000
+RES search (0.8, 150.0, 'N') G max over 40 starts 1.00000
+RES search (0.8, 200.0, 'N') G max over 40 starts 1.00000
+RES search (0.8, 250.0, 'N') G max over 40 starts 1.00000
+RES search (0.9, 110.0, 'N') G max over 40 starts 1.00000
+RES search (0.9, 150.0, 'N') G max over 40 starts 1.00000
+RES search (0.9, 200.0, 'N') G max over 40 starts 1.00000
+RES search (0.9, 250.0, 'N') G max over 40 starts 1.00000
+== x110.12.log (snapy, 8 columns, filter off)
+{"arm": "x", "dt": 110.0, "seed": 12, "steps": 300, "last": 200, "growth": 1.0049323291192864, "growth_min": 0.9152667099669998, "growth_max": 1.0987729784801559
+== x110.13.log (snapy, 8 columns, filter off)
+{"arm": "x", "dt": 110.0, "seed": 13, "steps": 300, "last": 200, "growth": 1.004865039911308, "growth_min": 0.9136866429457768, "growth_max": 1.1085068654210772
+== x110.14.log (snapy, 8 columns, filter off)
+{"arm": "x", "dt": 110.0, "seed": 14, "steps": 300, "last": 200, "growth": 1.007026904877847, "growth_min": 0.9110755739243359, "growth_max": 1.110328406412009
+== x150.12.log (snapy, 8 columns, filter off)
+{"arm": "x", "dt": 150.0, "seed": 12, "steps": 300, "last": 200, "growth": 2.1566757341530813, "growth_min": 2.1565454673577733, "growth_max": 2.1568349599192516
+== x150.13.log (snapy, 8 columns, filter off)
+{"arm": "x", "dt": 150.0, "seed": 13, "steps": 300, "last": 200, "growth": 2.155217324199034, "growth_min": 2.155146461518598, "growth_max": 2.1552982799448728
+== x150.14.log (snapy, 8 columns, filter off)
+{"arm": "x", "dt": 150.0, "seed": 14, "steps": 300, "last": 200, "growth": 2.156645347405816, "growth_min": 2.1564979267054696, "growth_max": 2.1569124743905377
+== x200.12.log (snapy, 8 columns, filter off)
+{"arm": "x", "dt": 200.0, "seed": 12, "steps": 300, "last": 200, "growth": 1.3322662831174819, "growth_min": 0.280932149905766, "growth_max": 7.069498949647367
+== x200.13.log (snapy, 8 columns, filter off)
+{"arm": "x", "dt": 200.0, "seed": 13, "steps": 300, "last": 200, "growth": 1.3225614387654954, "growth_min": 0.48998210269246556, "growth_max": 3.4166092427767585
+== x200.14.log (snapy, 8 columns, filter off)
+{"arm": "x", "dt": 200.0, "seed": 14, "steps": 300, "last": 200, "growth": 1.3283919144519338, "growth_min": 0.2812442422737149, "growth_max": 7.047921530272561
+== x250.12.log (snapy, 8 columns, filter off)
+{"arm": "x", "dt": 250.0, "seed": 12, "steps": 300, "last": 200, "growth": 2.271732839324481, "growth_min": 0.3287226696215839, "growth_max": 15.723263039603804
+== x250.13.log (snapy, 8 columns, filter off)
+{"arm": "x", "dt": 250.0, "seed": 13, "steps": 300, "last": 200, "growth": 2.2716661149797006, "growth_min": 0.32934594975131404, "growth_max": 15.670724736366996
+== x250.14.log (snapy, 8 columns, filter off)
+{"arm": "x", "dt": 250.0, "seed": 14, "steps": 300, "last": 200, "growth": 2.2704238890339914, "growth_min": 0.3076576882108384, "growth_max": 16.798686885408646
