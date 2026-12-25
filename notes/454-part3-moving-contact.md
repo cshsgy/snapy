@@ -83,3 +83,13 @@ Patch: branches `sihe/r454-part3` (main 5c9370f0 + fix + test) and `sihe/r454-pa
 - `sihe/r454-part3` (main 5c9370f0 + fix + test + CMake): 69df42f82816136151acafcbb62c285bbb7c88d4
 - `sihe/r454-part3-on-454` (b495250d + fix, for the key-on arms): 27ee739dab9da0d711c320705b80c9af6f6faf0b
 - this note: `notes/454-part3-moving-contact.md` on `sihe/r454-part3` (the commit that carries this file)
+
+## 8. After delivery: the gate gap (Jiheng 1798233704), tested 2026-12-25 21:25Z
+The rest rows of section 3 with gravity used 5e-5 m/s noise, below umin = 0.01 m/s, so the closure never acted there: they show that the gate protects a contact at rest, nothing more. Test (runs/drift/drift.log; b495250d + fix, #454 key on, 110 s column solve, 0.80/0.05, g = -10, 20 steps = 2200 s, noise seeds 1-3) with a uniform downward drift added, closure off vs on; peak |T - 348| at step 20 (the contact moves at most 220 m, so 348 K is still the exact answer) and growth per step over the last 10 steps:
+| drift | closure off | closure on |
+|---|---|---|
+| 0.005 m/s (below the gate) | 0.020-0.050 K, growth 0.996-0.999 | identical to off |
+| 0.02 m/s | 0.035-0.099 K, 0.997-0.999 | **1.81-3.19 K**, 0.995-1.002 |
+| 0.1 m/s | 0.090-0.238 K, 0.999 | **12.9-14.2 K**, 0.996-1.000 |
+No exponential growth, but a large error as soon as the closure acts under the column solve at slow wind with gravity. **The keyed form as delivered is therefore not safe with `implicit-scheme: 1` at slow vertical wind with gravity; R2.3 must be read as FAIL for that regime.** The explicit scheme is unaffected: the moving contact at g = -10 (-40 m/s, 0.3125 s) goes from 101.59854384505394 K to 0.0116 K with the closure (runs/drift/g10_col.log). The column solve at 1.25 s x 20 (Jiheng's #494 arm) goes 8.955 / 94.374 / 99.761 K -> 6.258 / 6.253 / 6.323 K at g = 0 / -0.001 / -10: the closure removes the gravity part but about 6.3 K of column-solve error remains at that step, which is not explicit transport and belongs to part 2.
+Reading: the closure changes the explicit face densities that the implicit column solve also linearises about (impedances Z = rho c and the transfer S_A); at a slow drift under a 110 s step the implicit part carries the transport, and a face density consistent with (p, y, T) but not with the gravity-balanced reference the solve assumes produces a heat error of its own. This is Jiheng's hypothesis in a second form (an error rather than growth). The closure and the column solve need the joint design (part 2); until then the key is for the explicit scheme, or for the column solve only where no slow drift crosses a composition contact with gravity. Diagnosis of the interaction is the next step on my side.
