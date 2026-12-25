@@ -1,0 +1,15 @@
+START Fri Dec 25 02:59:05 UTC 2026
+[  0%] Built target fmt
+[  0%] Built target gtest
+[  0%] Built target gtest_main
+[ 14%] Built target yaml-cpp
+[ 14%] Built target snap_cuda_release
+[ 14%] Building CXX object src/CMakeFiles/snap_release.dir/mesh/meshblock.cpp.o
+[ 14%] Building CXX object src/CMakeFiles/snap_release.dir/mesh/meshblock_advance.cpp.o
+[ 14%] Building CXX object src/CMakeFiles/snap_release.dir/mesh/meshblock_redo.cpp.o
+[ 14%] Linking CXX shared library ../lib/libsnap_release.so
+[ 85%] Built target snap_release
+[100%] Building CXX object tests/CMakeFiles/test_prescribed_after_sources.release.dir/test_prescribed_after_sources.cpp.o
+[100%] Linking CXX executable test_prescribed_after_sources.release
+[100%] Built target test_prescribed_after_sources.release
+END Fri Dec 25 02:59:55 UTC 2026 rc=0

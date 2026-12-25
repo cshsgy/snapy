@@ -1,0 +1,25 @@
+C481_START 2026-12-25T03:02:22Z fcae2f6b5
+C481_PIP rc=0 2026-12-25T03:02:41Z
+C481_NOCAST rc=0 no cross-dtype op in one FP32 perturbation step besides the 3 energy-reference folds 
+C481_SHORTFALL_cpu rc=0 PASS 
+C481_SHORTFALL_cuda rc=0 PASS 
+C481_BEFORE_CHECKOUT a8df7bf63 srcdiff_vs_main=''
+C481_BEFORE_BUILD rc=0
+C481_BEFORE_GTEST rc=1 [  FAILED  ] FluxRegister.keyed_tracer_wall_bookings_survive_the_hydro (25 ms) [  FAILED  ] FluxRegister.keyed_tracer_wall_bookings_are_fp64 (25 ms) [  FAILED  ] FluxRegister.tracer_step_amounts_equal_the_inventory_change (78 ms) [  FAILED  ] FluxRegister.tracer_stage_rates_start_from_zero_in_every_step (28 ms) [  FAILED  ] FluxRegister.keyed_wall_bookings_on_cuda (517 ms) [  FAILED  ] FluxRegister.tracer_amounts_of_a_block_step (121 ms) [  FAILED  ] FluxRegister.tracer_amounts_match_eager_on_cuda (206 ms) [  PASSED  ] 7 tests. [  FAILED  ] 7 tests, listed below: [  FAILED  ] FluxRegister.keyed_tracer_wall_bookings_survive_the_hydro [  FAILED  ] FluxRegister.keyed_tracer_wall_bookings_are_fp64 [  FAILED  ] FluxRegister.tracer_step_amounts_equal_the_inventory_change [  FAILED  ] FluxRegister.tracer_stage_rates_start_from_zero_in_every_step [  FAILED  ] FluxRegister.keyed_wall_bookings_on_cuda [  FAILED  ] FluxRegister.tracer_amounts_of_a_block_step [  FAILED  ] FluxRegister.tracer_amounts_match_eager_on_cuda 
+C481_BEFORE_FAIL [  FAILED  ] FluxRegister.keyed_tracer_wall_bookings_are_fp64
+C481_BEFORE_FAIL [  FAILED  ] FluxRegister.keyed_tracer_wall_bookings_are_fp64 (25 ms)
+C481_BEFORE_FAIL [  FAILED  ] FluxRegister.keyed_tracer_wall_bookings_survive_the_hydro
+C481_BEFORE_FAIL [  FAILED  ] FluxRegister.keyed_tracer_wall_bookings_survive_the_hydro (25 ms)
+C481_BEFORE_FAIL [  FAILED  ] FluxRegister.keyed_wall_bookings_on_cuda
+C481_BEFORE_FAIL [  FAILED  ] FluxRegister.keyed_wall_bookings_on_cuda (517 ms)
+C481_BEFORE_FAIL [  FAILED  ] FluxRegister.tracer_amounts_match_eager_on_cuda
+C481_BEFORE_FAIL [  FAILED  ] FluxRegister.tracer_amounts_match_eager_on_cuda (206 ms)
+C481_BEFORE_FAIL [  FAILED  ] FluxRegister.tracer_amounts_of_a_block_step
+C481_BEFORE_FAIL [  FAILED  ] FluxRegister.tracer_amounts_of_a_block_step (121 ms)
+C481_BEFORE_FAIL [  FAILED  ] FluxRegister.tracer_stage_rates_start_from_zero_in_every_step
+C481_BEFORE_FAIL [  FAILED  ] FluxRegister.tracer_stage_rates_start_from_zero_in_every_step (28 ms)
+C481_BEFORE_FAIL [  FAILED  ] FluxRegister.tracer_step_amounts_equal_the_inventory_change
+C481_BEFORE_FAIL [  FAILED  ] FluxRegister.tracer_step_amounts_equal_the_inventory_change (78 ms)
+C481_AFTER_REBUILD rc=0 fcae2f6b5
+C481_AFTER_GTEST2 rc=0 [  PASSED  ] 14 tests. 
+C481_DONE 2026-12-25T03:04:00Z

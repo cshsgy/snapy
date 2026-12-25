@@ -1,0 +1,276 @@
+Running main() from $WS/dev/snapy-484/build-nc/_deps/gtest-src/googletest/src/gtest_main.cc
+[==========] Running 14 tests from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 14 tests from FluxRegister
+[ RUN      ] FluxRegister.a_source_post_on_the_walls_is_prescribed_again
+[HydroOptions] forcing:
+  const-gravity: {grav1: -9.8}
+[       OK ] FluxRegister.a_source_post_on_the_walls_is_prescribed_again (18 ms)
+[ RUN      ] FluxRegister.a_source_post_on_the_walls_does_not_reach_du
+[HydroOptions] forcing:
+  const-gravity: {grav1: -9.8}
+[HydroOptions] forcing:
+  const-gravity: {grav1: -9.8}
+[       OK ] FluxRegister.a_source_post_on_the_walls_does_not_reach_du (12 ms)
+[ RUN      ] FluxRegister.a_prescribed_wall_temperature_conducts_in_a_full_step
+[HydroOptions] forcing:
+  diffusion: {dynamic: true, nu_iso: 0., kappa_iso: 2., temperature_inner: 0.0, temperature_outer: 0.0, wall_velocity: stress-free, implicit_radial: false}
+[HydroOptions] forcing:
+  diffusion: {dynamic: true, nu_iso: 0., kappa_iso: 2., temperature_inner: 0.0, temperature_outer: 0.0, wall_velocity: stress-free, implicit_radial: false}
+[       OK ] FluxRegister.a_prescribed_wall_temperature_conducts_in_a_full_step (13 ms)
+[ RUN      ] FluxRegister.the_written_mark_follows_the_writers
+[HydroOptions] forcing:
+  const-gravity: {grav1: -9.8}
+[       OK ] FluxRegister.the_written_mark_follows_the_writers (5 ms)
+[ RUN      ] FluxRegister.keyed_hydro_wall_bookings_survive_the_tracer
+[HydroOptions] forcing:
+  const-gravity: {grav1: -9.8}
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 7.13985e-05
+[HydroOptions] forcing:
+  const-gravity: {grav1: -9.8}
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 7.13985e-05
+[       OK ] FluxRegister.keyed_hydro_wall_bookings_survive_the_tracer (26 ms)
+[ RUN      ] FluxRegister.keyed_tracer_wall_bookings_survive_the_hydro
+[HydroOptions] forcing:
+  const-gravity: {grav1: -9.8}
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 7.13985e-05
+[HydroOptions] forcing:
+  const-gravity: {grav1: -9.8}
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 7.13985e-05
+$WS/dev/snapy-484/tests/test_prescribed_after_sources.cpp:403: Failure
+The difference between b.tracer and b.tracer_expected is 606.23500000000001, which exceeds 1.e-6 * std::abs(b.tracer_expected), where
+b.tracer evaluates to 0,
+b.tracer_expected evaluates to -606.23500000000001, and
+1.e-6 * std::abs(b.tracer_expected) evaluates to 0.000606235.
+[  FAILED  ] FluxRegister.keyed_tracer_wall_bookings_survive_the_hydro (25 ms)
+[ RUN      ] FluxRegister.keyed_tracer_wall_bookings_are_fp64
+[HydroOptions] forcing:
+  const-gravity: {grav1: -9.8}
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 7.13985e-05
+[HydroOptions] forcing:
+  const-gravity: {grav1: -9.8}
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 7.13985e-05
+$WS/dev/snapy-484/tests/test_prescribed_after_sources.cpp:412: Failure
+The difference between b.tracer and b.tracer_expected is 606.23500000000001, which exceeds 1.e-14 * std::abs(b.tracer_expected), where
+b.tracer evaluates to 0,
+b.tracer_expected evaluates to -606.23500000000001, and
+1.e-14 * std::abs(b.tracer_expected) evaluates to 6.0623499999999999e-12.
+relative error -1; the expected total rounded to FP32 is off by -2.4162968959018372e-08
+[  FAILED  ] FluxRegister.keyed_tracer_wall_bookings_are_fp64 (25 ms)
+[ RUN      ] FluxRegister.tracer_step_amounts_equal_the_inventory_change
+[HydroOptions] forcing:
+  const-gravity: {grav1: -9.8}
+$WS/dev/snapy-484/tests/test_prescribed_after_sources.cpp:502: Failure
+The difference between amount() and gained is 43302.5, which exceeds 1.e-12 * gained, where
+amount() evaluates to 0,
+gained evaluates to 43302.5, and
+1.e-12 * gained evaluates to 4.33025e-08.
+step 0: booked 0, gained 43302.5
+Google Test trace:
+$WS/dev/snapy-484/tests/test_prescribed_after_sources.cpp:466: total state, FP64
+key 0 step 0 booked 0 gained 43302.5
+$WS/dev/snapy-484/tests/test_prescribed_after_sources.cpp:502: Failure
+The difference between amount() and gained is 216512.49999999994, which exceeds 1.e-12 * gained, where
+amount() evaluates to 0,
+gained evaluates to 216512.49999999994, and
+1.e-12 * gained evaluates to 2.1651249999999993e-07.
+step 1: booked 0, gained 216512.49999999994
+Google Test trace:
+$WS/dev/snapy-484/tests/test_prescribed_after_sources.cpp:466: total state, FP64
+key 0 step 1 booked 0 gained 216512.49999999994
+$WS/dev/snapy-484/tests/test_prescribed_after_sources.cpp:502: Failure
+The difference between amount() and gained is 90935.250000000058, which exceeds 1.e-12 * gained, where
+amount() evaluates to 0,
+gained evaluates to 90935.250000000058, and
+1.e-12 * gained evaluates to 9.093525000000006e-08.
+step 2: booked 0, gained 90935.250000000058
+Google Test trace:
+$WS/dev/snapy-484/tests/test_prescribed_after_sources.cpp:466: total state, FP64
+key 0 step 2 booked 0 gained 90935.250000000058
+[MeshBlock] Density/pressure at or within 0.1% of the floor, the VIC dry-gas clamp emptied a cell, the limiter patched one or found a NaN, or the saturation adjustment left a cell unadjusted, or the VIC solve rejected a singular/near-singular or nonfinite column, or a passive tracer ended clearly negative (#489). Redoing the step with smaller dt (causes: floor).
+$WS/dev/snapy-484/tests/test_prescribed_after_sources.cpp:515: Failure
+The difference between amount() and gained is 51963, which exceeds 1.e-12 * gained, where
+amount() evaluates to 0,
+gained evaluates to 51963, and
+1.e-12 * gained evaluates to 5.1963e-08.
+after the redo
+Google Test trace:
+$WS/dev/snapy-484/tests/test_prescribed_after_sources.cpp:466: total state, FP64
+[HydroOptions] forcing:
+  const-gravity: {grav1: -9.8}
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 7.13985e-05
+$WS/dev/snapy-484/tests/test_prescribed_after_sources.cpp:502: Failure
+The difference between amount() and gained is 43302.499999999993, which exceeds 1.e-12 * gained, where
+amount() evaluates to 0,
+gained evaluates to 43302.499999999993, and
+1.e-12 * gained evaluates to 4.3302499999999994e-08.
+step 0: booked 0, gained 43302.499999999993
+Google Test trace:
+$WS/dev/snapy-484/tests/test_prescribed_after_sources.cpp:466: perturbation, FP32
+key 1 step 0 booked 0 gained 43302.499999999993
+$WS/dev/snapy-484/tests/test_prescribed_after_sources.cpp:502: Failure
+The difference between amount() and gained is 216512.49999999994, which exceeds 1.e-12 * gained, where
+amount() evaluates to 0,
+gained evaluates to 216512.49999999994, and
+1.e-12 * gained evaluates to 2.1651249999999993e-07.
+step 1: booked 0, gained 216512.49999999994
+Google Test trace:
+$WS/dev/snapy-484/tests/test_prescribed_after_sources.cpp:466: perturbation, FP32
+key 1 step 1 booked 0 gained 216512.49999999994
+$WS/dev/snapy-484/tests/test_prescribed_after_sources.cpp:502: Failure
+The difference between amount() and gained is 90935.250000000058, which exceeds 1.e-12 * gained, where
+amount() evaluates to 0,
+gained evaluates to 90935.250000000058, and
+1.e-12 * gained evaluates to 9.093525000000006e-08.
+step 2: booked 0, gained 90935.250000000058
+Google Test trace:
+$WS/dev/snapy-484/tests/test_prescribed_after_sources.cpp:466: perturbation, FP32
+key 1 step 2 booked 0 gained 90935.250000000058
+[MeshBlock] Density/pressure at or within 0.1% of the floor, the VIC dry-gas clamp emptied a cell, the limiter patched one or found a NaN, or the saturation adjustment left a cell unadjusted, or the VIC solve rejected a singular/near-singular or nonfinite column, or a passive tracer ended clearly negative (#489). Redoing the step with smaller dt (causes: floor).
+$WS/dev/snapy-484/tests/test_prescribed_after_sources.cpp:515: Failure
+The difference between amount() and gained is 51963, which exceeds 1.e-12 * gained, where
+amount() evaluates to 0,
+gained evaluates to 51963, and
+1.e-12 * gained evaluates to 5.1963e-08.
+after the redo
+Google Test trace:
+$WS/dev/snapy-484/tests/test_prescribed_after_sources.cpp:466: perturbation, FP32
+[  FAILED  ] FluxRegister.tracer_step_amounts_equal_the_inventory_change (78 ms)
+[ RUN      ] FluxRegister.tracer_stage_rates_start_from_zero_in_every_step
+[HydroOptions] forcing:
+  const-gravity: {grav1: -9.8}
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 7.13985e-05
+$WS/dev/snapy-484/tests/test_prescribed_after_sources.cpp:542: Failure
+The difference between rates[wall][0].item<double>() and -0.5 * area * (s + 1) is 6495.375, which exceeds 1.e-12 * area, where
+rates[wall][0].item<double>() evaluates to -8660.5,
+-0.5 * area * (s + 1) evaluates to -2165.125, and
+1.e-12 * area evaluates to 4.33025e-09.
+step 1 stage 0
+$WS/dev/snapy-484/tests/test_prescribed_after_sources.cpp:542: Failure
+The difference between rates[wall][0].item<double>() and -0.5 * area * (s + 1) is 6495.375, which exceeds 1.e-12 * area, where
+rates[wall][0].item<double>() evaluates to -10825.625,
+-0.5 * area * (s + 1) evaluates to -4330.25, and
+1.e-12 * area evaluates to 4.33025e-09.
+step 1 stage 1
+$WS/dev/snapy-484/tests/test_prescribed_after_sources.cpp:542: Failure
+The difference between rates[wall][0].item<double>() and -0.5 * area * (s + 1) is 6495.375, which exceeds 1.e-12 * area, where
+rates[wall][0].item<double>() evaluates to -12990.75,
+-0.5 * area * (s + 1) evaluates to -6495.375, and
+1.e-12 * area evaluates to 4.33025e-09.
+step 1 stage 2
+$WS/dev/snapy-484/tests/test_prescribed_after_sources.cpp:542: Failure
+The difference between rates[wall][0].item<double>() and -0.5 * area * (s + 1) is 12990.75, which exceeds 1.e-12 * area, where
+rates[wall][0].item<double>() evaluates to -15155.875,
+-0.5 * area * (s + 1) evaluates to -2165.125, and
+1.e-12 * area evaluates to 4.33025e-09.
+step 2 stage 0
+$WS/dev/snapy-484/tests/test_prescribed_after_sources.cpp:542: Failure
+The difference between rates[wall][0].item<double>() and -0.5 * area * (s + 1) is 12990.75, which exceeds 1.e-12 * area, where
+rates[wall][0].item<double>() evaluates to -17321,
+-0.5 * area * (s + 1) evaluates to -4330.25, and
+1.e-12 * area evaluates to 4.33025e-09.
+step 2 stage 1
+$WS/dev/snapy-484/tests/test_prescribed_after_sources.cpp:542: Failure
+The difference between rates[wall][0].item<double>() and -0.5 * area * (s + 1) is 12990.75, which exceeds 1.e-12 * area, where
+rates[wall][0].item<double>() evaluates to -19486.125,
+-0.5 * area * (s + 1) evaluates to -6495.375, and
+1.e-12 * area evaluates to 4.33025e-09.
+step 2 stage 2
+[  FAILED  ] FluxRegister.tracer_stage_rates_start_from_zero_in_every_step (28 ms)
+[ RUN      ] FluxRegister.keyed_booking_buffers_stay_in_place
+[HydroOptions] forcing:
+  const-gravity: {grav1: -9.8}
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 7.13985e-05
+[       OK ] FluxRegister.keyed_booking_buffers_stay_in_place (24 ms)
+[ RUN      ] FluxRegister.keyed_wall_bookings_on_cuda
+[HydroOptions] forcing:
+  const-gravity: {grav1: -9.8}
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 7.13985e-05
+[HydroOptions] forcing:
+  const-gravity: {grav1: -9.8}
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 7.13985e-05
+hydro wall total   -6062.3495178222656 analytic -6062.3499999999995 relative error -7.954e-08
+tracer wall total  0 analytic -606.23500000000001 relative error -1.000e+00
+$WS/dev/snapy-484/tests/test_prescribed_after_sources.cpp:573: Failure
+The difference between b.tracer and b.tracer_expected is 606.23500000000001, which exceeds 1.e-14 * std::abs(b.tracer_expected), where
+b.tracer evaluates to 0,
+b.tracer_expected evaluates to -606.23500000000001, and
+1.e-14 * std::abs(b.tracer_expected) evaluates to 6.0623499999999999e-12.
+[  FAILED  ] FluxRegister.keyed_wall_bookings_on_cuda (517 ms)
+[ RUN      ] FluxRegister.keyed_stages_are_captured_once_on_cuda
+[HydroOptions] forcing:
+  const-gravity: {grav1: -9.8}
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 7.13985e-05
+captures 3 replays 12 eager 0
+[       OK ] FluxRegister.keyed_stages_are_captured_once_on_cuda (81 ms)
+[ RUN      ] FluxRegister.tracer_amounts_of_a_block_step
+[HydroOptions] forcing:
+  const-gravity: {grav1: -9.8}
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 7.13985e-05
+[HydroOptions] forcing:
+  const-gravity: {grav1: -9.8}
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 7.13985e-05
+$WS/dev/snapy-484/tests/test_prescribed_after_sources.cpp:613: Failure
+Expected: (e[0].item<double>()) < (0.), actual: 0 vs 0
+a step: nothing was booked
+$WS/dev/snapy-484/tests/test_prescribed_after_sources.cpp:613: Failure
+Expected: (e[0].item<double>()) < (0.), actual: 0 vs 0
+a step: nothing was booked
+$WS/dev/snapy-484/tests/test_prescribed_after_sources.cpp:613: Failure
+Expected: (e[0].item<double>()) < (0.), actual: 0 vs 0
+a step: nothing was booked
+$WS/dev/snapy-484/tests/test_prescribed_after_sources.cpp:613: Failure
+Expected: (e[0].item<double>()) < (0.), actual: 0 vs 0
+a step: nothing was booked
+[MeshBlock] Density/pressure at or within 0.1% of the floor, the VIC dry-gas clamp emptied a cell, the limiter patched one or found a NaN, or the saturation adjustment left a cell unadjusted, or the VIC solve rejected a singular/near-singular or nonfinite column, or a passive tracer ended clearly negative (#489). Redoing the step with smaller dt (causes: floor).
+[MeshBlock] Density/pressure at or within 0.1% of the floor, the VIC dry-gas clamp emptied a cell, the limiter patched one or found a NaN, or the saturation adjustment left a cell unadjusted, or the VIC solve rejected a singular/near-singular or nonfinite column, or a passive tracer ended clearly negative (#489). Redoing the step with smaller dt (causes: floor).
+$WS/dev/snapy-484/tests/test_prescribed_after_sources.cpp:613: Failure
+Expected: (e[0].item<double>()) < (0.), actual: 0 vs 0
+a redo: nothing was booked
+$WS/dev/snapy-484/tests/test_prescribed_after_sources.cpp:613: Failure
+Expected: (e[0].item<double>()) < (0.), actual: 0 vs 0
+the step after a redo: nothing was booked
+[  FAILED  ] FluxRegister.tracer_amounts_of_a_block_step (121 ms)
+[ RUN      ] FluxRegister.tracer_amounts_match_eager_on_cuda
+[HydroOptions] forcing:
+  const-gravity: {grav1: -9.8}
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 7.13985e-05
+[HydroOptions] forcing:
+  const-gravity: {grav1: -9.8}
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 7.13985e-05
+$WS/dev/snapy-484/tests/test_prescribed_after_sources.cpp:613: Failure
+Expected: (e[0].item<double>()) < (0.), actual: 0 vs 0
+a step: nothing was booked
+$WS/dev/snapy-484/tests/test_prescribed_after_sources.cpp:613: Failure
+Expected: (e[0].item<double>()) < (0.), actual: 0 vs 0
+a step: nothing was booked
+$WS/dev/snapy-484/tests/test_prescribed_after_sources.cpp:613: Failure
+Expected: (e[0].item<double>()) < (0.), actual: 0 vs 0
+a step: nothing was booked
+$WS/dev/snapy-484/tests/test_prescribed_after_sources.cpp:613: Failure
+Expected: (e[0].item<double>()) < (0.), actual: 0 vs 0
+a step: nothing was booked
+[MeshBlock] Density/pressure at or within 0.1% of the floor, the VIC dry-gas clamp emptied a cell, the limiter patched one or found a NaN, or the saturation adjustment left a cell unadjusted, or the VIC solve rejected a singular/near-singular or nonfinite column, or a passive tracer ended clearly negative (#489). Redoing the step with smaller dt (causes: floor).
+[MeshBlock] Density/pressure at or within 0.1% of the floor, the VIC dry-gas clamp emptied a cell, the limiter patched one or found a NaN, or the saturation adjustment left a cell unadjusted, or the VIC solve rejected a singular/near-singular or nonfinite column, or a passive tracer ended clearly negative (#489). Redoing the step with smaller dt (causes: floor).
+$WS/dev/snapy-484/tests/test_prescribed_after_sources.cpp:613: Failure
+Expected: (e[0].item<double>()) < (0.), actual: 0 vs 0
+a redo: nothing was booked
+$WS/dev/snapy-484/tests/test_prescribed_after_sources.cpp:613: Failure
+Expected: (e[0].item<double>()) < (0.), actual: 0 vs 0
+the step after a redo: nothing was booked
+[  FAILED  ] FluxRegister.tracer_amounts_match_eager_on_cuda (206 ms)
+[----------] 14 tests from FluxRegister (1186 ms total)
+
+[----------] Global test environment tear-down
+[==========] 14 tests from 1 test suite ran. (1186 ms total)
+[  PASSED  ] 7 tests.
+[  FAILED  ] 7 tests, listed below:
+[  FAILED  ] FluxRegister.keyed_tracer_wall_bookings_survive_the_hydro
+[  FAILED  ] FluxRegister.keyed_tracer_wall_bookings_are_fp64
+[  FAILED  ] FluxRegister.tracer_step_amounts_equal_the_inventory_change
+[  FAILED  ] FluxRegister.tracer_stage_rates_start_from_zero_in_every_step
+[  FAILED  ] FluxRegister.keyed_wall_bookings_on_cuda
+[  FAILED  ] FluxRegister.tracer_amounts_of_a_block_step
+[  FAILED  ] FluxRegister.tracer_amounts_match_eager_on_cuda
+
+ 7 FAILED TESTS
