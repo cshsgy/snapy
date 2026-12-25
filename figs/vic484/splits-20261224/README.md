@@ -14,3 +14,5 @@ Wording (Xi 1798153360): at stage 0 of the 412/550 s steps the piece that grows 
 Added 23:45Z: `species_*.md` (species-cut check from the full-row dumps, `analyze_species_cut.py`, `run_gw_full.sh`: no species cut at the step-20 state; at cycle 76 the pass-3b species availability cut acts on H2O and NH3(s) at the 57/58 face, 0.8-2 % at stage 0, 3-15 % at stage 1, 33-73 % at stage 2) and `split_off_c76_{250,300,412,501}.md` (the cycle-76 dt ladder: whole-step density change at 57 = +0.0249, +0.0378, +0.136, +0.180).
 
 Added 01:24Z 12-25: `split_off_c76_250b.md` (the second 250 s step from the end of the first 250 s step of cycle 76; two 250 s steps change level 57 by +0.022 against +0.180 for one 501 s step).
+
+Added 01:49Z 12-25: `split_off_c76_350.md` (the 350 s step: +0.0609 at 57) and `cut_dt_c76.md` / `analyze_cut_dt.py` (stage-2 species cut at the 57/58 face per dt with the dry transfer over the donor dry mass and the density change at 57 per stage).
