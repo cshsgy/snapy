@@ -1,0 +1,166 @@
+diff --git a/src/hydro/hydro_forward.cpp b/src/hydro/hydro_forward.cpp
+index 9db45c1..6e44960 100644
+--- a/src/hydro/hydro_forward.cpp
++++ b/src/hydro/hydro_forward.cpp
+@@ -1,4 +1,5 @@
+ // C/C++
++#include <cstdlib>
+ #include <algorithm>
+ #include <chrono>
+ #include <limits>
+@@ -625,6 +626,11 @@ torch::Tensor HydroImpl::forward_into(StepDt dt, torch::Tensor u,
+     // with a distributed scan, so WB now engages under x1 decomposition too.
+     bool wb_x1 =
+         grav1 && w.size(0) > IPR && options->eos()->type() != "shallow-water";
++    // PRIVATE DIAGNOSTIC, never to be pushed. SNAP_DIAG_WB: 1 balanced x1
++    // reconstruction off; 2 density reference off; 3 pressure reference off.
++    static int const diag_wb =
++        std::getenv("SNAP_DIAG_WB") ? std::atoi(std::getenv("SNAP_DIAG_WB")) : 0;
++    if (diag_wb == 1) wb_x1 = false;
+ 
+     // SNAP_X1_CENTROID_EXACT (spherical-polar): a cell value is the r^2 dr
+     // average, but the reconstruction, the hydrostatic scan and the reference
+@@ -706,6 +712,14 @@ torch::Tensor HydroImpl::forward_into(StepDt dt, torch::Tensor u,
+         input.dp = perturb.pressure_delta;
+       }
+       auto ref = _hydro_ref_x1(input);
++      if (diag_wb == 2) {
++        ref.dref = torch::zeros_like(ref.dref);
++        ref.dsf_lr = torch::zeros_like(ref.dsf_lr);
++      }
++      if (diag_wb == 3) {
++        ref.pref = torch::zeros_like(ref.pref);
++        ref.psf_lo = torch::zeros_like(ref.psf_lo);
++      }
+       if (split_flux) {
+         pressure_base1 = ref.face0;
+         // The unclamped scan satisfies grad(p0)=g*rho0 analytically. Retain
+@@ -738,6 +752,16 @@ torch::Tensor HydroImpl::forward_into(StepDt dt, torch::Tensor u,
+         wb.pressure_delta = perturb.pressure_delta;
+       }
+       wtmp = wb.forward(wx1, ref, *precon1, monitor);
++      if (diag_wb == 4) {  // face density from p, composition and a reconstructed T
++        auto q = wx1.clone();
++        q[IDN] = peos->compute("W->T", {wx1});
++        auto tf = precon1->forward(q, DIM1);
++        for (int side : {ILT, IRT}) {
++          auto f = wtmp[side];
++          auto t0 = peos->compute("W->T", {f});
++          f[IDN].mul_(torch::where(tf[side][IDN] > 0., t0 / tf[side][IDN], 1.));
++        }
++      }
+     } else {
+       if (pmb->policy.fp32() && split_flux) {
+         wtmp = reconstruct_faces(*this, {DIM1, 0, options->disable_flux_x1()},
+@@ -758,6 +782,11 @@ torch::Tensor HydroImpl::forward_into(StepDt dt, torch::Tensor u,
+             : wtmp;
+ 
+     if (terrain) terrain->top_face(wlr1, terrain_coeff);
++    {  // PRIVATE DIAGNOSTIC: the x1 face states given to the Riemann solver
++      auto f = named_buffers(false).find("diag_face");
++      if (f == nullptr) register_buffer("diag_face", wlr1.clone());
++      else f->copy_(wlr1);
++    }
+     if (eg) eg->restore(wlr1, 0);
+ 
+     // Compute hydrostatic pressure correction
+diff --git a/src/implicit/implicit_hydro.cpp b/src/implicit/implicit_hydro.cpp
+index faa405a..6d5fea1 100644
+--- a/src/implicit/implicit_hydro.cpp
++++ b/src/implicit/implicit_hydro.cpp
+@@ -455,6 +455,19 @@ torch::Tensor ImplicitHydroImpl::forward_stage(
+   bool reuse = !retry.defined() && base.defined() && _factored;
+   if (keep) ensure_factors_();
+   if (!retry.defined()) _factored = keep;
++  // PRIVATE DIAGNOSTIC, never to be pushed: inputs of both solves
++  auto keep_ = [&](char const* n, torch::Tensor const& t) {
++    auto p = named_buffers().find(n);
++    if (p == nullptr) register_buffer(n, t.clone());
++    else p->copy_(t);
++  };
++  if (base.defined()) {
++    keep_("diag_change", du);
++    keep_("diag_x", base);
++  } else {
++    keep_("diag_l", du);
++    if (reg) keep_("diag_f1", reg->total(1));
++  }
+   _du0.copy_(du);
+   _mass_corr.zero_();
+ 
+diff --git a/src/recon/reconstruct.cpp b/src/recon/reconstruct.cpp
+index 95c2025..9b5a8fe 100644
+--- a/src/recon/reconstruct.cpp
++++ b/src/recon/reconstruct.cpp
+@@ -12,7 +12,9 @@
+ 
+ #include <snap/eos/equation_of_state.hpp>
+ #include <snap/hydro/hydro.hpp>
++#include <snap/coord/coordinate.hpp>
+ #include <snap/input/check_keys.hpp>
++#include <snap/mesh/meshblock.hpp>
+ 
+ #include "recon_dispatch.hpp"
+ #include "reconstruct.hpp"
+@@ -223,6 +225,8 @@ void ReconstructImpl::reset() {
+   pinterp1 = InterpImpl::create(options->interp(), s, this, "interp1");
+   pinterp2 = InterpImpl::create(options->interp(), velocity_pressure_scheme(s),
+                                 this, "interp2");
++  // DIAGNOSTIC ONLY: [calls, faces acting, faces that qualify], interior faces
++  register_buffer("ct_count", torch::zeros({3}, torch::kInt64));
+ }
+ 
+ void ReconstructImpl::set_x1_faces(torch::Tensor const& x1f) {
+@@ -262,7 +266,7 @@ torch::Tensor ReconstructImpl::forward(torch::Tensor w, int dim, bool floor) {
+ 
+   // the closure acts on full primitive faces only: a caller reconstructing
+   // perturbations (floor=false) restores its references and calls it itself
+-  if (floor && options->consistent_temperature() && nvar > ICY)
++  if (floor && nvar > ICY)
+     consistent_faces(w, dim, result);
+ 
+   floored.clear();
+@@ -360,6 +364,7 @@ void ReconstructImpl::consistent_faces(torch::Tensor const& w, int dim,
+   auto ur = faces[IRT][ivx].narrow(dim - 1, start, nface).abs();
+   act = act & (torch::maximum(ul, ur) > options->consistent_temperature_umin());
+ 
++  auto hit = torch::zeros_like(act);
+   for (int side : {ILT, IRT}) {
+     auto wf = faces[side].narrow(dim, start, nface);
+     auto rho = wf[IDN];
+@@ -367,8 +372,22 @@ void ReconstructImpl::consistent_faces(torch::Tensor const& w, int dim,
+     auto timp = phydro->peos->compute("W->T", {wf});
+     auto ok = act & (trec > 0) & (timp > 0) & torch::isfinite(trec) &
+               torch::isfinite(timp);
++    hit |= ok;
++    if (!options->consistent_temperature()) continue;
+     rho.copy_(torch::where(ok, rho * (timp / trec), rho));
+   }
++  // count each interior face once: strip the ghost rows of the other axes
++  auto pc = phydro->pmb->pcoord;
++  if (w.size(3) > 1 && dim != 3) hit = hit.slice(2, pc->il(), pc->iu() + 1);
++  if (w.size(2) > 1 && dim != 2) hit = hit.slice(1, pc->jl(), pc->ju() + 1);
++  if (w.size(1) > 1 && dim != 1) hit = hit.slice(0, pc->kl(), pc->ku() + 1);
++  auto n = hit.sum().item<int64_t>();
++  for (auto& b : named_buffers(false))
++    if (b.key() == "ct_count") {
++      auto* c = b.value().data_ptr<int64_t>();
++      c[0] += 1, c[2] += n;
++      if (options->consistent_temperature()) c[1] += n;
++    }
+ }
+ 
+ std::shared_ptr<ReconstructImpl> ReconstructImpl::create(
+diff --git a/src/recon/well_balanced_x1.cpp b/src/recon/well_balanced_x1.cpp
+index d1e94f0..2e5cf09 100644
+--- a/src/recon/well_balanced_x1.cpp
++++ b/src/recon/well_balanced_x1.cpp
+@@ -212,7 +212,7 @@ torch::Tensor WellBalancedX1::forward(torch::Tensor wx1,
+   wtmp[IRT][IDN].copy_(torch::where(dkr, dr, density));
+   // consistent-temperature closure on the restored faces (FP64 state only:
+   // the narrowed FP32 input keeps no full cell state to take T from)
+-  if (recon.options->consistent_temperature() && !narrow_input)
++  if (!narrow_input)
+     recon.consistent_faces(wx1, DIM1, wtmp);
+   // key 4, after the floors: the wall face mirrors its owned side, v* = 0
+   for (int s : {0, 1}) {

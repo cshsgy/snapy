@@ -1,0 +1,543 @@
+# drift, current scheme; scheme:closure:wind:step:seed
+RES on:0:0.02:110:1 umin 0.01: peak 1.045 end 0.09934 K at cell +0, growth last half 1.0159, near wind -0.0118/-0.0045/-0.0003/-0.0002/-0.0000/0.0000, max |w| end 9.2e-07, faces acting/step 0-16 steps 7/20, redo 0, conservation 2e-15 {}
+RES on:0:0.1:110:1 umin 0.01: peak 4.459 end 0.09333 K at cell +1, growth last half 0.9894, near wind -0.0589/-0.0226/-0.0009/-0.0009/-0.0000/-0.0000, max |w| end 3.64e-05, faces acting/step 0-32 steps 11/20, redo 0, conservation 2e-15 {}
+RES on:0:0.1:27.5:1 umin 0.01: peak 4.074 end 4.074 K at cell +0, growth last half 1.0001, near wind -0.0969/-0.0670/0.0079/-0.0003/0.0000/-0.0000, max |w| end 4.88e-07, faces acting/step 0-68 steps 16/80, redo 0, conservation 3e-15 {}
+RES on:1:0.02:110:1 umin 0.01: peak 1.97 end 1.951 K at cell +0, growth last half 1.0014, near wind -0.0075/0.0019/-0.0012/0.0001/0.0000/0.0000, max |w| end 0.000691, faces acting/step 0-12 steps 6/20, redo 0, conservation 2e-15 {}
+RES on:1:0.1:110:1 umin 0.01: peak 14.19 end 14.17 K at cell -1, growth last half 1.0002, near wind -0.0389/0.0026/-0.0036/0.0006/0.0003/0.0001, max |w| end 0.000871, faces acting/step 0-20 steps 9/20, redo 0, conservation 2e-15 {}
+RES on:1:0.1:27.5:1 umin 0.01: peak 1.749 end 1.192 K at cell +0, growth last half 0.9998, near wind -0.0909/-0.0705/0.0080/-0.0003/0.0000/-0.0000, max |w| end 4.52e-07, faces acting/step 0-69 steps 16/80, redo 0, conservation 4e-15 {}
+RES on:0:0.02:110:2 umin 0.01: peak 1.016 end 0.03543 K at cell -1, growth last half 1.0405, near wind -0.0118/-0.0045/-0.0008/0.0001/-0.0000/0.0000, max |w| end 7.95e-07, faces acting/step 0-16 steps 6/20, redo 0, conservation 1e-15 {}
+RES on:0:0.1:110:2 umin 0.01: peak 4.441 end 0.2381 K at cell +0, growth last half 0.9804, near wind -0.0589/-0.0226/-0.0015/-0.0005/-0.0000/0.0000, max |w| end 4.13e-06, faces acting/step 0-32 steps 9/20, redo 0, conservation 2e-15 {}
+RES on:0:0.1:27.5:2 umin 0.01: peak 4.07 end 4.07 K at cell +0, growth last half 1.0001, near wind -0.0969/-0.0670/0.0079/-0.0004/0.0000/-0.0000, max |w| end 4.89e-07, faces acting/step 0-68 steps 16/80, redo 0, conservation 4e-15 {}
+RES on:1:0.02:110:2 umin 0.01: peak 1.806 end 1.806 K at cell +0, growth last half 1.0005, near wind -0.0075/0.0018/-0.0011/0.0000/-0.0000/0.0000, max |w| end 2.13e-06, faces acting/step 0-12 steps 5/20, redo 0, conservation 2e-15 {}
+RES on:1:0.1:110:2 umin 0.01: peak 13.47 end 13.47 K at cell -1, growth last half 1.0003, near wind -0.0389/0.0026/-0.0012/-0.0008/0.0001/-0.0000, max |w| end 0.000124, faces acting/step 0-20 steps 9/20, redo 0, conservation 2e-15 {}
+RES on:1:0.1:27.5:2 umin 0.01: peak 1.749 end 1.205 K at cell +0, growth last half 0.9998, near wind -0.0909/-0.0705/0.0079/-0.0003/0.0000/-0.0000, max |w| end 4.52e-07, faces acting/step 0-69 steps 16/80, redo 0, conservation 4e-15 {}
+RES on:0:0.02:110:3 umin 0.01: peak 1.019 end 0.06405 K at cell -1, growth last half 1.0165, near wind -0.0118/-0.0045/-0.0010/0.0000/-0.0000/-0.0000, max |w| end 3.5e-07, faces acting/step 0-16 steps 6/20, redo 0, conservation 2e-15 {}
+RES on:0:0.1:110:3 umin 0.01: peak 4.462 end 0.08987 K at cell +1, growth last half 0.9188, near wind -0.0589/-0.0226/-0.0013/-0.0007/0.0002/-0.0000, max |w| end 1.89e-05, faces acting/step 0-32 steps 10/20, redo 0, conservation 2e-15 {}
+RES on:0:0.1:27.5:3 umin 0.01: peak 4.093 end 4.093 K at cell +0, growth last half 1.0001, near wind -0.0969/-0.0671/0.0080/-0.0004/0.0000/-0.0000, max |w| end 4.87e-07, faces acting/step 0-68 steps 16/80, redo 0, conservation 4e-15 {}
+RES on:1:0.02:110:3 umin 0.01: peak 3.194 end 3.194 K at cell +0, growth last half 1.0352, near wind -0.0075/0.0018/-0.0013/-0.0003/0.0013/-0.0001, max |w| end 0.000448, faces acting/step 0-12 steps 14/20, redo 0, conservation 2e-15 {}
+RES on:1:0.1:110:3 umin 0.01: peak 12.88 end 12.88 K at cell -1, growth last half 1.0015, near wind -0.0389/0.0026/-0.0044/-0.0003/-0.0000/-0.0000, max |w| end 7.33e-05, faces acting/step 0-20 steps 10/20, redo 0, conservation 2e-15 {}
+RES on:1:0.1:27.5:3 umin 0.01: peak 1.758 end 1.227 K at cell +0, growth last half 0.9998, near wind -0.0909/-0.0705/0.0081/-0.0003/0.0000/-0.0000, max |w| end 4.51e-07, faces acting/step 0-69 steps 17/80, redo 0, conservation 4e-15 {}
+
+# drift, current at 0.02 m/s and 27.5 s; model of the current scheme; explicit
+RES on:0:0.02:27.5:1 umin 0.01: peak 0.825 end 0.825 K at cell +0, growth last half 1.0001, near wind -0.0194/-0.0134/0.0016/-0.0001/0.0000/-0.0000, max |w| end 1.06e-07, faces acting/step 0-56 steps 8/80, redo 0, conservation 4e-15 {}
+RES on:1:0.02:27.5:1 umin 0.01: peak 0.2029 end 0.03746 K at cell +0, growth last half 1.0014, near wind -0.0182/-0.0141/0.0016/-0.0001/0.0000/-0.0000, max |w| end 1.06e-07, faces acting/step 0-56 steps 7/80, redo 0, conservation 4e-15 {}
+RES on:0:0.02:27.5:2 umin 0.01: peak 0.8241 end 0.8241 K at cell +0, growth last half 1.0001, near wind -0.0194/-0.0134/0.0016/-0.0001/0.0000/-0.0000, max |w| end 1.06e-07, faces acting/step 0-56 steps 8/80, redo 0, conservation 4e-15 {}
+RES on:1:0.02:27.5:2 umin 0.01: peak 0.2013 end 0.04002 K at cell +0, growth last half 1.0013, near wind -0.0182/-0.0141/0.0016/-0.0001/0.0000/-0.0000, max |w| end 1.06e-07, faces acting/step 0-56 steps 7/80, redo 0, conservation 4e-15 {}
+RES on:0:0.02:27.5:3 umin 0.01: peak 0.8317 end 0.8317 K at cell +0, growth last half 1.0001, near wind -0.0194/-0.0134/0.0015/-0.0001/0.0000/-0.0000, max |w| end 1.06e-07, faces acting/step 0-56 steps 7/80, redo 0, conservation 4e-15 {}
+RES on:1:0.02:27.5:3 umin 0.01: peak 0.2418 end 0.007585 K at cell +0, growth last half 0.9940, near wind -0.0182/-0.0141/0.0016/-0.0001/0.0000/-0.0000, max |w| end 1.06e-07, faces acting/step 0-56 steps 7/80, redo 0, conservation 4e-15 {}
+RES C:0:0.1:110:1 umin 0.01: peak 4.459 end 0.09333 K at cell +1, growth last half 0.9894, near wind -0.0589/-0.0226/-0.0009/-0.0009/-0.0000/-0.0000, max |w| end 3.64e-05, faces acting/step 0-32 steps 11/20, redo 0, conservation 1e-15 {'it': 1}
+RES C:1:0.1:110:1 umin 0.01: peak 14.19 end 14.17 K at cell -1, growth last half 1.0002, near wind -0.0389/0.0026/-0.0036/0.0006/0.0003/0.0001, max |w| end 0.000871, faces acting/step 0-20 steps 9/20, redo 0, conservation 1e-15 {'it': 1}
+RES expl:0:0.1:0.3125:1 umin 0.01: peak 54.01 end 54.01 K at cell +0, growth last half 1.0001, near wind -0.1000/-0.0998/0.4572/0.0207/-0.0491/0.2359, max |w| end 0.283, faces acting/step 20-565 steps 7040/7040, redo 0, conservation 4e-13 {}
+RES expl:1:0.1:0.3125:1 umin 0.01: peak 0.1406 end 0.09955 K at cell +0, growth last half 1.0001, near wind -0.1000/-0.1000/0.4544/0.0173/-0.0531/0.2340, max |w| end 0.282, faces acting/step 20-548 steps 7040/7040, redo 0, conservation 4e-13 {}
+
+# drift, A and B1c, 110 s
+RES A:0:0.02:110:1 umin 0.01: peak 0.3415 end 0.3415 K at cell +0, growth last half 1.0000, near wind -0.0039/0.0001/0.0003/-0.0000/-0.0000/0.0000, max |w| end 1.42e-09, faces acting/step 0-14 steps 1/20, redo 0, conservation 1e-15 {'it': 2}
+RES A:0:0.1:110:1 umin 0.01: peak 1.714 end 1.714 K at cell +0, growth last half 1.0000, near wind -0.0196/0.0006/0.0014/-0.0000/-0.0000/0.0000, max |w| end 5.84e-09, faces acting/step 0-28 steps 3/20, redo 0, conservation 1e-15 {'it': 2}
+RES A:1:0.02:110:1 umin 0.01: peak 0.08084 end 0.08084 K at cell +0, growth last half 1.0001, near wind -0.0069/0.0007/0.0003/-0.0000/-0.0000/0.0000, max |w| end 1.61e-09, faces acting/step 0-14 steps 1/20, redo 0, conservation 1e-15 {'it': 3}
+RES A:1:0.1:110:1 umin 0.01: peak 0.233 end 0.233 K at cell +0, growth last half 1.0001, near wind -0.0337/-0.0008/0.0012/-0.0000/-0.0000/0.0000, max |w| end 7.11e-09, faces acting/step 0-29 steps 3/20, redo 0, conservation 1e-15 {'it': 2}
+RES A:0:0.02:110:2 umin 0.01: peak 0.3415 end 0.3415 K at cell +0, growth last half 1.0000, near wind -0.0039/0.0001/0.0003/-0.0000/-0.0000/0.0000, max |w| end 1.13e-09, faces acting/step 0-14 steps 1/20, redo 0, conservation 1e-15 {'it': 2}
+RES A:0:0.1:110:2 umin 0.01: peak 1.714 end 1.714 K at cell +0, growth last half 1.0000, near wind -0.0196/0.0006/0.0014/-0.0000/-0.0000/0.0000, max |w| end 7.12e-09, faces acting/step 0-28 steps 3/20, redo 0, conservation 1e-15 {'it': 2}
+RES A:1:0.02:110:2 umin 0.01: peak 0.08334 end 0.08334 K at cell +0, growth last half 1.0001, near wind -0.0069/0.0007/0.0003/-0.0000/-0.0000/0.0000, max |w| end 1.33e-09, faces acting/step 0-14 steps 1/20, redo 0, conservation 1e-15 {'it': 2}
+RES A:1:0.1:110:2 umin 0.01: peak 0.233 end 0.233 K at cell +0, growth last half 1.0001, near wind -0.0337/-0.0008/0.0012/-0.0000/-0.0000/0.0000, max |w| end 6.81e-09, faces acting/step 0-29 steps 3/20, redo 0, conservation 1e-15 {'it': 2}
+RES A:0:0.02:110:3 umin 0.01: peak 0.3444 end 0.3444 K at cell +0, growth last half 1.0000, near wind -0.0039/0.0001/0.0003/-0.0000/-0.0000/0.0000, max |w| end 1.28e-09, faces acting/step 0-14 steps 1/20, redo 0, conservation 1e-15 {'it': 2}
+RES A:0:0.1:110:3 umin 0.01: peak 1.714 end 1.714 K at cell +0, growth last half 1.0000, near wind -0.0196/0.0006/0.0014/0.0000/-0.0000/0.0000, max |w| end 6.12e-09, faces acting/step 0-28 steps 3/20, redo 0, conservation 1e-15 {'it': 2}
+RES A:1:0.02:110:3 umin 0.01: peak 0.085 end 0.085 K at cell +0, growth last half 1.0001, near wind -0.0069/0.0007/0.0003/-0.0000/-0.0000/0.0000, max |w| end 1.06e-09, faces acting/step 0-14 steps 1/20, redo 0, conservation 1e-15 {'it': 2}
+RES A:1:0.1:110:3 umin 0.01: peak 0.2318 end 0.2318 K at cell +0, growth last half 1.0001, near wind -0.0337/-0.0008/0.0012/-0.0000/-0.0000/0.0000, max |w| end 6.74e-09, faces acting/step 0-29 steps 3/20, redo 0, conservation 1e-15 {'it': 2}
+RES B1c:0:0.02:110:1 umin 0.01: peak 0.3158 end 0.3158 K at cell +0, growth last half 1.0000, near wind -0.0066/-0.0002/0.0003/-0.0000/-0.0000/0.0000, max |w| end 1.1e-09, faces acting/step 0-14 steps 1/20, redo 0, conservation 1e-15 {'it': 3}
+RES B1c:0:0.1:110:1 umin 0.01: peak 1.563 end 1.563 K at cell +0, growth last half 1.0000, near wind -0.0333/-0.0011/0.0013/-0.0000/-0.0000/0.0000, max |w| end 4.85e-09, faces acting/step 0-28 steps 3/20, redo 0, conservation 1e-15 {'it': 2}
+RES B1c:1:0.02:110:1 umin 0.01: peak 0.2554 end 0.2554 K at cell +0, growth last half 1.0000, near wind -0.0071/-0.0004/0.0003/-0.0000/-0.0000/0.0000, max |w| end 1.16e-09, faces acting/step 0-14 steps 1/20, redo 0, conservation 1e-15 {'it': 3}
+RES B1c:1:0.1:110:1 umin 0.01: peak 0.1551 end 0.1551 K at cell +0, growth last half 1.0002, near wind -0.0366/-0.0025/0.0013/-0.0000/-0.0000/0.0000, max |w| end 4.49e-09, faces acting/step 0-28 steps 3/20, redo 0, conservation 1e-15 {'it': 2}
+RES B1c:0:0.02:110:2 umin 0.01: peak 0.3155 end 0.3155 K at cell +0, growth last half 1.0000, near wind -0.0066/-0.0002/0.0003/-0.0000/-0.0000/0.0000, max |w| end 9.74e-10, faces acting/step 0-14 steps 1/20, redo 0, conservation 1e-15 {'it': 2}
+RES B1c:0:0.1:110:2 umin 0.01: peak 1.568 end 1.568 K at cell +0, growth last half 1.0000, near wind -0.0333/-0.0011/0.0013/-0.0000/-0.0000/0.0000, max |w| end 5.24e-09, faces acting/step 0-28 steps 3/20, redo 0, conservation 1e-15 {'it': 2}
+RES B1c:1:0.02:110:2 umin 0.01: peak 0.2561 end 0.2561 K at cell +0, growth last half 1.0000, near wind -0.0071/-0.0004/0.0003/-0.0000/-0.0000/0.0000, max |w| end 8.81e-10, faces acting/step 0-14 steps 1/20, redo 0, conservation 1e-15 {'it': 2}
+RES B1c:1:0.1:110:2 umin 0.01: peak 0.1553 end 0.1553 K at cell +0, growth last half 1.0001, near wind -0.0366/-0.0025/0.0013/-0.0000/-0.0000/0.0000, max |w| end 5.5e-09, faces acting/step 0-28 steps 3/20, redo 0, conservation 1e-15 {'it': 2}
+RES B1c:0:0.02:110:3 umin 0.01: peak 0.3151 end 0.3151 K at cell +0, growth last half 1.0000, near wind -0.0066/-0.0002/0.0003/-0.0000/-0.0000/0.0000, max |w| end 1.13e-09, faces acting/step 0-14 steps 1/20, redo 0, conservation 1e-15 {'it': 2}
+RES B1c:0:0.1:110:3 umin 0.01: peak 1.57 end 1.57 K at cell +0, growth last half 1.0000, near wind -0.0333/-0.0011/0.0013/-0.0000/-0.0000/0.0000, max |w| end 5.32e-09, faces acting/step 0-28 steps 3/20, redo 0, conservation 1e-15 {'it': 3}
+RES B1c:1:0.02:110:3 umin 0.01: peak 0.2556 end 0.2556 K at cell +0, growth last half 1.0000, near wind -0.0071/-0.0004/0.0003/-0.0000/-0.0000/0.0000, max |w| end 1.16e-09, faces acting/step 0-14 steps 1/20, redo 0, conservation 1e-15 {'it': 3}
+RES B1c:1:0.1:110:3 umin 0.01: peak 0.1587 end 0.1587 K at cell +0, growth last half 1.0001, near wind -0.0366/-0.0025/0.0013/-0.0000/-0.0000/0.0000, max |w| end 6.12e-09, faces acting/step 0-28 steps 3/20, redo 0, conservation 1e-15 {'it': 3}
+
+# drift, A and B1c, 27.5 s
+RES A:0:0.02:27.5:1 umin 0.01: peak 1.05 end 1.05 K at cell +0, growth last half 1.0001, near wind -0.0171/-0.0137/0.0016/-0.0001/0.0000/-0.0000, max |w| end 6.87e-08, faces acting/step 0-57 steps 6/80, redo 0, conservation 5e-15 {'it': 2}
+RES A:0:0.1:27.5:1 umin 0.01: peak 5.119 end 5.119 K at cell +0, growth last half 1.0001, near wind -0.0858/-0.0688/0.0078/-0.0003/0.0000/-0.0000, max |w| end 3.55e-07, faces acting/step 0-66 steps 16/80, redo 0, conservation 5e-15 {'it': 2}
+RES A:1:0.02:27.5:1 umin 0.01: peak 0.4952 end 0.4952 K at cell +0, growth last half 1.0002, near wind -0.0183/-0.0135/0.0016/-0.0001/0.0000/-0.0000, max |w| end 6.81e-08, faces acting/step 0-57 steps 6/80, redo 0, conservation 5e-15 {'it': 3}
+RES A:1:0.1:27.5:1 umin 0.01: peak 0.5984 end 0.5984 K at cell +0, growth last half 1.0007, near wind -0.0916/-0.0677/0.0078/-0.0003/0.0000/-0.0000, max |w| end 3.51e-07, faces acting/step 0-69 steps 15/80, redo 0, conservation 5e-15 {'it': 2}
+RES A:0:0.02:27.5:2 umin 0.01: peak 1.05 end 1.05 K at cell +0, growth last half 1.0001, near wind -0.0171/-0.0137/0.0016/-0.0001/0.0000/-0.0000, max |w| end 6.86e-08, faces acting/step 0-57 steps 6/80, redo 0, conservation 5e-15 {'it': 2}
+RES A:0:0.1:27.5:2 umin 0.01: peak 5.119 end 5.119 K at cell +0, growth last half 1.0001, near wind -0.0858/-0.0688/0.0079/-0.0003/0.0000/-0.0000, max |w| end 3.55e-07, faces acting/step 0-66 steps 16/80, redo 0, conservation 5e-15 {'it': 2}
+RES A:1:0.02:27.5:2 umin 0.01: peak 0.4957 end 0.4957 K at cell +0, growth last half 1.0002, near wind -0.0183/-0.0135/0.0016/-0.0001/0.0000/-0.0000, max |w| end 6.82e-08, faces acting/step 0-57 steps 6/80, redo 0, conservation 5e-15 {'it': 3}
+RES A:1:0.1:27.5:2 umin 0.01: peak 0.5983 end 0.5983 K at cell +0, growth last half 1.0007, near wind -0.0916/-0.0677/0.0078/-0.0003/0.0000/-0.0000, max |w| end 3.51e-07, faces acting/step 0-69 steps 15/80, redo 0, conservation 5e-15 {'it': 2}
+RES A:0:0.02:27.5:3 umin 0.01: peak 1.049 end 1.049 K at cell +0, growth last half 1.0001, near wind -0.0171/-0.0137/0.0016/-0.0001/0.0000/-0.0000, max |w| end 6.85e-08, faces acting/step 0-57 steps 6/80, redo 0, conservation 5e-15 {'it': 2}
+RES A:0:0.1:27.5:3 umin 0.01: peak 5.121 end 5.121 K at cell +0, growth last half 1.0001, near wind -0.0858/-0.0688/0.0079/-0.0003/0.0000/-0.0000, max |w| end 3.55e-07, faces acting/step 0-66 steps 16/80, redo 0, conservation 5e-15 {'it': 2}
+RES A:1:0.02:27.5:3 umin 0.01: peak 0.4956 end 0.4956 K at cell +0, growth last half 1.0002, near wind -0.0183/-0.0135/0.0016/-0.0001/0.0000/-0.0000, max |w| end 6.82e-08, faces acting/step 0-57 steps 6/80, redo 0, conservation 5e-15 {'it': 3}
+RES A:1:0.1:27.5:3 umin 0.01: peak 0.5983 end 0.5983 K at cell +0, growth last half 1.0007, near wind -0.0916/-0.0677/0.0078/-0.0003/0.0000/-0.0000, max |w| end 3.51e-07, faces acting/step 0-69 steps 15/80, redo 0, conservation 5e-15 {'it': 2}
+RES B1c:0:0.02:27.5:1 umin 0.01: peak 1.248 end 1.248 K at cell +0, growth last half 1.0001, near wind -0.0180/-0.0132/0.0016/-0.0001/0.0000/-0.0000, max |w| end 6.41e-08, faces acting/step 0-57 steps 6/80, redo 0, conservation 5e-15 {'it': 2}
+RES B1c:0:0.1:27.5:1 umin 0.01: peak 6.1 end 6.1 K at cell +0, growth last half 1.0001, near wind -0.0899/-0.0662/0.0079/-0.0003/0.0000/-0.0000, max |w| end 3.19e-07, faces acting/step 0-66 steps 15/80, redo 0, conservation 5e-15 {'it': 2}
+RES B1c:1:0.02:27.5:1 umin 0.01: peak 0.5608 end 0.5608 K at cell +0, growth last half 1.0002, near wind -0.0184/-0.0138/0.0016/-0.0001/0.0000/-0.0000, max |w| end 6.4e-08, faces acting/step 0-57 steps 6/80, redo 0, conservation 5e-15 {'it': 2}
+RES B1c:1:0.1:27.5:1 umin 0.01: peak 0.6912 end 0.6912 K at cell +0, growth last half 1.0007, near wind -0.0920/-0.0690/0.0079/-0.0003/0.0000/-0.0000, max |w| end 3.2e-07, faces acting/step 0-69 steps 16/80, redo 0, conservation 5e-15 {'it': 2}
+RES B1c:0:0.02:27.5:2 umin 0.01: peak 1.248 end 1.248 K at cell +0, growth last half 1.0001, near wind -0.0180/-0.0132/0.0016/-0.0001/0.0000/-0.0000, max |w| end 6.41e-08, faces acting/step 0-57 steps 6/80, redo 0, conservation 5e-15 {'it': 2}
+RES B1c:0:0.1:27.5:2 umin 0.01: peak 6.1 end 6.1 K at cell +0, growth last half 1.0001, near wind -0.0899/-0.0662/0.0079/-0.0003/0.0000/-0.0000, max |w| end 3.19e-07, faces acting/step 0-66 steps 15/80, redo 0, conservation 5e-15 {'it': 2}
+RES B1c:1:0.02:27.5:2 umin 0.01: peak 0.5609 end 0.5609 K at cell +0, growth last half 1.0002, near wind -0.0184/-0.0138/0.0016/-0.0001/0.0000/-0.0000, max |w| end 6.4e-08, faces acting/step 0-57 steps 6/80, redo 0, conservation 5e-15 {'it': 2}
+RES B1c:1:0.1:27.5:2 umin 0.01: peak 0.6911 end 0.6911 K at cell +0, growth last half 1.0007, near wind -0.0920/-0.0690/0.0079/-0.0003/0.0000/-0.0000, max |w| end 3.2e-07, faces acting/step 0-69 steps 16/80, redo 0, conservation 5e-15 {'it': 2}
+RES B1c:0:0.02:27.5:3 umin 0.01: peak 1.248 end 1.248 K at cell +0, growth last half 1.0001, near wind -0.0180/-0.0132/0.0016/-0.0001/0.0000/-0.0000, max |w| end 6.41e-08, faces acting/step 0-57 steps 6/80, redo 0, conservation 5e-15 {'it': 2}
+RES B1c:0:0.1:27.5:3 umin 0.01: peak 6.1 end 6.1 K at cell +0, growth last half 1.0001, near wind -0.0899/-0.0662/0.0079/-0.0003/0.0000/-0.0000, max |w| end 3.19e-07, faces acting/step 0-66 steps 15/80, redo 0, conservation 5e-15 {'it': 2}
+RES B1c:1:0.02:27.5:3 umin 0.01: peak 0.5608 end 0.5608 K at cell +0, growth last half 1.0002, near wind -0.0184/-0.0138/0.0016/-0.0001/0.0000/-0.0000, max |w| end 6.4e-08, faces acting/step 0-57 steps 6/80, redo 0, conservation 5e-15 {'it': 2}
+RES B1c:1:0.1:27.5:3 umin 0.01: peak 0.6909 end 0.6909 K at cell +0, growth last half 1.0007, near wind -0.0920/-0.0690/0.0079/-0.0003/0.0000/-0.0000, max |w| end 3.2e-07, faces acting/step 0-69 steps 16/80, redo 0, conservation 5e-15 {'it': 2}
+
+# drift, gate 0 (umin 0), 110 s; Bc = today's matrix with consistent face values
+RES A:1:0.02:110:1 umin 0: peak 0.0001324 end 2.232e-05 K at cell +1, growth last half 0.9999, near wind -0.0068/-0.0002/0.0002/-0.0000/-0.0000/0.0000, max |w| end 1.04e-09, faces acting/step 20-51 steps 20/20, redo 0, conservation 1e-15 {'it': 2}
+RES A:1:0.1:110:1 umin 0: peak 0.0006608 end 0.000111 K at cell +1, growth last half 1.0001, near wind -0.0337/-0.0008/0.0012/-0.0000/-0.0000/0.0000, max |w| end 4.81e-09, faces acting/step 20-60 steps 20/20, redo 0, conservation 1e-15 {'it': 3}
+RES A:1:0.02:110:2 umin 0: peak 0.0001322 end 2.233e-05 K at cell +1, growth last half 1.0006, near wind -0.0067/-0.0002/0.0002/-0.0000/-0.0000/0.0000, max |w| end 1.28e-09, faces acting/step 20-51 steps 20/20, redo 0, conservation 1e-15 {'it': 2}
+RES A:1:0.1:110:2 umin 0: peak 0.0006605 end 0.0001111 K at cell +1, growth last half 1.0008, near wind -0.0337/-0.0008/0.0012/-0.0000/-0.0000/0.0000, max |w| end 4.67e-09, faces acting/step 20-60 steps 20/20, redo 0, conservation 1e-15 {'it': 2}
+RES A:1:0.02:110:3 umin 0: peak 0.0001327 end 2.232e-05 K at cell +1, growth last half 1.0002, near wind -0.0067/-0.0002/0.0002/-0.0000/-0.0000/0.0000, max |w| end 1.21e-09, faces acting/step 20-51 steps 20/20, redo 0, conservation 1e-15 {'it': 2}
+RES A:1:0.1:110:3 umin 0: peak 0.0006606 end 0.000111 K at cell +1, growth last half 1.0003, near wind -0.0337/-0.0008/0.0012/-0.0000/-0.0000/0.0000, max |w| end 4.43e-09, faces acting/step 20-60 steps 20/20, redo 0, conservation 1e-15 {'it': 2}
+RES B1c:1:0.02:110:1 umin 0: peak 0.0003755 end 2.217e-05 K at cell +1, growth last half 1.0004, near wind -0.0073/-0.0005/0.0002/-0.0000/-0.0000/0.0000, max |w| end 1.13e-09, faces acting/step 20-52 steps 20/20, redo 0, conservation 1e-15 {'it': 2}
+RES B1c:1:0.1:110:1 umin 0: peak 0.001837 end 0.0001094 K at cell +1, growth last half 1.0007, near wind -0.0366/-0.0024/0.0011/-0.0000/-0.0000/0.0000, max |w| end 7.09e-09, faces acting/step 20-60 steps 20/20, redo 0, conservation 1e-15 {'it': 2}
+RES Bc:1:0.1:110:1 umin 0: peak 0.003564 end 0.0001133 K at cell +1, growth last half 1.0000, near wind -0.0354/-0.0032/0.0011/-0.0000/-0.0000/0.0000, max |w| end 8.14e-09, faces acting/step 20-60 steps 20/20, redo 0, conservation 1e-15 {'it': 2}
+RES on:1:0.1:110:1 umin 0: peak 14.09 end 14.09 K at cell -1, growth last half 1.0006, near wind -0.0389/0.0026/-0.0033/0.0001/0.0000/-0.0000, max |w| end 2.6e-06, faces acting/step 19-50 steps 20/20, redo 0, conservation 2e-15 {}
+RES on:1:0.02:110:1 umin 0: peak 8.951 end 8.951 K at cell -1, growth last half 1.0102, near wind -0.0078/0.0001/-0.0024/0.0014/0.0000/-0.0000, max |w| end 0.000168, faces acting/step 19-45 steps 20/20, redo 0, conservation 2e-15 {}
+RES Bc:0:0.1:110:1 umin 0.01: peak 1.574 end 1.574 K at cell +0, growth last half 1.0000, near wind -0.0310/0.0003/0.0015/-0.0000/-0.0000/0.0000, max |w| end 5.52e-09, faces acting/step 0-30 steps 3/20, redo 0, conservation 1e-15 {'it': 2}
+RES Bc:1:0.1:110:1 umin 0.01: peak 0.1523 end 0.1523 K at cell +0, growth last half 1.0003, near wind -0.0354/-0.0025/0.0011/0.0000/0.0000/-0.0000, max |w| end 0.000135, faces acting/step 0-29 steps 4/20, redo 0, conservation 1e-15 {'it': 2}
+RES Bc:1:0.02:110:1 umin 0.01: peak 0.08714 end 0.08714 K at cell +0, growth last half 1.0078, near wind -0.0070/0.0002/0.0003/-0.0002/0.0008/0.0000, max |w| end 9.17e-05, faces acting/step 0-14 steps 2/20, redo 0, conservation 1e-15 {'it': 3}
+RES B1:1:0.1:110:1 umin 0.01: peak 0.002775 end 0.0025 K at cell +1, growth last half 1.0001, near wind -0.0366/-0.0025/0.0013/-0.0000/-0.0000/0.0000, max |w| end 5.3e-09, faces acting/step 0-28 steps 3/20, redo 0, conservation 1e-15 {'it': 3}
+RES B1c:1:0.02:110:2 umin 0: peak 0.000377 end 2.217e-05 K at cell +1, growth last half 1.0000, near wind -0.0073/-0.0005/0.0002/-0.0000/-0.0000/0.0000, max |w| end 1.19e-09, faces acting/step 20-54 steps 20/20, redo 0, conservation 1e-15 {'it': 2}
+RES B1c:1:0.1:110:2 umin 0: peak 0.001838 end 0.0001094 K at cell +1, growth last half 1.0008, near wind -0.0366/-0.0024/0.0011/-0.0000/-0.0000/0.0000, max |w| end 5.02e-09, faces acting/step 20-60 steps 20/20, redo 0, conservation 1e-15 {'it': 2}
+RES B1c:1:0.02:110:3 umin 0: peak 0.0003725 end 2.216e-05 K at cell +1, growth last half 0.9994, near wind -0.0073/-0.0005/0.0003/-0.0000/-0.0000/0.0000, max |w| end 2.14e-09, faces acting/step 20-52 steps 20/20, redo 0, conservation 1e-15 {'it': 2}
+RES B1c:1:0.1:110:3 umin 0: peak 0.001836 end 0.0001093 K at cell +1, growth last half 1.0000, near wind -0.0366/-0.0024/0.0012/-0.0000/-0.0000/0.0000, max |w| end 7.29e-09, faces acting/step 20-60 steps 20/20, redo 0, conservation 1e-15 {'it': 2}
+
+# drift, gate 0, 27.5 s
+RES A:1:0.02:27.5:1 umin 0: peak 0.0004489 end 8.196e-05 K at cell +1, growth last half 1.0000, near wind -0.0183/-0.0135/0.0016/-0.0001/0.0000/-0.0000, max |w| end 6.88e-08, faces acting/step 20-57 steps 80/80, redo 0, conservation 5e-15 {'it': 3}
+RES A:1:0.02:27.5:2 umin 0: peak 0.000449 end 8.198e-05 K at cell +1, growth last half 1.0000, near wind -0.0183/-0.0135/0.0016/-0.0001/0.0000/-0.0000, max |w| end 6.88e-08, faces acting/step 20-57 steps 80/80, redo 0, conservation 5e-15 {'it': 3}
+RES A:1:0.02:27.5:3 umin 0: peak 0.000449 end 8.197e-05 K at cell +1, growth last half 1.0000, near wind -0.0183/-0.0135/0.0016/-0.0001/0.0000/-0.0000, max |w| end 6.88e-08, faces acting/step 20-57 steps 80/80, redo 0, conservation 5e-15 {'it': 3}
+RES A:1:0.1:27.5:1 umin 0: peak 0.002246 end 0.0003983 K at cell +1, growth last half 1.0000, near wind -0.0916/-0.0677/0.0078/-0.0003/0.0000/-0.0000, max |w| end 3.39e-07, faces acting/step 20-69 steps 80/80, redo 0, conservation 5e-15 {'it': 2}
+RES A:1:0.1:27.5:2 umin 0: peak 0.002246 end 0.0003983 K at cell +1, growth last half 1.0000, near wind -0.0916/-0.0677/0.0078/-0.0003/0.0000/-0.0000, max |w| end 3.39e-07, faces acting/step 20-69 steps 80/80, redo 0, conservation 5e-15 {'it': 2}
+RES A:1:0.1:27.5:3 umin 0: peak 0.002246 end 0.0003983 K at cell +1, growth last half 1.0000, near wind -0.0916/-0.0677/0.0078/-0.0003/0.0000/-0.0000, max |w| end 3.39e-07, faces acting/step 20-69 steps 80/80, redo 0, conservation 5e-15 {'it': 2}
+RES B1c:1:0.02:27.5:1 umin 0: peak 0.001362 end 8.187e-05 K at cell +1, growth last half 1.0001, near wind -0.0184/-0.0138/0.0016/-0.0001/0.0000/-0.0000, max |w| end 6.77e-08, faces acting/step 20-57 steps 80/80, redo 0, conservation 5e-15 {'it': 2}
+RES B1c:1:0.02:27.5:2 umin 0: peak 0.001388 end 8.188e-05 K at cell +1, growth last half 1.0001, near wind -0.0184/-0.0138/0.0016/-0.0001/0.0000/-0.0000, max |w| end 6.77e-08, faces acting/step 20-57 steps 80/80, redo 0, conservation 4e-15 {'it': 2}
+RES B1c:1:0.02:27.5:3 umin 0: peak 0.001372 end 8.187e-05 K at cell +1, growth last half 1.0001, near wind -0.0184/-0.0138/0.0016/-0.0001/0.0000/-0.0000, max |w| end 6.77e-08, faces acting/step 20-57 steps 80/80, redo 0, conservation 5e-15 {'it': 2}
+RES B1c:1:0.1:27.5:1 umin 0: peak 0.006956 end 0.0003977 K at cell +1, growth last half 1.0001, near wind -0.0920/-0.0690/0.0080/-0.0003/0.0000/-0.0000, max |w| end 3.22e-07, faces acting/step 20-69 steps 80/80, redo 0, conservation 5e-15 {'it': 2}
+RES B1c:1:0.1:27.5:2 umin 0: peak 0.00682 end 0.0003974 K at cell +1, growth last half 1.0000, near wind -0.0920/-0.0690/0.0080/-0.0003/0.0000/-0.0000, max |w| end 3.22e-07, faces acting/step 20-69 steps 80/80, redo 0, conservation 5e-15 {'it': 2}
+RES B1c:1:0.1:27.5:3 umin 0: peak 0.006879 end 0.0003975 K at cell +1, growth last half 1.0001, near wind -0.0920/-0.0690/0.0080/-0.0003/0.0000/-0.0000, max |w| end 3.22e-07, faces acting/step 20-69 steps 80/80, redo 0, conservation 5e-15 {'it': 2}
+
+# winds around the gate
+RES on:1:0.005:110:1 umin 0.01: peak 0.2638 end 0.04976 K at cell +0, growth last half 1.0159, near wind -0.0030/-0.0011/0.0001/0.0000/-0.0000/0.0000, max |w| end 8.7e-06, faces acting/step 0-0 steps 0/20, redo 0, conservation 2e-15 {}
+RES A:1:0.005:110:1 umin 0.01: peak 0.08551 end 0.08551 K at cell +0, growth last half 1.0000, near wind -0.0010/0.0000/0.0001/-0.0000/-0.0000/0.0000, max |w| end 2.97e-10, faces acting/step 0-0 steps 0/20, redo 0, conservation 1e-15 {'it': 3}
+RES B1c:1:0.005:110:1 umin 0.01: peak 0.07873 end 0.07873 K at cell +0, growth last half 1.0000, near wind -0.0017/-0.0001/0.0001/-0.0000/-0.0000/0.0000, max |w| end 2.41e-10, faces acting/step 0-0 steps 0/20, redo 0, conservation 1e-15 {'it': 2}
+RES on:1:0.0095:110:1 umin 0.01: peak 4.096 end 4.09 K at cell +0, growth last half 1.0003, near wind -0.0056/-0.0021/-0.0002/-0.0002/0.0000/0.0000, max |w| end 0.000308, faces acting/step 0-6 steps 5/20, redo 0, conservation 2e-15 {}
+RES A:1:0.0095:110:1 umin 0.01: peak 0.1625 end 0.1625 K at cell +0, growth last half 1.0000, near wind -0.0018/0.0001/0.0001/-0.0000/-0.0000/0.0000, max |w| end 6.65e-10, faces acting/step 0-0 steps 0/20, redo 0, conservation 1e-15 {'it': 2}
+RES B1c:1:0.0095:110:1 umin 0.01: peak 0.1491 end 0.1491 K at cell +0, growth last half 1.0000, near wind -0.0032/-0.0001/0.0001/-0.0000/-0.0000/0.0000, max |w| end 4.47e-10, faces acting/step 0-0 steps 0/20, redo 0, conservation 1e-15 {'it': 2}
+RES on:1:0.0105:110:1 umin 0.01: peak 1.443 end 1.442 K at cell +0, growth last half 1.0041, near wind -0.0039/0.0011/-0.0009/-0.0003/-0.0000/-0.0000, max |w| end 4.56e-06, faces acting/step 0-6 steps 7/20, redo 0, conservation 2e-15 {}
+RES A:1:0.0105:110:1 umin 0.01: peak 0.145 end 0.145 K at cell +0, growth last half 1.0000, near wind -0.0032/-0.0001/0.0001/-0.0000/-0.0000/0.0000, max |w| end 5.69e-10, faces acting/step 0-5 steps 1/20, redo 0, conservation 1e-15 {'it': 2}
+RES B1c:1:0.0105:110:1 umin 0.01: peak 0.1342 end 0.1342 K at cell +0, growth last half 1.0000, near wind -0.0037/-0.0002/0.0001/-0.0000/-0.0000/0.0000, max |w| end 5.42e-10, faces acting/step 0-5 steps 1/20, redo 0, conservation 1e-15 {'it': 2}
+RES on:1:0.012:110:1 umin 0.01: peak 1.061 end 1.037 K at cell +0, growth last half 0.9993, near wind -0.0045/0.0012/0.0003/-0.0000/0.0001/0.0000, max |w| end 0.000987, faces acting/step 0-5 steps 4/20, redo 0, conservation 1e-15 {}
+RES A:1:0.012:110:1 umin 0.01: peak 0.1657 end 0.1657 K at cell +0, growth last half 1.0000, near wind -0.0037/-0.0002/0.0001/-0.0000/-0.0000/0.0000, max |w| end 6.12e-10, faces acting/step 0-5 steps 1/20, redo 0, conservation 1e-15 {'it': 2}
+RES B1c:1:0.012:110:1 umin 0.01: peak 0.1533 end 0.1533 K at cell +0, growth last half 1.0000, near wind -0.0042/-0.0002/0.0002/-0.0000/-0.0000/0.0000, max |w| end 6.05e-10, faces acting/step 0-5 steps 1/20, redo 0, conservation 1e-15 {'it': 3}
+
+# explicit, gate 0.01
+RES expl:1:0.1:0.3125:1 umin 0.01: peak 0.1406 end 0.09955 K at cell +0, growth last half 1.0001, near wind -0.1000/-0.1000/0.4544/0.0173/-0.0531/0.2340, max |w| end 0.282, faces acting/step 20-548 steps 7040/7040, redo 0, conservation 4e-13 {}
+RES expl:1:0:0.3125:1 umin 0.01: peak 0.009737 end 0.009737 K at cell +0, growth last half 1.0002, near wind -0.0000/-0.0000/0.0000/-0.0000/0.0000/-0.0000, max |w| end 3.95e-05, faces acting/step 0-0 steps 0/7040, redo 0, conservation 4e-13 {}
+
+# explicit, gate 0
+RES expl:1:0.1:0.3125:1 umin 0: peak 0.04697 end 0.005031 K at cell +15, growth last half 0.9996, near wind -0.1000/-0.1000/0.4544/0.0173/-0.0530/0.2340, max |w| end 0.282, faces acting/step 20-612 steps 7040/7040, redo 0, conservation 4e-13 {}
+RES expl:1:0:0.3125:1 umin 0: peak 9.131e-06 end 2.19e-06 K at cell -15, growth last half 0.9999, near wind -0.0000/-0.0000/0.0000/-0.0000/0.0000/-0.0000, max |w| end 3.95e-05, faces acting/step 17-586 steps 7040/7040, redo 0, conservation 4e-13 {}
+
+# 48 layers
+RES on:0:0.1:110:1:48 umin 0.01: peak 1.189 end 1.017 K at cell +0, growth last half 1.0269, near wind -0.0114/0.0080/0.0008/0.0002/-0.0001/0.0001, max |w| end 0.00241, faces acting/step 0-19 steps 6/20, redo 0, conservation 2e-15 {}
+RES on:1:0.1:110:1:48 umin 0.01: peak 7.403 end 7.403 K at cell -1, growth last half 1.0005, near wind -0.0184/0.0103/-0.0011/0.0001/-0.0000/0.0000, max |w| end 2.53e-06, faces acting/step 0-12 steps 5/20, redo 0, conservation 2e-15 {}
+RES on:0:0.1:27.5:1:48 umin 0.01: peak 0.4732 end 0.327 K at cell +0, growth last half 1.0000, near wind -0.0247/-0.0007/-0.0000/-0.0000/-0.0000/0.0000, max |w| end 3.52e-13, faces acting/step 0-27 steps 3/80, redo 0, conservation 1e-14 {}
+RES on:1:0.1:27.5:1:48 umin 0.01: peak 0.4437 end 0.4401 K at cell +0, growth last half 1.0000, near wind -0.0270/-0.0003/0.0000/-0.0000/-0.0000/-0.0000, max |w| end 1.97e-12, faces acting/step 0-19 steps 4/80, redo 0, conservation 9e-15 {}
+
+# swap; the "rebuilt increments" figure of the "all" row is a faulty normalisation, corrected in the next block
+RES swap C seed 1 from closure-on: off   peak 4.459 end 0.093 K; first steps 1.27 1.29 3.14 4.46 2.39
+RES swap C seed 1 from closure-on: all   peak 14.195 end 14.166 K; first steps 2.16 1.63 6.09 8.39 11.33; rebuilt increments vs closure-on 1e+286
+RES swap C seed 1 from closure-on: r     peak 8.384 end 1.511 K; first steps 0.79 4.84 8.38 2.67 0.77
+RES swap C seed 1 from closure-on: s     peak 4.364 end 0.140 K; first steps 1.24 1.17 3.05 4.36 2.31
+RES swap C seed 1 from closure-on: rs    peak 7.759 end 0.535 K; first steps 0.83 4.64 7.76 3.43 2.38
+RES swap C seed 1 from closure-on: h     peak 32.303 end 32.299 K; first steps 3.67 4.66 6.27 9.23 13.74
+RES swap C seed 1 from closure-on: p     peak 5.966 end 1.105 K; first steps 2.31 3.60 5.97 4.68 2.63
+RES swap C seed 1 from closure-on: y     peak 4.459 end 0.093 K; first steps 1.27 1.29 3.14 4.46 2.39
+RES swap C seed 1 from closure-on: syhp  peak 27.518 end 27.502 K; first steps 2.54 5.48 10.30 14.42 18.70
+RES swap C seed 1 from closure-on: ryhp  peak 16.535 end 16.535 K; first steps 2.12 2.00 5.01 7.21 9.68
+RES swap C seed 1 from closure-on: yhp   peak 28.317 end 28.316 K; first steps 2.95 4.63 7.50 12.04 17.92
+RES swap C seed 1 from closure-on: rsyp  peak 7.592 end 0.696 K; first steps 1.82 1.03 0.51 1.41 1.28
+RES swap C seed 1 from closure-on: rsyh  peak 13.756 end 13.752 K; first steps 2.41 1.74 5.56 8.33 10.66
+RES swap C seed 1 from closure-on: rsp   peak 7.446 end 0.936 K; first steps 1.82 1.03 0.44 1.17 0.94
+
+# swap, repeated with the corrected check
+RES swap C seed 1 from closure-on: off   peak 4.459 end 0.093 K; first steps 1.27 1.29 3.14 4.46 2.39
+RES swap C seed 1 from closure-on: all   peak 14.195 end 14.166 K; first steps 2.16 1.63 6.09 8.39 11.33; rebuilt increments vs closure-on 8e-16
+RES swap C seed 1 from closure-on: h     peak 32.303 end 32.299 K; first steps 3.67 4.66 6.27 9.23 13.74
+RES swap C seed 1 from closure-on: rsyp  peak 7.592 end 0.696 K; first steps 1.82 1.03 0.51 1.41 1.28
+RES swap C seed 1 from closure-on: rsyhp peak 14.195 end 14.166 K; first steps 2.16 1.63 6.09 8.39 11.33; rebuilt increments vs closure-on 8e-16
+
+# heat.py
+RES closure 0 step 1: cell T-348 around the contact [0. 0. 0. 0. 0. 0. 0. 0.]
+RES   face -3: donor above, rho 0.02172 y 0.8000 T 348.0 K v -0.1000 (other side rho 0.02172 T 348.0); H 1.3518e+06; explicit A -0.239 implicit +0.175 net -0.064 kg/m2; heat error explicit -0.0 implicit +0.0 sum -0.0 kJ/m2
+RES   face -2: donor above, rho 0.02143 y 0.8000 T 348.0 K v -0.1000 (other side rho 0.02144 T 348.0); H 1.3517e+06; explicit A -0.236 implicit +0.173 net -0.063 kg/m2; heat error explicit +0.0 implicit -0.0 sum -0.0 kJ/m2
+RES   face -1: donor above, rho 0.02115 y 0.8000 T 348.0 K v -0.1000 (other side rho 0.02115 T 348.0); H 1.3517e+06; explicit A -0.233 implicit +0.171 net -0.062 kg/m2; heat error explicit -0.0 implicit -0.4 sum -0.4 kJ/m2
+RES   face +0: donor above, rho 0.01235 y 0.0500 T 186.3 K v -0.1000 (other side rho 0.01520 T 478.0); H 2.1472e+06; explicit A -0.136 implicit +0.089 net -0.047 kg/m2; heat error explicit +253.2 implicit -148.2 sum +105.0 kJ/m2
+RES   face +1: donor above, rho 0.00658 y 0.0500 T 348.0 K v -0.1000 (other side rho 0.00658 T 348.0); H 4.0115e+06; explicit A -0.072 implicit +0.052 net -0.020 kg/m2; heat error explicit -0.0 implicit +0.0 sum +0.0 kJ/m2
+RES   face +2: donor above, rho 0.00655 y 0.0500 T 348.0 K v -0.1000 (other side rho 0.00655 T 348.0); H 4.0113e+06; explicit A -0.072 implicit +0.052 net -0.020 kg/m2; heat error explicit +0.0 implicit +0.0 sum +0.0 kJ/m2
+RES   face +3: donor above, rho 0.00653 y 0.0500 T 348.0 K v -0.1000 (other side rho 0.00653 T 348.0); H 4.0116e+06; explicit A -0.072 implicit +0.052 net -0.020 kg/m2; heat error explicit -0.0 implicit +0.0 sum -0.0 kJ/m2
+RES closure 0 step 2: cell T-348 around the contact [-0.   -0.    0.01 -1.11  1.27  0.01 -0.   -0.  ]
+RES   face -3: donor above, rho 0.02171 y 0.8000 T 348.0 K v -0.0313 (other side rho 0.02172 T 348.0); H 1.3519e+06; explicit A -0.075 implicit +0.088 net +0.013 kg/m2; heat error explicit -0.0 implicit -0.0 sum -0.0 kJ/m2
+RES   face -2: donor above, rho 0.02143 y 0.8000 T 348.0 K v -0.0315 (other side rho 0.02144 T 347.9); H 1.3517e+06; explicit A -0.074 implicit +0.086 net +0.013 kg/m2; heat error explicit -0.0 implicit +0.0 sum +0.0 kJ/m2
+RES   face -1: donor above, rho 0.02113 y 0.7992 T 347.9 K v -0.0682 (other side rho 0.02111 T 348.6); H 1.3539e+06; explicit A -0.531 implicit +0.542 net +0.012 kg/m2; heat error explicit +0.3 implicit +0.8 sum +1.1 kJ/m2
+RES   face +0: donor above, rho 0.01232 y 0.0587 T 188.2 K v -0.1330 (other side rho 0.01515 T 473.8); H 2.1534e+06; explicit A -0.009 implicit -0.015 net -0.024 kg/m2; heat error explicit +15.8 implicit +102.4 sum +118.3 kJ/m2
+RES   face +1: donor above, rho 0.00658 y 0.0500 T 347.9 K v -0.0321 (other side rho 0.00658 T 348.4); H 4.0102e+06; explicit A -0.067 implicit +0.073 net +0.006 kg/m2; heat error explicit +0.1 implicit -0.9 sum -0.8 kJ/m2
+RES   face +2: donor above, rho 0.00655 y 0.0500 T 348.0 K v -0.0403 (other side rho 0.00655 T 348.0); H 4.0115e+06; explicit A -0.029 implicit +0.035 net +0.006 kg/m2; heat error explicit +0.0 implicit +0.0 sum +0.0 kJ/m2
+RES   face +3: donor above, rho 0.00653 y 0.0500 T 348.0 K v -0.0396 (other side rho 0.00653 T 348.0); H 4.0115e+06; explicit A -0.028 implicit +0.034 net +0.006 kg/m2; heat error explicit +0.0 implicit -0.0 sum -0.0 kJ/m2
+RES closure 0 step 3: cell T-348 around the contact [ 0.   -0.    0.   -1.15  1.29 -0.02 -0.   -0.  ]
+RES   face -3: donor above, rho 0.02171 y 0.8000 T 348.1 K v -0.0004 (other side rho 0.02172 T 348.0); H 1.3519e+06; explicit A -0.001 implicit +0.022 net +0.021 kg/m2; heat error explicit -0.0 implicit -0.0 sum -0.0 kJ/m2
+RES   face -2: donor above, rho 0.02143 y 0.8000 T 348.0 K v -0.0011 (other side rho 0.02144 T 347.9); H 1.3517e+06; explicit A -0.001 implicit +0.021 net +0.020 kg/m2; heat error explicit -0.0 implicit +0.0 sum +0.0 kJ/m2
+RES   face -1: donor above, rho 0.02111 y 0.7991 T 347.9 K v -0.0510 (other side rho 0.02111 T 348.7); H 1.3543e+06; explicit A -0.203 implicit +0.222 net +0.019 kg/m2; heat error explicit +0.1 implicit +0.6 sum +0.7 kJ/m2
+RES   face +0: donor above, rho 0.01234 y 0.0714 T 190.1 K v -0.0970 (other side rho 0.01515 T 473.0); H 2.1494e+06; explicit A -0.107 implicit +0.101 net -0.006 kg/m2; heat error explicit +191.1 implicit -136.9 sum +54.2 kJ/m2
+RES   face +1: donor above, rho 0.00660 y 0.0500 T 346.8 K v -0.0104 (other side rho 0.00660 T 348.0); H 3.9973e+06; explicit A -0.022 implicit +0.030 net +0.008 kg/m2; heat error explicit +0.3 implicit -1.0 sum -0.7 kJ/m2
+RES   face +2: donor above, rho 0.00655 y 0.0500 T 348.1 K v -0.0024 (other side rho 0.00655 T 348.0); H 4.0126e+06; explicit A -0.002 implicit +0.009 net +0.007 kg/m2; heat error explicit -0.0 implicit -0.0 sum -0.0 kJ/m2
+RES   face +3: donor above, rho 0.00653 y 0.0500 T 348.0 K v -0.0023 (other side rho 0.00653 T 347.9); H 4.0116e+06; explicit A -0.002 implicit +0.009 net +0.007 kg/m2; heat error explicit -0.0 implicit -0.0 sum -0.0 kJ/m2
+RES closure 0 step 4: cell T-348 around the contact [ 0.   -0.   -0.   -2.78  3.14 -0.05 -0.   -0.  ]
+RES   face -3: donor below, rho 0.02172 y 0.8000 T 348.0 K v 0.0056 (other side rho 0.02172 T 348.0); H 1.3517e+06; explicit A +0.013 implicit -0.004 net +0.010 kg/m2; heat error explicit +0.0 implicit -0.0 sum +0.0 kJ/m2
+RES   face -2: donor below, rho 0.02144 y 0.8000 T 347.9 K v 0.0056 (other side rho 0.02143 T 348.0); H 1.3515e+06; explicit A +0.013 implicit -0.004 net +0.010 kg/m2; heat error explicit -0.0 implicit +0.0 sum -0.0 kJ/m2
+RES   face -1: donor above, rho 0.02113 y 0.7988 T 347.2 K v -0.0378 (other side rho 0.02112 T 348.5); H 1.3531e+06; explicit A -0.259 implicit +0.269 net +0.010 kg/m2; heat error explicit +0.8 implicit -1.0 sum -0.2 kJ/m2
+RES   face +0: donor below, rho 0.01517 y 0.7931 T 469.7 K v -0.0290 (other side rho 0.01235 T 191.1); H 1.8570e+06; explicit A +0.093 implicit -0.050 net +0.043 kg/m2; heat error explicit +44.8 implicit -88.4 sum -43.6 kJ/m2
+RES   face +1: donor below, rho 0.00660 y 0.0550 T 348.7 K v 0.0194 (other side rho 0.00660 T 347.2); H 4.0022e+06; explicit A +0.023 implicit -0.019 net +0.004 kg/m2; heat error explicit +0.2 implicit -0.7 sum -0.5 kJ/m2
+RES   face +2: donor below, rho 0.00655 y 0.0500 T 348.0 K v 0.0150 (other side rho 0.00655 T 348.0); H 4.0112e+06; explicit A +0.005 implicit -0.001 net +0.004 kg/m2; heat error explicit -0.0 implicit +0.0 sum -0.0 kJ/m2
+RES   face +3: donor below, rho 0.00653 y 0.0500 T 348.0 K v 0.0062 (other side rho 0.00653 T 348.0); H 4.0112e+06; explicit A +0.005 implicit -0.001 net +0.004 kg/m2; heat error explicit -0.0 implicit +0.0 sum -0.0 kJ/m2
+RES closure 0 step 5: cell T-348 around the contact [ 0.    0.   -0.01 -3.92  4.46 -0.09 -0.    0.  ]
+RES   face -3: donor below, rho 0.02172 y 0.8000 T 348.0 K v 0.0026 (other side rho 0.02172 T 348.0); H 1.3517e+06; explicit A +0.006 implicit -0.003 net +0.003 kg/m2; heat error explicit +0.0 implicit -0.0 sum +0.0 kJ/m2
+RES   face -2: donor below, rho 0.02144 y 0.8000 T 347.9 K v 0.0023 (other side rho 0.02143 T 348.0); H 1.3515e+06; explicit A +0.006 implicit -0.003 net +0.003 kg/m2; heat error explicit -0.0 implicit -0.0 sum -0.0 kJ/m2
+RES   face -1: donor above, rho 0.02113 y 0.7984 T 346.8 K v -0.0005 (other side rho 0.02113 T 348.4); H 1.3528e+06; explicit A -0.218 implicit +0.221 net +0.003 kg/m2; heat error explicit +1.0 implicit -1.1 sum -0.1 kJ/m2
+RES   face +0: donor below, rho 0.01518 y 0.7911 T 466.9 K v -0.0051 (other side rho 0.01235 T 192.5); H 1.8555e+06; explicit A +0.323 implicit -0.165 net +0.158 kg/m2; heat error explicit +152.5 implicit -365.0 sum -212.5 kJ/m2
+RES   face +1: donor below, rho 0.00660 y 0.0566 T 349.1 K v 0.1049 (other side rho 0.00660 T 347.1); H 4.0012e+06; explicit A +0.022 implicit -0.018 net +0.004 kg/m2; heat error explicit +0.3 implicit -12.3 sum -12.0 kJ/m2
+RES   face +2: donor below, rho 0.00655 y 0.0500 T 348.0 K v 0.0012 (other side rho 0.00655 T 348.0); H 4.0109e+06; explicit A +0.005 implicit -0.004 net +0.001 kg/m2; heat error explicit -0.0 implicit +0.0 sum +0.0 kJ/m2
+RES   face +3: donor below, rho 0.00653 y 0.0500 T 348.0 K v 0.0060 (other side rho 0.00653 T 348.0); H 4.0112e+06; explicit A +0.004 implicit -0.003 net +0.001 kg/m2; heat error explicit -0.0 implicit +0.0 sum -0.0 kJ/m2
+RES closure 0 step 6: cell T-348 around the contact [ 0.    0.   -0.   -2.11  2.39 -0.1  -0.    0.  ]
+RES   face -3: donor above, rho 0.02171 y 0.8000 T 348.1 K v -0.0011 (other side rho 0.02172 T 348.0); H 1.3521e+06; explicit A -0.002 implicit +0.002 net +0.000 kg/m2; heat error explicit -0.0 implicit +0.0 sum -0.0 kJ/m2
+RES   face -2: donor above, rho 0.02143 y 0.8000 T 348.0 K v 0.0021 (other side rho 0.02144 T 347.9); H 1.3517e+06; explicit A -0.004 implicit +0.005 net +0.000 kg/m2; heat error explicit -0.0 implicit +0.0 sum +0.0 kJ/m2
+RES   face -1: donor above, rho 0.02107 y 0.7984 T 347.7 K v -0.0441 (other side rho 0.02107 T 349.3); H 1.3564e+06; explicit A -0.048 implicit +0.049 net +0.001 kg/m2; heat error explicit +0.1 implicit -0.4 sum -0.3 kJ/m2
+RES   face +0: donor below, rho 0.01514 y 0.7912 T 467.9 K v -0.0250 (other side rho 0.01239 T 196.1); H 1.8596e+06; explicit A +0.216 implicit -0.136 net +0.080 kg/m2; heat error explicit +102.8 implicit -212.0 sum -109.2 kJ/m2
+RES   face +1: donor above, rho 0.00666 y 0.0501 T 344.0 K v 0.0164 (other side rho 0.00666 T 347.3); H 3.9646e+06; explicit A -0.026 implicit +0.025 net -0.000 kg/m2; heat error explicit +1.2 implicit -0.0 sum +1.2 kJ/m2
+RES   face +2: donor below, rho 0.00655 y 0.0500 T 347.9 K v 0.0177 (other side rho 0.00655 T 348.3); H 4.0109e+06; explicit A +0.006 implicit -0.006 net -0.000 kg/m2; heat error explicit -0.0 implicit +0.0 sum +0.0 kJ/m2
+RES   face +3: donor below, rho 0.00653 y 0.0500 T 347.8 K v 0.0050 (other side rho 0.00653 T 348.0); H 4.0088e+06; explicit A +0.004 implicit -0.004 net -0.000 kg/m2; heat error explicit -0.0 implicit +0.0 sum -0.0 kJ/m2
+RES closure 1 step 1: cell T-348 around the contact [0. 0. 0. 0. 0. 0. 0. 0.]
+RES   face -3: donor above, rho 0.02172 y 0.8000 T 348.0 K v -0.1000 (other side rho 0.02172 T 348.0); H 1.3518e+06; explicit A -0.239 implicit +0.175 net -0.064 kg/m2; heat error explicit -0.0 implicit -0.0 sum -0.0 kJ/m2
+RES   face -2: donor above, rho 0.02143 y 0.8000 T 348.0 K v -0.1000 (other side rho 0.02143 T 348.0); H 1.3517e+06; explicit A -0.236 implicit +0.173 net -0.063 kg/m2; heat error explicit +0.0 implicit -0.1 sum -0.1 kJ/m2
+RES   face -1: donor above, rho 0.02115 y 0.8000 T 348.0 K v -0.1000 (other side rho 0.02115 T 348.0); H 1.3517e+06; explicit A -0.233 implicit +0.173 net -0.060 kg/m2; heat error explicit -0.0 implicit -3.0 sum -3.0 kJ/m2
+RES   face +0: donor above, rho 0.00661 y 0.0500 T 348.0 K v -0.1000 (other side rho 0.02088 T 348.0); H 4.0115e+06; explicit A -0.073 implicit +0.113 net +0.040 kg/m2; heat error explicit +0.0 implicit -137.8 sum -137.8 kJ/m2
+RES   face +1: donor above, rho 0.00658 y 0.0500 T 348.0 K v -0.1000 (other side rho 0.00658 T 348.0); H 4.0115e+06; explicit A -0.072 implicit +0.052 net -0.021 kg/m2; heat error explicit -0.0 implicit +0.0 sum +0.0 kJ/m2
+RES   face +2: donor above, rho 0.00655 y 0.0500 T 348.0 K v -0.1000 (other side rho 0.00655 T 348.0); H 4.0115e+06; explicit A -0.072 implicit +0.051 net -0.021 kg/m2; heat error explicit -0.0 implicit +0.0 sum +0.0 kJ/m2
+RES   face +3: donor above, rho 0.00653 y 0.0500 T 348.0 K v -0.1000 (other side rho 0.00653 T 348.0); H 4.0116e+06; explicit A -0.072 implicit +0.051 net -0.021 kg/m2; heat error explicit -0.0 implicit +0.0 sum -0.0 kJ/m2
+RES closure 1 step 2: cell T-348 around the contact [ 0.   -0.    0.02  2.02 -2.16 -0.02 -0.   -0.  ]
+RES   face -3: donor above, rho 0.02171 y 0.8000 T 348.1 K v -0.0343 (other side rho 0.02172 T 348.0); H 1.3520e+06; explicit A -0.082 implicit +0.097 net +0.016 kg/m2; heat error explicit -0.0 implicit +0.0 sum -0.0 kJ/m2
+RES   face -2: donor above, rho 0.02143 y 0.8000 T 348.0 K v -0.0327 (other side rho 0.02143 T 348.0); H 1.3518e+06; explicit A -0.082 implicit +0.097 net +0.015 kg/m2; heat error explicit -0.0 implicit +0.0 sum +0.0 kJ/m2
+RES   face -1: donor above, rho 0.02109 y 0.8000 T 348.9 K v -0.0369 (other side rho 0.02115 T 348.0); H 1.3554e+06; explicit A -0.062 implicit +0.077 net +0.015 kg/m2; heat error explicit -0.2 implicit +0.1 sum -0.1 kJ/m2
+RES   face +0: donor above, rho 0.00670 y 0.0573 T 345.4 K v -0.0532 (other side rho 0.02072 T 350.5); H 3.9559e+06; explicit A -0.039 implicit +0.078 net +0.040 kg/m2; heat error explicit +1.2 implicit -34.9 sum -33.7 kJ/m2
+RES   face +1: donor above, rho 0.00658 y 0.0500 T 348.0 K v -0.0455 (other side rho 0.00661 T 347.0); H 4.0111e+06; explicit A -0.076 implicit +0.081 net +0.005 kg/m2; heat error explicit +0.0 implicit -1.6 sum -1.5 kJ/m2
+RES   face +2: donor above, rho 0.00655 y 0.0500 T 348.0 K v -0.0333 (other side rho 0.00655 T 348.0); H 4.0115e+06; explicit A -0.024 implicit +0.028 net +0.005 kg/m2; heat error explicit +0.0 implicit -0.0 sum -0.0 kJ/m2
+RES   face +3: donor above, rho 0.00653 y 0.0500 T 348.0 K v -0.0340 (other side rho 0.00653 T 348.0); H 4.0116e+06; explicit A -0.024 implicit +0.029 net +0.005 kg/m2; heat error explicit -0.0 implicit -0.0 sum -0.0 kJ/m2
+RES closure 1 step 3: cell T-348 around the contact [ 0.   -0.    0.02  1.62 -1.63 -0.11 -0.   -0.  ]
+RES   face -3: donor above, rho 0.02171 y 0.8000 T 348.1 K v -0.0010 (other side rho 0.02172 T 348.0); H 1.3520e+06; explicit A -0.003 implicit +0.025 net +0.022 kg/m2; heat error explicit -0.0 implicit -0.0 sum -0.0 kJ/m2
+RES   face -2: donor above, rho 0.02143 y 0.8000 T 348.0 K v -0.0015 (other side rho 0.02144 T 347.9); H 1.3518e+06; explicit A -0.001 implicit +0.023 net +0.022 kg/m2; heat error explicit -0.0 implicit +0.0 sum +0.0 kJ/m2
+RES   face -1: donor above, rho 0.02109 y 0.7998 T 348.9 K v -0.0074 (other side rho 0.02108 T 349.0); H 1.3559e+06; explicit A -0.095 implicit +0.116 net +0.022 kg/m2; heat error explicit -0.3 implicit +0.3 sum -0.0 kJ/m2
+RES   face +0: donor below, rho 0.02070 y 0.7989 T 350.0 K v -0.0212 (other side rho 0.00676 T 345.9); H 1.3632e+06; explicit A +0.116 implicit -0.012 net +0.104 kg/m2; heat error explicit +0.9 implicit -112.6 sum -111.7 kJ/m2
+RES   face +1: donor below, rho 0.00662 y 0.0534 T 347.2 K v 0.0212 (other side rho 0.00658 T 347.8); H 3.9903e+06; explicit A +0.016 implicit -0.008 net +0.007 kg/m2; heat error explicit -0.1 implicit -1.2 sum -1.4 kJ/m2
+RES   face +2: donor above, rho 0.00655 y 0.0500 T 348.2 K v -0.0015 (other side rho 0.00655 T 347.9); H 4.0136e+06; explicit A -0.001 implicit +0.008 net +0.007 kg/m2; heat error explicit -0.0 implicit -0.0 sum -0.0 kJ/m2
+RES   face +3: donor below, rho 0.00653 y 0.0500 T 347.9 K v -0.0001 (other side rho 0.00653 T 348.0); H 4.0100e+06; explicit A +0.000 implicit +0.007 net +0.007 kg/m2; heat error explicit -0.0 implicit -0.0 sum -0.0 kJ/m2
+RES closure 1 step 4: cell T-348 around the contact [ 0.   -0.    0.02  5.96 -6.09 -0.17 -0.   -0.  ]
+RES   face -3: donor below, rho 0.02172 y 0.8000 T 348.0 K v 0.0054 (other side rho 0.02171 T 348.2); H 1.3517e+06; explicit A +0.013 implicit -0.002 net +0.011 kg/m2; heat error explicit +0.0 implicit -0.0 sum -0.0 kJ/m2
+RES   face -2: donor below, rho 0.02145 y 0.8000 T 347.7 K v 0.0047 (other side rho 0.02143 T 348.0); H 1.3505e+06; explicit A +0.012 implicit -0.001 net +0.011 kg/m2; heat error explicit -0.0 implicit -0.0 sum -0.0 kJ/m2
+RES   face -1: donor below, rho 0.02114 y 0.7999 T 348.0 K v 0.0125 (other side rho 0.02097 T 350.8); H 1.3523e+06; explicit A +0.029 implicit -0.018 net +0.011 kg/m2; heat error explicit +0.0 implicit +0.6 sum +0.6 kJ/m2
+RES   face +0: donor below, rho 0.02039 y 0.7990 T 355.4 K v 0.0102 (other side rho 0.00726 T 340.4); H 1.3841e+06; explicit A +0.342 implicit -0.175 net +0.167 kg/m2; heat error explicit +9.8 implicit -222.8 sum -213.0 kJ/m2
+RES   face +1: donor above, rho 0.00659 y 0.0501 T 347.7 K v -0.0436 (other side rho 0.00672 T 345.1); H 4.0073e+06; explicit A -0.218 implicit +0.225 net +0.007 kg/m2; heat error explicit +0.8 implicit -18.1 sum -17.2 kJ/m2
+RES   face +2: donor below, rho 0.00655 y 0.0500 T 347.9 K v 0.0022 (other side rho 0.00655 T 348.0); H 4.0108e+06; explicit A +0.009 implicit -0.007 net +0.002 kg/m2; heat error explicit -0.0 implicit +0.0 sum +0.0 kJ/m2
+RES   face +3: donor below, rho 0.00654 y 0.0500 T 347.4 K v 0.0082 (other side rho 0.00653 T 348.0); H 4.0043e+06; explicit A +0.005 implicit -0.003 net +0.002 kg/m2; heat error explicit -0.0 implicit +0.0 sum -0.0 kJ/m2
+RES closure 1 step 5: cell T-348 around the contact [ 0.    0.    0.04  8.39 -7.45 -1.23 -0.   -0.  ]
+RES   face -3: donor below, rho 0.02172 y 0.8000 T 348.0 K v 0.0022 (other side rho 0.02170 T 348.3); H 1.3517e+06; explicit A +0.005 implicit -0.002 net +0.004 kg/m2; heat error explicit -0.0 implicit -0.0 sum -0.0 kJ/m2
+RES   face -2: donor below, rho 0.02146 y 0.8000 T 347.6 K v 0.0036 (other side rho 0.02143 T 348.0); H 1.3501e+06; explicit A +0.010 implicit -0.006 net +0.004 kg/m2; heat error explicit -0.0 implicit +0.0 sum -0.0 kJ/m2
+RES   face -1: donor above, rho 0.02088 y 0.7997 T 352.3 K v -0.0060 (other side rho 0.02088 T 352.4); H 1.3693e+06; explicit A -0.032 implicit +0.035 net +0.003 kg/m2; heat error explicit -0.5 implicit +1.3 sum +0.8 kJ/m2
+RES   face +0: donor below, rho 0.02023 y 0.7986 T 357.9 K v -0.0180 (other side rho 0.00756 T 337.5); H 1.3952e+06; explicit A +0.246 implicit -0.072 net +0.174 kg/m2; heat error explicit +9.4 implicit -242.5 sum -233.1 kJ/m2
+RES   face +1: donor below, rho 0.00678 y 0.0699 T 344.2 K v 0.0517 (other side rho 0.00663 T 345.6); H 3.8976e+06; explicit A +0.035 implicit -0.035 net +0.000 kg/m2; heat error explicit -1.5 implicit +1.1 sum -0.4 kJ/m2
+RES   face +2: donor below, rho 0.00656 y 0.0501 T 347.6 K v 0.0728 (other side rho 0.00655 T 348.0); H 4.0068e+06; explicit A +0.017 implicit -0.017 net -0.000 kg/m2; heat error explicit -0.1 implicit +0.4 sum +0.4 kJ/m2
+RES   face +3: donor below, rho 0.00654 y 0.0500 T 347.4 K v 0.0055 (other side rho 0.00652 T 348.1); H 4.0041e+06; explicit A +0.005 implicit -0.005 net -0.000 kg/m2; heat error explicit -0.0 implicit +0.0 sum -0.0 kJ/m2
+RES closure 1 step 6: cell T-348 around the contact [ 0.000e+00  0.000e+00  4.000e-02  1.133e+01 -9.940e+00 -1.610e+00
+RES   face -3: donor below, rho 0.02172 y 0.8000 T 348.0 K v 0.0002 (other side rho 0.02170 T 348.4); H 1.3517e+06; explicit A +0.000 implicit -0.000 net +0.000 kg/m2; heat error explicit -0.0 implicit +0.0 sum -0.0 kJ/m2
+RES   face -2: donor above, rho 0.02143 y 0.8000 T 348.0 K v 0.0004 (other side rho 0.02147 T 347.4); H 1.3518e+06; explicit A -0.007 implicit +0.007 net +0.000 kg/m2; heat error explicit -0.0 implicit +0.0 sum -0.0 kJ/m2
+RES   face -1: donor below, rho 0.02080 y 0.7999 T 353.9 K v 0.0011 (other side rho 0.02080 T 353.7); H 1.3749e+06; explicit A +0.002 implicit -0.002 net -0.000 kg/m2; heat error explicit +0.0 implicit +0.9 sum +0.9 kJ/m2
+RES   face +0: donor below, rho 0.02004 y 0.7986 T 361.3 K v -0.0073 (other side rho 0.00789 T 334.0); H 1.4085e+06; explicit A +0.131 implicit -0.057 net +0.075 kg/m2; heat error explicit +6.8 implicit -108.1 sum -101.3 kJ/m2
+RES   face +1: donor above, rho 0.00664 y 0.0507 T 344.9 K v -0.0263 (other side rho 0.00683 T 342.9); H 3.9735e+06; explicit A -0.048 implicit +0.048 net +0.001 kg/m2; heat error explicit +1.7 implicit -6.4 sum -4.6 kJ/m2
+RES   face +2: donor below, rho 0.00656 y 0.0501 T 347.5 K v -0.0046 (other side rho 0.00655 T 348.0); H 4.0053e+06; explicit A +0.005 implicit -0.005 net -0.001 kg/m2; heat error explicit -0.0 implicit -0.0 sum -0.0 kJ/m2
+RES   face +3: donor below, rho 0.00653 y 0.0500 T 348.0 K v 0.0084 (other side rho 0.00652 T 348.1); H 4.0116e+06; explicit A +0.004 implicit -0.004 net -0.001 kg/m2; heat error explicit +0.0 implicit -0.0 sum -0.0 kJ/m2
+
+# gate.py
+RES vapour around the contact [0.8    0.8    0.8    0.7982 0.0575 0.05   0.05   0.05  ]
+RES wind 0.005: off: A [-0.0118 -0.0116 -0.0068 -0.0036 -0.0036] T_face [348.  348.3 188.8 346.8 348.1] | on: A [-0.0118 -0.0116 -0.0068 -0.0036 -0.0036] T_face [348.  348.3 188.8 346.8 348.1] | gate0: A [-0.0118 -0.0116 -0.0037 -0.0036 -0.0036] T_face [348. 348. 348. 348. 348.]
+RES wind 0.0099: off: A [-0.0233 -0.023  -0.0134 -0.0072 -0.0071] T_face [348.  348.3 188.8 346.8 348.1] | on: A [-0.0233 -0.023  -0.0134 -0.0072 -0.0071] T_face [348.  348.3 188.8 346.8 348.1] | gate0: A [-0.0233 -0.023  -0.0073 -0.0072 -0.0071] T_face [348. 348. 348. 348. 348.]
+RES wind 0.0101: off: A [-0.0238 -0.0234 -0.0137 -0.0073 -0.0073] T_face [348.  348.3 188.8 346.8 348.1] | on: A [-0.0238 -0.0235 -0.0074 -0.0073 -0.0073] T_face [348. 348. 348. 348. 348.] | gate0: A [-0.0238 -0.0235 -0.0074 -0.0073 -0.0073] T_face [348. 348. 348. 348. 348.]
+RES wind 0.02: off: A [-0.0472 -0.0464 -0.0271 -0.0145 -0.0144] T_face [348.  348.3 188.8 346.8 348.1] | on: A [-0.0472 -0.0465 -0.0147 -0.0145 -0.0144] T_face [348. 348. 348. 348. 348.] | gate0: A [-0.0472 -0.0465 -0.0147 -0.0145 -0.0144] T_face [348. 348. 348. 348. 348.]
+RES wind 0.1: off: A [-0.2358 -0.2321 -0.1357 -0.0726 -0.0721] T_face [348.  348.3 188.8 346.8 348.1] | on: A [-0.2358 -0.2323 -0.0736 -0.0724 -0.0721] T_face [348. 348. 348. 348. 348.] | gate0: A [-0.2358 -0.2323 -0.0736 -0.0724 -0.0721] T_face [348. 348. 348. 348. 348.]
+
+# moving contact
+RES mov:A:0:.01:-0.001:1.25: peak 95.98 end 61.17 K, faces acting/step 22-101, conservation 1e-15
+RES mov:B1c:0:.01:-0.001:1.25: peak 96.24 end 61.55 K, faces acting/step 22-101, conservation 1e-15
+RES mov:A:1:.01:-0.001:1.25: peak 0.2003 end 0.1193 K, faces acting/step 22-101, conservation 1e-15
+RES mov:B1c:1:.01:-0.001:1.25: peak 0.1281 end 0.05807 K, faces acting/step 22-101, conservation 1e-15
+RES mov:A:1:0:-0.001:1.25: peak 0.2003 end 0.1193 K, faces acting/step 22-101, conservation 1e-15
+RES mov:B1c:1:0:-0.001:1.25: peak 0.1281 end 0.05807 K, faces acting/step 22-101, conservation 1e-15
+RES mov:expl:1:.01:-0.001:0.3125: peak 1.025e-06 end 6.561e-07 K, faces acting/step 21-102, conservation 1e-14
+RES mov:on:1:.01:-0.001:1.25: peak 7.223 end 6.569 K, faces acting/step 22-101, conservation 3e-15
+RES mov:on:0:.01:-0.001:1.25: peak 94.32 end 44.03 K, faces acting/step 22-101, conservation 3e-15
+RES mov:A:0:.01:-10:1.25: peak 101.6 end 62.1 K, faces acting/step 22-101, conservation 1e-15
+RES mov:B1c:0:.01:-10:1.25: peak 101.8 end 62.59 K, faces acting/step 22-101, conservation 1e-15
+RES mov:A:1:.01:-10:1.25: peak 0.2233 end 0.1243 K, faces acting/step 22-101, conservation 1e-15
+RES mov:B1c:1:.01:-10:1.25: peak 0.1479 end 0.06891 K, faces acting/step 22-101, conservation 1e-15
+RES mov:A:1:0:-10:1.25: peak 0.2233 end 0.1243 K, faces acting/step 22-101, conservation 1e-15
+RES mov:B1c:1:0:-10:1.25: peak 0.1479 end 0.06891 K, faces acting/step 22-101, conservation 1e-15
+RES mov:expl:1:.01:-10:0.3125: peak 0.01156 end 0.006953 K, faces acting/step 21-102, conservation 9e-15
+RES mov:on:1:.01:-10:1.25: peak 7.251 end 6.596 K, faces acting/step 22-101, conservation 3e-15
+RES mov:on:0:.01:-10:1.25: peak 99.71 end 46.7 K, faces acting/step 22-101, conservation 3e-15
+RES mov:A:1:.01:0:1.25: peak 0.1943 end 0.09691 K, faces acting/step 22-101, conservation 1e-15
+RES mov:B1c:1:.01:0:1.25: peak 0.1307 end 0.04852 K, faces acting/step 22-101, conservation 1e-15
+RES mov:expl:0:.01:-10:0.3125: peak 101.6 end 63.45 K, faces acting/step 21-102, conservation 1e-14
+RES mov:expl:0:.01:-0.001:0.3125: peak 95.87 end 61.39 K, faces acting/step 21-102, conservation 1e-14
+
+# at rest
+RES rest:A:0:.01:.8:110:1: G 1.00000, largest factor product 0.47, faces acting per stage 0.0, 40 steps from 5e-5 m/s noise 5.50e-06 K
+RES rest:A:1:.01:.8:110:1: G 1.00000, largest factor product 0.47, faces acting per stage 0.0, 40 steps from 5e-5 m/s noise 5.50e-06 K
+RES rest:A:1:0:.8:110:1: G 1.00000, largest factor product 0.47, faces acting per stage 36.8, 40 steps from 5e-5 m/s noise 2.29e-06 K
+RES rest:B1c:0:.01:.8:110:1: G 1.00000, largest factor product 1.37, faces acting per stage 0.0, 40 steps from 5e-5 m/s noise 2.39e-05 K
+RES rest:B1c:1:.01:.8:110:1: G 1.00000, largest factor product 1.37, faces acting per stage 0.0, 40 steps from 5e-5 m/s noise 2.39e-05 K
+RES rest:B1c:1:0:.8:110:1: G 1.00000, largest factor product 0.49, faces acting per stage 39.0, 40 steps from 5e-5 m/s noise 2.48e-06 K
+RES rest:Bc:1:0:.8:110:1: G 1.00000, largest factor product 0.67, faces acting per stage 38.8, 40 steps from 5e-5 m/s noise 3.42e-06 K
+RES rest:on:0:.01:.8:110:1: G 0.99496, largest factor product 74.94, faces acting per stage 0.0, 40 steps from 5e-5 m/s noise 9.32e-04 K
+RES rest:on:1:.01:.8:110:1: G 0.99496, largest factor product 74.94, faces acting per stage 0.0, 40 steps from 5e-5 m/s noise 9.32e-04 K
+RES rest:on:1:0:.8:110:1: G 1.29642, largest factor product 5206343418137807812405467532379553792.00, faces acting per stage 7.0, 40 steps from 5e-5 m/s noise 1.22e+01 K
+RES rest:A:0:.01:.8:110:2: G 1.00000, largest factor product 0.41, faces acting per stage 0.0, 40 steps from 5e-5 m/s noise 4.51e-06 K
+RES rest:A:1:.01:.8:110:2: G 1.00000, largest factor product 0.41, faces acting per stage 0.0, 40 steps from 5e-5 m/s noise 4.51e-06 K
+RES rest:A:1:0:.8:110:2: G 1.00000, largest factor product 0.41, faces acting per stage 40.4, 40 steps from 5e-5 m/s noise 1.95e-06 K
+RES rest:B1c:0:.01:.8:110:2: G 1.00000, largest factor product 0.41, faces acting per stage 0.0, 40 steps from 5e-5 m/s noise 4.43e-06 K
+RES rest:B1c:1:.01:.8:110:2: G 1.00000, largest factor product 0.41, faces acting per stage 0.0, 40 steps from 5e-5 m/s noise 4.43e-06 K
+RES rest:B1c:1:0:.8:110:2: G 1.00000, largest factor product 0.41, faces acting per stage 42.6, 40 steps from 5e-5 m/s noise 1.95e-06 K
+RES rest:Bc:1:0:.8:110:2: G 1.00000, largest factor product 0.40, faces acting per stage 41.8, 40 steps from 5e-5 m/s noise 2.01e-06 K
+RES rest:on:0:.01:.8:110:2: G 1.01083, largest factor product 347.47, faces acting per stage 0.0, 40 steps from 5e-5 m/s noise 2.83e-03 K
+RES rest:on:1:.01:.8:110:2: G 1.01083, largest factor product 347.47, faces acting per stage 0.0, 40 steps from 5e-5 m/s noise 2.83e-03 K
+RES rest:on:1:0:.8:110:2: G 1.19428, largest factor product 484988751030442162804228096.00, faces acting per stage 7.0, 40 steps from 5e-5 m/s noise 1.21e+01 K
+RES rest:A:0:.01:.8:110:3: G 1.00000, largest factor product 0.59, faces acting per stage 0.0, 40 steps from 5e-5 m/s noise 2.83e-06 K
+RES rest:A:1:.01:.8:110:3: G 1.00000, largest factor product 0.59, faces acting per stage 0.0, 40 steps from 5e-5 m/s noise 2.83e-06 K
+RES rest:A:1:0:.8:110:3: G 1.00000, largest factor product 0.52, faces acting per stage 39.7, 40 steps from 5e-5 m/s noise 2.52e-06 K
+RES rest:B1c:0:.01:.8:110:3: G 1.00000, largest factor product 0.87, faces acting per stage 0.0, 40 steps from 5e-5 m/s noise 1.51e-05 K
+RES rest:B1c:1:.01:.8:110:3: G 1.00000, largest factor product 0.87, faces acting per stage 0.0, 40 steps from 5e-5 m/s noise 1.51e-05 K
+RES rest:B1c:1:0:.8:110:3: G 1.00000, largest factor product 0.53, faces acting per stage 39.6, 40 steps from 5e-5 m/s noise 2.56e-06 K
+RES rest:Bc:1:0:.8:110:3: G 1.00000, largest factor product 0.53, faces acting per stage 39.4, 40 steps from 5e-5 m/s noise 2.54e-06 K
+RES rest:on:0:.01:.8:110:3: G 1.00765, largest factor product 869.06, faces acting per stage 0.0, 40 steps from 5e-5 m/s noise 1.09e-03 K
+RES rest:on:1:.01:.8:110:3: G 1.00765, largest factor product 869.06, faces acting per stage 0.0, 40 steps from 5e-5 m/s noise 1.09e-03 K
+RES rest:on:1:0:.8:110:3: G 1.28483, largest factor product 200760414937460804473177830280134656.00, faces acting per stage 7.0, 40 steps from 5e-5 m/s noise 1.22e+01 K
+RES rest:A:0:.01:.8:110:4: G 1.00000, largest factor product 2.22, faces acting per stage 0.0, 40 steps from 5e-5 m/s noise 3.82e-05 K
+RES rest:A:1:.01:.8:110:4: G 1.00000, largest factor product 2.22, faces acting per stage 0.0, 40 steps from 5e-5 m/s noise 3.82e-05 K
+RES rest:A:1:0:.8:110:4: G 1.00000, largest factor product 0.62, faces acting per stage 36.1, 40 steps from 5e-5 m/s noise 3.02e-06 K
+RES rest:B1c:0:.01:.8:110:4: G 1.00000, largest factor product 0.62, faces acting per stage 0.0, 40 steps from 5e-5 m/s noise 4.76e-06 K
+RES rest:B1c:1:.01:.8:110:4: G 1.00000, largest factor product 0.62, faces acting per stage 0.0, 40 steps from 5e-5 m/s noise 4.76e-06 K
+RES rest:B1c:1:0:.8:110:4: G 1.00000, largest factor product 0.62, faces acting per stage 37.8, 40 steps from 5e-5 m/s noise 3.01e-06 K
+RES rest:Bc:1:0:.8:110:4: G 1.00000, largest factor product 0.62, faces acting per stage 39.7, 40 steps from 5e-5 m/s noise 3.00e-06 K
+RES rest:on:0:.01:.8:110:4: G 1.00120, largest factor product 219.78, faces acting per stage 0.0, 40 steps from 5e-5 m/s noise 8.01e-04 K
+RES rest:on:1:.01:.8:110:4: G 1.00120, largest factor product 219.78, faces acting per stage 0.0, 40 steps from 5e-5 m/s noise 8.01e-04 K
+RES rest:on:1:0:.8:110:4: G 1.26510, largest factor product 4676508779168890907773170870124544.00, faces acting per stage 7.0, 40 steps from 5e-5 m/s noise 1.20e+01 K
+RES rest:A:0:.01:.8:110:5: G 1.00000, largest factor product 0.80, faces acting per stage 0.0, 40 steps from 5e-5 m/s noise 1.31e-05 K
+RES rest:A:1:.01:.8:110:5: G 1.00000, largest factor product 0.80, faces acting per stage 0.0, 40 steps from 5e-5 m/s noise 1.31e-05 K
+RES rest:A:1:0:.8:110:5: G 1.00000, largest factor product 0.58, faces acting per stage 31.3, 40 steps from 5e-5 m/s noise 2.71e-06 K
+RES rest:B1c:0:.01:.8:110:5: G 1.00000, largest factor product 0.64, faces acting per stage 0.0, 40 steps from 5e-5 m/s noise 1.03e-05 K
+RES rest:B1c:1:.01:.8:110:5: G 1.00000, largest factor product 0.64, faces acting per stage 0.0, 40 steps from 5e-5 m/s noise 1.03e-05 K
+RES rest:B1c:1:0:.8:110:5: G 1.00000, largest factor product 0.58, faces acting per stage 34.0, 40 steps from 5e-5 m/s noise 2.70e-06 K
+RES rest:Bc:1:0:.8:110:5: G 1.00000, largest factor product 0.58, faces acting per stage 30.9, 40 steps from 5e-5 m/s noise 2.68e-06 K
+RES rest:on:0:.01:.8:110:5: G 1.00288, largest factor product 303.49, faces acting per stage 0.0, 40 steps from 5e-5 m/s noise 2.26e-03 K
+RES rest:on:1:.01:.8:110:5: G 1.00288, largest factor product 303.49, faces acting per stage 0.0, 40 steps from 5e-5 m/s noise 2.26e-03 K
+RES rest:on:1:0:.8:110:5: G 1.19965, largest factor product 4029569969196710123716739072.00, faces acting per stage 7.0, 40 steps from 5e-5 m/s noise 1.21e+01 K
+RES rest:A:0:.01:.8:110:6: G 1.00000, largest factor product 1.32, faces acting per stage 0.0, 40 steps from 5e-5 m/s noise 6.04e-06 K
+RES rest:A:1:.01:.8:110:6: G 1.00000, largest factor product 1.32, faces acting per stage 0.0, 40 steps from 5e-5 m/s noise 6.04e-06 K
+RES rest:A:1:0:.8:110:6: G 1.00000, largest factor product 0.75, faces acting per stage 25.4, 40 steps from 5e-5 m/s noise 3.46e-06 K
+RES rest:B1c:0:.01:.8:110:6: G 1.00000, largest factor product 0.96, faces acting per stage 0.0, 40 steps from 5e-5 m/s noise 1.61e-05 K
+RES rest:B1c:1:.01:.8:110:6: G 1.00000, largest factor product 0.96, faces acting per stage 0.0, 40 steps from 5e-5 m/s noise 1.61e-05 K
+RES rest:B1c:1:0:.8:110:6: G 1.00000, largest factor product 0.74, faces acting per stage 15.8, 40 steps from 5e-5 m/s noise 3.44e-06 K
+RES rest:Bc:1:0:.8:110:6: G 1.00000, largest factor product 0.74, faces acting per stage 17.8, 40 steps from 5e-5 m/s noise 3.43e-06 K
+RES rest:on:0:.01:.8:110:6: G 1.00316, largest factor product 87.78, faces acting per stage 0.0, 40 steps from 5e-5 m/s noise 6.92e-04 K
+RES rest:on:1:.01:.8:110:6: G 1.00316, largest factor product 87.78, faces acting per stage 0.0, 40 steps from 5e-5 m/s noise 6.92e-04 K
+RES rest:on:1:0:.8:110:6: G 1.19491, largest factor product 449531770038768360671412224.00, faces acting per stage 7.0, 40 steps from 5e-5 m/s noise 1.20e+01 K
+RES rest:A:0:.01:.8:200:1: G 1.00000, largest factor product 0.48, faces acting per stage 0.0, 40 steps from 5e-5 m/s noise 5.40e-06 K
+RES rest:A:1:.01:.8:200:1: G 1.00000, largest factor product 0.48, faces acting per stage 0.0, 40 steps from 5e-5 m/s noise 5.40e-06 K
+RES rest:A:1:0:.8:200:1: G 1.00000, largest factor product 0.48, faces acting per stage 43.3, 40 steps from 5e-5 m/s noise 2.34e-06 K
+RES rest:B1c:0:.01:.8:200:1: G 1.00000, largest factor product 1.28, faces acting per stage 0.0, 40 steps from 5e-5 m/s noise 2.23e-05 K
+RES rest:B1c:1:.01:.8:200:1: G 1.00000, largest factor product 1.28, faces acting per stage 0.0, 40 steps from 5e-5 m/s noise 2.23e-05 K
+RES rest:B1c:1:0:.8:200:1: G 1.00000, largest factor product 0.49, faces acting per stage 34.8, 40 steps from 5e-5 m/s noise 2.47e-06 K
+RES rest:Bc:1:0:.8:200:1: G 1.00000, largest factor product 0.67, faces acting per stage 35.8, 40 steps from 5e-5 m/s noise 3.42e-06 K
+RES rest:on:0:.01:.8:200:1: G 1.10247, largest factor product 1754770422376527.50, faces acting per stage 0.0, 40 steps from 5e-5 m/s noise 7.87e-03 K
+RES rest:on:1:.01:.8:200:1: G 1.10247, largest factor product 1754770422376527.50, faces acting per stage 0.0, 40 steps from 5e-5 m/s noise 7.87e-03 K
+RES rest:on:1:0:.8:200:1: G 24.52901, largest factor product 20608594742470208369400249695384534567643192363455197494821966711068720429022292625058768113887084544.00, faces acting per stage 6.0, 40 steps from 5e-5 m/s noise 7.15e+01 K
+RES rest:A:0:.01:.8:200:2: G 1.00000, largest factor product 0.43, faces acting per stage 0.0, 40 steps from 5e-5 m/s noise 5.40e-06 K
+RES rest:A:1:.01:.8:200:2: G 1.00000, largest factor product 0.43, faces acting per stage 0.0, 40 steps from 5e-5 m/s noise 5.40e-06 K
+RES rest:A:1:0:.8:200:2: G 1.00000, largest factor product 0.43, faces acting per stage 41.4, 40 steps from 5e-5 m/s noise 2.04e-06 K
+RES rest:B1c:0:.01:.8:200:2: G 1.00000, largest factor product 0.43, faces acting per stage 0.0, 40 steps from 5e-5 m/s noise 5.40e-06 K
+RES rest:B1c:1:.01:.8:200:2: G 1.00000, largest factor product 0.43, faces acting per stage 0.0, 40 steps from 5e-5 m/s noise 5.40e-06 K
+RES rest:B1c:1:0:.8:200:2: G 1.00000, largest factor product 0.43, faces acting per stage 43.9, 40 steps from 5e-5 m/s noise 2.04e-06 K
+RES rest:Bc:1:0:.8:200:2: G 1.00000, largest factor product 0.42, faces acting per stage 40.3, 40 steps from 5e-5 m/s noise 2.00e-06 K
+RES rest:on:0:.01:.8:200:2: G 1.11274, largest factor product 422792043039313536.00, faces acting per stage 0.0, 40 steps from 5e-5 m/s noise 1.63e+02 K
+RES rest:on:1:.01:.8:200:2: G 1.11274, largest factor product 422792043039313536.00, faces acting per stage 0.0, 40 steps from 5e-5 m/s noise 7.91e+01 K
+RES rest:on:1:0:.8:200:2: G 24.52632, largest factor product 1637201515054393759815717268805780396510061856884064635436795668465138109142413367387304947802439680.00, faces acting per stage 6.0, 40 steps from 5e-5 m/s noise 7.95e+01 K
+RES rest:A:0:.01:.8:200:3: G 1.00000, largest factor product 0.58, faces acting per stage 0.0, 40 steps from 5e-5 m/s noise 2.79e-06 K
+RES rest:A:1:.01:.8:200:3: G 1.00000, largest factor product 0.58, faces acting per stage 0.0, 40 steps from 5e-5 m/s noise 2.79e-06 K
+RES rest:A:1:0:.8:200:3: G 1.00000, largest factor product 0.54, faces acting per stage 39.7, 40 steps from 5e-5 m/s noise 2.59e-06 K
+RES rest:B1c:0:.01:.8:200:3: G 1.00000, largest factor product 1.07, faces acting per stage 0.0, 40 steps from 5e-5 m/s noise 1.84e-05 K
+RES rest:B1c:1:.01:.8:200:3: G 1.00000, largest factor product 1.07, faces acting per stage 0.0, 40 steps from 5e-5 m/s noise 1.84e-05 K
+RES rest:B1c:1:0:.8:200:3: G 1.00000, largest factor product 0.54, faces acting per stage 36.3, 40 steps from 5e-5 m/s noise 2.63e-06 K
+RES rest:Bc:1:0:.8:200:3: G 1.00000, largest factor product 0.54, faces acting per stage 33.5, 40 steps from 5e-5 m/s noise 2.60e-06 K
+RES rest:on:0:.01:.8:200:3: G 1.10230, largest factor product 2508919509079481.00, faces acting per stage 0.0, 40 steps from 5e-5 m/s noise 6.39e-01 K
+RES rest:on:1:.01:.8:200:3: G 1.10230, largest factor product 2508919509079481.00, faces acting per stage 0.0, 40 steps from 5e-5 m/s noise 6.39e-01 K
+RES rest:on:1:0:.8:200:3: G 24.52844, largest factor product 5401399409681133511617826830646085817652912759683709023855241271294115340183921743784091215042969600.00, faces acting per stage 6.0, 40 steps from 5e-5 m/s noise 7.63e+01 K
+RES rest:A:0:.01:.8:200:4: G 1.00000, largest factor product 2.14, faces acting per stage 0.0, 40 steps from 5e-5 m/s noise 3.70e-05 K
+RES rest:A:1:.01:.8:200:4: G 1.00000, largest factor product 2.14, faces acting per stage 0.0, 40 steps from 5e-5 m/s noise 3.70e-05 K
+RES rest:A:1:0:.8:200:4: G 1.00000, largest factor product 0.63, faces acting per stage 36.4, 40 steps from 5e-5 m/s noise 3.03e-06 K
+RES rest:B1c:0:.01:.8:200:4: G 1.00000, largest factor product 0.63, faces acting per stage 0.0, 40 steps from 5e-5 m/s noise 4.42e-06 K
+RES rest:B1c:1:.01:.8:200:4: G 1.00000, largest factor product 0.63, faces acting per stage 0.0, 40 steps from 5e-5 m/s noise 4.42e-06 K
+RES rest:B1c:1:0:.8:200:4: G 1.00000, largest factor product 0.63, faces acting per stage 34.1, 40 steps from 5e-5 m/s noise 3.03e-06 K
+RES rest:Bc:1:0:.8:200:4: G 1.00000, largest factor product 0.63, faces acting per stage 38.5, 40 steps from 5e-5 m/s noise 3.02e-06 K
+RES rest:on:0:.01:.8:200:4: G 1.10232, largest factor product 639762602371739.38, faces acting per stage 0.0, 40 steps from 5e-5 m/s noise 3.36e-03 K
+RES rest:on:1:.01:.8:200:4: G 1.10232, largest factor product 639762602371739.38, faces acting per stage 0.0, 40 steps from 5e-5 m/s noise 3.36e-03 K
+RES rest:on:1:0:.8:200:4: G 24.52839, largest factor product 15827264586664202248404336089481614446689531112489992435570122422771776712964926414700394355085017088.00, faces acting per stage 6.0, 40 steps from 5e-5 m/s noise 7.99e+01 K
+RES rest:A:0:.01:.8:200:5: G 1.00000, largest factor product 0.77, faces acting per stage 0.0, 40 steps from 5e-5 m/s noise 1.24e-05 K
+RES rest:A:1:.01:.8:200:5: G 1.00000, largest factor product 0.77, faces acting per stage 0.0, 40 steps from 5e-5 m/s noise 1.24e-05 K
+RES rest:A:1:0:.8:200:5: G 1.00000, largest factor product 0.58, faces acting per stage 33.4, 40 steps from 5e-5 m/s noise 2.70e-06 K
+RES rest:B1c:0:.01:.8:200:5: G 1.00000, largest factor product 0.64, faces acting per stage 0.0, 40 steps from 5e-5 m/s noise 1.04e-05 K
+RES rest:B1c:1:.01:.8:200:5: G 1.00000, largest factor product 0.64, faces acting per stage 0.0, 40 steps from 5e-5 m/s noise 1.04e-05 K
+RES rest:B1c:1:0:.8:200:5: G 1.00000, largest factor product 0.58, faces acting per stage 31.2, 40 steps from 5e-5 m/s noise 2.69e-06 K
+RES rest:Bc:1:0:.8:200:5: G 1.00000, largest factor product 0.57, faces acting per stage 34.4, 40 steps from 5e-5 m/s noise 2.67e-06 K
+RES rest:on:0:.01:.8:200:5: G 1.11697, largest factor product 32717300358701616.00, faces acting per stage 0.0, 40 steps from 5e-5 m/s noise 1.99e-01 K
+RES rest:on:1:.01:.8:200:5: G 1.11697, largest factor product 32717300358701616.00, faces acting per stage 0.0, 40 steps from 5e-5 m/s noise 1.99e-01 K
+RES rest:on:1:0:.8:200:5: G 24.52311, largest factor product 14025827961349573725623158620181461866591562305695493376122244089041870092315240526189694160012836864.00, faces acting per stage 6.0, 40 steps from 5e-5 m/s noise 8.67e+01 K
+RES rest:A:0:.01:.8:200:6: G 1.00000, largest factor product 1.31, faces acting per stage 0.0, 40 steps from 5e-5 m/s noise 5.99e-06 K
+RES rest:A:1:.01:.8:200:6: G 1.00000, largest factor product 1.31, faces acting per stage 0.0, 40 steps from 5e-5 m/s noise 5.99e-06 K
+RES rest:A:1:0:.8:200:6: G 1.00000, largest factor product 0.75, faces acting per stage 20.4, 40 steps from 5e-5 m/s noise 3.46e-06 K
+RES rest:B1c:0:.01:.8:200:6: G 1.00000, largest factor product 0.95, faces acting per stage 0.0, 40 steps from 5e-5 m/s noise 1.60e-05 K
+RES rest:B1c:1:.01:.8:200:6: G 1.00000, largest factor product 0.95, faces acting per stage 0.0, 40 steps from 5e-5 m/s noise 1.60e-05 K
+RES rest:B1c:1:0:.8:200:6: G 1.00000, largest factor product 0.74, faces acting per stage 16.8, 40 steps from 5e-5 m/s noise 3.45e-06 K
+RES rest:Bc:1:0:.8:200:6: G 1.00000, largest factor product 0.74, faces acting per stage 18.3, 40 steps from 5e-5 m/s noise 3.45e-06 K
+RES rest:on:0:.01:.8:200:6: G 1.12431, largest factor product 12005825062950880.00, faces acting per stage 0.0, 40 steps from 5e-5 m/s noise 4.00e-01 K
+RES rest:on:1:.01:.8:200:6: G 1.12431, largest factor product 12005825062950880.00, faces acting per stage 0.0, 40 steps from 5e-5 m/s noise 4.00e-01 K
+RES rest:on:1:0:.8:200:6: G 24.52597, largest factor product 12192015039338413585489001095473026337257193161717387249673461851423772067005668970066511395270164480.00, faces acting per stage 6.0, 40 steps from 5e-5 m/s noise 7.54e+01 K
+RES rest:A:0:.01:.9:110:1: G 1.00000, largest factor product 0.55, faces acting per stage 0.0, 40 steps from 5e-5 m/s noise 7.42e-06 K
+RES rest:A:1:.01:.9:110:1: G 1.00000, largest factor product 0.55, faces acting per stage 0.0, 40 steps from 5e-5 m/s noise 7.42e-06 K
+RES rest:A:1:0:.9:110:1: G 1.00000, largest factor product 0.55, faces acting per stage 21.6, 40 steps from 5e-5 m/s noise 2.59e-06 K
+RES rest:B1c:0:.01:.9:110:1: G 1.00000, largest factor product 2.26, faces acting per stage 0.0, 40 steps from 5e-5 m/s noise 3.96e-05 K
+RES rest:B1c:1:.01:.9:110:1: G 1.00000, largest factor product 2.26, faces acting per stage 0.0, 40 steps from 5e-5 m/s noise 3.96e-05 K
+RES rest:B1c:1:0:.9:110:1: G 1.00000, largest factor product 0.56, faces acting per stage 12.6, 40 steps from 5e-5 m/s noise 2.81e-06 K
+RES rest:Bc:1:0:.9:110:1: G 1.00000, largest factor product 1.22, faces acting per stage 19.1, 40 steps from 5e-5 m/s noise 6.23e-06 K
+RES rest:on:0:.01:.9:110:1: G 2.28520, largest factor product 5226897482682756138784555741154688774403746554577149306420264603488209368576546538874734271267732841299968.00, faces acting per stage 0.0, 40 steps from 5e-5 m/s noise 1.92e-03 K
+RES rest:on:1:.01:.9:110:1: G 2.28520, largest factor product 5226897482682756138784555741154688774403746554577149306420264603488209368576546538874734271267732841299968.00, faces acting per stage 0.0, 40 steps from 5e-5 m/s noise 1.92e-03 K
+RES rest:on:1:0:.9:110:1: G 15.85646, largest factor product 523454767825946853812157046966121399040745701973804267562925597520351516433018263699456.00, faces acting per stage 6.0, 40 steps from 5e-5 m/s noise 6.94e+01 K
+RES rest:A:0:.01:.9:110:2: G 1.00000, largest factor product 0.49, faces acting per stage 0.0, 40 steps from 5e-5 m/s noise 8.27e-06 K
+RES rest:A:1:.01:.9:110:2: G 1.00000, largest factor product 0.49, faces acting per stage 0.0, 40 steps from 5e-5 m/s noise 8.27e-06 K
+RES rest:A:1:0:.9:110:2: G 1.00000, largest factor product 0.47, faces acting per stage 23.3, 40 steps from 5e-5 m/s noise 2.18e-06 K
+RES rest:B1c:0:.01:.9:110:2: G 1.00000, largest factor product 0.69, faces acting per stage 0.0, 40 steps from 5e-5 m/s noise 1.02e-05 K
+RES rest:B1c:1:.01:.9:110:2: G 1.00000, largest factor product 0.69, faces acting per stage 0.0, 40 steps from 5e-5 m/s noise 1.02e-05 K
+RES rest:B1c:1:0:.9:110:2: G 1.00000, largest factor product 0.47, faces acting per stage 26.1, 40 steps from 5e-5 m/s noise 2.18e-06 K
+RES rest:Bc:1:0:.9:110:2: G 1.00000, largest factor product 0.50, faces acting per stage 32.4, 40 steps from 5e-5 m/s noise 2.48e-06 K
+RES rest:on:0:.01:.9:110:2: G 2.28102, largest factor product 14546548160529373460752381015961080892304262794148918293883161657315362515672249210994035400235879686874333184.00, faces acting per stage 0.0, 40 steps from 5e-5 m/s noise 1.29e+01 K
+RES rest:on:1:.01:.9:110:2: G 2.28102, largest factor product 14546548160529373460752381015961080892304262794148918293883161657315362515672249210994035400235879686874333184.00, faces acting per stage 0.0, 40 steps from 5e-5 m/s noise 7.00e+01 K
+RES rest:on:1:0:.9:110:2: G 15.85660, largest factor product 59055260995776613238801500565360871722314285960938178489869012403305556992304560996352.00, faces acting per stage 6.0, 40 steps from 5e-5 m/s noise 7.01e+01 K
+RES rest:A:0:.01:.9:110:3: G 1.00000, largest factor product 0.67, faces acting per stage 0.0, 40 steps from 5e-5 m/s noise 3.21e-06 K
+RES rest:A:1:.01:.9:110:3: G 1.00000, largest factor product 0.67, faces acting per stage 0.0, 40 steps from 5e-5 m/s noise 3.21e-06 K
+RES rest:A:1:0:.9:110:3: G 1.00000, largest factor product 0.61, faces acting per stage 20.9, 40 steps from 5e-5 m/s noise 2.86e-06 K
+RES rest:B1c:0:.01:.9:110:3: G 1.00000, largest factor product 1.76, faces acting per stage 0.0, 40 steps from 5e-5 m/s noise 3.11e-05 K
+RES rest:B1c:1:.01:.9:110:3: G 1.00000, largest factor product 1.76, faces acting per stage 0.0, 40 steps from 5e-5 m/s noise 3.11e-05 K
+RES rest:B1c:1:0:.9:110:3: G 1.00000, largest factor product 0.63, faces acting per stage 23.8, 40 steps from 5e-5 m/s noise 2.92e-06 K
+RES rest:Bc:1:0:.9:110:3: G 1.00000, largest factor product 0.62, faces acting per stage 22.9, 40 steps from 5e-5 m/s noise 2.88e-06 K
+RES rest:on:0:.01:.9:110:3: G 2.28423, largest factor product 24382263185764694920924187350438022535674516868576155800764947573717585174433187758080.00, faces acting per stage 0.0, 40 steps from 5e-5 m/s noise 1.44e-03 K
+RES rest:on:1:.01:.9:110:3: G 2.28423, largest factor product 24382263185764694920924187350438022535674516868576155800764947573717585174433187758080.00, faces acting per stage 0.0, 40 steps from 5e-5 m/s noise 1.44e-03 K
+RES rest:on:1:0:.9:110:3: G 15.85650, largest factor product 105983524303422826056353874749135046289520307282612284413752360605544545616461903691776.00, faces acting per stage 6.0, 40 steps from 5e-5 m/s noise 7.35e+01 K
+RES rest:A:0:.01:.9:110:4: G 1.00000, largest factor product 4.33, faces acting per stage 0.0, 40 steps from 5e-5 m/s noise 7.46e-05 K
+RES rest:A:1:.01:.9:110:4: G 1.00000, largest factor product 4.33, faces acting per stage 0.0, 40 steps from 5e-5 m/s noise 7.46e-05 K
+RES rest:A:1:0:.9:110:4: G 1.00000, largest factor product 0.74, faces acting per stage 13.4, 40 steps from 5e-5 m/s noise 3.45e-06 K
+RES rest:B1c:0:.01:.9:110:4: G 1.00000, largest factor product 0.79, faces acting per stage 0.0, 40 steps from 5e-5 m/s noise 1.32e-05 K
+RES rest:B1c:1:.01:.9:110:4: G 1.00000, largest factor product 0.79, faces acting per stage 0.0, 40 steps from 5e-5 m/s noise 1.32e-05 K
+RES rest:B1c:1:0:.9:110:4: G 1.00000, largest factor product 0.73, faces acting per stage 20.0, 40 steps from 5e-5 m/s noise 3.43e-06 K
+RES rest:Bc:1:0:.9:110:4: G 1.00000, largest factor product 0.73, faces acting per stage 17.2, 40 steps from 5e-5 m/s noise 3.42e-06 K
+RES rest:on:0:.01:.9:110:4: G 2.28415, largest factor product 74366180840914158218444610379959143887845569916725646991339513948405475305241158613487353259318312960.00, faces acting per stage 0.0, 40 steps from 5e-5 m/s noise 2.44e-02 K
+RES rest:on:1:.01:.9:110:4: G 2.28415, largest factor product 74366180840914158218444610379959143887845569916725646991339513948405475305241158613487353259318312960.00, faces acting per stage 0.0, 40 steps from 5e-5 m/s noise 2.44e-02 K
+RES rest:on:1:0:.9:110:4: G 15.85650, largest factor product 365987996624918679216283719789243866529063914083003524444893377036359216437105461821440.00, faces acting per stage 6.0, 40 steps from 5e-5 m/s noise 6.57e+01 K
+RES rest:A:0:.01:.9:110:5: G 1.00000, largest factor product 1.16, faces acting per stage 0.0, 40 steps from 5e-5 m/s noise 1.89e-05 K
+RES rest:A:1:.01:.9:110:5: G 1.00000, largest factor product 1.16, faces acting per stage 0.0, 40 steps from 5e-5 m/s noise 1.89e-05 K
+RES rest:A:1:0:.9:110:5: G 1.00000, largest factor product 0.68, faces acting per stage 14.8, 40 steps from 5e-5 m/s noise 3.07e-06 K
+RES rest:B1c:0:.01:.9:110:5: G 1.00000, largest factor product 1.11, faces acting per stage 0.0, 40 steps from 5e-5 m/s noise 1.81e-05 K
+RES rest:B1c:1:.01:.9:110:5: G 1.00000, largest factor product 1.11, faces acting per stage 0.0, 40 steps from 5e-5 m/s noise 1.81e-05 K
+RES rest:B1c:1:0:.9:110:5: G 1.00000, largest factor product 0.67, faces acting per stage 21.1, 40 steps from 5e-5 m/s noise 3.03e-06 K
+RES rest:Bc:1:0:.9:110:5: G 1.00000, largest factor product 0.67, faces acting per stage 17.4, 40 steps from 5e-5 m/s noise 3.00e-06 K
+RES rest:on:0:.01:.9:110:5: G 2.27695, largest factor product 578024034661138428040466783195606013700068642129779931833767808279546787595788311063050584483055664103424.00, faces acting per stage 0.0, 40 steps from 5e-5 m/s noise 5.59e-03 K
+RES rest:on:1:.01:.9:110:5: G 2.27695, largest factor product 578024034661138428040466783195606013700068642129779931833767808279546787595788311063050584483055664103424.00, faces acting per stage 0.0, 40 steps from 5e-5 m/s noise 5.59e-03 K
+RES rest:on:1:0:.9:110:5: G 15.85665, largest factor product 360135197764666222421161632709923145641844968849091059832225706602565123575787454201856.00, faces acting per stage 6.0, 40 steps from 5e-5 m/s noise 6.54e+01 K
+RES rest:A:0:.01:.9:110:6: G 1.00000, largest factor product 2.43, faces acting per stage 0.0, 40 steps from 5e-5 m/s noise 1.08e-05 K
+RES rest:A:1:.01:.9:110:6: G 1.00000, largest factor product 2.43, faces acting per stage 0.0, 40 steps from 5e-5 m/s noise 1.08e-05 K
+RES rest:A:1:0:.9:110:6: G 1.00000, largest factor product 0.88, faces acting per stage 11.2, 40 steps from 5e-5 m/s noise 3.94e-06 K
+RES rest:B1c:0:.01:.9:110:6: G 1.00000, largest factor product 1.73, faces acting per stage 0.0, 40 steps from 5e-5 m/s noise 2.91e-05 K
+RES rest:B1c:1:.01:.9:110:6: G 1.00000, largest factor product 1.73, faces acting per stage 0.0, 40 steps from 5e-5 m/s noise 2.91e-05 K
+RES rest:B1c:1:0:.9:110:6: G 1.00000, largest factor product 0.88, faces acting per stage 10.5, 40 steps from 5e-5 m/s noise 3.91e-06 K
+RES rest:Bc:1:0:.9:110:6: G 1.00000, largest factor product 0.87, faces acting per stage 13.5, 40 steps from 5e-5 m/s noise 3.89e-06 K
+RES rest:on:0:.01:.9:110:6: G 2.28053, largest factor product 5862812459459999320872174339392824644951408686198165283574438275363740462581335368770833818824390394725269504.00, faces acting per stage 0.0, 40 steps from 5e-5 m/s noise 1.11e+01 K
+RES rest:on:1:.01:.9:110:6: G 2.28053, largest factor product 5862812459459999320872174339392824644951408686198165283574438275363740462581335368770833818824390394725269504.00, faces acting per stage 0.0, 40 steps from 5e-5 m/s noise 7.04e+01 K
+RES rest:on:1:0:.9:110:6: G 15.85661, largest factor product 228462988167804727295967261768865291138516081753378090481490588845816345633758656856064.00, faces acting per stage 6.0, 40 steps from 5e-5 m/s noise 7.90e+01 K
+RES rest:A:0:.01:.9:200:1: G 1.00000, largest factor product 0.56, faces acting per stage 0.0, 40 steps from 5e-5 m/s noise 7.36e-06 K
+RES rest:A:1:.01:.9:200:1: G 1.00000, largest factor product 0.56, faces acting per stage 0.0, 40 steps from 5e-5 m/s noise 7.36e-06 K
+RES rest:A:1:0:.9:200:1: G 1.00000, largest factor product 0.56, faces acting per stage 25.4, 40 steps from 5e-5 m/s noise 2.66e-06 K
+RES rest:B1c:0:.01:.9:200:1: G 1.00000, largest factor product 2.10, faces acting per stage 0.0, 40 steps from 5e-5 m/s noise 3.69e-05 K
+RES rest:B1c:1:.01:.9:200:1: G 1.00000, largest factor product 2.10, faces acting per stage 0.0, 40 steps from 5e-5 m/s noise 3.69e-05 K
+RES rest:B1c:1:0:.9:200:1: G 1.00000, largest factor product 0.56, faces acting per stage 11.8, 40 steps from 5e-5 m/s noise 2.80e-06 K
+RES rest:Bc:1:0:.9:200:1: G 1.00000, largest factor product 1.26, faces acting per stage 24.9, 40 steps from 5e-5 m/s noise 6.42e-06 K
+RES rest:on:0:.01:.9:200:1: G 3.58382, largest factor product 1670691344840861597303847824446786402903227449296343940448702436334418821302536205589254171684575472083431780144288362458434007571535857727897472461588965463405495320576.00, faces acting per stage 0.0, 40 steps from 5e-5 m/s noise 1.48e+03 K
+RES rest:on:1:.01:.9:200:1: G 3.58382, largest factor product 1670691344840861597303847824446786402903227449296343940448702436334418821302536205589254171684575472083431780144288362458434007571535857727897472461588965463405495320576.00, faces acting per stage 0.0, 40 steps from 5e-5 m/s noise 1.86e+02 K
+RES rest:on:1:0:.9:200:1: G 478.58160, largest factor product 468139653687564879242087217202801318455962326103588390689214379400654860989124434579690272112988973966306047081941327032249702412258600151739683159305822520556186477995135389434556865514045440.00, faces acting per stage 6.3, 40 steps from 5e-5 m/s noise 1.06e+03 K
+RES rest:A:0:.01:.9:200:2: G 1.00000, largest factor product 0.60, faces acting per stage 0.0, 40 steps from 5e-5 m/s noise 1.01e-05 K
+RES rest:A:1:.01:.9:200:2: G 1.00000, largest factor product 0.60, faces acting per stage 0.0, 40 steps from 5e-5 m/s noise 1.01e-05 K
+RES rest:A:1:0:.9:200:2: G 1.00000, largest factor product 0.50, faces acting per stage 22.8, 40 steps from 5e-5 m/s noise 2.31e-06 K
+RES rest:B1c:0:.01:.9:200:2: G 1.00000, largest factor product 0.75, faces acting per stage 0.0, 40 steps from 5e-5 m/s noise 1.25e-05 K
+RES rest:B1c:1:.01:.9:200:2: G 1.00000, largest factor product 0.75, faces acting per stage 0.0, 40 steps from 5e-5 m/s noise 1.25e-05 K
+RES rest:B1c:1:0:.9:200:2: G 1.00000, largest factor product 0.50, faces acting per stage 25.1, 40 steps from 5e-5 m/s noise 2.31e-06 K
+RES rest:Bc:1:0:.9:200:2: G 1.00000, largest factor product 0.49, faces acting per stage 24.2, 40 steps from 5e-5 m/s noise 2.39e-06 K
+RES rest:on:0:.01:.9:200:2: G 3.59058, largest factor product 12071426949825457957278816375028663122713145339418424466677851283746287854658264806646232720097339456468719837521045188530776933690111100620982377926723115379606048210944.00, faces acting per stage 0.0, 40 steps from 5e-5 m/s noise 1.46e+03 K
+RES rest:on:1:.01:.9:200:2: G 3.59058, largest factor product 12071426949825457957278816375028663122713145339418424466677851283746287854658264806646232720097339456468719837521045188530776933690111100620982377926723115379606048210944.00, faces acting per stage 0.0, 40 steps from 5e-5 m/s noise 1.28e+03 K
+RES rest:on:1:0:.9:200:2: G 478.57294, largest factor product 13406098957633763409768141947729268344634799744782863786178854422990978932359289381700974771481895214851420016503235482270993311526721625026119716492844103396309994723080062255551130187595776.00, faces acting per stage 6.3, 40 steps from 5e-5 m/s noise 2.98e+02 K
+RES rest:A:0:.01:.9:200:3: G 1.00000, largest factor product 0.66, faces acting per stage 0.0, 40 steps from 5e-5 m/s noise 3.01e-06 K
+RES rest:A:1:.01:.9:200:3: G 1.00000, largest factor product 0.66, faces acting per stage 0.0, 40 steps from 5e-5 m/s noise 3.01e-06 K
+RES rest:A:1:0:.9:200:3: G 1.00000, largest factor product 0.63, faces acting per stage 19.1, 40 steps from 5e-5 m/s noise 2.95e-06 K
+RES rest:B1c:0:.01:.9:200:3: G 1.00000, largest factor product 2.10, faces acting per stage 0.0, 40 steps from 5e-5 m/s noise 3.71e-05 K
+RES rest:B1c:1:.01:.9:200:3: G 1.00000, largest factor product 2.10, faces acting per stage 0.0, 40 steps from 5e-5 m/s noise 3.71e-05 K
+RES rest:B1c:1:0:.9:200:3: G 1.00000, largest factor product 0.64, faces acting per stage 12.5, 40 steps from 5e-5 m/s noise 3.00e-06 K
+RES rest:Bc:1:0:.9:200:3: G 1.00000, largest factor product 0.63, faces acting per stage 17.9, 40 steps from 5e-5 m/s noise 2.96e-06 K
+RES rest:on:0:.01:.9:200:3: G 3.58532, largest factor product 455704763193093618845814858266811991627916069405842862729629234401152678152343799696461463209768089051831499411575071767184382223611589807310754402582415242742351265792.00, faces acting per stage 0.0, 40 steps from 5e-5 m/s noise 3.27e+03 K
+RES rest:on:1:.01:.9:200:3: G 3.58532, largest factor product 455704763193093618845814858266811991627916069405842862729629234401152678152343799696461463209768089051831499411575071767184382223611589807310754402582415242742351265792.00, faces acting per stage 0.0, 40 steps from 5e-5 m/s noise 8.21e+02 K
+RES rest:on:1:0:.9:200:3: G 478.57982, largest factor product 155531227210141585851112941483611139660385847863098030361605604095767226930902198215514391708875036543708464855371399001424636484283833489530670357545941145155739857584387160442717013230485504.00, faces acting per stage 6.3, 40 steps from 5e-5 m/s noise 5.50e+02 K
+RES rest:A:0:.01:.9:200:4: G 1.00000, largest factor product 4.17, faces acting per stage 0.0, 40 steps from 5e-5 m/s noise 7.20e-05 K
+RES rest:A:1:.01:.9:200:4: G 1.00000, largest factor product 4.17, faces acting per stage 0.0, 40 steps from 5e-5 m/s noise 7.20e-05 K
+RES rest:A:1:0:.9:200:4: G 1.00000, largest factor product 0.74, faces acting per stage 12.4, 40 steps from 5e-5 m/s noise 3.47e-06 K
+RES rest:B1c:0:.01:.9:200:4: G 1.00000, largest factor product 0.74, faces acting per stage 0.0, 40 steps from 5e-5 m/s noise 1.11e-05 K
+RES rest:B1c:1:.01:.9:200:4: G 1.00000, largest factor product 0.74, faces acting per stage 0.0, 40 steps from 5e-5 m/s noise 1.11e-05 K
+RES rest:B1c:1:0:.9:200:4: G 1.00000, largest factor product 0.74, faces acting per stage 17.0, 40 steps from 5e-5 m/s noise 3.46e-06 K
+RES rest:Bc:1:0:.9:200:4: G 1.00000, largest factor product 0.74, faces acting per stage 21.8, 40 steps from 5e-5 m/s noise 3.45e-06 K
+RES rest:on:0:.01:.9:200:4: G 3.58546, largest factor product 2030743169367990610591542496330546165605876453527747538054396083518847424017687830029577976292293970599481703270248985899474266005746205151063812480296374013446642991104.00, faces acting per stage 0.0, 40 steps from 5e-5 m/s noise 3.09e+18 K
+RES rest:on:1:.01:.9:200:4: G 3.58546, largest factor product 2030743169367990610591542496330546165605876453527747538054396083518847424017687830029577976292293970599481703270248985899474266005746205151063812480296374013446642991104.00, faces acting per stage 0.0, 40 steps from 5e-5 m/s noise 1.92e+03 K
+RES rest:on:1:0:.9:200:4: G 478.57959, largest factor product 331726718058353060001333514477969203465995993992505626841997050511603131696667187814890388838172958328605085676974969139567253810007705295326052476320749635827061366347788041657190936530124800.00, faces acting per stage 6.3, 40 steps from 5e-5 m/s noise 1.65e+02 K
+RES rest:A:0:.01:.9:200:5: G 1.00000, largest factor product 3.95, faces acting per stage 0.0, 40 steps from 5e-5 m/s noise 6.46e-05 K
+RES rest:A:1:.01:.9:200:5: G 1.00000, largest factor product 3.95, faces acting per stage 0.0, 40 steps from 5e-5 m/s noise 6.46e-05 K
+RES rest:A:1:0:.9:200:5: G 1.00000, largest factor product 0.68, faces acting per stage 11.0, 40 steps from 5e-5 m/s noise 3.05e-06 K
+RES rest:B1c:0:.01:.9:200:5: G 1.00000, largest factor product 1.05, faces acting per stage 0.0, 40 steps from 5e-5 m/s noise 1.70e-05 K
+RES rest:B1c:1:.01:.9:200:5: G 1.00000, largest factor product 1.05, faces acting per stage 0.0, 40 steps from 5e-5 m/s noise 1.70e-05 K
+RES rest:B1c:1:0:.9:200:5: G 1.00000, largest factor product 0.67, faces acting per stage 13.3, 40 steps from 5e-5 m/s noise 3.02e-06 K
+RES rest:Bc:1:0:.9:200:5: G 1.00000, largest factor product 0.67, faces acting per stage 21.2, 40 steps from 5e-5 m/s noise 2.99e-06 K
+RES rest:on:0:.01:.9:200:5: G 3.59791, largest factor product 8723298633862687332051821825132878693592347930455814440721784015407160970433307748840950890509567968475681205737676640949223464175076421848690841440822028719899386314752.00, faces acting per stage 0.0, 40 steps from 5e-5 m/s noise 4.37e+02 K
+RES rest:on:1:.01:.9:200:5: G 3.59791, largest factor product 8723298633862687332051821825132878693592347930455814440721784015407160970433307748840950890509567968475681205737676640949223464175076421848690841440822028719899386314752.00, faces acting per stage 0.0, 40 steps from 5e-5 m/s noise 7.62e+02 K
+RES rest:on:1:0:.9:200:5: G 478.56317, largest factor product 303749823759472574736715457660559489695764606574425263419152549825069603253074696498765655075461108872042879302812312037987353024137292805380464196249702332478350208855947257686835079749304320.00, faces acting per stage 6.3, 40 steps from 5e-5 m/s noise 5.84e+02 K
+RES rest:A:0:.01:.9:200:6: G 1.00000, largest factor product 2.42, faces acting per stage 0.0, 40 steps from 5e-5 m/s noise 1.08e-05 K
+RES rest:A:1:.01:.9:200:6: G 1.00000, largest factor product 2.42, faces acting per stage 0.0, 40 steps from 5e-5 m/s noise 1.08e-05 K
+RES rest:A:1:0:.9:200:6: G 1.00000, largest factor product 0.88, faces acting per stage 9.8, 40 steps from 5e-5 m/s noise 3.94e-06 K
+RES rest:B1c:0:.01:.9:200:6: G 1.00000, largest factor product 4.08, faces acting per stage 0.0, 40 steps from 5e-5 m/s noise 6.82e-05 K
+RES rest:B1c:1:.01:.9:200:6: G 1.00000, largest factor product 4.08, faces acting per stage 0.0, 40 steps from 5e-5 m/s noise 6.82e-05 K
+RES rest:B1c:1:0:.9:200:6: G 1.00000, largest factor product 0.88, faces acting per stage 9.8, 40 steps from 5e-5 m/s noise 3.93e-06 K
+RES rest:Bc:1:0:.9:200:6: G 1.00000, largest factor product 0.88, faces acting per stage 11.3, 40 steps from 5e-5 m/s noise 3.91e-06 K
+RES rest:on:0:.01:.9:200:6: G 3.59143, largest factor product 61141363726928083501614880944257310509147129164337103845664265662935475154290237719760472704279074143861515219954964928302760204942781972910723137777990925649187350511616.00, faces acting per stage 0.0, 40 steps from 5e-5 m/s noise 2.99e+18 K
+RES rest:on:1:.01:.9:200:6: G 3.59143, largest factor product 61141363726928083501614880944257310509147129164337103845664265662935475154290237719760472704279074143861515219954964928302760204942781972910723137777990925649187350511616.00, faces acting per stage 0.0, 40 steps from 5e-5 m/s noise 1.01e+21 K
+RES rest:on:1:0:.9:200:6: G 478.57186, largest factor product 260639301997835678477430521660276358497491351917488700133457073002624713490676264512878927148024722439206368219435682269191374193750799153329339969892486780699840409267536203401527810523660288.00, faces acting per stage 6.3, 40 steps from 5e-5 m/s noise 2.17e+17 K
+# 0.0095 m/s, closure off
+RES on:0:0.0095:110:1 umin 0.01: peak 0.5096 end 0.126 K at cell +0, growth last half 1.0805, near wind -0.0056/-0.0022/0.0001/-0.0000/0.0000/0.0000, max |w| end 0.000131, faces acting/step 0-5 steps 5/20, redo 0, conservation 2e-15 {} 

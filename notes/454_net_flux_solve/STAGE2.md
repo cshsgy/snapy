@@ -1,6 +1,6 @@
 # The net-flux column solve with the filter, face density, step length, cost and test plan (#454 study, part 2, stage 2)
 
-Continues [NOTE.md](NOTE.md) (derivation, proof, stability without the filter). Code read and run at chengcli/snapy `b495250d46ffa780a8ea830daa4243a84991971e`, the head of #454. CPU, FP64, H2/He/H2O gas, 348 K. Study material, not for merge: the design exists in a private column model, not in snapy. Labels: **[proved]**, **[computed]** (sampled cases), **[read]**, **[hypothesis]**, **[untested]**.
+Continues [NOTE.md](NOTE.md) (derivation, proof, stability without the filter). Code read and run at chengcli/snapy `b495250d46ffa780a8ea830daa4243a84991971e`, the head of #454. CPU, FP64, H2/He/H2O gas, 348 K. The joint test with Sihe's closure is in [STAGE3.md](STAGE3.md). Study material, not for merge: the design exists in a private column model, not in snapy. Labels: **[proved]**, **[computed]** (sampled cases), **[read]**, **[hypothesis]**, **[untested]**.
 
 **Candidates**
 

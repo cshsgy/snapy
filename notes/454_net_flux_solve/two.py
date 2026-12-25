@@ -103,7 +103,7 @@ class Mesh2:
             if key_:
                 op_=A*BB<0; dom=np.where(abs(A)>=abs(BB),a/Af,yb); Fn=np.where(op_,dom*(A+BB),Fn)
             F=A+BB; G=Hf*F if scheme in('B1','B') else GA+sum((GB[q]@n3(X[:,S[q]]))[...,0] for q in range(3))
-        out=L.copy(); out[S3]=L[S3]-dv(Fn-a); dr=out[S3].sum(0); out[1]=X[:,S[1]]; out[4]=L[4]-dv(G-GA)+g*av(F-A)+(dr-Lr)@Wm.T; s.F=F; return out
+        s.rec=(A,a,GA,F,Fn,G); out=L.copy(); out[S3]=L[S3]-dv(Fn-a); dr=out[S3].sum(0); out[1]=X[:,S[1]]; out[4]=L[4]-dv(G-GA)+g*av(F-A)+(dr-Lr)@Wm.T; s.F=F; return out
     def filter(s,u,X):
         r,rho,v,T,p=s.prim(u); y=r/rho; C=np.tensordot(CV,y,1); Rg=np.tensordot(R,y,1); d=X[S3]; dr=d.sum(0); K=.5*(v**2).sum(0); cpT=(C+Rg)*T
         comp=T*(C/Rg*np.tensordot(R,d,1)-np.tensordot(CV,d,1)); q=(X[4]-(v*X[1:4]).sum(0)+K*dr+comp)/cpT; H=cpT+K; out=np.zeros_like(X)
