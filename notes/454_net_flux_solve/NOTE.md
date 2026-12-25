@@ -1,6 +1,6 @@
 # A column solve that carries species and energy by the net flux: derivation and stability (#454 study, part 2, stage 1)
 
-Code read and run at chengcli/snapy `b495250d46ffa780a8ea830daa4243a84991971e` (head of #454, unchanged at the end). CPU, FP64, H2/He/H2O gas, 48 layers of 500 m, 348 K. Nothing here is proposed for merge. **Stage 2 is in [STAGE2.md](STAGE2.md)**: filter, face density, step length, cost, test plan and recommendation. **Stage 3 is in [STAGE3.md](STAGE3.md)**: decaying wind and the joint test with Sihe's closure. Labels: **[proved]**, **[computed]** (sampled cases), **[read]**, **[hypothesis]**.
+Code read and run at chengcli/snapy `b495250d46ffa780a8ea830daa4243a84991971e` (head of #454, unchanged at the end). CPU, FP64, H2/He/H2O gas, 48 layers of 500 m, 348 K. Nothing here is proposed for merge. **Stage 2 is in [STAGE2.md](STAGE2.md)**: filter, face density, step length, cost, test plan and recommendation. **Stage 3 is in [STAGE3.md](STAGE3.md)**: decaying wind and the joint test with Sihe's closure. **Stage 4 is in [STAGE4.md](STAGE4.md)**: gate 0 confirmed, lasting wind. Labels: **[proved]**, **[computed]** (sampled cases), **[read]**, **[hypothesis]**.
 
 **Corrected in stage 2** (marked "stage 2" below; growth tables and the proof are unchanged):
 

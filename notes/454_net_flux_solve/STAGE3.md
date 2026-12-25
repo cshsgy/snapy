@@ -1,6 +1,6 @@
 # Decaying wind, and the net-flux solve together with Sihe's closure (#454 study, part 2, stage 3)
 
-Continues [STAGE2.md](STAGE2.md). Code: cshsgy/snapy `27ee739dab9da0d711c320705b80c9af6f6faf0b` (the closure on `b495250d46ffa780a8ea830daa4243a84991971e`, the #454 head, not moved), plus recording buffers (`diag3.patch`). CPU, FP64, H2/He/H2O, 348 K, filter off. "Current" is snapy's own column solve with the #454 key on. A and B1c are the stage 2 column models on snapy's explicit stage. All of this is **computed** for sampled cases unless marked.
+Continues [STAGE2.md](STAGE2.md). Continued in [STAGE4.md](STAGE4.md), which confirms gate 0 and replaces the order given in section 5. Code: cshsgy/snapy `27ee739dab9da0d711c320705b80c9af6f6faf0b` (the closure on `b495250d46ffa780a8ea830daa4243a84991971e`, the #454 head, not moved), plus recording buffers (`diag3.patch`). CPU, FP64, H2/He/H2O, 348 K, filter off. "Current" is snapy's own column solve with the #454 key on. A and B1c are the stage 2 column models on snapy's explicit stage. All of this is **computed** for sampled cases unless marked.
 
 ## 1. Results
 

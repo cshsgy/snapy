@@ -1,0 +1,142 @@
+== explicit
+0.8/0.05 0 m/s seed 21: peak/end off 0.00963/0.00963 | gate .01 0.00963/0.00963 | gate 0 1e-05/1.39e-06 | max|w| end 3.95e-05 3.95e-05 3.77e-05 | PASS 
+0.8/0.05 0 m/s seed 22: peak/end off 0.00812/0.00812 | gate .01 0.00812/0.00812 | gate 0 7.66e-06/2.07e-06 | max|w| end 3.64e-05 3.64e-05 3.86e-05 | PASS 
+0.8/0.05 0 m/s seed 23: peak/end off 0.00705/0.00705 | gate .01 0.00705/0.00705 | gate 0 7.27e-06/2.37e-06 | max|w| end 3.69e-05 3.69e-05 3.83e-05 | PASS 
+0.8/0.05 0.02 m/s seed 21: peak/end off 18.5/18.5 | gate .01 0.663/0.66 | gate 0 0.00944/0.00104 | max|w| end 0.0558 0.0564 0.0563 | PASS 
+0.8/0.05 0.02 m/s seed 22: peak/end off 18.5/18.5 | gate .01 0.665/0.661 | gate 0 0.00943/0.00104 | max|w| end 0.0558 0.0563 0.0563 | PASS 
+0.8/0.05 0.02 m/s seed 23: peak/end off 18.5/18.5 | gate .01 0.664/0.661 | gate 0 0.00944/0.00104 | max|w| end 0.0558 0.0564 0.0563 | PASS 
+0.8/0.05 0.1 m/s seed 21: peak/end off 54/54 | gate .01 0.14/0.0994 | gate 0 0.047/0.00503 | max|w| end 0.283 0.282 0.282 | PASS 
+0.8/0.05 0.1 m/s seed 22: peak/end off 54/54 | gate .01 0.14/0.0993 | gate 0 0.047/0.00503 | max|w| end 0.283 0.282 0.282 | PASS 
+0.8/0.05 0.1 m/s seed 23: peak/end off 54/54 | gate .01 0.14/0.0993 | gate 0 0.047/0.00503 | max|w| end 0.283 0.282 0.282 | PASS 
+0.9/0.05 0 m/s seed 21: peak/end off 0.0195/0.0195 | gate .01 0.0195/0.0195 | gate 0 1.6e-05/4.38e-06 | max|w| end 7.98e-05 7.98e-05 7.38e-05 | PASS 
+0.9/0.05 0 m/s seed 22: peak/end off 0.0168/0.0168 | gate .01 0.0168/0.0168 | gate 0 1.2e-05/3.83e-06 | max|w| end 5.88e-05 5.88e-05 5.9e-05 | PASS 
+0.9/0.05 0 m/s seed 23: peak/end off 0.0159/0.0159 | gate .01 0.0159/0.0159 | gate 0 1.05e-05/3e-06 | max|w| end 7.15e-05 7.15e-05 7.43e-05 | PASS 
+0.9/0.05 0.02 m/s seed 21: peak/end off 35.5/35.5 | gate .01 0.606/0.6 | gate 0 0.0182/0.00626 | max|w| end 0.0895 0.0826 0.083 | PASS 
+0.9/0.05 0.02 m/s seed 22: peak/end off 35.5/35.5 | gate .01 0.603/0.597 | gate 0 0.0182/0.00625 | max|w| end 0.0894 0.0826 0.083 | PASS 
+0.9/0.05 0.02 m/s seed 23: peak/end off 35.5/35.5 | gate .01 0.605/0.599 | gate 0 0.0182/0.00625 | max|w| end 0.0894 0.0826 0.083 | PASS 
+0.9/0.05 0.1 m/s seed 21: peak/end off 82.2/82 | gate .01 0.137/0.0684 | gate 0 0.0896/0.0272 | max|w| end 0.42 0.42 0.42 | PASS 
+0.9/0.05 0.1 m/s seed 22: peak/end off 82.2/82 | gate .01 0.137/0.0687 | gate 0 0.0896/0.0272 | max|w| end 0.42 0.42 0.42 | PASS 
+0.9/0.05 0.1 m/s seed 23: peak/end off 82.2/82 | gate .01 0.137/0.0685 | gate 0 0.0896/0.0272 | max|w| end 0.42 0.421 0.42 | PASS 
+== gate0
+0.8/0.05 0.02 m/s 27.5 s: current off 0.829 0.829 on 0.202 0.0419 []
+    A peak 0.000449 end 8.2e-05 (i) PASS (ii) PASS [True, True, True] SMALL
+    B1c peak 0.00138 end 8.19e-05 (i) PASS (ii) PASS [True, True, True] SMALL
+0.8/0.05 0.02 m/s 110 s: current off 1.03 0.0917 on 1.92 1.91 []
+    A peak 0.000133 end 2.23e-05 (i) PASS (ii) PASS [True, True, True] SMALL
+    B1c peak 0.000374 end 2.22e-05 (i) PASS (ii) PASS [True, True, True] SMALL
+0.8/0.05 0.1 m/s 27.5 s: current off 4.09 4.09 on 1.76 1.22 []
+    A peak 0.00225 end 0.000398 (i) PASS (ii) PASS [True, True, True] SMALL
+    B1c peak 0.00685 end 0.000397 (i) PASS (ii) PASS [True, True, True] SMALL
+0.8/0.05 0.1 m/s 110 s: current off 4.48 0.245 on 13.4 13.4 []
+    A peak 0.00066 end 0.000111 (i) PASS (ii) PASS [True, True, True] SMALL
+    B1c peak 0.00184 end 0.000109 (i) PASS (ii) PASS [True, True, True] SMALL
+0.9/0.05 0.02 m/s 27.5 s: current off 1.39 1.29 on 0.986 0.828 []
+    A peak 0.000616 end 0.000156 (i) PASS (ii) PASS [True, True, True] SMALL
+    B1c peak 0.00287 end 0.000155 (i) PASS (ii) PASS [True, True, True] SMALL
+0.9/0.05 0.02 m/s 110 s: current off 149 95.7 on 70.7 70.7 []
+    A peak 0.000192 end 4.02e-05 (i) PASS (ii) PASS [True, True, True] SMALL
+    B1c peak 0.000521 end 3.98e-05 (i) PASS (ii) PASS [True, True, True] SMALL
+0.9/0.05 0.1 m/s 27.5 s: current off 6.48 6.2 on 4.45 4.22 []
+    A peak 0.00308 end 0.000753 (i) PASS (ii) PASS [True, True, True] SMALL
+    B1c peak 0.0137 end 0.000748 (i) PASS (ii) PASS [True, True, True] SMALL
+0.9/0.05 0.1 m/s 110 s: current off 68.7 67.2 on 85.8 85.8 []
+    A peak 0.000959 end 0.0002 (i) PASS (ii) PASS [True, True, True] SMALL
+    B1c peak 0.00254 end 0.000194 (i) PASS (ii) PASS [True, True, True] SMALL
+== control
+('A', '27.5') pass 24 of 24, largest |T-348| 1.77e-03 K, largest wind departure 0.12 %
+('A', '44') pass 24 of 24, largest |T-348| 1.78e-03 K, largest wind departure 0.24 %
+('A', '110') pass 24 of 24, largest |T-348| 1.86e-03 K, largest wind departure 0.82 %
+('B1c', '27.5') pass 24 of 24, largest |T-348| 1.77e-03 K, largest wind departure 0.12 %
+('B1c', '44') pass 24 of 24, largest |T-348| 1.78e-03 K, largest wind departure 0.24 %
+('B1c', '110') pass 24 of 24, largest |T-348| 1.87e-03 K, largest wind departure 0.82 %
+== wind
+0.1 m/s 27.5 s
+   on   off       peak 188/188/188 end 188/188/188, wind mean 0.1004/0.1004/0.1004 in20 1.00, acting 178-768, valid 
+   on   on .01    peak 49.4/49.7/48.7 end 49.4/49.5/48.5, wind mean 0.1011/0.1011/0.1011 in20 1.00, acting 178-888, valid 
+   on   on 0      peak 49.4/49.7/48.7 end 49.3/49.5/48.5, wind mean 0.1011/0.1011/0.1011 in20 1.00, acting 178-888, valid 
+   A    off       peak 173/176/173 end 172/175/172, wind mean 0.0973/0.0973/0.0973 in20 0.99, acting 178-766, valid 
+   A    on .01    peak 0.0129/0.0129/0.0129 end 0.0128/0.0128/0.0128, wind mean 0.0986/0.0986/0.0986 in20 1.00, acting 179-756, valid S1 PASS S2 PASS SMALL
+   A    on 0      peak 0.0129/0.0129/0.0129 end 0.0128/0.0128/0.0128, wind mean 0.0986/0.0986/0.0986 in20 1.00, acting 179-756, valid S1 PASS S2 PASS SMALL
+   B1c  off       peak 247/247/247 end 241/241/241, wind mean 0.0982/0.0982/0.0982 in20 1.00, acting 179-750, valid 
+   B1c  on .01    peak 0.0127/0.0127/0.0127 end 0.0127/0.0127/0.0127, wind mean 0.0985/0.0985/0.0985 in20 1.00, acting 179-756, valid S1 PASS S2 PASS SMALL
+   B1c  on 0      peak 0.0127/0.0127/0.0127 end 0.0127/0.0127/0.0127, wind mean 0.0985/0.0985/0.0985 in20 1.00, acting 179-756, valid S1 PASS S2 PASS SMALL
+0.1 m/s 44 s
+   on   off       peak 140/141/140 end 140/141/140, wind mean 0.0992/0.0992/0.0992 in20 1.00, acting 180-888, valid 
+   on   on .01    peak 29.1/29.9/30.5 end 29.1/29.9/30.5, wind mean 0.0987/0.0989/0.0991 in20 0.99, acting 180-864, valid 
+   on   on 0      peak 29.2/28.2/27.7 end 29.2/28.2/27.7, wind mean 0.0972/0.0977/0.0973 in20 0.90, acting 180-864, valid 
+   A    off       peak 184/186/189 end 182/184/187, wind mean 0.0960/0.0963/0.0962 in20 0.99, acting 181-802, valid 
+   A    on .01    peak 0.0128/0.0128/0.0128 end 0.0128/0.0128/0.0128, wind mean 0.0976/0.0976/0.0976 in20 1.00, acting 181-759, valid S1 PASS S2 PASS SMALL
+   A    on 0      peak 0.0128/0.0128/0.0128 end 0.0128/0.0128/0.0128, wind mean 0.0976/0.0976/0.0976 in20 1.00, acting 181-759, valid S1 PASS S2 PASS SMALL
+   B1c  off       peak 247/247/247 end 241/241/241, wind mean 0.0970/0.0970/0.0970 in20 1.00, acting 181-753, valid 
+   B1c  on .01    peak 0.0125/0.0125/0.0125 end 0.0125/0.0125/0.0125, wind mean 0.0974/0.0974/0.0974 in20 1.00, acting 181-762, valid S1 PASS S2 PASS SMALL
+   B1c  on 0      peak 0.0125/0.0125/0.0125 end 0.0125/0.0125/0.0125, wind mean 0.0974/0.0974/0.0974 in20 1.00, acting 181-762, valid S1 PASS S2 PASS SMALL
+0.1 m/s 110 s
+   on   off       peak 53.4/53.4/53.5 end 48.1/49.1/51.2, wind mean 0.0845/0.0838/0.0842 in20 0.65, acting 188-888, INVALID V12,V12,V12 {'ok'} 
+   on   on .01    peak 66.2/65.1/65.1 end 11.2/13.4/14.3, wind mean 0.0929/0.0920/0.0924 in20 0.72, acting 188-912, INVALID V2,V2,V2 {'ok'} 
+   on   on 0      peak 66.2/65.1/65.1 end 14.8/10.1/11.3, wind mean 0.0927/0.0922/0.0918 in20 0.74, acting 188-912, INVALID V2,V2,V2 {'ok'} 
+   A    off       peak 205/203/196 end 202/200/193, wind mean 0.0922/0.0917/0.0917 in20 0.93, acting 188-798, valid 
+   A    on .01    peak 0.0126/0.0125/0.0126 end 0.0124/0.0124/0.0124, wind mean 0.0932/0.0932/0.0932 in20 1.00, acting 188-765, valid S1 undecided S2 PASS SMALL
+   A    on 0      peak 0.0126/0.0125/0.0126 end 0.0124/0.0124/0.0124, wind mean 0.0932/0.0932/0.0932 in20 1.00, acting 188-765, valid S1 undecided S2 PASS SMALL
+   B1c  off       peak 247/247/247 end 240/240/240, wind mean 0.0920/0.0920/0.0920 in20 1.00, acting 188-756, valid 
+   B1c  on .01    peak 0.0118/0.0118/0.0118 end 0.0118/0.0118/0.0118, wind mean 0.0928/0.0928/0.0929 in20 1.00, acting 188-771, valid S1 undecided S2 PASS SMALL
+   B1c  on 0      peak 0.0118/0.0118/0.0118 end 0.0118/0.0118/0.0118, wind mean 0.0928/0.0928/0.0929 in20 1.00, acting 188-771, valid S1 undecided S2 PASS SMALL
+0.02 m/s 27.5 s
+   on   off       peak 188/188/187 end 188/188/187, wind mean 0.0201/0.0201/0.0201 in20 1.00, acting 176-810, valid 
+   on   on .01    peak 47.5/47.4/47.7 end 47.5/47.4/47.7, wind mean 0.0202/0.0202/0.0202 in20 1.00, acting 176-888, valid 
+   on   on 0      peak 47.1/47.6/47.4 end 47.1/47.5/47.4, wind mean 0.0202/0.0202/0.0202 in20 1.00, acting 176-888, valid 
+   A    off       peak 190/198/196 end 188/196/194, wind mean 0.0194/0.0194/0.0194 in20 1.00, acting 176-831, valid 
+   A    on .01    peak 0.013/0.013/0.013 end 0.013/0.013/0.013, wind mean 0.0197/0.0197/0.0197 in20 1.00, acting 176-771, valid S1 PASS S2 PASS SMALL
+   A    on 0      peak 0.013/0.013/0.013 end 0.013/0.013/0.013, wind mean 0.0197/0.0197/0.0197 in20 1.00, acting 176-771, valid S1 PASS S2 PASS SMALL
+   B1c  off       peak 247/247/247 end 241/241/241, wind mean 0.0196/0.0196/0.0196 in20 1.00, acting 176-765, valid 
+   B1c  on .01    peak 0.013/0.013/0.013 end 0.0129/0.0129/0.0129, wind mean 0.0197/0.0197/0.0197 in20 1.00, acting 176-774, valid S1 PASS S2 PASS SMALL
+   B1c  on 0      peak 0.013/0.013/0.013 end 0.0129/0.0129/0.0129, wind mean 0.0197/0.0197/0.0197 in20 1.00, acting 176-774, valid S1 PASS S2 PASS SMALL
+0.02 m/s 44 s
+   on   off       peak 138/137/138 end 138/137/138, wind mean 0.0198/0.0198/0.0198 in20 1.00, acting 176-871, valid 
+   on   on .01    peak 29/29/29.9 end 29/29/29.9, wind mean 0.0199/0.0199/0.0199 in20 1.00, acting 176-857, valid 
+   on   on 0      peak 26.8/27.2/27.4 end 26.8/27.2/27.4, wind mean 0.0190/0.0192/0.0191 in20 0.86, acting 176-864, INVALID V2,V2,V2 {'ok'} 
+   A    off       peak 181/183/185 end 180/181/183, wind mean 0.0191/0.0191/0.0191 in20 1.00, acting 176-831, valid 
+   A    on .01    peak 0.013/0.013/0.013 end 0.013/0.013/0.013, wind mean 0.0195/0.0195/0.0195 in20 1.00, acting 176-771, valid S1 PASS S2 PASS SMALL
+   A    on 0      peak 0.013/0.013/0.013 end 0.013/0.013/0.013, wind mean 0.0195/0.0195/0.0195 in20 1.00, acting 176-771, valid S1 PASS S2 PASS SMALL
+   B1c  off       peak 247/247/247 end 241/241/241, wind mean 0.0194/0.0194/0.0194 in20 1.00, acting 176-765, valid 
+   B1c  on .01    peak 0.0129/0.0129/0.0129 end 0.0129/0.0129/0.0129, wind mean 0.0195/0.0195/0.0195 in20 1.00, acting 176-786, valid S1 PASS S2 PASS SMALL
+   B1c  on 0      peak 0.0129/0.0129/0.0129 end 0.0129/0.0129/0.0129, wind mean 0.0195/0.0195/0.0195 in20 1.00, acting 176-786, valid S1 PASS S2 PASS SMALL
+0.02 m/s 110 s
+   on   off       peak 89.6/90.5/88.1 end 89.6/90.5/88.1, wind mean 0.0178/0.0179/0.0178 in20 0.84, acting 181-881, INVALID V12,V12,V12 {'ok'} 
+   on   on .01    peak 58.7/59/61.5 end 10.7/10.3/10.6, wind mean 0.0177/0.0175/0.0177 in20 0.86, acting 182-910, INVALID V12,V12,V12 {'ok'} 
+   on   on 0      peak 60.6/59.2/62.7 end 9.04/7.2/9.79, wind mean 0.0176/0.0177/0.0176 in20 0.83, acting 182-912, INVALID V12,V12,V12 {'ok'} 
+   A    off       peak 204/198/197 end 201/196/194, wind mean 0.0183/0.0182/0.0183 in20 0.98, acting 182-834, valid 
+   A    on .01    peak 0.013/0.013/0.013 end 0.0129/0.0129/0.0129, wind mean 0.0186/0.0186/0.0186 in20 1.00, acting 182-771, valid S1 undecided S2 PASS SMALL
+   A    on 0      peak 0.013/0.013/0.013 end 0.0129/0.0129/0.0129, wind mean 0.0186/0.0186/0.0186 in20 1.00, acting 182-771, valid S1 undecided S2 PASS SMALL
+   B1c  off       peak 247/247/247 end 241/241/241, wind mean 0.0184/0.0184/0.0184 in20 1.00, acting 182-762, valid 
+   B1c  on .01    peak 0.0127/0.0127/0.0127 end 0.0127/0.0127/0.0127, wind mean 0.0185/0.0185/0.0185 in20 1.00, acting 182-788, valid S1 undecided S2 PASS SMALL
+   B1c  on 0      peak 0.0128/0.0127/0.0128 end 0.0128/0.0127/0.0128, wind mean 0.0185/0.0185/0.0185 in20 1.00, acting 182-787, valid S1 undecided S2 PASS SMALL
+0.005 m/s 27.5 s
+   on   off       peak 51.8/51.9/51.9 end 51.8/51.9/51.9, wind mean 0.0050/0.0050/0.0050 in20 1.00, acting 0-0, valid 
+   on   on .01    peak 51.8/51.9/51.9 end 51.8/51.9/51.9, wind mean 0.0050/0.0050/0.0050 in20 1.00, acting 0-0, valid 
+   on   on 0      peak 12.2/11.7/13.2 end 12.2/11.7/13.2, wind mean 0.0051/0.0051/0.0051 in20 1.00, acting 176-674, valid 
+   A    off       peak 60.8/60.2/58.6 end 60.8/60.2/58.6, wind mean 0.0048/0.0048/0.0048 in20 1.00, acting 0-2, INVALID V5,V5,V5 {'ok'} 
+   A    on .01    peak 50.8/57.3/52.8 end 50.8/57.3/52.8, wind mean 0.0048/0.0048/0.0048 in20 1.00, acting 0-2, INVALID V5,V5,V5 {'ok'} S1 undecided S2 undecided not small
+   A    on 0      peak 0.00593/0.00593/0.00593 end 0.00593/0.00593/0.00593, wind mean 0.0049/0.0049/0.0049 in20 1.00, acting 176-600, valid S1 PASS S2 undecided SMALL
+   B1c  off       peak 81.9/81.9/81.9 end 81.9/81.9/81.9, wind mean 0.0049/0.0049/0.0049 in20 1.00, acting 0-0, valid 
+   B1c  on .01    peak 81.9/81.9/81.9 end 81.9/81.9/81.9, wind mean 0.0049/0.0049/0.0049 in20 1.00, acting 0-0, valid S1 FAIL S2 PASS not small
+   B1c  on 0      peak 0.00593/0.00593/0.00593 end 0.00593/0.00593/0.00593, wind mean 0.0049/0.0049/0.0049 in20 1.00, acting 176-594, valid S1 PASS S2 PASS SMALL
+0.005 m/s 44 s
+   on   off       peak 29.5/29.5/29.5 end 29.5/29.5/29.5, wind mean 0.0049/0.0049/0.0049 in20 1.00, acting 0-0, valid 
+   on   on .01    peak 29.5/29.5/29.5 end 29.5/29.5/29.5, wind mean 0.0049/0.0049/0.0049 in20 1.00, acting 0-0, valid 
+   on   on 0      peak 23.5/25/21.9 end 23.5/25/21.9, wind mean 0.0043/0.0044/0.0043 in20 0.55, acting 176-672, INVALID V12,V12,V12 {'ok'} 
+   A    off       peak 59.2/58.4/59 end 59.2/58.4/59, wind mean 0.0047/0.0047/0.0047 in20 1.00, acting 0-2, INVALID V5,V5,V5 {'ok'} 
+   A    on .01    peak 60.1/57.3/57.7 end 60.1/57.3/57.7, wind mean 0.0047/0.0047/0.0047 in20 1.00, acting 0-2, INVALID V5,V5,V5 {'ok'} S1 undecided S2 undecided not small
+   A    on 0      peak 0.00592/0.00592/0.00592 end 0.00592/0.00592/0.00592, wind mean 0.0049/0.0049/0.0049 in20 1.00, acting 176-600, valid S1 PASS S2 undecided SMALL
+   B1c  off       peak 82/82/82 end 82/82/82, wind mean 0.0049/0.0049/0.0049 in20 1.00, acting 0-0, valid 
+   B1c  on .01    peak 82/82/82 end 82/82/82, wind mean 0.0049/0.0049/0.0049 in20 1.00, acting 0-0, valid S1 FAIL S2 PASS not small
+   B1c  on 0      peak 0.00592/0.00593/0.00593 end 0.00591/0.00593/0.00593, wind mean 0.0049/0.0049/0.0049 in20 1.00, acting 176-597, valid S1 PASS S2 PASS SMALL
+0.005 m/s 110 s
+   on   off       peak 8.36/11.6/9.41 end 8.02/11.1/9.16, wind mean 0.0040/0.0040/0.0039 in20 0.44, acting 0-97, INVALID V125,V125,V125 {'ok'} 
+   on   on .01    peak 38.8/36.3/39.2 end 36/33.8/36, wind mean 0.0044/0.0045/0.0044 in20 0.66, acting 0-59, INVALID V125,V25,V125 {'ok'} 
+   on   on 0      peak 56.4/55/55.7 end 56.2/54.7/55.3, wind mean 0.0039/0.0040/0.0039 in20 0.38, acting 178-696, INVALID V12,V12,V12 {'ok'} 
+   A    off       peak 59.1/58.5/59.7 end 59.1/58.5/59.7, wind mean 0.0045/0.0045/0.0045 in20 0.98, acting 0-1, INVALID V1,V5,V5 {'ok'} 
+   A    on .01    peak 59.5/59.1/59 end 59.5/59.1/59, wind mean 0.0045/0.0045/0.0045 in20 0.99, acting 0-1, INVALID V15,V5,V5 {'ok'} S1 undecided S2 undecided not small
+   A    on 0      peak 0.00591/0.00591/0.00591 end 0.00591/0.00591/0.00591, wind mean 0.0047/0.0047/0.0047 in20 1.00, acting 178-597, valid S1 undecided S2 undecided SMALL
+   B1c  off       peak 82.1/82.1/82.1 end 82.1/82.1/82.1, wind mean 0.0046/0.0046/0.0046 in20 1.00, acting 0-0, valid 
+   B1c  on .01    peak 82.1/82.1/82.1 end 82.1/82.1/82.1, wind mean 0.0046/0.0046/0.0046 in20 1.00, acting 0-0, valid S1 undecided S2 PASS not small
+   B1c  on 0      peak 0.00596/0.00597/0.00596 end 0.00596/0.00597/0.00596, wind mean 0.0047/0.0047/0.0047 in20 1.00, acting 178-603, valid S1 undecided S2 PASS SMALL
