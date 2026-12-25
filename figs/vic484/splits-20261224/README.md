@@ -12,3 +12,5 @@ Correction (23:16Z): the first clamp tables took the donor dry fraction from the
 Wording (Xi 1798153360): at stage 0 of the 412/550 s steps the piece that grows faster than dt at level 57 is the energy net (x1.67 against the dt ratio 1.335); the density net at 57 shrinks (x0.55), at 58 it is x1.06. The density rows of every split table are the DRY density (u[IDN]); the energy row is the total energy with the species offset counted.
 
 Added 23:45Z: `species_*.md` (species-cut check from the full-row dumps, `analyze_species_cut.py`, `run_gw_full.sh`: no species cut at the step-20 state; at cycle 76 the pass-3b species availability cut acts on H2O and NH3(s) at the 57/58 face, 0.8-2 % at stage 0, 3-15 % at stage 1, 33-73 % at stage 2) and `split_off_c76_{250,300,412,501}.md` (the cycle-76 dt ladder: whole-step density change at 57 = +0.0249, +0.0378, +0.136, +0.180).
+
+Added 01:24Z 12-25: `split_off_c76_250b.md` (the second 250 s step from the end of the first 250 s step of cycle 76; two 250 s steps change level 57 by +0.022 against +0.180 for one 501 s step).
