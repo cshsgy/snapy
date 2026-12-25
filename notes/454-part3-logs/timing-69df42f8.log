@@ -1,0 +1,10 @@
+== timing 2026-12-25T21:09:48Z
+TIMING nx2=1 closure=off: median 5.26 ms/step  all [5.26, 5.24, 5.23, 5.29, 5.39]
+TIMING nx2=1 closure=on: median 6.36 ms/step  all [6.4, 6.36, 6.13, 6.1, 6.44]
+TIMING nx2=1 closure=off: median 5.22 ms/step  all [5.22, 5.12, 5.22, 5.24, 5.22]
+TIMING nx2=1 closure=on: median 6.15 ms/step  all [6.2, 6.09, 6.1, 6.15, 6.21]
+TIMING nx2=64 closure=off: median 88.47 ms/step  all [89.59, 89.69, 88.47, 88.25, 87.99]
+TIMING nx2=64 closure=on: median 96.37 ms/step  all [96.37, 96.33, 95.65, 96.54, 97.66]
+TIMING nx2=64 closure=off: median 88.49 ms/step  all [90.18, 89.08, 88.49, 87.56, 87.24]
+TIMING nx2=64 closure=on: median 96.84 ms/step  all [95.75, 96.49, 97.5, 96.84, 97.35]
+rc=0

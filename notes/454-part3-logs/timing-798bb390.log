@@ -1,0 +1,8 @@
+TIMING nx2=1 closure=off: median 5.35 ms/step  all [5.32, 5.36, 5.39, 5.35, 5.3]
+TIMING nx2=1 closure=on: median 5.72 ms/step  all [5.68, 5.8, 5.74, 5.72, 5.69]
+TIMING nx2=1 closure=off: median 5.13 ms/step  all [5.18, 5.09, 5.06, 5.23, 5.13]
+TIMING nx2=1 closure=on: median 5.72 ms/step  all [5.72, 5.71, 5.81, 5.72, 5.69]
+TIMING nx2=64 closure=off: median 88.01 ms/step  all [87.45, 88.42, 89.5, 87.31, 88.01]
+TIMING nx2=64 closure=on: median 100.20 ms/step  all [100.2, 99.01, 101.48, 99.43, 101.44]
+TIMING nx2=64 closure=off: median 89.03 ms/step  all [90.32, 91.46, 89.03, 88.5, 86.96]
+TIMING nx2=64 closure=on: median 100.05 ms/step  all [100.05, 99.24, 102.07, 100.21, 98.92]
