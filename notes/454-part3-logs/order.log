@@ -1,0 +1,8 @@
+ORDER_off n=192: L1 rho 2.656e-11 Linf rho 8.777e-11 L1 T 2.869e-05 K Linf T 4.360e-05 K
+ORDER_off n=384: L1 rho 5.284e-12 Linf rho 1.513e-11 L1 T 7.176e-06 K Linf T 1.091e-05 K  orders L1rho 2.33 Linfrho 2.54 L1T 2.00 LinfT 2.00
+ORDER_off n=768: L1 rho 1.277e-12 Linf rho 3.563e-12 L1 T 1.797e-06 K Linf T 2.732e-06 K  orders L1rho 2.05 Linfrho 2.09 L1T 2.00 LinfT 2.00
+ORDER_off n=1536: L1 rho 3.178e-13 Linf rho 8.845e-13 L1 T 4.524e-07 K Linf T 6.874e-07 K  orders L1rho 2.01 Linfrho 2.01 L1T 1.99 LinfT 1.99
+ORDER_on n=192: L1 rho 1.486e-08 Linf rho 1.907e-08 L1 T 3.961e-07 K Linf T 5.718e-07 K
+ORDER_on n=384: L1 rho 3.716e-09 Linf rho 4.767e-09 L1 T 9.538e-08 K Linf T 1.381e-07 K  orders L1rho 2.00 Linfrho 2.00 L1T 2.05 LinfT 2.05
+ORDER_on n=768: L1 rho 9.290e-10 Linf rho 1.192e-09 L1 T 2.051e-08 K Linf T 2.993e-08 K  orders L1rho 2.00 Linfrho 2.00 L1T 2.22 LinfT 2.21
+ORDER_on n=1536: L1 rho 2.323e-10 Linf rho 2.980e-10 L1 T 2.726e-09 K Linf T 9.516e-09 K  orders L1rho 2.00 Linfrho 2.00 L1T 2.91 LinfT 1.65
