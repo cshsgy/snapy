@@ -1,0 +1,30 @@
+RUN head float64 rc=0
+RUN head pert64 rc=0
+RUN head pert32optin rc=0
+RUN head moistvic rc=1
+RUN main float64 rc=0
+RUN main pert64 rc=0
+RUN main pert32optin rc=0
+RUN main moistvic rc=1
+COMPARE float64 hydro_u dtype_head=float64 dtype_main=float64 array_equal=True max|diff|=0.000e+00
+COMPARE float64 hydro_w dtype_head=float64 dtype_main=float64 array_equal=True max|diff|=0.000e+00
+COMPARE float64 scalar_s dtype_head=float64 dtype_main=float64 array_equal=True max|diff|=0.000e+00
+COMPARE float64 scalar_r dtype_head=float64 dtype_main=float64 array_equal=True max|diff|=0.000e+00
+COMPARE pert64 hydro_u dtype_head=float64 dtype_main=float64 array_equal=True max|diff|=0.000e+00
+COMPARE pert64 hydro_w dtype_head=float64 dtype_main=float64 array_equal=True max|diff|=0.000e+00
+COMPARE pert64 scalar_s dtype_head=float64 dtype_main=float64 array_equal=True max|diff|=0.000e+00
+COMPARE pert64 scalar_r dtype_head=float64 dtype_main=float64 array_equal=True max|diff|=0.000e+00
+COMPARE pert32optin hydro_u dtype_head=float32 dtype_main=float32 array_equal=True max|diff|=0.000e+00
+COMPARE pert32optin hydro_w dtype_head=float32 dtype_main=float32 array_equal=True max|diff|=0.000e+00
+COMPARE pert32optin scalar_s dtype_head=float64 dtype_main=float64 array_equal=True max|diff|=0.000e+00
+COMPARE pert32optin scalar_r dtype_head=float64 dtype_main=float64 array_equal=True max|diff|=0.000e+00
+Traceback (most recent call last):
+  File "$WS/aam/r454/b495/keyoff_cuda.py", line 152, in <module>
+    driver()
+  File "$WS/aam/r454/b495/keyoff_cuda.py", line 136, in driver
+    a = np.load(base / "head" / arm / f"{k}.npy")
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$WS/.venv/lib/python3.12/site-packages/numpy/lib/_npyio_impl.py", line 454, in load
+    fid = stack.enter_context(open(os.fspath(file), "rb"))
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '$WS/aam/r454/b495/keyoff/head/moistvic/hydro_u.npy'

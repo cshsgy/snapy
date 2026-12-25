@@ -1,0 +1,84 @@
+[HydroOptions] forcing:
+  const-gravity:
+    grav1: 0.0
+cpu None None max temperature error (K) 0.01178879611791217
+[HydroOptions] forcing:
+  const-gravity:
+    grav1: 0.0
+cpu False None max temperature error (K) 0.01178879611791217
+[HydroOptions] forcing:
+  const-gravity:
+    grav1: 0.0
+cpu True None max temperature error (K) 0.0029744499239541256
+[HydroOptions] forcing:
+  const-gravity:
+    grav1: 0.0
+cpu True 1e-06 max temperature error (K) 0.0029744499881303454
+[HydroOptions] forcing:
+  const-gravity:
+    grav1: 0.0
+cpu True 0.001 max temperature error (K) 0.0029744361891062
+[HydroOptions] forcing:
+  const-gravity:
+    grav1: -10.0
+[HydroOptions] forcing:
+  const-gravity:
+    grav1: -10.0
+[HydroOptions] forcing:
+  const-gravity:
+    grav1: 0.0
+[HydroOptions] forcing:
+  const-gravity:
+    grav1: 0.0
+.[HydroOptions] forcing:
+  const-gravity:
+    grav1: 0.0
+.[HydroOptions] forcing:
+  const-gravity:
+    grav1: 0.0
+[HydroOptions] forcing:
+  const-gravity:
+    grav1: 0.0
+.[HydroOptions] forcing:
+  const-gravity:
+    grav1: -9.8
+.[HydroOptions] forcing:
+  const-gravity:
+    grav1: 0.0
+[HydroOptions] forcing:
+  const-gravity:
+    grav1: 0.0
+[HydroOptions] forcing:
+  const-gravity:
+    grav1: 0.0
+[HydroOptions] forcing:
+  const-gravity:
+    grav1: 0.0
+[HydroOptions] forcing:
+  const-gravity:
+    grav1: -9.8
+[HydroOptions] forcing:
+  const-gravity:
+    grav1: 0.0
+[HydroOptions] forcing:
+  const-gravity:
+    grav1: 0.0
+[HydroOptions] forcing:
+  const-gravity:
+    grav1: 0.0
+  diffusion:
+    kappa_iso: 1.0
+    nu_iso: 1.0
+    dynamic: false
+    temperature_inner: 0.0
+    temperature_outer: 0.0
+    wall_velocity: stress-free
+    implicit_radial: false
+[HydroOptions] forcing:
+  const-gravity:
+    grav1: 0.0
+.
+----------------------------------------------------------------------
+Ran 5 tests in 0.202s
+
+OK

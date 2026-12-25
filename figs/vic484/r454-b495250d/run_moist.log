@@ -1,0 +1,6 @@
+R454_KEYOFF_MOIST rc=0
+R454_KEYOFF_MOIST_LINE RUN head moistvic rc=0
+R454_KEYOFF_MOIST_LINE RUN main moistvic rc=0
+R454_KEYOFF_MOIST_LINE COMPARE moistvic hydro_u dtype_head=float64 dtype_main=float64 array_equal=True max|diff|=0.000e+00
+R454_KEYOFF_MOIST_LINE COMPARE moistvic hydro_w dtype_head=float64 dtype_main=float64 array_equal=True max|diff|=0.000e+00
+R454_KEYOFF_MOIST_LINE DRIVER_DONE

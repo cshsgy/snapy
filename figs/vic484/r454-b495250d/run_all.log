@@ -1,0 +1,32 @@
+R454_ALL_START 2026-12-25T05:00:45Z b495250d46ffa780a8ea830daa4243a84991971e build.rc=rc=0
+R454_PIP rc=0 2026-12-25T05:01:55Z
+R454_GTEST_PRESCRIBED rc=0 [  PASSED  ] 14 tests. 
+R454_GTEST_LINE [       OK ] FluxRegister.keyed_stages_are_captured_once_on_cuda (81 ms)
+R454_GTEST_LINE [       OK ] FluxRegister.tracer_amounts_match_eager_on_cuda (204 ms)
+R454_COUNTERFLOW_CUDA rc=0 cuda None None max temperature error (K) 0.011788796135647317;cuda False None max temperature error (K) 0.011788796135647317;cuda True None max temperature error (K) 0.002974449934299628;cuda True 1e-06 max temperature error (K) 0.0029744499335606633;cuda True 0.001 max temperature error (K) 0.0029744361534653763;
+R454_COUNTERFLOW_CPU rc=0 cpu None None max temperature error (K) 0.01178879611791217;cpu False None max temperature error (K) 0.01178879611791217;cpu True None max temperature error (K) 0.0029744499239541256;cpu True 1e-06 max temperature error (K) 0.0029744499881303454;cpu True 0.001 max temperature error (K) 0.0029744361891062;Ran 5 tests in 0.202s;OK;
+R454_SHORTFALL_cuda rc=0 PASS 
+R454_NOCAST rc=0 no cross-dtype op in one FP32 perturbation step besides the 3 energy-reference folds
+R454_KEYOFF rc=1
+R454_KEYOFF_LINE RUN head float64 rc=0
+R454_KEYOFF_LINE RUN head pert64 rc=0
+R454_KEYOFF_LINE RUN head pert32optin rc=0
+R454_KEYOFF_LINE RUN head moistvic rc=1
+R454_KEYOFF_LINE RUN main float64 rc=0
+R454_KEYOFF_LINE RUN main pert64 rc=0
+R454_KEYOFF_LINE RUN main pert32optin rc=0
+R454_KEYOFF_LINE RUN main moistvic rc=1
+R454_KEYOFF_LINE COMPARE float64 hydro_u dtype_head=float64 dtype_main=float64 array_equal=True max|diff|=0.000e+00
+R454_KEYOFF_LINE COMPARE float64 hydro_w dtype_head=float64 dtype_main=float64 array_equal=True max|diff|=0.000e+00
+R454_KEYOFF_LINE COMPARE float64 scalar_s dtype_head=float64 dtype_main=float64 array_equal=True max|diff|=0.000e+00
+R454_KEYOFF_LINE COMPARE float64 scalar_r dtype_head=float64 dtype_main=float64 array_equal=True max|diff|=0.000e+00
+R454_KEYOFF_LINE COMPARE pert64 hydro_u dtype_head=float64 dtype_main=float64 array_equal=True max|diff|=0.000e+00
+R454_KEYOFF_LINE COMPARE pert64 hydro_w dtype_head=float64 dtype_main=float64 array_equal=True max|diff|=0.000e+00
+R454_KEYOFF_LINE COMPARE pert64 scalar_s dtype_head=float64 dtype_main=float64 array_equal=True max|diff|=0.000e+00
+R454_KEYOFF_LINE COMPARE pert64 scalar_r dtype_head=float64 dtype_main=float64 array_equal=True max|diff|=0.000e+00
+R454_KEYOFF_LINE COMPARE pert32optin hydro_u dtype_head=float32 dtype_main=float32 array_equal=True max|diff|=0.000e+00
+R454_KEYOFF_LINE COMPARE pert32optin hydro_w dtype_head=float32 dtype_main=float32 array_equal=True max|diff|=0.000e+00
+R454_KEYOFF_LINE COMPARE pert32optin scalar_s dtype_head=float64 dtype_main=float64 array_equal=True max|diff|=0.000e+00
+R454_KEYOFF_LINE COMPARE pert32optin scalar_r dtype_head=float64 dtype_main=float64 array_equal=True max|diff|=0.000e+00
+R454_CTEST rc=0 100% tests passed, 0 tests failed out of 23
+R454_ALL_DONE 2026-12-25T05:05:59Z

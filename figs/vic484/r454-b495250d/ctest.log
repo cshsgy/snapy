@@ -1,0 +1,65 @@
+Test project $WS/dev/snapy-484/build-nc
+      Start  958: test_rk_stage_dtypes.release
+ 1/23 Test  #958: test_rk_stage_dtypes.release .............   Passed    0.78 sec
+      Start  959: test_rk_stage_eager.release
+ 2/23 Test  #959: test_rk_stage_eager.release ..............   Passed    0.84 sec
+      Start  982: test_vic_clamp_inflow.release
+ 3/23 Test  #982: test_vic_clamp_inflow.release ............   Passed    0.45 sec
+      Start  983: test_donor_cap.release
+ 4/23 Test  #983: test_donor_cap.release ...................   Passed    1.19 sec
+      Start  985: test_redo_causes.release
+ 5/23 Test  #985: test_redo_causes.release .................   Passed    0.50 sec
+      Start 1066: test_check_redo_vapor_deficit.release
+ 6/23 Test #1066: test_check_redo_vapor_deficit.release ....   Passed    0.49 sec
+      Start 1068: test_perturbation_moist.release
+ 7/23 Test #1068: test_perturbation_moist.release ..........   Passed    4.03 sec
+      Start 1070: test_prescribed_after_sources.release
+ 8/23 Test #1070: test_prescribed_after_sources.release ....   Passed    1.82 sec
+      Start 1096: test_check_redo_parallel.release
+ 9/23 Test #1096: test_check_redo_parallel.release .........   Passed    2.48 sec
+      Start 1102: test_eb_moist_python
+10/23 Test #1102: test_eb_moist_python .....................   Passed    2.93 sec
+      Start 1104: test_eb_moist_gravity_python
+11/23 Test #1104: test_eb_moist_gravity_python .............   Passed   91.93 sec
+      Start 1118: test_vic_counterflow_python
+12/23 Test #1118: test_vic_counterflow_python ..............   Passed    3.55 sec
+      Start 1133: test_check_redo_floor_python
+13/23 Test #1133: test_check_redo_floor_python .............   Passed    2.00 sec
+      Start 1134: test_check_redo_saturation_python
+14/23 Test #1134: test_check_redo_saturation_python ........   Passed    1.94 sec
+      Start 1135: test_redo_positivity_meters_python
+15/23 Test #1135: test_redo_positivity_meters_python .......   Passed    2.00 sec
+      Start 1158: test_tracer_shortfall_python
+16/23 Test #1158: test_tracer_shortfall_python .............   Passed    3.11 sec
+      Start 1218: test_perturbation_moist_no_cast_python
+17/23 Test #1218: test_perturbation_moist_no_cast_python ...   Passed    4.28 sec
+      Start 1239: test_vic_sphere_fp32_python
+18/23 Test #1239: test_vic_sphere_fp32_python ..............   Passed   21.66 sec
+      Start 1240: test_vic_sphere_fp32_refusal_python
+19/23 Test #1240: test_vic_sphere_fp32_refusal_python ......   Passed    1.90 sec
+      Start 1271: test_check_redo_saturation_cuda_python
+20/23 Test #1271: test_check_redo_saturation_cuda_python ...   Passed    3.01 sec
+      Start 1282: test_vic_counterflow_cuda_python
+21/23 Test #1282: test_vic_counterflow_cuda_python .........   Passed    5.20 sec
+      Start 1292: test_tracer_shortfall_cuda_python
+22/23 Test #1292: test_tracer_shortfall_cuda_python ........   Passed   10.08 sec
+      Start 1299: test_straka_redo
+23/23 Test #1299: test_straka_redo .........................   Passed    4.71 sec
+
+100% tests passed, 0 tests failed out of 23
+
+Label Time Summary:
+cuda            =  18.29 sec*proc (3 tests)
+eos             =   4.95 sec*proc (2 tests)
+hydro           =  62.29 sec*proc (6 tests)
+implicit        =  67.16 sec*proc (6 tests)
+mesh            =   8.95 sec*proc (4 tests)
+parallel        =  43.32 sec*proc (1 test)
+perturbation    =  53.53 sec*proc (4 tests)
+positivity      =  15.18 sec*proc (3 tests)
+python          = 175.25 sec*proc (13 tests)
+redo            =   8.95 sec*proc (4 tests)
+scalar          =  13.19 sec*proc (2 tests)
+weighted-srd    =  94.86 sec*proc (2 tests)
+
+Total Test time (real) = 170.93 sec

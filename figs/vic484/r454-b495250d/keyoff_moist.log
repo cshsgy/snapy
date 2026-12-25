@@ -1,0 +1,5 @@
+RUN head moistvic rc=0
+RUN main moistvic rc=0
+COMPARE moistvic hydro_u dtype_head=float64 dtype_main=float64 array_equal=True max|diff|=0.000e+00
+COMPARE moistvic hydro_w dtype_head=float64 dtype_main=float64 array_equal=True max|diff|=0.000e+00
+DRIVER_DONE

@@ -1,0 +1,26 @@
+[HydroOptions] forcing:
+  const-gravity:
+    grav1: 0.0
+cuda None None max temperature error (K) 0.011788796135647317
+[HydroOptions] forcing:
+  const-gravity:
+    grav1: 0.0
+cuda False None max temperature error (K) 0.011788796135647317
+[HydroOptions] forcing:
+  const-gravity:
+    grav1: 0.0
+cuda True None max temperature error (K) 0.002974449934299628
+[HydroOptions] forcing:
+  const-gravity:
+    grav1: 0.0
+cuda True 1e-06 max temperature error (K) 0.0029744499335606633
+[HydroOptions] forcing:
+  const-gravity:
+    grav1: 0.0
+cuda True 0.001 max temperature error (K) 0.0029744361534653763
+[HydroOptions] forcing:
+  const-gravity:
+    grav1: -10.0
+[HydroOptions] forcing:
+  const-gravity:
+    grav1: -10.0

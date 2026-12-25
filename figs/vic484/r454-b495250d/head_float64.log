@@ -1,0 +1,8 @@
+[HydroOptions] forcing:
+  const-gravity:
+    grav1: -9.8
+float64 hydro_u (5, 1, 262, 70) torch.float64 finite=True
+float64 hydro_w (5, 1, 262, 70) torch.float64 finite=True
+float64 scalar_s (1, 1, 262, 70) torch.float64 finite=True
+float64 scalar_r (1, 1, 262, 70) torch.float64 finite=True
+WORKER_OK float64 steps=12 dt_last=2.595694e-01

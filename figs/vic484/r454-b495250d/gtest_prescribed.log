@@ -1,0 +1,114 @@
+Running main() from $WS/dev/snapy-484/build-nc/_deps/gtest-src/googletest/src/gtest_main.cc
+[==========] Running 14 tests from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 14 tests from FluxRegister
+[ RUN      ] FluxRegister.a_source_post_on_the_walls_is_prescribed_again
+[HydroOptions] forcing:
+  const-gravity: {grav1: -9.8}
+[       OK ] FluxRegister.a_source_post_on_the_walls_is_prescribed_again (17 ms)
+[ RUN      ] FluxRegister.a_source_post_on_the_walls_does_not_reach_du
+[HydroOptions] forcing:
+  const-gravity: {grav1: -9.8}
+[HydroOptions] forcing:
+  const-gravity: {grav1: -9.8}
+[       OK ] FluxRegister.a_source_post_on_the_walls_does_not_reach_du (13 ms)
+[ RUN      ] FluxRegister.a_prescribed_wall_temperature_conducts_in_a_full_step
+[HydroOptions] forcing:
+  diffusion: {dynamic: true, nu_iso: 0., kappa_iso: 2., temperature_inner: 0.0, temperature_outer: 0.0, wall_velocity: stress-free, implicit_radial: false}
+[HydroOptions] forcing:
+  diffusion: {dynamic: true, nu_iso: 0., kappa_iso: 2., temperature_inner: 0.0, temperature_outer: 0.0, wall_velocity: stress-free, implicit_radial: false}
+[       OK ] FluxRegister.a_prescribed_wall_temperature_conducts_in_a_full_step (13 ms)
+[ RUN      ] FluxRegister.the_written_mark_follows_the_writers
+[HydroOptions] forcing:
+  const-gravity: {grav1: -9.8}
+[       OK ] FluxRegister.the_written_mark_follows_the_writers (4 ms)
+[ RUN      ] FluxRegister.keyed_hydro_wall_bookings_survive_the_tracer
+[HydroOptions] forcing:
+  const-gravity: {grav1: -9.8}
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 7.13985e-05
+[HydroOptions] forcing:
+  const-gravity: {grav1: -9.8}
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 7.13985e-05
+[       OK ] FluxRegister.keyed_hydro_wall_bookings_survive_the_tracer (27 ms)
+[ RUN      ] FluxRegister.keyed_tracer_wall_bookings_survive_the_hydro
+[HydroOptions] forcing:
+  const-gravity: {grav1: -9.8}
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 7.13985e-05
+[HydroOptions] forcing:
+  const-gravity: {grav1: -9.8}
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 7.13985e-05
+[       OK ] FluxRegister.keyed_tracer_wall_bookings_survive_the_hydro (25 ms)
+[ RUN      ] FluxRegister.keyed_tracer_wall_bookings_are_fp64
+[HydroOptions] forcing:
+  const-gravity: {grav1: -9.8}
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 7.13985e-05
+[HydroOptions] forcing:
+  const-gravity: {grav1: -9.8}
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 7.13985e-05
+[       OK ] FluxRegister.keyed_tracer_wall_bookings_are_fp64 (25 ms)
+[ RUN      ] FluxRegister.tracer_step_amounts_equal_the_inventory_change
+[HydroOptions] forcing:
+  const-gravity: {grav1: -9.8}
+key 0 step 0 booked 43302.5 gained 43302.5
+key 0 step 1 booked 216512.5 gained 216512.49999999994
+key 0 step 2 booked 90935.25 gained 90935.250000000058
+[MeshBlock] Density/pressure at or within 0.1% of the floor, the VIC dry-gas clamp emptied a cell, the limiter patched one or found a NaN, or the saturation adjustment left a cell unadjusted, or the VIC solve rejected a singular/near-singular or nonfinite column, or a passive tracer ended clearly negative (#489). Redoing the step with smaller dt (causes: floor).
+[HydroOptions] forcing:
+  const-gravity: {grav1: -9.8}
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 7.13985e-05
+key 1 step 0 booked 43302.5 gained 43302.499999999993
+key 1 step 1 booked 216512.5 gained 216512.49999999994
+key 1 step 2 booked 90935.25 gained 90935.250000000058
+[MeshBlock] Density/pressure at or within 0.1% of the floor, the VIC dry-gas clamp emptied a cell, the limiter patched one or found a NaN, or the saturation adjustment left a cell unadjusted, or the VIC solve rejected a singular/near-singular or nonfinite column, or a passive tracer ended clearly negative (#489). Redoing the step with smaller dt (causes: floor).
+[       OK ] FluxRegister.tracer_step_amounts_equal_the_inventory_change (81 ms)
+[ RUN      ] FluxRegister.tracer_stage_rates_start_from_zero_in_every_step
+[HydroOptions] forcing:
+  const-gravity: {grav1: -9.8}
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 7.13985e-05
+[       OK ] FluxRegister.tracer_stage_rates_start_from_zero_in_every_step (29 ms)
+[ RUN      ] FluxRegister.keyed_booking_buffers_stay_in_place
+[HydroOptions] forcing:
+  const-gravity: {grav1: -9.8}
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 7.13985e-05
+[       OK ] FluxRegister.keyed_booking_buffers_stay_in_place (25 ms)
+[ RUN      ] FluxRegister.keyed_wall_bookings_on_cuda
+[HydroOptions] forcing:
+  const-gravity: {grav1: -9.8}
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 7.13985e-05
+[HydroOptions] forcing:
+  const-gravity: {grav1: -9.8}
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 7.13985e-05
+hydro wall total   -6062.3495178222656 analytic -6062.3499999999995 relative error -7.954e-08
+tracer wall total  -606.2349999999999 analytic -606.23500000000001 relative error -2.220e-16
+[       OK ] FluxRegister.keyed_wall_bookings_on_cuda (526 ms)
+[ RUN      ] FluxRegister.keyed_stages_are_captured_once_on_cuda
+[HydroOptions] forcing:
+  const-gravity: {grav1: -9.8}
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 7.13985e-05
+captures 3 replays 12 eager 0
+[       OK ] FluxRegister.keyed_stages_are_captured_once_on_cuda (81 ms)
+[ RUN      ] FluxRegister.tracer_amounts_of_a_block_step
+[HydroOptions] forcing:
+  const-gravity: {grav1: -9.8}
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 7.13985e-05
+[HydroOptions] forcing:
+  const-gravity: {grav1: -9.8}
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 7.13985e-05
+[MeshBlock] Density/pressure at or within 0.1% of the floor, the VIC dry-gas clamp emptied a cell, the limiter patched one or found a NaN, or the saturation adjustment left a cell unadjusted, or the VIC solve rejected a singular/near-singular or nonfinite column, or a passive tracer ended clearly negative (#489). Redoing the step with smaller dt (causes: floor).
+[MeshBlock] Density/pressure at or within 0.1% of the floor, the VIC dry-gas clamp emptied a cell, the limiter patched one or found a NaN, or the saturation adjustment left a cell unadjusted, or the VIC solve rejected a singular/near-singular or nonfinite column, or a passive tracer ended clearly negative (#489). Redoing the step with smaller dt (causes: floor).
+[       OK ] FluxRegister.tracer_amounts_of_a_block_step (119 ms)
+[ RUN      ] FluxRegister.tracer_amounts_match_eager_on_cuda
+[HydroOptions] forcing:
+  const-gravity: {grav1: -9.8}
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 7.13985e-05
+[HydroOptions] forcing:
+  const-gravity: {grav1: -9.8}
+[MeshBlock] reference column: max |p_c - face mean| / p_c = 7.13985e-05
+[MeshBlock] Density/pressure at or within 0.1% of the floor, the VIC dry-gas clamp emptied a cell, the limiter patched one or found a NaN, or the saturation adjustment left a cell unadjusted, or the VIC solve rejected a singular/near-singular or nonfinite column, or a passive tracer ended clearly negative (#489). Redoing the step with smaller dt (causes: floor).
+[MeshBlock] Density/pressure at or within 0.1% of the floor, the VIC dry-gas clamp emptied a cell, the limiter patched one or found a NaN, or the saturation adjustment left a cell unadjusted, or the VIC solve rejected a singular/near-singular or nonfinite column, or a passive tracer ended clearly negative (#489). Redoing the step with smaller dt (causes: floor).
+[       OK ] FluxRegister.tracer_amounts_match_eager_on_cuda (204 ms)
+[----------] 14 tests from FluxRegister (1196 ms total)
+
+[----------] Global test environment tear-down
+[==========] 14 tests from 1 test suite ran. (1196 ms total)
+[  PASSED  ] 14 tests.
