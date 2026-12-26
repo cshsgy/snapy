@@ -30,7 +30,7 @@ This is the one text for part 2. It replaces the four stage notes as the thing t
 | moving contact with the closure, peak | 0.19-0.22 K | 0.13-0.15 K |
 | drift with the closure, gate 0, peak | at most 0.0031 K | at most 0.014 K |
 | code | new assembly | one matrix entry, plus face values and net transfer |
-| one solve | 19 us | 29 us [estimate]; today 23 us. Newer timing with rule K: section 7 |
+| one solve | 19 us | 29 us [estimate]; today 23 us. First timing, most likely on a busy machine; for quiet timings see section 7 |
 
 **What would overturn it:** A growing in a snapy build of T1 or T2; A failing with real clamps, clouds or CUDA where B1c does not; a need for the full matrix (`implicit-scheme: 9`) that A cannot meet; a proof for B1c.
 
@@ -116,6 +116,8 @@ G'    = G - sum_n w_n (cp_n T + w^2/2)(donor)      momentum transfer: less sum_n
 ```
 
 - Both cells at a face use the same limited transfer, so conservation is kept. One pass; the matrix is not solved again.
+- **Where the limit acts, some heat can cross a face without its mass.** The transfer carries the face's enthalpy, but the withheld share is taken out with the donor cell's. What is left over is `sum_n w_n [cp_n (T_f - T_d) + (w_f^2 - w_d^2)/2]`, with f the face state and d the donor cell. This is exact on faces that take reconstructed heat. On faces that keep the explicit flux's heat, it holds as far as `G_A/A` is the heat of the reconstructed state. Energy is still conserved, because both cells use the same G'. [read; the identity holds to 6e-16 on random columns]
+- **Its size was not recorded.** The limit acted only over dry gas and at a layer of 1e-8 vapour. The most withheld of one gas, from one cell in one solve, was 3.3e-8 of its density over dry gas and 3.1e-4 in the over-pressured layer, so the leftover should be trace-sized there. In the same layer under a +-20 m/s wind it was 9.3e-3, in 3 of 300 solves; switching the limit on there changed the temperature extremes by at most 0.03 K. [computed: `lim_short` in `rule_k/records`]
 - **F must follow the gases.** Keeping F and giving the withheld share to the other gases can empty the cell of those.
 - **One pass is enough if the cell is not already short before the vertical transfer.** The outflow is then at most Q, and inflow only adds. If the cell is already short, nothing leaves it, but it stays short unless inflow fills it. This is seen with the filter, down to -1.7e-13 of the density before the transfer; no cell ended short there.
 - The limit does nothing against new extrema above zero, and it does not replace snapy's explicit limiter for the horizontal fluxes.
@@ -383,6 +385,8 @@ Same program and settings, 2026-12-26: 48 layers, FP64, one pinned thread, 20 ro
 ### Cost, first timing (old rule)
 
 One column of 48 layers, FP64, one CPU thread. [measured, stand-alone: today's kernels are snapy's own, A is my hand-written version without tangential momentum and input checks]
+
+**Do not compare absolute times between sessions,** so not this table with the one above. Only differences within one session count. This table was timed once, with a load average of 31 to 38 on 32 cores. The busy machine is the most likely cause of its higher times; this is not proven. The same program on a quiet machine gives 15.2 us for today's solve and 13.6 us for A. The B1c estimate has the same basis as this table.
 
 | | today | A | B1c |
 |---|---|---|---|
