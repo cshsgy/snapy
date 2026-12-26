@@ -38,7 +38,7 @@ for w,t in(('(a)','any time in the step'),('(b)','after RK averages 1-2'),('(c)'
     for r in 'BP':
         e={c:max((fl(Q[c,r,g,w][k]),g,k) for g in('H2','He','H2O') for k in('new_max_minus_D_pct','new_min_minus_D_pct')) for c in cut}; b=[c for c in cut if e[c][0]>.1]; m=max(cut,key=lambda c:e[c]); print(w,t,r,'above 0.1 %% in %d of %d, largest %.4g %% (%s, %s)'%(len(b),len(cut),e[m][0],e[m][1],m))
     own={r:max((fl(d[k]),d['species'],d['case']) for d in D if d['rule']==r and d['when'][:3]==w for k in('new_max_pct_jump','new_min_pct_jump')) for r in 'DBP'}; print('   own extreme beyond the starting range, % of the jump:',' | '.join('%s %.4g (%s, %s)'%(r,*own[r]) for r in 'DBP'))
-print('saved scale: from limit6/limit6-cut-cases.md:',{r:sum(l.split('|')[i].strip()=='**FAIL**' for l in open(os.path.join(H,'limit6','limit6-cut-cases.md')) if l[:2]=='| ' and l.split('|')[1].strip().isdigit()) for r,i in(('B',8),('P',9))})
+print('saved scale: from limit6/limit6-cut-cases-corrected.md:',{r:sum(l.split('|')[i].strip()=='**FAIL**' for l in open(os.path.join(H,'limit6','limit6-cut-cases-corrected.md')) if l[:2]=='| ' and l.split('|')[1].strip().isdigit()) for r,i in(('B',8),('P',9))})
 import statistics
 print('\n## Time per solve of A, old rule, us, median of 20 (range); records_dl/timing.txt'); T=collections.defaultdict(list); Y=collections.defaultdict(list)
 for l in open(os.path.join(H,'records_dl','timing.txt')):

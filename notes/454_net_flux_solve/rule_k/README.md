@@ -8,15 +8,15 @@ Evidence for the face-rule parts of [PART2.md](../PART2.md) (sections 2, 3 and 6
 
 | name | species | heat | status |
 |---|---|---|---|
-| `D` | **old rule**: the explicit flux's own; donor cell on reversed and near-zero faces | same | **PROVISIONAL**, until Xi agrees |
+| `D` | **old rule**: the explicit flux's own; donor cell on reversed and near-zero faces | same | **PROVISIONAL**, accepted by Xi with conditions; the final choice is Cheng's |
 | `K` | reconstructed, on the net flux's upwind side | reconstructed on reversed and near-zero faces, the explicit flux's own elsewhere | **WITHDRAWN** |
 | `B` | as `K` | reconstructed on every face | tested, not chosen |
 | `P` | reconstructed on reversed and near-zero faces, the explicit flux's own `A_n/A` elsewhere | as `K` | tested, not chosen |
 | `S` | as `K` | as `D` | diagnosis only |
 
-- **The old rule uses donor-cell values on reversed and near-zero faces, not the reconstructed values Xi asked for.** Its known misses are in PART2.md, section 2.
+- **The old rule uses donor-cell values on reversed and near-zero faces, not the reconstructed values Xi first asked for.** It does not fix #496. Its known misses are in PART2.md, section 2.
 - **Rule K is withdrawn** because it pairs heat and species from two different fluxes where snapy's explicit limiter cut a gas: 58.5 K in a whole run.
-- **Defaults of `../two.py`, `../netflux.py` and `../bench.cpp`:** `RULE=D` without the limit, which gives the results of `a9122e033beabffd78882fa0acf676d84b555027`. The design also has the one-pass limit on the net flux: `LIM=1`. With the other rules the limit is on by default. Always set `RULE` and `LIM` in the commands below.
+- **Defaults of `../two.py`, `../netflux.py` and `../bench.cpp`:** `RULE=D` without the limit, which gives the results of `a9122e033beabffd78882fa0acf676d84b555027`. **Design A needs the closure on and the one-pass limit on the net flux on. The default is no limit: set `LIM=1`** (`D_LIM=1` in `wind_rules.py`). With the other rules the limit is on by default. Always set `RULE` and `LIM` in the commands below.
 - `criteria_p.md` was saved before P's first run (SHA-256 `56d679bc628bfe1e3daaac8da6d0ee3285f21d60866c796975c90a103fa7fa16`), `criteria_pb.md` before the runs of P and B with the closure off and in a lasting wind (SHA-256 `f83a0e7900ae41ffa0d657817a6b53ed16fdb83ad1759ebe2598e1ee0cab85ad`). Both are unchanged and still say "proposed". `criteria_dl.md` was saved before the old rule's runs with the limit on smooth profiles and in the lasting wind (SHA-256 `eee24fb9c9e0d4129453f42745fb50e3895a5b9ac52ce0b4682adcf6749e0e69`).
 - The growth records in `records_p/` made for K, B and P, and all records in `records_pb/`, leave out the per-solve diagnostics.
 
@@ -67,7 +67,8 @@ The solve itself is `../two.py`. The first number after a script name is the num
 | figures of these, of the timing and of limit 6 in PART2.md, without snapy | `python tables_dl.py` |
 
 - **Smooth profiles use another build:** cshsgy/snapy `bede14e9930a65ac6919b5128e00b9555191436a` with the recording buffers, as in the [gate 0 test](https://github.com/jihenghu/snapy/blob/976f10af5bddff72af72983d7ad758aa8bd7b9d0/notes/454-gate0-smooth-cost/README.md). `smooth_limit/` holds that test's scripts with the limit added. `smooth.check()` compares its sparse solve with `../two.py`: at most 4.6e-13 relative, also where the limit acts. `records_dl/smooth.jsonl` gives, for each run, where the limit acts, whether the final state equals the saved one, and that state's SHA-256; the states are not here. The score is made with that test's `score.py` and its output is the same file, byte for byte.
-- `limit6/`: `limit6-cuts-and-signs.md` and `limit6-signed-all-cases.csv` as they were made (SHA-256 `12add137bcd0f4759b9f4c8953151bb47d6a3ee9e0cf87624b3e376fe0cb9155` and `ecafae072ab2e206e7b788ffdfe8144cadce04e5e37d7cdcb687a10b4b058627`). `limit6-cut-cases.md` is a corrected copy; the change is described at its top.
+- `limit6/`: `limit6-cuts-and-signs.md` and `limit6-signed-all-cases.csv` as they were made (SHA-256 `12add137bcd0f4759b9f4c8953151bb47d6a3ee9e0cf87624b3e376fe0cb9155` and `ecafae072ab2e206e7b788ffdfe8144cadce04e5e37d7cdcb687a10b4b058627`). `limit6-cut-cases-corrected.md` (SHA-256 `1b27f154766c5468989fc2c915e890324bc6faaeb4dd75fefbf81db74126646b`) replaces the first table, whose step-end values of the windy thin layer were wrong; its top lists the changes.
+- `peak_error/`: why the 0.95/0.05 contacts at +40 m/s have peak errors of 8.5 and 11.0 K. Report (SHA-256 `1407eb5039dc0ac748710cd125fa3122e8b1553795ccc3c0a848e49b2f4d40fd`), plan saved before the runs (`08e2b6544733cb073589d97b92fc042272d5aadcded96284b7aecfe3fc83d3d2`) and addendum (`7b6a37035ab337e7c299b28d4844a2aea22f4419c1c940b2897a67931ccb17f2`). The run files and scripts are not here.
 - Drift with the old rule, seeds 22 and 23, is in `../G_imp.log`.
 - `em` is the harder case fixed in advance; nothing went short, so it is not a test. `ep` replaced it. `criteria.md` holds the criteria as saved before the limited runs, with that later addition marked.
 

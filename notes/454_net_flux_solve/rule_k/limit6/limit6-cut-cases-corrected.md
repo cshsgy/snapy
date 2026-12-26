@@ -1,10 +1,16 @@
 # Limit 6: the 38 cases where snapy's explicit species limiter cuts
 
-> **Corrected copy, 2026-12-26.** The version with SHA-256 `2466810da1d35d2212e6892ef407dc21a15a003e74cd51344284313dc8da1b4b` had wrong step-end values for the windy thin layer: they set one rule's range around the layer against the other's whole column, or left the whole column out. Taken range by range from the rerun's records (SHA-256 `a707b102277cf6ffd18ec8d2c81acc36766da9ed63e978b324cf5c724aa467a3`):
-> - row 1, B: **+0.131**, was +0.037. This is above 0.1 %, so the statement that no step-end value is above 0.1 % was wrong. P stays +0.018;
-> - row 2: B -0.008, was -1.903; P +0.001, was -0.772.
+> **Corrected 2026-12-26.** Replaces `limit6-cut-cases.md`, SHA-256 `2466810da1d35d2212e6892ef407dc21a15a003e74cd51344284313dc8da1b4b`. Three step-end entries were wrong (% of J):
 >
-> Step-end values do not decide limit 6. **No verdict and no by-stage value changes.** Nothing else in the file was changed, except that the note "w" is gone: the range around the layer is now recorded for rows 3 and 4 and gives the same +0.000.
+> | Case | Rule | Old | New |
+> |---|---|---:|---:|
+> | `em:20:110` | B | +0.037 | **+0.131** |
+> | `em:20:27.5` | B | -1.903 | -0.008 |
+> | `em:20:27.5` | P | -0.772 | +0.001 |
+>
+> Reason: two ranges were mixed. Each rule's larger value was picked first, from the whole column or from around the layer, and then subtracted. The saved rule compares both rules over the same range and then takes the worse range.
+> The "Step end" note, the last sentence of the caution on `em:20:110` and one line of the records list are corrected to match. All by-stage values are unchanged, and so are the 14 fails for B and 4 for P under the saved rule.
+> All 38 rows were checked against the records of the later rerun, which equals the first test.
 
 Recomputed from the run records of the first test, not from its text. **14 fails for B (largest +4.7074 %, `mv:.8:.05:0:40:11.25:5`), 4 for P (largest +5.3997 %, `mv:.8:.05:0:40:11.25:5`).**
 4 cases fail for both; the same-direction-face hybrid brings the other 10 under 0.1 %. The limiter cuts in 38 of 73 cases, the same 38 for B, P and the old rule, and in none of the 51 recorded contacts.
@@ -12,17 +18,18 @@ These are CPU, FP64 runs of a column model (local commit 190c958f94a59355a4178cd
 
 - **By stage** (decides limit 6, Slack event Ev0D04G32HLM): how much further than the old rule the rule goes beyond the starting range of any gas, largest over the column and over all stages and steps, in % of the initial
   water jump J. Fail above +0.1 %. Negative: less than the old rule. (`explicit-limiter-test-B-P.md` prints negative stage values as +0.000 outside the layers: rows 19, 21 and 24. No verdict changes.) Limit and rule: `RULE-explicit-limiter.md`.
-- **Step end**: the same from the states at the end of each step only. Reported, does not decide. One value is above 0.1 %: B in row 1, +0.131 %.
+- **Step end**: the same from the states at the end of each step only. Reported, does not decide. Under the saved rule only B in `em:20:110` is above 0.1 % (0.131 %); on Sihe's per-gas wording that value is 0.0009 %.
 - **Layers (`em`, `ep`)**: J = 0.05, the water step at the layer's edge, and the worse of two ranges counts: the whole column and the cells around and above the layer.
+- **w**: whole-column value; the step-end value for the range around the layer was not recorded. It cannot exceed the rule's own stage extreme, at most 0.0007 % of J here.
 - **Species and sign**: of the rule's own largest extreme beyond the start, not of the excess. "Not recorded" where the range around the layer decides, because its species was not saved.
 - **Hybrid**: B, but with the explicit flux's own values on same-direction faces that were cut. Run for the 14 fails only.
 
 | # | Case | Set-up (water below/above; wind up is +) | B by stage | P by stage | B step end | P step end | B | P | Fails for | Hybrid by stage | B: species, sign | P: species, sign |
 |---|---|---|---:|---:|---:|---:|---|---|---|---:|---|---|
-| 1 | `em:20:110` | one nearly vapour-free layer above the 0.80/0.05 contact, wind 20 m/s away from it on both sides, dt 110 s, 2200 s | **+0.174** | +0.047 | +0.131 | +0.018 | **FAIL** | pass | B only; hybrid passes | +0.047 | not recorded | H2O new maximum |
+| 1 | `em:20:110` | one nearly vapour-free layer above the 0.80/0.05 contact, wind 20 m/s away from it on both sides, dt 110 s, 2200 s | **+0.174** | +0.047 | **+0.131** | +0.018 | **FAIL** | pass | B only; hybrid passes | +0.047 | not recorded | H2O new maximum |
 | 2 | `em:20:27.5` | one nearly vapour-free layer above the 0.80/0.05 contact, wind 20 m/s away from it on both sides, dt 27.5 s, 2200 s | +0.025 | +0.010 | -0.008 | +0.001 | pass | pass |  | not run | H2O new maximum | H2 new minimum |
-| 3 | `ep:0.05:110` | one nearly vapour-free layer, over-pressured by 5 %, above the 0.80/0.05 contact, dt 110 s, 2200 s | +0.000 | +0.000 | +0.000 | +0.000 | pass | pass |  | not run | not recorded | not recorded |
-| 4 | `ep:0.05:27.5` | one nearly vapour-free layer, over-pressured by 5 %, above the 0.80/0.05 contact, dt 27.5 s, 2200 s | +0.000 | +0.000 | +0.000 | +0.000 | pass | pass |  | not run | not recorded | not recorded |
+| 3 | `ep:0.05:110` | one nearly vapour-free layer, over-pressured by 5 %, above the 0.80/0.05 contact, dt 110 s, 2200 s | +0.000 | +0.000 | +0.000 w | +0.000 w | pass | pass |  | not run | not recorded | not recorded |
+| 4 | `ep:0.05:27.5` | one nearly vapour-free layer, over-pressured by 5 %, above the 0.80/0.05 contact, dt 27.5 s, 2200 s | +0.000 | +0.000 | +0.000 w | +0.000 w | pass | pass |  | not run | not recorded | not recorded |
 | 5 | `mv:.8:.05:0:40:11.25:5` | contact 0.8/0.05, 348 K, g 0, wind +40 m/s, dt 11.25 s, 5 steps | **+4.707** | **+5.400** | -0.472 | -0.030 | **FAIL** | **FAIL** | B and P | +5.444 | H2O new maximum | H2O new maximum |
 | 6 | `mv:.8:.05:0:-40:6.25:9` | contact 0.8/0.05, 348 K, g 0, wind -40 m/s, dt 6.25 s, 9 steps | **+2.440** | +0.000 | +0.000 | +0.000 | **FAIL** | pass | B only; hybrid passes | +0.014 | H2O new minimum | H2O new minimum |
 | 7 | `mv:.8:.05:0:-40:11.25:5` | contact 0.8/0.05, 348 K, g 0, wind -40 m/s, dt 11.25 s, 5 steps | **+2.329** | +0.000 | +0.001 | +0.000 | **FAIL** | pass | B only; hybrid passes | +0.006 | H2O new minimum | H2O new minimum |
@@ -61,7 +68,7 @@ These are CPU, FP64 runs of a column model (local commit 190c958f94a59355a4178cd
 ## One caution on `em:20:110`
 B's fail there (+0.174 %) comes only from the range around the layer. On the whole column it is +0.020 %, a pass. Both use J = 0.05. The later rerun kept each gas and sign apart, scaled by that gas's own
 jump at the contact, over the whole column, as in Slack event Ev0D144VHS2C. **By stage, that reading gives 13 fails for B (`em:20:110` passes, +0.002 %) and the same 4 for P;** the largest are again +4.71 % and +5.40 %.
-The other 13 B cases fail on either reading, so the verdict does not change. This paragraph uses the rerun's saved records (SHA-256 `92a818038dce1c90a02aa52d30c3639ab4131974bbe2da224a18d54c4cb67e0e`); the table does not.
+The other 13 B cases fail on either reading, so the verdict does not change. This paragraph uses the rerun's saved records (SHA-256 `92a818038dce1c90a02aa52d30c3639ab4131974bbe2da224a18d54c4cb67e0e`); in the table only the step-end values of the layers `em` come from a rerun.
 
 ## Records used (SHA-256)
 | Records | SHA-256 |
@@ -71,7 +78,7 @@ The other 13 B cases fail on either reading, so the verdict does not change. Thi
 | recorded contacts, part 1 | `141e282115ecd70347b9a92d3a151c14e6fa6dc68a9ce9d2b081fd14a5330c9f` |
 | recorded contacts, part 2 | `18ca13ed192ce2ffbd87886503ffff9dc57e3bf3635098417bdb6fe7d840a991` |
 | hybrids | `d6f2991bf974b95f5de4d832f4d851f491057fee7d9453220c32f6f1d6ac770e` |
-| step-end values of the four layer runs, both ranges | `a707b102277cf6ffd18ec8d2c81acc36766da9ed63e978b324cf5c724aa467a3` |
+| step-end values of the layers `em` (rerun with stage records) | `a707b102277cf6ffd18ec8d2c81acc36766da9ed63e978b324cf5c724aa467a3` |
 
 ## Appendix: LATER addendum on the limit 6 wording, unchanged text
 Not part of the rule as saved. Written 2026-12-26 06:57 UTC, after the first runs had finished; SHA-256 of the separate file `60a443ac9b4c12d40519f2432addf041a381288be3341e386d93424d516d5970`. Its reading "end of every step decides" is **superseded**
