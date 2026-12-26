@@ -1,19 +1,24 @@
-# Rule K: scripts and run records
+# Face rules of design A: scripts and run records
 
-Evidence for the rule K parts of [PART2.md](../PART2.md) (sections 2, 3 and 6). Column tests on CPU, FP64. **No clouds, and not a snapy build of design A.**
+Evidence for the face-rule parts of [PART2.md](../PART2.md) (sections 2, 3 and 6). Column tests on CPU, FP64. **No clouds, and not a snapy build of design A.** The directory keeps its first name; rule K itself is withdrawn.
 
-**To check the figures without snapy:** `python tables.py` prints them from `records/`.
+**To check the figures without snapy:** `python tables_d.py` prints those of the old rule, `tables.py`, `tables_p.py` and `tables_pb.py` the others.
 
 ## Rules and names
 
-| name | species | heat |
-|---|---|---|
-| `D` | old rule: donor cell on reversed and near-zero faces | same |
-| `S` | reconstructed, on the net flux's upwind side | as `D` |
-| `B` | as `S` | reconstructed on every face |
-| `K` | as `S` | reconstructed on reversed and near-zero faces, the explicit flux's own elsewhere |
+| name | species | heat | status |
+|---|---|---|---|
+| `D` | **old rule**: the explicit flux's own; donor cell on reversed and near-zero faces | same | **PROVISIONAL**, until Xi agrees |
+| `K` | reconstructed, on the net flux's upwind side | reconstructed on reversed and near-zero faces, the explicit flux's own elsewhere | **WITHDRAWN** |
+| `B` | as `K` | reconstructed on every face | tested, not chosen |
+| `P` | reconstructed on reversed and near-zero faces, the explicit flux's own `A_n/A` elsewhere | as `K` | tested, not chosen |
+| `S` | as `K` | as `D` | diagnosis only |
 
-`LIM=1` turns the limit on the net flux on. Always set `RULE` and `LIM` in the commands below. The records were made before K with the limit became the default.
+- **The old rule uses donor-cell values on reversed and near-zero faces, not the reconstructed values Xi asked for.** Its known misses are in PART2.md, section 2.
+- **Rule K is withdrawn** because it pairs heat and species from two different fluxes where snapy's explicit limiter cut a gas: 58.5 K in a whole run.
+- **Defaults of `../two.py`, `../netflux.py` and `../bench.cpp`:** `RULE=D` without the limit, which gives the results of `a9122e033beabffd78882fa0acf676d84b555027`. The design also has the one-pass limit on the net flux: `LIM=1`. With the other rules the limit is on by default. Always set `RULE` and `LIM` in the commands below.
+- `criteria_p.md` was saved before P's first run (SHA-256 `56d679bc628bfe1e3daaac8da6d0ee3285f21d60866c796975c90a103fa7fa16`), `criteria_pb.md` before the runs of P and B with the closure off and in a lasting wind (SHA-256 `f83a0e7900ae41ffa0d657817a6b53ed16fdb83ad1759ebe2598e1ee0cab85ad`). Both are unchanged and still say "proposed".
+- The growth records in `records_p/` made for K, B and P, and all records in `records_pb/`, leave out the per-solve diagnostics.
 
 ## Set-up
 
@@ -43,6 +48,18 @@ The solve itself is `../two.py`. The first number after a script name is the num
 | `rest_growth_closure_on` | `JUMP=1 CT=1 LIM=0 RULE=D\|S\|B\|K python jrun.py 4 out.jl fpart -10 110,250 .65,.9 1 1e-4` (`LIM=1` for K) |
 | `rest_growth_closure_off` | `JUMP=1 CT=0 NOCT=1 LIM=0 RULE=D\|S\|B\|K python jrun.py 4 out.jl fpart -10 250 .9 1 1e-4` (`LIM=1` for K) |
 | one pass of the limit on random columns | `python onepass.py` (numpy only) |
+| `leftover.jsonl` (this directory): withdrawn measure of the heat left by the limit | `python leftover.py 4 out.jl leftover_out.jl` |
+| `records_p/limit`, `contacts`, `growth_on`, `growth_off`: rules P, K, B and the old rule, limit on | `INST=<install> python rule_runs.py 8 out.jl PKBD limit` (then `PKBD contacts`, `PKB growth_off`, `PKB growth_on`) |
+| `records_p/cause`: which faces make P differ from the old rule | `INST=<install> python cause_p.py 7 out.jl em:20:110 em:20:27.5` |
+| figures and verdicts for rule P in PART2.md, without snapy | `python tables_p.py` |
+| `records_p/old_rule_no_limit`: over dry gas with the filter, and the windy layer | `LIM=0 RULE=D python filt2d.py 4 out.jl 110:1:5 110:2:5 250:1:5 250:2:5`, then `LIM=0 RULE=D python cases.py 2 out.jl em.txt` |
+| `records_p/growth_old_rule_limit`: the old rule with the limit, 48 starts | `CT=1 LIM=1 RULE=D python fpart.py 4 out.jl -10 110,250 .65,.9 1 1e-4` |
+| figures of the old rule in PART2.md, without snapy | `python tables_d.py` |
+| `records_pb/growth_off_on`: closure off, filter on | `CT=0 NOCT=1 LIM=1 RULE=P\|B\|K python fpart.py 8 out.jl -10 110,150,200,250 .65,.8,.9 1 1e-4` |
+| `records_pb/growth_off_off`: closure off, filter off | `CT=0 NOCT=1 LIM=1 RULE=P\|B\|K python fpart.py 8 out.jl 0,-10 110,150,200,250 .65,.8,.9 0 1e-3` |
+| `records_pb/wind`: lasting wind, 81 runs of A per rule | `python wind_rules.py 8 out.jl PBKD all` |
+| `records_pb/limit_counts`: where the limit acts | `python limit_counts.py 8 out.jl PBKD` |
+| figures and flags for these four in PART2.md, without snapy | `python tables_pb.py` |
 
 - Drift with the old rule, seeds 22 and 23, is in `../G_imp.log`.
 - `em` is the harder case fixed in advance; nothing went short, so it is not a test. `ep` replaced it. `criteria.md` holds the criteria as saved before the limited runs, with that later addition marked.
@@ -50,9 +67,22 @@ The solve itself is `../two.py`. The first number after a script name is the num
 ## Changes since the runs
 
 - `cases.py`: a fixed output path became the `OUT` variable. The other run scripts are as run.
-- `../two.py`: new defaults, and K is refused without the closure (hence `NOCT=1`) or without the face states.
+- `../two.py`: rules other than `D` are refused without the closure (hence `NOCT=1`) or without the face states. The default was `K` with the limit from `3ebe3f587d7534c788f71eb0987160950b5fbadb` to `a3a8ee4b5c612a94611080d1b3bfb947db5dcbcc`. It is the old rule again.
 - Records: the parts of each set are merged and sorted, exact duplicates removed, and the per-solve list `j_log` dropped from `rest`. No value was changed.
 - **Check on 2026-12-26 with these scripts:** 101 runs repeated, from every script and both limit settings. All 101 equal the records in every field except run time.
+- **Check of the restored default, 2026-12-26,** with neither `RULE` nor `LIM` set. All agree with the saved old-rule results: three drift runs (`../G_imp.log`) and three runs in `records/cases.jsonl` in every field but run time; three moving contacts without the closure (`../results2.txt`: 3.6050, 95.9819 and 9.6410 K) and growth at 0.80, 110 s, both gravities (`../results.csv`) in every printed digit. `../bench.cpp` agrees with the column solve to 3.3e-13.
+
+## Not in this directory
+
+Used in PART2.md, section 2, and not added yet. SHA-256:
+
+| what | SHA-256 |
+|---|---|
+| heat left by the limit, bound and measured, and the variant that is not adopted | `16b81041862d71979f479bd6671f63bf034411c6bed7683f6dc7685e43563ba0` |
+| limit 6 by stage: cuts, new maxima and minima | `12add137bcd0f4759b9f4c8953151bb47d6a3ee9e0cf87624b3e376fe0cb9155` |
+| the same, every case, gas and sign (CSV) | `ecafae072ab2e206e7b788ffdfe8144cadce04e5e37d7cdcb687a10b4b058627` |
+| table of the 38 cases with a cut, on the scale first saved | `2466810da1d35d2212e6892ef407dc21a15a003e74cd51344284313dc8da1b4b` |
+| rule of the limit 6 test, saved before the runs | `4c3ace2100dc73ac23811de77cf4a23786de8b95399f07a09bfe4be2b6f82076` |
 
 ## Main fields
 

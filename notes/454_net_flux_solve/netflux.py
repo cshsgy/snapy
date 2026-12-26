@@ -3,12 +3,13 @@ species and the energy. Modes: N = with the pressure response to composition; Nf
 Suffix o: first version, which kept the explicit mass A when the net flux reversed (wrong at leading order).
 Diagnostic suffixes, each undoing one part of the match with HLLC: r = one mean impedance on both sides; d = sqrt(rho_L rho_R) instead of the
 donor density in the face mass flux; k = pressure jump from the energy jump with one face heat-capacity ratio, as in the Roe matrix.
-Face values, environment variable RULE. K (default): species take the reconstructed value on the upwind side of F on every face; heat takes the
-reconstructed value where F reverses or the explicit flux is almost zero, and the explicit flux's own heat elsewhere. D: the old rule, the donor
-cell on those faces, for every result dated before 2026-12-26. LIM (1 with K, 0 with D): the one-pass limit on F.
-K needs a build that keeps the face states (diag3.patch) and the closure on; NOCT=1 allows it without the closure, for tests of that case only."""
+Face values, environment variable RULE. D (default, provisional): the old rule. Where F keeps the explicit flux's direction, that flux's own species and heat;
+where F reverses or the explicit flux is almost zero, the donor cell's. K (withdrawn): reconstructed species on every face with the explicit flux's
+heat; wrong where the explicit species limiter cut a gas. LIM=1: the one-pass limit on F. Off by default with D, which gives the results of a9122e03;
+the limit is part of the design, so set LIM=1 for it. K has it on by default, needs a build that keeps the face states (diag3.patch) and the closure on;
+NOCT=1 allows K without the closure, for tests of that case only."""
 from lin import *
-RULE=os.environ.get('RULE','K'); assert RULE in ('D','K')
+RULE=os.environ.get('RULE','D'); assert RULE in ('D','K')
 LIM=int(os.environ.get('LIM','0' if RULE=='D' else '1')); NOCT=int(os.environ.get('NOCT','0'))
 class NCol(Col):
     def __init__(s,*a,edit=None,**k):

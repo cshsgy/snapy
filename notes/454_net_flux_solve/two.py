@@ -10,10 +10,13 @@ torch.set_num_threads(1); torch.set_grad_enabled(False)
 RU=8.314462618; MW=np.array([.002016,.004002602,.018015]); R=RU/MW; CV=R*np.array([2.5,1.5,3.]); HS=CV+R; S3=[0,5,6]
 RK=((0.,1.,1.),(.75,.25,.25),(1/3.,2/3.,2/3.)); N=48; DZ=500.; I_=np.eye(N)
 MD=.85*.002016+.15*.004002602
-# Scheme A only. RULE=K (default): species from the reconstruction on the net flux's upwind side; heat with them on reversed and near-zero faces.
-# RULE=D: the old rule (donor cell there), for every result dated before 2026-12-26. LIM: the one-pass limit on the net flux, on with K, off with D.
-# K needs a build that keeps the face states (diag3.patch) and the closure on; NOCT=1 allows it without the closure, for tests of that case only.
-RULE=os.environ.get('RULE','K'); assert RULE in ('D','S','B','K')
+# Scheme A only. RULE=D (default, provisional): the old rule. The explicit flux's own species and heat where the net flux keeps its direction, the donor
+# cell's on reversed and near-zero faces. LIM=1: the one-pass limit on the net flux. Off by default with D, which gives the results of a9122e03; the limit is
+# part of the design, so set LIM=1 for it. It is on by default with every other rule.
+# RULE=K (withdrawn): reconstructed species on every face with the explicit flux's heat; wrong where the explicit species limiter cut a gas.
+# RULE=B, P and S: tested, not chosen (rule_k/README.md). All rules but D need a build that keeps the face states (diag3.patch) and the closure on;
+# NOCT=1 allows them without the closure, for tests of that case only.
+RULE=os.environ.get('RULE','D'); assert RULE in ('D','S','B','K','P')
 LIM=int(os.environ.get('LIM','0' if RULE=='D' else '1')); NOCT=int(os.environ.get('NOCT','0'))
 
 class Mesh2:
@@ -132,9 +135,10 @@ class Mesh2:
         return Fn-Wn,F-Wn.sum(0),G-(Wn*dn(h_)).sum(0),(Wn*dn(np.broadcast_to(v,Q.shape))).sum(0)
     def pick(s,dn,same,yf,Hf):
         if RULE=='D': return yf,Hf
-        if s.yr is None: raise RuntimeError('rule K needs the face states: build with diag3.patch, or set RULE=D')
-        if not (s.closure or NOCT): raise RuntimeError('rule K is used only with the closure (consistent-temperature); RULE=D is the old rule')
+        if s.yr is None: raise RuntimeError('rules other than D need the face states: build with diag3.patch')
+        if not (s.closure or NOCT): raise RuntimeError('rules other than D are used only with the closure (consistent-temperature)')
         yr=np.where(dn,s.yr[1],s.yr[0]); Hr=np.where(dn,s.Hr[1],s.Hr[0])
+        if RULE=='P': return np.where(same,yf,yr),np.where(same,Hf,Hr)      # yf, Hf come in as A_n/A, G_A/A on these faces
         return yr,(Hf if RULE=='S' else Hr if RULE=='B' else np.where(same,Hf,Hr))
     def diag(s,dn,A,a,GA,F,yf,Hf,y,H,hZ,it,D):       # read-only: never changes the solve
         g=s.dg; mx=lambda k,v:g.__setitem__(k,max(g.get(k,0.),float(v))); ad=lambda k,v:g.__setitem__(k,g.get(k,0)+int(v))

@@ -1,7 +1,8 @@
 // CPU time of one column solve: snapy's own kernels (assemble, solve with the wall correction, redistribute) against the net-flux assembly,
 // which uses the same block solver. One column, 3 gases, FP64, one thread. Input column and check values from bench.py.
-// argv: input file, rule K (default) or D, limit 1 or 0 (default: on with K, off with D), repeats (default 20000). K: species from the reconstruction on
-// the net flux's upwind side, heat with them on reversed and near-zero faces, then the one-pass limit. D: the old rule, donor cell on those faces.
+// argv: input file, rule D (default) or K, limit 1 or 0 (default: off with D, on with K), repeats (default 20000). D: the old rule (provisional), donor cell on
+// reversed and near-zero faces. K (withdrawn): species from the reconstruction on the net flux's upwind side, heat with them on those faces.
+// The check values of D are without the limit.
 // The time of K includes the enthalpy of the reconstructed faces, not the reconstruction itself, which the explicit flux needs anyway.
 #include <chrono>
 #include <cstdio>
@@ -12,7 +13,7 @@
 #include <algorithm>
 #include "src/implicit/vic_kernels.h"
 using namespace snap; using M=Eigen::Matrix<double,3,3>; using V=Eigen::Matrix<double,3,1>; using D=std::vector<double>;
-int main(int c,char**v){ const bool K_=!(c>2&&v[2][0]=='D'), lim=c>3?v[3][0]=='1':K_; FILE*f=fopen(v[1],"rb"); int n; if(fread(&n,4,1,f)!=1) return 1; double hd[3]; if(fread(hd,8,3,f)!=3) return 1; double h=hd[0],g=hd[1],dz=hd[2];
+int main(int c,char**v){ const bool K_=c>2&&v[2][0]=='K', lim=c>3?v[3][0]=='1':K_; FILE*f=fopen(v[1],"rb"); int n; if(fread(&n,4,1,f)!=1) return 1; double hd[3]; if(fread(hd,8,3,f)!=3) return 1; double h=hd[0],g=hd[1],dz=hd[2];
  const int nv=7; D w(nv*n),L(nv*n),F(nv*(n+1)),ref(nv*n),refA(nv*n),gam(n+2),W0(3); auto rd=[&](D&x){ return fread(x.data(),8,x.size(),f)==x.size(); };
  if(!rd(w)||!rd(L)||!rd(F)||!rd(ref)||!rd(refA)) return 1;
  D fs(10*(n-1)),refK(nv*n),refN(nv*n); // face states (side 0 below, 1 above; rho,v,p,y1,y2), check values of K with and without the limit
