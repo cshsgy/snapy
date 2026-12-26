@@ -2,7 +2,7 @@
 
 This is the one text for part 2. It replaces the four stage notes as the thing to read; they stay as the record: [NOTE](NOTE.md) (stage 1), [STAGE2](STAGE2.md), [STAGE3](STAGE3.md), [STAGE4](STAGE4.md). Where stages disagree, the later one is used and section 10 says so.
 
-> **Changed on 2026-12-26: A now uses rule K, with a limit on the net flux** (section 2). Rule K changes which face value A uses where the net flux reverses, or where there is almost no explicit flux. **Every A and B1c result below is for the old rule, without the limit, unless it is marked K.** B1c still has the old rule. Sihe's check of `a9122e033beabffd78882fa0acf676d84b555027` covers the old rule only.
+> **Changed on 2026-12-26: A now uses rule K, with a limit on the net flux** (section 2). Rule K changes which face value A uses where the net flux reverses, or where there is almost no explicit flux. **Every A and B1c result below is for the old rule, without the limit, unless it is marked K.** B1c still has the old rule. Sihe's check of `a9122e033beabffd78882fa0acf676d84b555027` covers the old rule only. The run records and scripts for rule K are in [rule_k](rule_k/README.md).
 
 **Read this first**
 - **All results for A and B1c come from a private CPU column model.** Neither exists in snapy.
@@ -16,7 +16,7 @@ This is the one text for part 2. It replaces the four stage notes as the thing t
 ## 1. Recommendation
 
 1. **Build A, the net-flux solve. Keep B1c as the fallback.** It is a close call.
-2. **Put A in together with Sihe's closure, and only with it.** Rule K needs it: without the closure temporary growth reaches 17.2 (section 3). This replaces my earlier advice "before it or with it". The closure with today's solve fails (section 6). A without the closure is not good enough in a lasting wind ([STAGE4, section 4](STAGE4.md#4-lasting-wind)).
+2. **Put A in together with Sihe's closure, and only with it.** Rule K needs it: without the closure temporary growth reaches 17.2, against 6.57 with the old rule (section 3). This replaces my earlier advice "before it or with it". The closure with today's solve fails (section 6). A without the closure is not good enough in a lasting wind ([STAGE4, section 4](STAGE4.md#4-lasting-wind)).
 3. **Use gate 0 with A.** With the closure's default of 0.01 m/s, A and B1c fail some slow-wind cases.
 4. **A carries a limit on its net flux** (section 2). Rule K can otherwise take more of a gas than a cell holds.
 5. Next step: a snapy build on CPU, tested as in section 8. **Cheng decides.**
@@ -89,7 +89,18 @@ dv_i     = (dm_i - v_i drho_i)/rho_i
 
 **The old rule** took the new donor *cell's* composition and enthalpy on reversed faces and on faces with almost no explicit flux. `RULE=D` still gives it.
 
-**Keeping the explicit heat on the other faces is a preference, not a test result.** Taking reconstructed heat on every face is equally stable and often ends with a lower error: 0.098 against 0.124 K at the moving contact, g = -10. The reason for K is that the solve then returns the explicit flux exactly when it adds nothing.
+**Keeping the explicit heat on the other faces is a design preference, not a test result.** The alternative, B, takes reconstructed heat on every face. **B is equally stable in every growth set run, and its error is often lower.** The reason for K is that the solve then returns the explicit flux exactly when it adds nothing. What K costs against B, as the last contact temperature error: [computed]
+
+| case, closure on | K | B | K against B |
+|---|---:|---:|---|
+| moving contact, g = 0 | 0.0969 K | 0.0935 K | 4 % higher |
+| moving contact, g = -0.001 | 0.119 K | 0.0918 K | 30 % higher, **0.027 K**, the largest difference |
+| moving contact, g = -10 | 0.124 K | 0.0984 K | 26 % higher |
+| slow drift, 8 cases, 3 seeds | at most 7.5e-4 K | at most 7.5e-4 K | at most 0.6 % higher |
+| at rest with small noise, 24 runs | 1.03e-8 K | 1.03e-8 K | same to 1e-12 K |
+| strong noise, +-1 and +-5 m/s, 12 runs | 0.0002-0.017 K | 0.0002-0.0074 K | 0.64 to 2.7 times; higher in 8 runs, by at most 0.010 K |
+
+In strong noise the order follows the seed, and runs in uniform gas, with no contact at all, also separate K and B. So that row is probably sound waves and not a contact error. [hypothesis]
 
 ### The limit on the net flux
 
@@ -138,7 +149,10 @@ Growth with 12 starts per case, 0.65, 0.80 and 0.90 over 0.05, 110 to 250 s, g =
 | closure off, filter on, 1e-4 K | 12 | 1.0003 (6.57) | 1.0002 (**17.2**), 8 marginal |
 | closure off, filter off, 1e-3 K, g = 0 and -10 | 24 | 1.0000 (2.77) | 1.0000 (4.48) |
 
-- **So K is used only with the closure.** Without it the reconstructed face temperature at the contact is wrong by more than 100 K, and K puts that heat on the reversed faces.
+- **So K is used only with the closure.** Without it the reconstructed face temperature at the contact is wrong by 114 to 202 K, and K uses that heat on reversed faces **and** on faces with almost no explicit flux.
+- **Both kinds of face can raise the temporary growth.** At 0.90/0.05, 250 s, one start has no reversed face at all under K. Its transient is still 2.67, against 1.27 with the old rule, and B gives the same 2.67. Until the two runs part, only the heat on near-zero faces differs. **How the largest value, 17.2, divides between the two kinds was not separated.**
+- **With the closure on** the same choice changes no transient by more than 0.026 (0.65 and 0.90, 110 and 250 s, filter on), and nothing grows.
+- **A large face error can remain with the closure on.** In the starts with a pressure kick, filter off, a reversed face can still differ from its donor cell by 114 to 202 K. Those starts do not grow either. The likely reason is that the closure does not correct a face with exactly zero speed on both sides (section 9). [hypothesis]
 - **With the limit:** 60 starts over 0.05 gas are identical, because the limit never acts. 24 starts over dry gas, where it acts, keep growth 1.0000 and transient 1.02.
 
 ### Filter off, single column, old rule [computed]
@@ -256,8 +270,25 @@ The jump to 94 K is on main and is separate from #454; it is [#494](https://gith
 - Conservation of each gas and of energy: at most 5e-15 relative, with and without the limit.
 - **What was chosen after seeing results:** the dry-gas case was added after the first strong-noise runs. The harder case fixed in advance turned out not to be a test, since nothing went short; the over-pressured layer replaced it. The limit and its criteria were not changed.
 - **Side iteration:** 1 to 3 passes. A few solves under +-5 m/s noise cycled and stopped with one face unsettled, under the old rule too.
-- **Not run:** contacts at rest with the change split into reversed and near-zero faces (running); the limit in the lasting wind.
+- **Not run:** the limit in the lasting wind.
 - **B1c keeps the old rule and must be retested with K.** Its 81 lasting-wind runs at a contact are the exception: no face reversed there.
+
+### Contacts at rest under rule K [computed]
+
+Does the rule for faces with almost no explicit flux matter at rest? 0.80 and 0.90 over 0.05, 110 and 200 s, g = -10, 48 layers, closure on, gate 0, noise of 5e-5 m/s, 40 steps, six seeds: 24 runs for each rule, three solves per step.
+
+| | old rule | species only | B | K | K with the limit |
+|---|---:|---:|---:|---:|---:|
+| jump face has almost no explicit flux, of 2880 solves | 2568 | 2568 | 2568 | 2568 | 2568 |
+| jump face reversed, of 2880 solves | 146 | 146 | 146 | 146 | 146 |
+| last contact error, largest | 1.03e-8 K | 1.03e-8 K | 1.03e-8 K | 1.03e-8 K | 1.03e-8 K |
+| largest difference from the old rule | - | 1.1e-11 K | 7.4e-13 K | 8.5e-13 K | 8.5e-13 K |
+
+- **The runs do test the branch:** the jump face is in it in 89 % of the solves. **All rules agree on the last contact error to 1.1e-11 K, so no change to the rule follows.**
+- "Species only" takes the reconstructed species but keeps the donor cell's heat.
+- The limit never acts here.
+- Every run also reverses at the jump 3 to 9 times, early on. The differences therefore hold both effects.
+- Not run at rest: gate 0.01 or the closure off, more than 40 steps, and a rule that changes the near-zero faces alone.
 
 ### Closed column, decaying wind
 
@@ -464,7 +495,7 @@ Proposed limits. Each case runs with the limit off and on; "before" is A with ru
 - A face with exactly zero speed on both sides is not corrected, even with gate 0.
 - The closure results apply to `27ee739dab9da0d711c320705b80c9af6f6faf0b` only.
 - No proof covers gravity, the filter, the closure or a step in which the limit acts.
-- **Rule K and the limit:** column tests only. Not tested: clouds, snapy itself, several blocks, scheme 9, CUDA, FP32, and the limit in the lasting wind. Contacts at rest, split by face type: running.
+- **Rule K and the limit:** column tests only. Not tested: clouds, snapy itself, several blocks, scheme 9, CUDA, FP32, and the limit in the lasting wind. The shares of reversed and near-zero faces in the growth without the closure: not separated.
 - **B1c with rule K:** not run.
 
 ## 10. Corrections and sources
@@ -502,4 +533,4 @@ Proposed limits. Each case runs with the limit off and on; "before" is A with ru
 
 **Timing:** `python bench.py` (build with `diag3.patch`), then `bench bench_rest.bin K` or `D`.
 
-**Rule K, sections 2, 3 and 6:** the run records are not in this directory yet. They are in my column-test report of 2026-12-25, SHA-256 `f962405f30b09e5771f056ad4446d76b261747ec624917832c623dd9267f5d38`.
+**Rule K, sections 2, 3 and 6:** [rule_k/README.md](rule_k/README.md) has the scripts, the run lists, the records and one command for each. `python rule_k/tables.py` prints the figures from the records and needs no snapy. `rule_k/LEFT_OUT.txt` lists what was left out.
