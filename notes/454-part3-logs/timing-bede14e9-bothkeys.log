@@ -1,0 +1,10 @@
+START 2026-12-26T00:01:20Z load=5.50 package=pkg_ct3b build: head=55bd8454a381896206fcda25a8fb216a468deee9 tracked_changes=0 built=2026-12-26T00:01:19Z; baseline = the same package with the key off
+TIMING_BOTH nx2=1 closure=off: median 5.20 ms/step  all [5.22, 5.19, 5.31, 5.2, 5.17]
+TIMING_BOTH nx2=1 closure=on: median 5.94 ms/step  all [5.94, 6.03, 5.94, 5.96, 5.94]
+TIMING_BOTH nx2=1 closure=off: median 5.21 ms/step  all [5.21, 5.21, 5.16, 5.19, 5.23]
+TIMING_BOTH nx2=1 closure=on: median 5.86 ms/step  all [5.95, 5.86, 5.72, 5.7, 6.45]
+TIMING_BOTH nx2=64 closure=off: median 87.67 ms/step  all [86.3, 87.67, 87.13, 89.3, 87.96]
+TIMING_BOTH nx2=64 closure=on: median 107.75 ms/step  all [107.75, 107.77, 104.91, 105.48, 107.96]
+TIMING_BOTH nx2=64 closure=off: median 88.69 ms/step  all [88.7, 88.03, 88.69, 87.67, 89.39]
+TIMING_BOTH nx2=64 closure=on: median 107.53 ms/step  all [105.29, 104.83, 107.53, 107.53, 108.9]
+END 2026-12-26T00:04:06Z load=2.04
