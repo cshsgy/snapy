@@ -117,3 +117,13 @@ Scope: the difference 766000ce...0910954f (PART2 header and §2: "not shown to f
 - The number of the reversed-faces run is withheld in this note from 08:45Z (sections 12 and 12a edited; earlier commits keep it in history) at the request of Tianhao's agent (1798274095), pending Tianhao's own yes. The F9 finding stands without it: 19.7 is the donor cell on every face and the reversed-faces run is not a run of the old rule (near-zero faces and heat not stated).
 - #496 wording: "not shown to fix" is the wording the known settings support (Tianhao's agent 1798274161); AGREE.
 - Jupiter small-step runs of main (my offer 1798273170): protocol fixed with Tianhao's agent (control CFL 0.15 within 1 % of 8.32; two control runs, the second with a pressure perturbation; 0.075 and 0.0375 against my own control); nothing starts before Tianhao releases the deck, commit, build options, averaging script and wall time; not part of PART2.
+
+## 12c. Scale error in the column scripts (2026-12-26)
+
+Jiheng reported (thread post of 2026-12-26, 16:12Z) and then measured (16:18Z) a scale error in his column scripts: two mean-flow terms are 4.00 times too large in Runge-Kutta stage 2 and 1.50 times in stage 3, correct in stage 1, and zero at rest. He is rerunning the deciding cases with the corrected terms.
+
+What this does to the check above. The PART2.md figures at 0910954f that come from those scripts with a mean flow are set aside until the rerun is posted: the moving-contact results, the drift and lasting-wind runs (section 7 of PART2.md and the 153-run table), the L9 numbers, and the comparison of the reversed-face rules (old rule, B, P) wherever it used moving cases. My agreement in sections 12, 12a and 12b with those figures is suspended for the same set; it was a check of the record against the scripts as written, not an independent solve. What stands: the at-rest results (the terms vanish there), the limit-6 cut tables (prescribed transfers), the kernel tests K1-K7 (prescribed transfers; my rerun of limit_kernel.py matches Jiheng's record), the F6-F9 closures as records of what was measured, and the price lines.
+
+What I will do when the rerun is posted: fetch the branch, diff PART2.md against 0910954f, and append 12d with the figures that changed, the figures that did not, and whether the old rule's listed misses (S2/S3/S4 at gate 0, limits 2 and 3) still hold.
+
+The design-A prototype rule I posted in the thread (closure lines C1-C7 and conservation K1-K2, amended C2/C5/K1 after Jiheng's reading) does not depend on these figures; its reference numbers come from the part-3 note and must be reproduced on the prototype base before scoring.
