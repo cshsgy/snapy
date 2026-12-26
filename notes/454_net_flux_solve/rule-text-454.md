@@ -43,13 +43,21 @@ Contacts C2-C4 are run without `vic-cancel-counterflow` (the #454 key is refused
 
 **K2** Each condensable's total mass plus its exports closes the same way, relative residual <= 1e-13 per step, including steps in which the net species flux limit acts.
 
-## 2b. Floors in scored runs (added 2026-12-26, after the floor record at jihenghu/snapy `5cacb63aaf05e6286e047749c2513ef6ba47ad68`; asked by Jiheng 1798318025, Xinyue's points 1798318052)
+## 2b. Floors in scored runs (added 2026-12-26, after the floor record at jihenghu/snapy `5cacb63aaf05e6286e047749c2513ef6ba47ad68`; asked by Jiheng 1798318025; F1-F2 agreed by Xinyue 1798318237 and Jiheng 1798318332; F3 text from Jiheng 1798318332 with Xinyue's changes 1798318237 and details 1798318383)
 
 **F1** Every scored run, in every arm (design A key on, key off, and the comparison builds), runs with the floor record on and `dynamics/face-event-counts: true`. A build that cannot record floors has its runs listed as "floors not recorded", never as clean.
 
 **F2** A run in which any floor or clamp the record counts changed any cell in any stage of an accepted step is MARKED; a pressure floor that acts only in stage 1 or 2 marks the run the same way, because the step is still accepted, and face floors count the same way. A marked run is reported as "marked", a third category beside pass and fail, so that a floor hit and a wrong answer stay distinguishable. It stays in its table with its errors, the floor type, the cell counts and the stages; it is not dropped or replaced by a rerun with other settings, and a line that needs that run does not pass. Rejected attempts do not mark a run; their floor counts are reported with it.
 
-**F3** Round-off exemption: a floor change is exempt from F2 only if the record stores its size, the change is at most 1e-13 of the cell's own value of the floored quantity before the floor (per cell and per stage, relative, not the stage total), and the sum of all exempt changes in a run is at most 1e-13 times the number of accepted steps on the same scale. Reason: 1e-13 per step is the K1/K2 bar, so an exempt repair can never move a scored quantity by more than the conservation line already allows. A record that stores counts only, as `5cacb63a` is described, gives no exemption: with it, any floor marks the run. These limits are fixed with this file before the first scored run.
+**F3** Round-off exemption. A floor change in an accepted step is exempt from F2 only if the record stores its size and all of the following hold, per floor type:
+- Per cell: the sum of the absolute changes over all stages of that accepted step, and over all floored partial densities of the cell when several species are floored, is at most 1e-13 of the scale.
+- Scale: for a partial density, the cell's total density before the floor; for pressure and for total density, the cell's own value before the floor. When the floor acted in several stages of the step, the scale is the smallest of those before-the-floor values. If the scale is zero, negative or not finite, there is no exemption.
+- Face floors: the same per-cell limit with the face's values: the face's total density for partial densities, the face's own pressure or total density for those floors; a species' own face value is never the scale. A build that floors mass fractions at faces (#455) converts the change to a partial density with the face's total density first. Face floors are left out of the run total, because a face value holds no mass.
+- Run total, per floor type: the sum of |change| x cell volume over all cells, stages and accepted steps (all species together for partial densities), divided by the initial domain mass for densities or by the initial sum of pressure x volume for pressure, is at most 1e-13 x the number of accepted steps. For partial densities this mostly follows from the per-cell limit and is a cross-check.
+- Reason for 1e-13: it is the K1/K2 per-step bar. It covers conservation only and does not bound the temperature errors of the closure lines.
+- Until every build in a comparison records the sizes, there is no exemption: any floor in an accepted step marks the run.
+
+Floors in the stages of a rejected attempt are recorded and reported with the run (F2) but enter neither the per-cell sum nor the run total. A marked run is scored and reported with its errors under "marked"; it is never a pass and is never counted as one.
 
 ## 3. Refusals
 
