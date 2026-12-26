@@ -64,10 +64,13 @@ The solve itself is `../two.py`. The first number after a script name is the num
 | `records_dl/smooth`: the old rule with the limit on smooth profiles, 240 runs | in `smooth_limit/`: `LIM=1 python order.py outdir 4 <jobs>`, jobs as in the `job` field |
 | `records_dl/gravity.log`: the same with gravity, reported and not scored | in `smooth_limit/`: `LIM=1 python grav.py 4` |
 | `records_dl/timing.txt`: input, variant (`off2`, `on2`: identical copies), round, today's assemble, solve and transfer, all of A, us; last, whether the limit acted | `bench bench_rest.bin D 0`, `D 1` in turn; inputs from `python ../bench.py` |
+| `records_kernel/limit_kernel.txt`: tests K1 to K7 of the limit alone, on the limit code of `../two.py`, `../netflux.py` and `../bench.cpp` | `RULE=D python limit_kernel.py` (needs `g++`; about 10 s) |
 | figures of these, of the timing and of limit 6 in PART2.md, without snapy | `python tables_dl.py` |
 
 - **Smooth profiles use another build:** cshsgy/snapy `bede14e9930a65ac6919b5128e00b9555191436a` with the recording buffers, as in the [gate 0 test](https://github.com/jihenghu/snapy/blob/976f10af5bddff72af72983d7ad758aa8bd7b9d0/notes/454-gate0-smooth-cost/README.md). `smooth_limit/` holds that test's scripts with the limit added. `smooth.check()` compares its sparse solve with `../two.py`: at most 4.6e-13 relative, also where the limit acts. `records_dl/smooth.jsonl` gives, for each run, where the limit acts, whether the final state equals the saved one, and that state's SHA-256; the states are not here. The score is made with that test's `score.py` and its output is the same file, byte for byte.
 - `limit6/`: `limit6-cuts-and-signs.md` and `limit6-signed-all-cases.csv` as they were made (SHA-256 `12add137bcd0f4759b9f4c8953151bb47d6a3ee9e0cf87624b3e376fe0cb9155` and `ecafae072ab2e206e7b788ffdfe8144cadce04e5e37d7cdcb687a10b4b058627`). `limit6-cut-cases-corrected.md` (SHA-256 `1b27f154766c5468989fc2c915e890324bc6faaeb4dd75fefbf81db74126646b`) replaces the first table, whose step-end values of the windy thin layer were wrong; its top lists the changes.
+- `limit_kernel.py`: pass criteria in `criteria_kernel.md`, saved before the first run (SHA-256 `f84b5b6717bd3f367b883105d54ee8f10c0ef509fde994124366d0c8c0349897`). The case names there and in the output are a, b1, b2, c1 to c3, d1, d2 and e. In PART2.md, K1 is a, K2 is b1, K3 is c1 and c2, K4 is d1, K5 is e, K6 is c3 and K7 is d2. Case b2 is described in the text there.
+- `leftover_heat/`: heat left by the limit, bound and measured, and the variant that is not adopted. Report (SHA-256 `16b81041862d71979f479bd6671f63bf034411c6bed7683f6dc7685e43563ba0`) and its rule, saved before the runs (`91da238cf6b8381614772698d0311035301b826b9d39e68af673c4c7421ae003`), both as they were made. The run files and scripts are not here.
 - `peak_error/`: why the 0.95/0.05 contacts at +40 m/s have peak errors of 8.5 and 11.0 K. Report (SHA-256 `1407eb5039dc0ac748710cd125fa3122e8b1553795ccc3c0a848e49b2f4d40fd`), plan saved before the runs (`08e2b6544733cb073589d97b92fc042272d5aadcded96284b7aecfe3fc83d3d2`) and addendum (`7b6a37035ab337e7c299b28d4844a2aea22f4419c1c940b2897a67931ccb17f2`). The run files and scripts are not here.
 - Drift with the old rule, seeds 22 and 23, is in `../G_imp.log`.
 - `em` is the harder case fixed in advance; nothing went short, so it is not a test. `ep` replaced it. `criteria.md` holds the criteria as saved before the limited runs, with that later addition marked.
@@ -86,7 +89,6 @@ Used in PART2.md, section 2. SHA-256:
 
 | what | SHA-256 |
 |---|---|
-| heat left by the limit, bound and measured, and the variant that is not adopted | `16b81041862d71979f479bd6671f63bf034411c6bed7683f6dc7685e43563ba0` |
 | table of the 38 cases with a cut, before the correction of its step-end values | `2466810da1d35d2212e6892ef407dc21a15a003e74cd51344284313dc8da1b4b` |
 | rule of the limit 6 test, saved before the runs | `4c3ace2100dc73ac23811de77cf4a23786de8b95399f07a09bfe4be2b6f82076` |
 
