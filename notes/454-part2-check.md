@@ -46,7 +46,7 @@ Two further points, not findings: PART2 §2 omits that A takes donor-cell values
 
 ## 6. Test plan (PART2 §8) — AGREE with F1 and F2
 - Fix tests T1-T7 and must-hold H1-H9: the limits are the model's values, stated as expectations; H2 (filter with the closure's own code) flagged as not run; H7/H8 (gate-0 timing and smooth profiles) were planned and have since been measured in the column model (Jiheng 1798247117, 1798248829: density order 2 with the closure, 4.5 then 2.5 without; peak ratios ≤ 0.660 key off / 1.034 key on against today's solve; one column solve 16.7-16.9 µs vs 15.4). Those results are after a9122e03 and outside this check; they do not contradict the plan.
-- G4 is a proposal (F1). The guard description is dated (F2). The "covers the vertical and the horizontal key" statement is correct (the guard loops over both reconstructions).
+- G4 is a proposal (F1). The guard description in PART2 is narrower than the code, a wording item (F2). The "covers the vertical and the horizontal key" statement is correct (the guard loops over both reconstructions).
 
 ## 7. Stated limits (PART2 "Read this first", §9) — AGREE, F3
 The 27ee739d limit is stated at the top and in §9 only (F3). The carry-over to bede14e9 by sample is Jiheng's own CARRYOVER-2026-12-25.md at 3a980546; I did not rerun it.
