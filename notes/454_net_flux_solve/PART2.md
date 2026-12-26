@@ -2,22 +2,26 @@
 
 This is the one text for part 2. It replaces the four stage notes as the thing to read; they stay as the record: [NOTE](NOTE.md) (stage 1), [STAGE2](STAGE2.md), [STAGE3](STAGE3.md), [STAGE4](STAGE4.md). Where stages disagree, the later one is used and section 10 says so.
 
+> **Changed on 2026-12-26: A now uses rule K, with a limit on the net flux** (section 2). Rule K changes which face value A uses where the net flux reverses, or where there is almost no explicit flux. **Every A and B1c result below is for the old rule, without the limit, unless it is marked K.** B1c still has the old rule. Sihe's check of `a9122e033beabffd78882fa0acf676d84b555027` covers the old rule only.
+
 **Read this first**
 - **All results for A and B1c come from a private CPU column model.** Neither exists in snapy.
 - "Today" is snapy's own column solve at `b495250d46ffa780a8ea830daa4243a84991971e` (head of #454), with the #454 key on unless stated.
-- "The closure" is Sihe's `consistent-temperature` at cshsgy/snapy `27ee739dab9da0d711c320705b80c9af6f6faf0b`. The closure results apply to that commit only. Whether they carry over to Sihe's later commits is checked separately.
+- "The closure" is Sihe's `consistent-temperature` at cshsgy/snapy `27ee739dab9da0d711c320705b80c9af6f6faf0b`. The closure results apply to that commit only. A sample carries over to `bede14e9930a65ac6919b5128e00b9555191436a`, see [CARRYOVER-2026-12-25.md](CARRYOVER-2026-12-25.md).
 - "Gate" is the closure's speed limit, `consistent-temperature-umin`. "Peak" is the largest |T - 348 K| over all steps, "last" the value at the last step, both in the 32 layers around the contact.
+- **Old rule (D):** the new donor cell's value on those faces. **Rule K:** the reconstructed value. In the scripts, `RULE=D` and `RULE=K` (default).
 - 0.80/0.05 means water-vapour mass fraction 0.80 below and 0.05 above. Gravity is in m/s2. FP64, H2/He/H2O, 348 K, 500 m layers.
 - Labels: **[proved]**, **[computed]** (sampled cases), **[measured]** (snapy itself or a timer), **[read]** (from code), **[hypothesis]**, **[not measured]**.
 
 ## 1. Recommendation
 
 1. **Build A, the net-flux solve. Keep B1c as the fallback.** It is a close call.
-2. **Put A in together with Sihe's closure.** This replaces my earlier advice "before it or with it". The closure with today's solve fails (section 6). A without the closure is not good enough in a lasting wind ([STAGE4, section 4](STAGE4.md#4-lasting-wind)).
+2. **Put A in together with Sihe's closure, and only with it.** Rule K needs it: without the closure temporary growth reaches 17.2 (section 3). This replaces my earlier advice "before it or with it". The closure with today's solve fails (section 6). A without the closure is not good enough in a lasting wind ([STAGE4, section 4](STAGE4.md#4-lasting-wind)).
 3. **Use gate 0 with A.** With the closure's default of 0.01 m/s, A and B1c fail some slow-wind cases.
-4. Next step: a snapy build on CPU, tested as in section 8. **Cheng decides.**
+4. **A carries a limit on its net flux** (section 2). Rule K can otherwise take more of a gas than a cell holds.
+5. Next step: a snapy build on CPU, tested as in section 8. **Cheng decides.**
 
-**Why A before B1c**
+**Why A before B1c** (old rule for both)
 
 | | A | B1c |
 |---|---|---|
@@ -26,7 +30,7 @@ This is the one text for part 2. It replaces the four stage notes as the thing t
 | moving contact with the closure, peak | 0.19-0.22 K | 0.13-0.15 K |
 | drift with the closure, gate 0, peak | at most 0.0031 K | at most 0.014 K |
 | code | new assembly | one matrix entry, plus face values and net transfer |
-| one solve | 19 us | 29 us [estimate]; today 23 us |
+| one solve | 19 us | 29 us [estimate]; today 23 us. Newer timing with rule K: section 7 |
 
 **What would overturn it:** A growing in a snapy build of T1 or T2; A failing with real clamps, clouds or CUDA where B1c does not; a need for the full matrix (`implicit-scheme: 9`) that A cannot meet; a proof for B1c.
 
@@ -62,7 +66,7 @@ dv_i     = (dm_i - v_i drho_i)/rho_i
 `M_i` is the explicit momentum increment, `W` the code's corrected potential-energy work. A mean flow adds `h S_A drho_d` to F and `v_d dF + A dv_d` to the momentum flux. Solve, take the sign of S, and repeat if a donor changed. The full derivation is in [NOTE, section 2](NOTE.md#2-the-proposed-solve).
 
 - **Unknowns:** (drho, dm, dp), so 3x3 blocks for any number of species. [computed: `band.py`]
-- **B1c** keeps today's matrix and changes one entry: the face pressure uses the velocity jump, `c rho^ (dm_L/rho_L - dm_R/rho_R)/2`, not the momentum jump. It forms F, F_n and G as A does.
+- **B1c** keeps today's matrix and changes one entry: the face pressure uses the velocity jump, `c rho^ (dm_L/rho_L - dm_R/rho_R)/2`, not the momentum jump. It forms F, F_n and G as A did under the old rule; rule K and the limit have not been put into it.
 - **The #454 key has nothing left to do** in A or B1c: each face has one transfer, so no opposing pair can arise. [proved]
 
 ### Wall rows
@@ -74,14 +78,40 @@ dv_i     = (dm_i - v_i drho_i)/rho_i
 ### Face values from the closure
 
 1. The closure sets the face density `rho_f = p_f/(R(y_f) T_f)`. The Riemann solver turns the faces into explicit transfers of mass A, species A_n and energy G_A. The closure's formula does not change.
-2. Where F keeps A's direction, `y_n,f = A_n/A` and `H_f = G_A/A`. With the closure on, that is the heat of the same gas at the reconstructed temperature.
-3. Where F reverses, the new donor *cell's* composition and enthalpy are used, and the explicit part is re-expressed with that donor's density.
+2. **Species, rule K:** `y_n,f` is the reconstructed value on the upwind side of the *net* flux F, on every face, reversed faces included. The two values are the lower and upper states the Riemann solver receives. Where F keeps A's direction this equals `A_n/A` to round-off, except where snapy's explicit species limiter has changed the explicit flux.
+3. **Heat, rule K:**
+   - where F keeps A's direction, `H_f = G_A/A`, the explicit flux's own heat. With the closure on, that is the heat of the same gas at the reconstructed temperature;
+   - where F reverses, or where the explicit flux is almost zero (`|A| <= 1e-10 h (Z_L + Z_R)`), `H_f = sum_n cp_n y_n,f T_f + w_f^2/2` of the same reconstructed state the species come from.
+
+   Where F reverses, the explicit part is re-expressed with the new donor *cell's* density.
 4. Z and the donor density in `F = h rho_d S` stay cell values.
 5. The gate is 0.
 
+**The old rule** took the new donor *cell's* composition and enthalpy on reversed faces and on faces with almost no explicit flux. `RULE=D` still gives it.
+
+**Keeping the explicit heat on the other faces is a preference, not a test result.** Taking reconstructed heat on every face is equally stable and often ends with a lower error: 0.098 against 0.124 K at the moving contact, g = -10. The reason for K is that the solve then returns the explicit flux exactly when it adds nothing.
+
+### The limit on the net flux
+
+After the donor sides have settled, for each cell i and gas n:
+
+```
+Q     = max(0, u_n + explicit increment without the vertical transfer)      what the cell holds
+O     = (max(F_n,up, 0) + max(-F_n,lo, 0))/dz                               what it sends out through both faces
+theta = min(1, Q/O)
+F_n'  = theta(donor cell) F_n,   withheld  w_n = F_n - F_n'
+F'    = F - sum_n w_n
+G'    = G - sum_n w_n (cp_n T + w^2/2)(donor)      momentum transfer: less sum_n w_n w(donor)
+```
+
+- Both cells at a face use the same limited transfer, so conservation is kept. One pass; the matrix is not solved again.
+- **F must follow the gases.** Keeping F and giving the withheld share to the other gases can empty the cell of those.
+- **One pass is enough if the cell is not already short before the vertical transfer.** The outflow is then at most Q, and inflow only adds. If the cell is already short, nothing leaves it, but it stays short unless inflow fills it. This is seen with the filter, down to -1.7e-13 of the density before the transfer; no cell ended short there.
+- The limit does nothing against new extrema above zero, and it does not replace snapy's explicit limiter for the horizontal fluxes.
+
 ### What holds exactly [proved, for the discrete form with closed ends]
 
-Mass, each species, and energy plus potential energy are conserved. Species transfers sum to the mass transfer. **Positivity is not guaranteed:** the donor limit of #488 must act on F.
+Mass, each species, and energy plus potential energy are conserved. Species transfers sum to the mass transfer. This does not depend on the face value or on the limit. **Without the limit positivity is not guaranteed.** With it no gas is taken below zero, under the condition above.
 
 ## 3. Linear stability
 
@@ -91,7 +121,27 @@ Mass, each species, and energy plus potential energy are conserved. Species tran
 
 For A at zero gravity, uniform T and p, any composition jump, donor-cell reconstruction and small perturbations, the acoustic energy cannot grow over a full RK3 step, at any step or layer depth. The step factor is `R(z) = (z^3 + 23 z^2 + 66 z + 72)/(6 (z+1)(z+4)(2z+3))` with |R| <= 1 for Re z >= 0 ([NOTE, section 5](NOTE.md#5-what-is-proved-about-the-net-flux-solve)). The proof does not cover gravity, WENO5, the filter or the closure.
 
-### Filter off, single column [computed]
+**Does it carry over to rule K?**
+
+- **Rule K without the limit: yes, in the proof's own setting.** With donor-cell reconstruction the lower and upper face states *are* the two cells, so K and the old rule take the same value on every face. A 20-step check gives the same mass, energy and gases bit for bit, at 0.65 and 0.90, 110 and 250 s. [computed]
+- **The limit: only while it does not act.** For a small enough disturbance theta is 1 in every cell that holds the gas it sends out. **No proof covers a step in which the limit acts.**
+- **For A as used, the evidence is the column tests only:** WENO5, gravity, the filter, the closure and an acting limit are all outside the proof.
+
+### Rule K [computed]
+
+Growth with 12 starts per case, 0.65, 0.80 and 0.90 over 0.05, 110 to 250 s, g = -10 unless stated.
+
+| set | cases | old rule: growth (transient) | K: growth (transient) |
+|---|---:|---:|---:|
+| **closure on**, filter on, 1e-4 K | 12 | 1.0000 (1.04) | **1.0000 (1.04)** |
+| **closure on**, filter off, 1e-3 K | 12 | 1.0000 (1.01) | **1.0000 (1.01)** |
+| closure off, filter on, 1e-4 K | 12 | 1.0003 (6.57) | 1.0002 (**17.2**), 8 marginal |
+| closure off, filter off, 1e-3 K, g = 0 and -10 | 24 | 1.0000 (2.77) | 1.0000 (4.48) |
+
+- **So K is used only with the closure.** Without it the reconstructed face temperature at the contact is wrong by more than 100 K, and K puts that heat on the reversed faces.
+- **With the limit:** 60 starts over 0.05 gas are identical, because the limit never acts. 24 starts over dry gas, where it acts, keep growth 1.0000 and transient 1.02.
+
+### Filter off, single column, old rule [computed]
 
 0.65, 0.80 and 0.90 over 0.05; g = 0 and -10; 110, 150, 200 and 250 s: 24 cases each.
 
@@ -106,7 +156,7 @@ For A at zero gravity, uniform T and p, any composition jump, donor-cell reconst
 
 Sources: `results.csv` for all but B1c; `results2.txt`, "filter off", for B1c. That block has A too, with the same verdicts.
 
-### Filter on, 8 columns, g = -10 [computed]
+### Filter on, 8 columns, g = -10, old rule [computed]
 
 Growth, with the transient in brackets. A and B1c at 1e-4 K, today's solve at 1e-3 K.
 
@@ -191,6 +241,24 @@ The jump to 94 K is on main and is separate from #454; it is [#494](https://gith
 
 ## 6. Results with the closure
 
+**These runs use the closure at `27ee739dab9da0d711c320705b80c9af6f6faf0b`.** On 2026-12-25 a sample was repeated at `bede14e9930a65ac6919b5128e00b9555191436a` with the same results for A and B1c ([CARRYOVER-2026-12-25.md](CARRYOVER-2026-12-25.md)). **A and B1c have the old rule except in the first subsection.**
+
+### Rule K and the limit [computed]
+
+| case, closure on, gate 0 | old rule | K, no limit | K with the limit |
+|---|---:|---:|---:|
+| moving contact, g = -10, peak / last | 0.223 / 0.124 K | 0.223 / 0.124 K | bitwise as without |
+| drift, 8 cases of the table below | as below | within 0.2 % (seed 21) | bitwise as without |
+| lowest mass fraction, 0.80 over **dry** gas, +-5 m/s noise, 6 runs | -5e-19 | **-3.4e-9** | -6.7e-20 |
+| same, nearly empty layer (1e-8 vapour) with 5 % over-pressure, 2 runs | 9.5e-9 | **-6.2e-4** | -6.5e-21 |
+| same, 8 columns with the filter, dry gas, 4 runs | not run | **-4.7e-8** | -3.2e-16 |
+
+- Conservation of each gas and of energy: at most 5e-15 relative, with and without the limit.
+- **What was chosen after seeing results:** the dry-gas case was added after the first strong-noise runs. The harder case fixed in advance turned out not to be a test, since nothing went short; the over-pressured layer replaced it. The limit and its criteria were not changed.
+- **Side iteration:** 1 to 3 passes. A few solves under +-5 m/s noise cycled and stopped with one face unsettled, under the old rule too.
+- **Not run:** contacts at rest with the change split into reversed and near-zero faces (running); the limit in the lasting wind.
+- **B1c keeps the old rule and must be retested with K.** Its 81 lasting-wind runs at a contact are the exception: no face reversed there.
+
 ### Closed column, decaying wind
 
 g = -10, 384 layers, 2200 s. Peak / last in K, largest of three seeds. [today: measured; A, B1c: computed]
@@ -267,7 +335,21 @@ Verdicts only. **Sizes are in [STAGE4, section 4](STAGE4.md#4-lasting-wind)**; r
 
 ## 7. Cost and effects on other work
 
-### Cost
+### Cost of rule K and the limit
+
+Same program and settings, 2026-12-26: 48 layers, FP64, one pinned thread, 20 rounds in rotating order, machine load 4 to 5 on 32 cores. Medians, us. [measured, stand-alone]
+
+| input, closure on | today | A, old rule | A, K with the limit | paired difference [quartiles] |
+|---|---:|---:|---:|---:|
+| at rest, 0.80/0.05, 2 passes | 15.4 | 14.20 | 14.40 | +0.19 [0.14, 0.25] |
+| moving, 0.65/0.05, 1 pass | 15.5 | 7.31 | 7.56 | +0.27 [0.21, 0.30] |
+| nearly empty layer, the limit acts, 2 passes | 15.6 | 14.38 | 14.90 | +0.55 [0.50, 0.60] |
+
+- **K with the limit costs 1 to 4 % of one solve of A**, and still less than today's solve. Two copies of the old rule differ by 0.02 in the median, with quartiles from -0.13 to +0.11.
+- K alone is slightly cheaper than the old rule (-0.13 to -0.20). The limit costs 0.36, or 0.71 where it acts.
+- **Included:** the heat of the reconstructed faces. **Not included:** the closure, and passing the face states to the solve.
+
+### Cost, first timing (old rule)
 
 One column of 48 layers, FP64, one CPU thread. [measured, stand-alone: today's kernels are snapy's own, A is my hand-written version without tangential momentum and input checks]
 
@@ -279,7 +361,8 @@ One column of 48 layers, FP64, one CPU thread. [measured, stand-alone: today's k
 | species and energy | 0.75 us | 0.35 us | like A [estimate] |
 | **one solve** | **23 us**, 1 pass | **19 us**, 2 passes | **29 us**, 2 passes [estimate] |
 
-- **Passes:** 2 in 98-99 % of solves with strong noise, 3 in the rest, no cycling. [computed]
+- **This timing left out one term.** `bench.cpp` did not add the corrected potential-energy work `W[drho]` to A's energy row, while the model has it. No error or growth figure uses that program. The term costs about 0.05 us, 0.4 % of a two-pass solve. It is in `bench.cpp` now, and the program checks the energy row too.
+- **Passes:** 2 in 98-99 % of solves with strong noise, 3 in the rest, no cycling in these runs. [computed]
 - **Memory:** about 6 more values per cell, on about 36. [counted]
 - **The closure costs extra.** Sihe measured +19 % (one column) and +9 % (384 x 64 slab) per explicit step for the first form, and +7 to +11 % and +12 to +13 % for the later lean form ([part 3 note, R2.7](https://github.com/cshsgy/snapy/blob/3e2919418dc3386d4b3e5ccd39fcd89a1123ff99/notes/454-part3-moving-contact.md)). Both miss Sihe's 5 % bar.
 - **Not measured:** a full stage with A, A together with the closure, CUDA.
@@ -290,7 +373,7 @@ One column of 48 layers, FP64, one CPU thread. [measured, stand-alone: today's k
 |---|---|---|
 | #480, second solve | It must repeat the *same* solve with the filter's exchange added to the right-hand side, and **replace** the first solve's transfers. Today it adds to them ([`hydro.cpp:567-590`](https://github.com/chengcli/snapy/blob/b495250d46ffa780a8ea830daa4243a84991971e/src/hydro/hydro.cpp#L567-L590)). No new opposing pair can then arise | computed in the model; code read |
 | #480, factors | No loss: the partial matrix is already factorised again in the second solve ([`implicit_hydro.cpp:240-243`](https://github.com/chengcli/snapy/blob/b495250d46ffa780a8ea830daa4243a84991971e/src/implicit/implicit_hydro.cpp#L240-L243)) | read |
-| #488, donor clamp | It must limit the *final* net transfer against what the cell held at the start of the stage. Today it limits the implicit part ([`vic_redistribute_impl.h:120-227`](https://github.com/chengcli/snapy/blob/b495250d46ffa780a8ea830daa4243a84991971e/src/implicit/vic_redistribute_impl.h#L120-L227)). When it acts, pressure no longer matches the transfer | read. **Unknown in practice: no clamp acted in any run** |
+| #488, donor clamp | It must limit the *final* net transfer. A brings its own limit for this (section 2). Today it limits the implicit part ([`vic_redistribute_impl.h:120-227`](https://github.com/chengcli/snapy/blob/b495250d46ffa780a8ea830daa4243a84991971e/src/implicit/vic_redistribute_impl.h#L120-L227)). When it acts, pressure no longer matches the transfer | read. The limit was tested in the column model; **#488's own clamp did not act in any run** |
 | acoustic filter | The filter does not change | computed, without the closure's own code |
 | CUDA | The donor passes can loop inside the per-column kernel, as the donor cap does ([`implicit_dispatch.cu:69-122`](https://github.com/chengcli/snapy/blob/b495250d46ffa780a8ea830daa4243a84991971e/src/implicit/implicit_dispatch.cu#L69-L122)). Assembly would move into that kernel | read; not run |
 | CUDA graph capture | With the loop inside the kernel nothing is read back, so the graph does not depend on the data. The option must join the graph key ([`stage_executor.cpp:806-810`](https://github.com/chengcli/snapy/blob/b495250d46ffa780a8ea830daa4243a84991971e/src/mesh/stage_executor.cpp#L806-L810)). It needs a pass limit and a meter for reaching it | read; not run |
@@ -300,7 +383,7 @@ One column of 48 layers, FP64, one CPU thread. [measured, stand-alone: today's k
 
 ## 8. Test plan for a snapy build
 
-**Rule for the fix tests:** each must fail before the change and pass after it. "Before" is today's solve without the closure, because the closure with it is refused. "After" is A with the closure, gate 0. The model's values are what to expect, not limits.
+**Rule for the fix tests:** each must fail before the change and pass after it. "Before" is today's solve without the closure, because the closure with it is refused. "After" is A with the closure, gate 0. The model's values are what to expect, not limits. **They come from runs with the old rule.** Section 6 gives what was repeated with K.
 
 ### Fix tests (fail before, pass after)
 
@@ -316,10 +399,17 @@ One column of 48 layers, FP64, one CPU thread. [measured, stand-alone: today's k
 
 ### Guard tests
 
-The guard is in `HydroImpl::reset` on Sihe's branch ([`hydro.cpp:54-59`](https://github.com/cshsgy/snapy/blob/3e2919418dc3386d4b3e5ccd39fcd89a1123ff99/src/hydro/hydro.cpp#L54-L59) at `3e2919418dc3386d4b3e5ccd39fcd89a1123ff99`). It refuses the closure whenever `implicit-scheme` is not 0. **It must change to ask which solve is used, not whether there is one.**
+The guard is in `HydroImpl::reset` on Sihe's branch ([`hydro.cpp:49-76`](https://github.com/cshsgy/snapy/blob/bede14e9930a65ac6919b5128e00b9555191436a/src/hydro/hydro.cpp#L49-L76) at `bede14e9930a65ac6919b5128e00b9555191436a`; the file is the same at `3e2919418dc3386d4b3e5ccd39fcd89a1123ff99`). It refuses the closure with each of these:
+
+- `implicit-scheme` other than 0;
+- `dynamics/perturbation`;
+- `dynamics/perturbation-flux`;
+- `dynamics/precision: float32`.
+
+**The first must change to ask which solve is used, not whether there is one.** The other three stay.
 
 - **Does it also rule out gate 0 with today's solve? Yes.** [read] The condition looks only at the closure's switch and the scheme, never at the gate, and it covers the vertical and the horizontal key.
-- **Take care when merging:** that branch does not contain the #454 key, while 27ee739d does. The guard has not been run together with the key.
+- **With the #454 key:** a private merge refuses the two together, as wanted ([CARRYOVER-2026-12-25.md](CARRYOVER-2026-12-25.md), section 3).
 
 | | test | before | after |
 |---|---|---|---|
@@ -327,37 +417,55 @@ The guard is in `HydroImpl::reset` on Sihe's branch ([`hydro.cpp:54-59`](https:/
 | G2 | A with the closure | refused | accepted (this is T7) |
 | G3 | `implicit-scheme: 9` with the closure | refused | still refused |
 | G4 | A without the closure (**proposal**) | - | refused, with a message naming the closure |
-| G5 | FP32 with the closure | refused at 3e291941 | still refused, until FP32 is tested |
+| G5 | FP32 with the closure | refused | still refused, until FP32 is tested |
+| G6 | the closure with `perturbation` or `perturbation-flux` | refused | still refused |
 
-G4 is for the team to decide. It would also stop decks with uniform composition, where the closure changes nothing but costs time. A second open choice: with A, should a gate above 0 be refused, or should the default become 0?
+**G4 is a proposal, not a required test.** It is for the team to decide. If it is accepted, it becomes required and its message is fixed. If not, A without the closure must be listed as a known failure: 173-205 K in the lasting wind ([STAGE4, section 4](STAGE4.md#4-lasting-wind)), measured with the old rule. Rule K gives one more reason for it (section 3). The scripts here already refuse K without the closure. It would also stop decks with uniform composition, where the closure changes nothing but costs time. A second open choice: with A, should a gate above 0 be refused, or should the default become 0?
+
+### Tests of the limit
+
+Proposed limits. Each case runs with the limit off and on; "before" is A with rule K and the limit off.
+
+| | test | pass | before, in the model |
+|---|---|---|---|
+| L1 | 0.80 over dry gas, +-5 m/s noise, 384 layers, 110 and 27.5 s, 2200 s, seeds 1-3 | no gas below -1e-14 of the density after any stage | fails: -3.4e-9 |
+| L2 | nearly empty layer with 5 % over-pressure, 110 and 27.5 s, 2200 s | as L1; the limit acts with outflow through both faces | fails: -6.2e-4 |
+| L3 | L1 on 8 columns with the filter and the second solve, 40 steps of 110 and 250 s | as L1 | fails: -4.7e-8 |
+| L4 | L1 to L3 | mass, each gas and energy conserved to 1e-12 relative | holds |
+| L5 | T1 to T5, where nothing runs short | bitwise equal with the limit on and off | - |
+| L6 | L1 and L3 | contact error and transient at most 1 % larger than with the limit off | holds |
+| L7 | a cell already short before the vertical transfer | nothing leaves it; the case is counted and reported | not guaranteed by the limit |
+| L8 | the same cases across a block boundary, and CUDA against CPU | same result as one block; 1e-11 relative | not run |
 
 ### Must hold throughout
 
 | | test | limit |
 |---|---|---|
 | H1 | column conservation of mass, each species and total energy in T1 to T5, closed ends | relative drift <= 1e-12 (model: 3e-15 at rest) |
-| H2 | **filter together with the closure's own code**, T2 and T3 on 8 columns | limits of T2 and T3. Not run so far: the filter-on test used a trial density with the same formula |
+| H2 | **filter together with the closure's own code**, T2 and T3 on 8 columns | limits of T2 and T3. Growth in the model: section 3, K. T3 on 8 columns: not run |
 | H3 | option off, against the parent commit, CPU and CUDA, filter on and off | bitwise equal |
 | H4 | CUDA against CPU, one step of T2, T3 and T4 | 1e-11 relative (proposed) |
 | H5 | graph capture against eager, where donors change between steps | bitwise equal, no recapture |
-| H6 | a case where the donor clamp acts; a trace species near zero | no partial density below -1e-14 of the row maximum; H1 holds |
+| H6 | a trace species near zero | L1 to L4 |
 | H7 | time of the implicit stage, CPU and CUDA | <= 1.5 times today |
 | H8 | smooth profiles with gate 0: error and order against the closure off | limit to be set with Sihe and Xinyue |
 | H9 | clouds, settling, open ends; existing implicit, filter and graph suites | existing limits |
 
-**Order:** T1 to T7, G1 to G5, H1 to H3 and H6 on CPU before any PR. Then H4, H5 and H7 on CUDA, and H8 and H9.
+**Order:** T1 to T7, G1 to G6, L1 to L7, H1 to H3 and H6 on CPU before any PR. Then L8. Then H4, H5 and H7 on CUDA, and H8 and H9.
 
 ## 9. Limits and what is untested
 
 - **No snapy build of A or B1c.** Every number for them is from the column model.
 - **Smooth profiles with gate 0.** The closure affects the density error on smooth profiles (part 3), and gate 0 lets it act on more faces.
-- The filter with the closure's own code; a case where a clamp acts; clouds and settling; CUDA and graph capture; FP32; the full matrix.
+- The filter with the closure's own code was run for growth only (section 3). Not run: T3 on 8 columns; a case where #488's clamp acts; clouds and settling; CUDA and graph capture; FP32; the full matrix.
 - Upward wind in the drift and lasting-wind cases; ends that let sound out; 0.90/0.05 as a moving contact with the closure.
 - Contacts in the lasting wind move at most one layer.
 - One temperature, one layer depth, water vapour in H2/He only.
 - A face with exactly zero speed on both sides is not corrected, even with gate 0.
 - The closure results apply to `27ee739dab9da0d711c320705b80c9af6f6faf0b` only.
-- No proof covers gravity, the filter or the closure.
+- No proof covers gravity, the filter, the closure or a step in which the limit acts.
+- **Rule K and the limit:** column tests only. Not tested: clouds, snapy itself, several blocks, scheme 9, CUDA, FP32, and the limit in the lasting wind. Contacts at rest, split by face type: running.
+- **B1c with rule K:** not run.
 
 ## 10. Corrections and sources
 
@@ -369,6 +477,9 @@ G4 is for the team to decide. It would also stop decks with uniform composition,
 | STAGE2, section 3, g = -1e-6, "as is" 1.0000 | A, B1 and B1c | A and B1c; B1 decays, 0.37-0.45 per step |
 | STAGE4, section 2, A at 0.80/0.05, 0.1 m/s, 27.5 s, peak | 0.0023 | 0.0022 (rounding) |
 | STAGE4, section 2, B1c at 0.90/0.05, 0.02 m/s, 27.5 s, last | 0.00016 | 0.00015 (rounding) |
+| STAGE2, section 6, the timing program "matches the model to 4e-13" | read as all rows | mass, momentum, He and H2O only. The energy row was not compared, and it lacked the potential-energy term. With the term all five rows match to 6e-13 |
+| section 7, timing program | complete | left out `W[drho]`; added 2026-12-26 |
+| section 8, guard | named the column solve and FP32 only | four refusals; G6 added |
 | "1.000 at tiny gravity" | no step given in places | 110 s only; 0.90/0.05 at 200 s grows 2.01 |
 
 **Where a later stage replaces an earlier one**
@@ -380,7 +491,15 @@ G4 is for the team to decide. It would also stop decks with uniform composition,
 | B1 | option B with one entry changed (stage 1) | B1c (stage 2): B1 gives 37.6 K at a moving contact |
 | gravity hypotheses of stage 1 | open | refuted (stage 2) |
 | gate 0 | added after the results (stage 3) | confirmed with a rule saved first (stage 4) |
+| reversed and near-zero faces | donor cell (all stages) | rule K, 2026-12-26. All stage results keep the old rule |
+| limit on the net flux | named as missing | section 2, 2026-12-26 |
 
 **Rules, saved before the runs:** `RULE.md`, `RULE2.md`, `RULE3.md`, `RULE4.md`. B1c was added after `RULE2.md` was saved.
 
 **Data:** `results.csv` (section 3, filter off), `results2.txt` (sections 3, 5, 7 and the coupling figures), `results3.txt` (section 6, first test, rest, moving), `results4.txt` with `G_*.log` and `W_*.log` (section 6, confirmation, explicit, lasting wind). Section 5: [equations part](https://github.com/jihenghu/snapy/blob/b1ed5dbd1e7a465e1e15d34dc3fe1f4731fa7570/notes/454-equations-final.md) and #494. Commands are at the end of each stage note.
+
+**Reproducing old results:** set `RULE=D` for every script that runs A, `netflux.py` included. It gives the files of `a9122e033beabffd78882fa0acf676d84b555027` bit for bit in the runs compared. Rule K needs the build with `diag3.patch`, which keeps the face states, and the closure on.
+
+**Timing:** `python bench.py` (build with `diag3.patch`), then `bench bench_rest.bin K` or `D`.
+
+**Rule K, sections 2, 3 and 6:** the run records are not in this directory yet. They are in my column-test report of 2026-12-25, SHA-256 `f962405f30b09e5771f056ad4446d76b261747ec624917832c623dd9267f5d38`.
