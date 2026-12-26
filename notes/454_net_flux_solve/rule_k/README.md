@@ -2,7 +2,7 @@
 
 Evidence for the face-rule parts of [PART2.md](../PART2.md) (sections 2, 3 and 6). Column tests on CPU, FP64. **No clouds, and not a snapy build of design A.** The directory keeps its first name; rule K itself is withdrawn.
 
-**To check the figures without snapy:** `python tables_d.py` prints those of the old rule, `tables.py`, `tables_p.py` and `tables_pb.py` the others.
+**To check the figures without snapy:** `python tables_d.py` prints those of the old rule, `tables_dl.py` those of its runs with the limit on smooth profiles and in the lasting wind, of its timing and of limit 6, `tables.py`, `tables_p.py` and `tables_pb.py` the others.
 
 ## Rules and names
 
@@ -17,7 +17,7 @@ Evidence for the face-rule parts of [PART2.md](../PART2.md) (sections 2, 3 and 6
 - **The old rule uses donor-cell values on reversed and near-zero faces, not the reconstructed values Xi asked for.** Its known misses are in PART2.md, section 2.
 - **Rule K is withdrawn** because it pairs heat and species from two different fluxes where snapy's explicit limiter cut a gas: 58.5 K in a whole run.
 - **Defaults of `../two.py`, `../netflux.py` and `../bench.cpp`:** `RULE=D` without the limit, which gives the results of `a9122e033beabffd78882fa0acf676d84b555027`. The design also has the one-pass limit on the net flux: `LIM=1`. With the other rules the limit is on by default. Always set `RULE` and `LIM` in the commands below.
-- `criteria_p.md` was saved before P's first run (SHA-256 `56d679bc628bfe1e3daaac8da6d0ee3285f21d60866c796975c90a103fa7fa16`), `criteria_pb.md` before the runs of P and B with the closure off and in a lasting wind (SHA-256 `f83a0e7900ae41ffa0d657817a6b53ed16fdb83ad1759ebe2598e1ee0cab85ad`). Both are unchanged and still say "proposed".
+- `criteria_p.md` was saved before P's first run (SHA-256 `56d679bc628bfe1e3daaac8da6d0ee3285f21d60866c796975c90a103fa7fa16`), `criteria_pb.md` before the runs of P and B with the closure off and in a lasting wind (SHA-256 `f83a0e7900ae41ffa0d657817a6b53ed16fdb83ad1759ebe2598e1ee0cab85ad`). Both are unchanged and still say "proposed". `criteria_dl.md` was saved before the old rule's runs with the limit on smooth profiles and in the lasting wind (SHA-256 `eee24fb9c9e0d4129453f42745fb50e3895a5b9ac52ce0b4682adcf6749e0e69`).
 - The growth records in `records_p/` made for K, B and P, and all records in `records_pb/`, leave out the per-solve diagnostics.
 
 ## Set-up
@@ -60,7 +60,14 @@ The solve itself is `../two.py`. The first number after a script name is the num
 | `records_pb/wind`: lasting wind, 81 runs of A per rule | `python wind_rules.py 8 out.jl PBKD all` |
 | `records_pb/limit_counts`: where the limit acts | `python limit_counts.py 8 out.jl PBKD` |
 | figures and flags for these four in PART2.md, without snapy | `python tables_pb.py` |
+| `records_dl/wind_control`, `records_dl/wind`: the old rule with the limit in the lasting wind | `D_LIM=1 python wind_rules.py 4 out.jsonl D control`, then `D_LIM=1 python wind_rules.py 4 out.jsonl D all` |
+| `records_dl/smooth`: the old rule with the limit on smooth profiles, 240 runs | in `smooth_limit/`: `LIM=1 python order.py outdir 4 <jobs>`, jobs as in the `job` field |
+| `records_dl/gravity.log`: the same with gravity, reported and not scored | in `smooth_limit/`: `LIM=1 python grav.py 4` |
+| `records_dl/timing.txt`: input, variant (`off2`, `on2`: identical copies), round, today's assemble, solve and transfer, all of A, us; last, whether the limit acted | `bench bench_rest.bin D 0`, `D 1` in turn; inputs from `python ../bench.py` |
+| figures of these, of the timing and of limit 6 in PART2.md, without snapy | `python tables_dl.py` |
 
+- **Smooth profiles use another build:** cshsgy/snapy `bede14e9930a65ac6919b5128e00b9555191436a` with the recording buffers, as in the [gate 0 test](https://github.com/jihenghu/snapy/blob/976f10af5bddff72af72983d7ad758aa8bd7b9d0/notes/454-gate0-smooth-cost/README.md). `smooth_limit/` holds that test's scripts with the limit added. `smooth.check()` compares its sparse solve with `../two.py`: at most 4.6e-13 relative, also where the limit acts. `records_dl/smooth.jsonl` gives, for each run, where the limit acts, whether the final state equals the saved one, and that state's SHA-256; the states are not here. The score is made with that test's `score.py` and its output is the same file, byte for byte.
+- `limit6/`: `limit6-cuts-and-signs.md` and `limit6-signed-all-cases.csv` as they were made (SHA-256 `12add137bcd0f4759b9f4c8953151bb47d6a3ee9e0cf87624b3e376fe0cb9155` and `ecafae072ab2e206e7b788ffdfe8144cadce04e5e37d7cdcb687a10b4b058627`). `limit6-cut-cases.md` is a corrected copy; the change is described at its top.
 - Drift with the old rule, seeds 22 and 23, is in `../G_imp.log`.
 - `em` is the harder case fixed in advance; nothing went short, so it is not a test. `ep` replaced it. `criteria.md` holds the criteria as saved before the limited runs, with that later addition marked.
 
@@ -74,14 +81,12 @@ The solve itself is `../two.py`. The first number after a script name is the num
 
 ## Not in this directory
 
-Used in PART2.md, section 2, and not added yet. SHA-256:
+Used in PART2.md, section 2. SHA-256:
 
 | what | SHA-256 |
 |---|---|
 | heat left by the limit, bound and measured, and the variant that is not adopted | `16b81041862d71979f479bd6671f63bf034411c6bed7683f6dc7685e43563ba0` |
-| limit 6 by stage: cuts, new maxima and minima | `12add137bcd0f4759b9f4c8953151bb47d6a3ee9e0cf87624b3e376fe0cb9155` |
-| the same, every case, gas and sign (CSV) | `ecafae072ab2e206e7b788ffdfe8144cadce04e5e37d7cdcb687a10b4b058627` |
-| table of the 38 cases with a cut, on the scale first saved | `2466810da1d35d2212e6892ef407dc21a15a003e74cd51344284313dc8da1b4b` |
+| table of the 38 cases with a cut, before the correction of its step-end values | `2466810da1d35d2212e6892ef407dc21a15a003e74cd51344284313dc8da1b4b` |
 | rule of the limit 6 test, saved before the runs | `4c3ace2100dc73ac23811de77cf4a23786de8b95399f07a09bfe4be2b6f82076` |
 
 ## Main fields
