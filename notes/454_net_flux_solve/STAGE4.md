@@ -92,6 +92,8 @@ Last-step errors are in `results4.txt`; for A and B1c with an open gate they equ
 
 *Corrected in part 2: two roundings in the table of section 2 (0.0023 to 0.0022, 0.00016 to 0.00015).*
 
+*Corrected on 2026-12-26: the list above and [RULE4.md](RULE4.md) say that the comparison with the explicit scheme is held back. That is out of date. The explicit runs are published in section 8.4 of Sihe's part 3 note: [mine](https://github.com/cshsgy/snapy/blob/a719fc803cc7f48bcbe1302a8661119093be1f35/notes/454-part3-moving-contact.md?plain=1#L123) and [Xinyue's 42 scored runs](https://github.com/cshsgy/snapy/blob/a719fc803cc7f48bcbe1302a8661119093be1f35/notes/454-part3-moving-contact.md?plain=1#L125).*
+
 ## 5. What this means
 
 - **Choice:** still A, with B1c as fallback. The lasting wind does not separate them when the closure is on: both are within 0.001 K of each other. In the closed column A's peaks are two to five times smaller, but both are tiny. The reasons for A remain those of STAGE2.md.

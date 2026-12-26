@@ -14,7 +14,7 @@ Evidence for the face-rule parts of [PART2.md](../PART2.md) (sections 2, 3 and 6
 | `P` | reconstructed on reversed and near-zero faces, the explicit flux's own `A_n/A` elsewhere | as `K` | tested, not chosen |
 | `S` | as `K` | as `D` | diagnosis only |
 
-- **The old rule uses donor-cell values on reversed and near-zero faces, not the reconstructed values Xi first asked for.** It does not fix #496. Its known misses are in PART2.md, section 2.
+- **The old rule uses donor-cell values on reversed and near-zero faces, not the reconstructed values Xi first asked for.** The old rule alone is not shown to fix #496, which stays open. Its known misses are in PART2.md, section 2.
 - **Rule K is withdrawn** because it pairs heat and species from two different fluxes where snapy's explicit limiter cut a gas: 58.5 K in a whole run.
 - **Defaults of `../two.py`, `../netflux.py` and `../bench.cpp`:** `RULE=D` without the limit, which gives the results of `a9122e033beabffd78882fa0acf676d84b555027`. **Design A needs the closure on and the one-pass limit on the net flux on. The default is no limit: set `LIM=1`** (`D_LIM=1` in `wind_rules.py`). With the other rules the limit is on by default. Always set `RULE` and `LIM` in the commands below.
 - `criteria_p.md` was saved before P's first run (SHA-256 `56d679bc628bfe1e3daaac8da6d0ee3285f21d60866c796975c90a103fa7fa16`), `criteria_pb.md` before the runs of P and B with the closure off and in a lasting wind (SHA-256 `f83a0e7900ae41ffa0d657817a6b53ed16fdb83ad1759ebe2598e1ee0cab85ad`). Both are unchanged and still say "proposed". `criteria_dl.md` was saved before the old rule's runs with the limit on smooth profiles and in the lasting wind (SHA-256 `eee24fb9c9e0d4129453f42745fb50e3895a5b9ac52ce0b4682adcf6749e0e69`).

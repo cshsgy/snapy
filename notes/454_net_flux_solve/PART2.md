@@ -2,13 +2,13 @@
 
 This is the one text for part 2. It replaces the four stage notes as the thing to read; they stay as the record: [NOTE](NOTE.md) (stage 1), [STAGE2](STAGE2.md), [STAGE3](STAGE3.md), [STAGE4](STAGE4.md). Where stages disagree, the later one is used and section 10 says so.
 
-> **Changed on 2026-12-26: A uses the old face rule, PROVISIONALLY.** Xi has accepted it as the provisional choice (Slack event Ev0D09P71UGJ); **the final choice is Cheng's, after the note due on 01-07.** On faces where the net flux reverses, or where there is almost no explicit flux, the old rule takes the **donor cell's** values. Xi had first asked for reconstructed values there; the old rule does not give them. It also misses some of the limits set for a face rule. All its known misses are in one place: [section 2, "The old rule"](#the-old-rule-provisional-and-its-known-misses). **It does not fix [#496](https://github.com/chengcli/snapy/issues/496)** (section 2, "Open item"). Every A and B1c result below is for the old rule, without the limit on the net flux, unless it says otherwise.
+> **Changed on 2026-12-26: A uses the old face rule, PROVISIONALLY.** Xi has accepted it as the provisional choice (Slack event Ev0D09P71UGJ); **the final choice is Cheng's, after the note due on 01-07.** On faces where the net flux reverses, or where there is almost no explicit flux, the old rule takes the **donor cell's** values. Xi had first asked for reconstructed values there; the old rule does not give them. It also misses some of the limits set for a face rule. All its known misses are in one place: [section 2, "The old rule"](#the-old-rule-provisional-and-its-known-misses). **The old rule alone is not shown to fix [#496](https://github.com/chengcli/snapy/issues/496), which stays open** (section 2, "Open item"). Every A and B1c result below is for the old rule, without the limit on the net flux, unless it says otherwise.
 
 > **Required settings for design A: the closure on, at gate 0, and the limit on the net flux on.** The scripts here default to **no limit**. Set **`LIM=1`** to turn it on (`D_LIM=1` in `rule_k/wind_rules.py`). The closure is a setting of each run, not of `RULE`.
 
 > **Rule K is withdrawn.** Versions of this file from `3ebe3f587d7534c788f71eb0987160950b5fbadb` to `a3a8ee4b5c612a94611080d1b3bfb947db5dcbcc` gave it as the rule for A. On a face that keeps the explicit flux's heat, K takes the heat from after snapy's explicit species limiter but the species from before it. Where that limiter has cut a gas, the two no longer belong together, and the peak temperature error of a whole run reaches 58.5 K, against about 2 K with the old rule (section 6). The sizes 0.0071 K and 0.0012 K given for the heat left by the limit are withdrawn with it. **Rules B and P were tested as replacements and are not chosen.**
 
-> **What Sihe has checked:** this file and its scripts with the old rule as the provisional choice, at `25cdfe4a3833ee80b4541f5a660c2aaa94b1d749` ([section 12 of Sihe's note](https://github.com/cshsgy/snapy/blob/a6ae03a94223f6eb724683e6b9e2d9cadb39f626/notes/454-part2-check.md?plain=1#L79), cshsgy/snapy `a6ae03a94223f6eb724683e6b9e2d9cadb39f626`): agreed, with F6 closed as a stated miss. That was by reading and one rerun of `rule_k/tables_dl.py` on the records, without column runs. **Not checked by Sihe:** the contents of the source files that were outside this repository then (two are added now, `rule_k/leftover_heat/`); B1c with the limit; clouds, several blocks, scheme 9, CUDA, FP32 and snapy itself; Tianhao's cloud masses. **Later edits are not checked either:** the kernel tests of the limit (section 8), the build requirement (section 2) and the wording of the open item (section 2).
+> **What Sihe has checked:** this file and its scripts with the old rule as the provisional choice, at `25cdfe4a3833ee80b4541f5a660c2aaa94b1d749` ([section 12 of Sihe's note](https://github.com/cshsgy/snapy/blob/a6ae03a94223f6eb724683e6b9e2d9cadb39f626/notes/454-part2-check.md?plain=1#L79), cshsgy/snapy `a6ae03a94223f6eb724683e6b9e2d9cadb39f626`): agreed, with F6 closed as a stated miss. That was by reading and one rerun of `rule_k/tables_dl.py` on the records, without column runs. **Follow-up at `766000ce96bc8d8e121c0565c2ad3de735b07243`** ([section 12a](https://github.com/cshsgy/snapy/blob/281e37919901de6ca4c4217c4befaccbe97833c0/notes/454-part2-check.md?plain=1#L105), cshsgy/snapy `281e37919901de6ca4c4217c4befaccbe97833c0`): F8 and F9 are closed. Sihe reran the kernel tests of the limit with the same results, and agrees with the build requirement, the condition on F6 and the short-cell counter. The heat record in `rule_k/leftover_heat/` was read, not recomputed. **Not checked by Sihe:** the other source files outside this repository, beyond their checksums; B1c with the limit; clouds, several blocks, scheme 9, CUDA, FP32 and snapy itself; Tianhao's cloud masses. **Later edits are not checked yet:** the wording on #496 and the left-out run (section 2), the lasting wind of the explicit scheme (section 6), and H8, L9 and the test order (section 8).
 
 **Read this first**
 - **All results for A and B1c come from a private CPU column model.** Neither exists in snapy.
@@ -172,7 +172,7 @@ S2 to S4 are from the [gate 0 test](https://github.com/jihenghu/snapy/blob/976f1
 - **Lasting wind, closure off:** it still fails there ([STAGE4, section 4](STAGE4.md#4-lasting-wind)). K, B and P are higher than the old rule, by up to 73 K.
 - **Lasting wind, closure on, gate 0:** all 27 runs are valid and at most 0.1 K, for every rule. B is at most 0.0005 K above the old rule, P is the same (section 6).
 
-**Open item: a rule that passes both the species limits and Tianhao's Jupiter cloud case.** [#496](https://github.com/chengcli/snapy/issues/496): in a moist Jupiter case the cloud mass grows with the time step. **#496 is not fixed before such a rule exists. The old rule alone does not fix it at large steps.**
+**Open item: a rule that passes both the species limits and Tianhao's Jupiter cloud case.** [#496](https://github.com/chengcli/snapy/issues/496): in a moist Jupiter case the cloud mass grows with the time step. **The old rule alone is not shown to fix #496. It stays open until a rule is shown to pass both.**
 
 - *Reported by Tianhao in [#496](https://github.com/chengcli/snapy/issues/496), not rerun by me.* The runs are of main `5c9370f02d5034fec7521b1c0c0f11aec6ca56de` and of Tianhao's test build on it, not of design A. The test build moves only the species with the net flux and leaves heat unchanged. All runs: scheme 9, FP32, HLLC, limiter and redo on. Mean cloud mass over hours 96 to 144:
 
@@ -184,10 +184,10 @@ S2 to S4 are from the [gate 0 test](https://github.com/jihenghu/snapy/blob/976f1
 | net flux, **donor cell's value on every face** | #480's filter, 1.5 | 19.7 |
 
 - **None of these is the old rule.** It uses the donor cell on reversed and near-zero faces only, and the explicit flux's own values elsewhere. The 19.7 is the donor cell everywhere.
-- **A run closer to it exists, but its number is left out here.** Tianhao has reported a run with the donor cell on reversed faces only (#480's filter, CFL 1.5, same main commit), outside #496. It needs an extra switch that is in neither posted patch. For that run the records do not state what the switch does on near-zero faces and to heat, nor the limiter and redo settings. It will be added once Tianhao has confirmed these.
+- One further run, reported outside #496, is left out until its author agrees to public quoting. It is not a run of the old rule.
 - **Design A has no Jupiter result.** That case runs with scheme 9 and FP32, which A does not have.
 - A pass threshold for the cloud mass is not agreed.
-- Such a rule would only change the reversed and near-zero faces. Where the flux keeps its direction, the explicit flux's own species and heat would stay. **No such rule is designed.** P is one form of it, and it misses limits 1, 2 and 6.
+- If another rule is needed, it would only change the reversed and near-zero faces. Where the flux keeps its direction, the explicit flux's own species and heat would stay. **No such rule is designed.** P is one form of it, and it misses limits 1, 2 and 6.
 
 ### Why rule K is withdrawn [read, computed]
 
@@ -573,7 +573,7 @@ Safe in every case run: at rest, closed-column drift (0.80 and 0.90, 0.02 and 0.
 
 ### Lasting wind
 
-Verdicts only. **Sizes are in [STAGE4, section 4](STAGE4.md#4-lasting-wind)**; readers who still have to fix a tolerance for this case should do that first. 0.80/0.05, g = -10, three seeds. "Pass" is no worse than today's better result.
+Verdicts only. **Sizes are in [STAGE4, section 4](STAGE4.md#4-lasting-wind)**. 0.80/0.05, g = -10, three seeds. "Pass" is no worse than today's better result.
 
 | wind, step | today | A, gate 0.01 | A, gate 0 | B1c, gate 0.01 | B1c, gate 0 |
 |---|---|---|---|---|---|
@@ -583,7 +583,7 @@ Verdicts only. **Sizes are in [STAGE4, section 4](STAGE4.md#4-lasting-wind)**; r
 | 0.005 m/s, 110 s | **invalid** | **invalid** | undecided | undecided | undecided |
 
 - Undecided at 110 s: the runs of A and B1c are valid, but there is no valid run of today's solve to compare with. A at 0.005 m/s behind a gate of 0.01 is invalid because a face or two crosses the gate.
-- The comparison with the explicit scheme in this set-up is held back.
+- **The explicit scheme in a lasting wind is published** in Sihe's part 3 note, section 8.4 ([my runs](https://github.com/cshsgy/snapy/blob/a719fc803cc7f48bcbe1302a8661119093be1f35/notes/454-part3-moving-contact.md?plain=1#L123), [Xinyue's 42 scored runs](https://github.com/cshsgy/snapy/blob/a719fc803cc7f48bcbe1302a8661119093be1f35/notes/454-part3-moving-contact.md?plain=1#L125)). With the closure at gate 0.01, all 10 contacts at 0.1 and 0.02 m/s pass Xinyue's saved rule, and all 3 at 0.005 m/s, below the gate, fail. Without the closure all 13 fail. None of the 42 runs used gate 0.
 
 ## 7. Cost and effects on other work
 
@@ -716,7 +716,7 @@ The guard is in `HydroImpl::reset` on Sihe's branch ([`hydro.cpp:49-76`](https:/
 - **Counting short cells.** Only `two.py` can flag a short cell from which nothing leaves (`lim_negQ`, the largest shortage, not a number of cells), and only when its recorder is on. `netflux.py` and `bench.cpp` count the solves in which the limit acted, so they miss such a cell. The snapy build needs its own counter (L7).
 - **Not covered:** the update of the cells is done by the script, with the formulas of the solve and zero gravity. No whole run is part of these tests.
 
-**Runs around the limit.** Proposed limits. Each case runs with the limit off and on; "before" is A with the old rule and the limit off.
+**Runs around the limit.** The limits of L3 to L9 are proposed. L9 is in the test order (below) and stays labelled proposed. Each case runs with the limit off and on; "before" is A with the old rule and the limit off.
 
 | | test | pass | before, in the model |
 |---|---|---|---|
@@ -741,10 +741,10 @@ The guard is in `HydroImpl::reset` on Sihe's branch ([`hydro.cpp:49-76`](https:/
 | H5 | graph capture against eager, where donors change between steps | bitwise equal, no recapture |
 | H6 | a trace species near zero | K1 to K7, L3, L4 |
 | H7 | time of the implicit stage, CPU and CUDA | <= 1.5 times today |
-| H8 | smooth profiles with gate 0: error and order against the closure off | limit to be set with Sihe and Xinyue |
+| H8 | smooth profiles with gate 0: space order, and error against the same build with the new scheme off | order >= 1.8; error <= 1.1 times that of the same build with the new scheme off, with the #454 key off and on, both at the peak over the run and at the last step. Order loss against the closure off is reported only. Agreed with Sihe and Xinyue after seeing the gate 0 results |
 | H9 | clouds, settling, open ends; existing implicit, filter and graph suites | existing limits |
 
-**Order:** T1 to T7, G1 to G6, K1 to K7, L3 to L7, H1 to H3 and H6 on CPU before any PR. Then L8. Then H4, H5 and H7 on CUDA, and H8 and H9.
+**Order:** T1 to T7, G1 to G6, K1 to K7, L3 to L7 and L9, H1 to H3 and H6 on CPU before any PR. Then L8. Then H4, H5 and H7 on CUDA, and H8 and H9.
 
 ## 9. Limits and what is untested
 
@@ -761,7 +761,7 @@ The guard is in `HydroImpl::reset` on Sihe's branch ([`hydro.cpp:49-76`](https:/
 - **Measured under rule K only, and not carried over to the old rule:** the timing of a solve in which the limit acts; the failures of the former tests L1 and L2 and of L3 without the limit; the sizes 0.0071 K and 0.0012 K; the -1.7e-13 of a cell already short; Sihe's check of the limit at `3ebe3f587d7534c788f71eb0987160950b5fbadb`.
 - **A whole run in one column that goes short without the limit** is still missing. The kernel tests do not replace it.
 - **Peak errors of 8.5 and 11.0 K** at strong contacts and large steps: section 6, "A known limitation". What the density term does elsewhere is not tested.
-- **#496 is open:** no rule passes both the species limits and the Jupiter case.
+- **#496 is open:** no rule is shown to pass both the species limits and the Jupiter case. The old rule has not been run on that case.
 - **B1c with the limit:** not run.
 
 ## 10. Corrections and sources
@@ -788,6 +788,7 @@ The guard is in `HydroImpl::reset` on Sihe's branch ([`hydro.cpp:49-76`](https:/
 | B1 | option B with one entry changed (stage 1) | B1c (stage 2): B1 gives 37.6 K at a moving contact |
 | gravity hypotheses of stage 1 | open | refuted (stage 2) |
 | gate 0 | added after the results (stage 3) | confirmed with a rule saved first (stage 4) |
+| explicit scheme in a lasting wind | held back (RULE4 and stage 4) | published in the part 3 note; section 6 |
 | reversed and near-zero faces | rule K (this file, `3ebe3f587d7534c788f71eb0987160950b5fbadb` to `a3a8ee4b5c612a94611080d1b3bfb947db5dcbcc`) | donor cell, as in all stages: the old rule, provisional, 2026-12-26 |
 | heat and species of rule K | "the explicit flux's own heat" with reconstructed species | mismatched where the explicit limiter cut a gas; K withdrawn 2026-12-26 |
 | limit on the net flux | named as missing | section 2, 2026-12-26 |
