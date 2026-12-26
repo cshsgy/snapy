@@ -1,0 +1,230 @@
+Test patch, version 2: net-flux species transport in the column solve
+Base: chengcli/snapy main 5c9370f02d5034fec7521b1c0c0f11aec6ca56de. Apply with: git apply <this file>
+A prototype for testing. Not proposed for merging: environment variables, no tests, no options, not tuned for speed.
+
+Switches (environment variables; unset = main)
+  SNAPY_VIC_NET=1   every x1 face carries N * y_face: N is the net total mass flux of the stage (explicit plus
+                    all solves so far), y_face the reconstructed mass fraction on N's upwind side
+  SNAPY_VIC_NET=2   the same N with the upwind cell's mass fraction
+  SNAPY_VIC_NET=3   opposing explicit flux and solve transfer cancel (own copy of #454's rule, first solve only)
+  SNAPY_MF_G=a,b,c  the column solve's weight in stages 1, 2, 3 (main: 1, 1/4, 2/3)
+
+Refused with SNAPY_VIC_NET set: sedimentation and immersed solids.
+Not covered: passive tracers (they still move with main's donor-cell transfer), heat (unchanged), open x1 ends.
+Rows "New" in the tables also need the earlier prototype patch; this file does not contain it.
+Version 2: the shortage test no longer counts the stage's earlier increment twice in #480's second solve (found by Jiheng).
+A cell can still end short of a species after the third pass; main's limiter then repairs it.
+
+diff --git a/src/hydro/hydro.cpp b/src/hydro/hydro.cpp
+index c78169f..b96c33a 100644
+--- a/src/hydro/hydro.cpp
++++ b/src/hydro/hydro.cpp
+@@ -2,8 +2,11 @@
+ 
+ // C/C++
+ #include <algorithm>
++#include <cstdio>
+ #include <cstdlib>
+ #include <optional>
++#include <unordered_map>
++#include <vector>
+ 
+ // snap
+ #include <snap/snap.h>
+@@ -518,6 +521,28 @@ void HydroImpl::prepare_implicit(torch::Tensor const& w) {
+ 
+ StepDt HydroImpl::_implicit_dt(StepDt dt) const {
+   if (pmb->pintg->stages.size() < 3) return dt;
++  // TEST PATCH, not for merging. SNAPY_MF_G=g1,g2,g3: the column solve's
++  // weight in each stage, in place of the integrator's 1, 1/4, 2/3
++  static std::vector<double> const test_g = [] {
++    std::vector<double> r;
++    if (auto* v = std::getenv("SNAPY_MF_G")) {
++      char const* p = v;
++      while (*p) {
++        char* e = nullptr;
++        r.push_back(std::strtod(p, &e));
++        if (e == p) break;
++        p = *e == ',' ? e + 1 : e;
++      }
++      TORCH_CHECK(r.size() == 3, "SNAPY_MF_G needs three weights");
++      std::fprintf(stderr, "TEST PATCH stage weights %.17g %.17g %.17g\n", r[0],
++                   r[1], r[2]);
++    }
++    return r;
++  }();
++  if (test_g.size() == 3) {
++    TORCH_CHECK(rk_stage >= 0 && rk_stage < 3, "SNAPY_MF_G: no stage set");
++    return dt.scaled(test_g[rk_stage]);
++  }
+   if (rk_stage >= 0 && rk_stage < pmb->pintg->stages.size())
+     return dt.scaled(pmb->pintg->stages[rk_stage].wght2());
+   // Loud, but not fatal: some callers drive HydroImpl::forward directly
+@@ -589,6 +614,33 @@ void HydroImpl::_add_filter_change(torch::Tensor const& w, torch::Tensor& du,
+   picorr->correction().add_(first);
+ }
+ 
++// TEST PATCH, not for merging. SNAPY_VIC_NET: how the column solve moves the
++// species. Unset or 0: as before (each solve carries them with its own mass
++// transfer at the donor cell's mass fraction).
++//   1: every x1 face carries N * y_face. N is the face's total mass flux
++//      (explicit plus the solve's transfers so far in the stage) and y_face the
++//      reconstructed mass fraction on N's upwind side, also where N and the
++//      explicit flux have opposite signs.
++//   2: the same N with the upwind cell's mass fraction.
++//   3: opposing parts of the explicit flux and the solve's transfer cancel, the
++//      rule of #454 (own copy of the formula, first solve of a stage only).
++// Dry gas closes each face, so the total mass flux, the momenta and the solved
++// energy are unchanged.
++std::unordered_map<void const*, torch::Tensor>& test_yface() {
++  static std::unordered_map<void const*, torch::Tensor> m;  // per hydro object
++  return m;
++}
++static int test_vic_net() {
++  static int const v = [] {
++    auto* p = std::getenv("SNAPY_VIC_NET");
++    int r = p ? std::atoi(p) : 0;
++    TORCH_CHECK(r >= 0 && r <= 3, "SNAPY_VIC_NET is 0, 1, 2 or 3");
++    if (r) std::fprintf(stderr, "TEST PATCH species transport: mode %d\n", r);
++    return r;
++  }();
++  return v;
++}
++
+ torch::Tensor HydroImpl::_solve_increment(torch::Tensor& du,
+                                           torch::Tensor const& w, StepDt dt,
+                                           StepDt post_dt, torch::Tensor base) {
+@@ -631,6 +683,15 @@ torch::Tensor HydroImpl::_solve_increment(torch::Tensor& du,
+   // A wide solve can receive an FP32 perturbation stage. Conversely,
+   // block.to(float32) can narrow a block with the default FP64 policy.
+   auto wi = w.to(du.scalar_type());
++  int const net = peos->nvar() > ICY ? test_vic_net() : 0;
++  torch::Tensor before;  // TEST PATCH: the x1 fluxes before this solve
++  if (net) {
++    // the block below rewrites a face's whole species flux, so it would drop
++    // the settling flux; immersed solids were never tried
++    TORCH_CHECK(!(psed && psed->settles()), "SNAPY_VIC_NET: no sedimentation");
++    TORCH_CHECK(!pmb->eb_geometry(), "SNAPY_VIC_NET: no immersed solids");
++    before = freg.total(1).clone();
++  }
+   auto correction = picorr->forward_stage(du, wi, peos->adiabatic_index(wi), dt,
+                                           &freg, post_dt, {}, base_as(du));
+   // V3 I-6: the predicated FP64 stage, always run with the FP32 solve and
+@@ -651,6 +712,75 @@ torch::Tensor HydroImpl::_solve_increment(torch::Tensor& du,
+   // I-6 retries per column); slot 5 of the redo still reads
+   // solve_failed_tensor(), the same OR, until lane X reads retry_flags
+   freg.monitor().flag_retry("implicit.column", picorr->status());
++  // TEST PATCH, not for merging: SNAPY_VIC_NET, see above
++  if (net && !(net == 3 && base.defined())) {
++    auto pc = pmb->pcoord;
++    int ny = peos->nvar() - ICY, is = pc->il(), ie = pc->iu() + 1;
++    int nf = du.size(-1);
++    auto opt = du.options();
++    auto tot = freg.total(1);
++    auto cut = [&](torch::Tensor t) {
++      return t.slice(-3, pc->kl(), pc->ku() + 1).slice(-2, pc->jl(), pc->ju() + 1);
++    };
++    auto fq = cut(tot.narrow(0, ICY, ny).narrow(-1, 0, nf)).to(opt);
++    auto N = cut(tot[IDN].narrow(-1, 0, nf)).to(opt) + fq.sum(0);
++    auto y = cut(w.narrow(0, ICY, ny)).to(opt);
++    torch::Tensor want;
++    if (net == 3) {
++      auto a = cut(before.narrow(0, ICY, ny).narrow(-1, 0, nf)).to(opt);
++      auto A = cut(before[IDN].narrow(-1, 0, nf)).to(opt) + a.sum(0);
++      auto B = N - A;
++      auto b = fq - a;
++      auto den = torch::maximum(A.abs(), B.abs());
++      want = fq - torch::where(A * B < 0., (a * B.abs() + b * A.abs()) /
++                                               torch::where(den > 0., den, 1.), 0.);
++    } else {
++      torch::Tensor lo, hi;
++      if (net == 1) {
++        auto f = test_yface().at(this);
++        lo = cut(f[ILT].narrow(-1, 0, nf)).to(opt);
++        hi = cut(f[IRT].narrow(-1, 0, nf)).to(opt);
++      } else {
++        lo = y.roll(1, -1);
++        hi = y;
++      }
++      want = N * torch::where(N > 0., lo, hi);
++    }
++    auto dF = torch::zeros_like(fq);
++    dF.slice(-1, is + 1, ie).copy_((want - fq).slice(-1, is + 1, ie));
++    double dts = post_dt.value();
++    auto ar = pc->face_area1().narrow(-1, 0, nf + 0).to(opt);
++    auto vol = pc->cell_volume().to(opt);
++    if (ar.dim() == 3) ar = cut(ar);
++    if (vol.dim() == 3) vol = cut(vol);
++    auto rho = cut(w[IDN]).to(opt);
++    // du already holds the stage's earlier increment in the second solve
++    auto held = rho * y + cut(du.narrow(0, ICY, ny));
++    auto incr = [&](torch::Tensor const& g) {
++      auto t = g * ar * dts;
++      auto up = t.roll(-1, -1);
++      auto d = (t - up) / vol;
++      d.slice(-1, 0, is).zero_();
++      d.slice(-1, ie, nf).zero_();
++      return d;
++    };
++    torch::Tensor dS;
++    // both faces of a cell that would run short of a species keep the old
++    // transfer of that species
++    for (int pass = 0; pass < 3; ++pass) {
++      dS = incr(dF);
++      auto bad = (held + dS < 0.) & (dS < 0.);
++      auto face = bad | bad.roll(1, -1);
++      dF = torch::where(face, 0., dF);
++    }
++    dS = incr(dF);
++    cut(du.narrow(0, ICY, ny)).add_(dS);
++    cut(du[IDN]).sub_(dS.sum(0));
++    cut(correction.narrow(0, ICY, ny)).add_(dS.to(correction.options()));
++    cut(correction[IDN]).sub_(dS.sum(0).to(correction.options()));
++    cut(tot.narrow(0, ICY, ny).narrow(-1, 0, nf)).add_(dF.to(tot.options()));
++    cut(tot[IDN].narrow(-1, 0, nf)).sub_(dF.sum(0).to(tot.options()));
++  }
+   // Restore energy offsets in FP64, then write the increment to state dtype.
+   if (boundary) {
+     du = du.to(row.storage);
+diff --git a/src/hydro/hydro_forward.cpp b/src/hydro/hydro_forward.cpp
+index 9db45c1..cbff75d 100644
+--- a/src/hydro/hydro_forward.cpp
++++ b/src/hydro/hydro_forward.cpp
+@@ -1,11 +1,13 @@
+ // C/C++
+ #include <algorithm>
+ #include <chrono>
++#include <cstdlib>
+ #include <limits>
+ #include <numeric>
+ #include <optional>
+ #include <string>
+ #include <typeinfo>
++#include <unordered_map>
+ 
+ // torch
+ #include <torch/csrc/autograd/functions/utils.h>
+@@ -36,6 +38,9 @@
+ 
+ namespace snap {
+ 
++// TEST PATCH, defined in hydro.cpp
++std::unordered_map<void const*, torch::Tensor>& test_yface();
++
+ // #289: the x1 derivative of the pressure for the cells with both x1
+ // neighbours, centred, but one-sided at the first and last interior cell so
+ // that no x1 ghost row is read. The pressure part of the centroid term and the
+@@ -759,6 +764,13 @@ torch::Tensor HydroImpl::forward_into(StepDt dt, torch::Tensor u,
+ 
+     if (terrain) terrain->top_face(wlr1, terrain_coeff);
+     if (eg) eg->restore(wlr1, 0);
++    // TEST PATCH, not for merging: the face mass fractions for SNAPY_VIC_NET=1
++    static bool const test_net1 = [] {
++      auto* v = std::getenv("SNAPY_VIC_NET");
++      return v && std::atoi(v) == 1;
++    }();
++    if (test_net1 && ny > 0)
++      test_yface()[this] = wlr1.narrow(1, ICY, ny).clone();
+ 
+     // Compute hydrostatic pressure correction
+     if (options->grav() && (options->grav()->grav1() != 0) &&
