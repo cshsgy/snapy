@@ -71,4 +71,4 @@ Every path the design A key does not cover raises at setup with a message naming
 
 ## 4. Procedure
 
-Results are posted unrounded with the full prototype SHA, build options and package. This file is fixed, with its commit SHA and SHA-256 posted, before the first scored run and does not change afterwards (plan version 1, line 220). Until that run, it changes only by a reply in the thread and a new commit here. Sihe, Xinyue and Jiheng agree to the full rule in version 2 of the plan before any scored run.
+Results are posted unrounded with the full prototype SHA, build options and package. This file is fixed, with its commit SHA and SHA-256 posted, before the first scored run and does not change afterwards (plan version 1, line 220). Until that run, it changes only by a reply in the thread and a new commit here. A line is scored only after its texts are confirmed by Sihe, Xinyue and Jiheng, and those texts do not change after its first scored run; the rule as a whole is still not agreed.
