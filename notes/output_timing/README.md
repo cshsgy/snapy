@@ -24,10 +24,12 @@ scripts are the drivers that produced the numbers, kept so that other lanes can 
 
 - CANOE-109 (Q3) was ruled by Cheng on 2026-12-13 for lane 5 (output thread, 1797123689.976519 and the
   following parts): (1) a synchronous BP5 write may cost at most 1.5x the float32 NetCDF write of the same
-  fields; (3) SST without a reader stays within +5 % of BP5 in step plus output; measured on the Straka x16
-  case above, medians of 50 output steps after 10 warm-up. #441 and #452 report against these limits.
+  fields; (3) SST with no reader attached stays within 5 % of the BP5 step time, its queue memory stated in the PR
+  and not gated; (2) is lane 4's queue limit. Measured on the Straka x16 case above, medians over 50 output
+  steps after 10 warm-up, with torch.cuda.synchronize() around the timing (ruling text: output thread
+  1797123690.490649). #441 and #452 report against these limits.
 - Measured margins at the #452 head: BP5 0.41x of NetCDF (limit 1.5x); SST step plus output 19 % below BP5
-  (limit +5 %). Both inside the ruled limits.
+  (limit: within 5 % of the BP5 step time). Both inside the ruled limits.
 - Measured as the median time on the step thread, same deck, device and block layout for both formats; the
   NetCDF time includes the per-block file and the combine on this process (one block here), reported
   separately; the cubed sphere is not yet measured against NetCDF.
