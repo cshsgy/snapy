@@ -1,0 +1,53 @@
+[
+ {
+  "arm": "netcdf",
+  "nx1": 1024,
+  "nx2": 4096,
+  "dt": 0.00625,
+  "stages": 3,
+  "warm": 10,
+  "timed": 50,
+  "step_median_s": 0.14947203802876174,
+  "output_median_s": 0.2745763373095542,
+  "step_min_s": 0.14930053194984794,
+  "output_min_s": 0.2484900769777596,
+  "output_max_s": 0.352778356987983,
+  "payload_bytes": 83886080,
+  "device": "cuda",
+  "gpu_mem_max_alloc_bytes": 3189959680
+ },
+ {
+  "arm": "bp5",
+  "nx1": 1024,
+  "nx2": 4096,
+  "dt": 0.00625,
+  "stages": 3,
+  "warm": 10,
+  "timed": 50,
+  "step_median_s": 0.14960467093624175,
+  "output_median_s": 0.11338219163008034,
+  "step_min_s": 0.14944655308499932,
+  "output_min_s": 0.11083442298695445,
+  "output_max_s": 0.1490170732140541,
+  "payload_bytes": 83886080,
+  "device": "cuda",
+  "gpu_mem_max_alloc_bytes": 3189959680
+ },
+ {
+  "arm": "sst",
+  "nx1": 1024,
+  "nx2": 4096,
+  "dt": 0.00625,
+  "stages": 3,
+  "warm": 10,
+  "timed": 50,
+  "step_median_s": 0.14960533287376165,
+  "output_median_s": 0.07158105843700469,
+  "step_min_s": 0.14933317713439465,
+  "output_min_s": 0.06295849615707994,
+  "output_max_s": 0.11520297918468714,
+  "payload_bytes": 83886080,
+  "device": "cuda",
+  "gpu_mem_max_alloc_bytes": 3189959680
+ }
+]
