@@ -52,7 +52,7 @@ Patch: branches `sihe/r454-part3` (main 5c9370f0 + fix + test) and `sihe/r454-pa
 | rule | result | log |
 |---|---|---|
 | R2.1 g = 0 peak, 384 x 500 m, 80 x 0.3125 s | 3.50838603471135 K -> **6.41e-9 K**, identical on main 5c9370f0 and on b495250d; **PASS** (Xinyue's limit: pass) | pair_main, pair_454 |
-| R2.6 g = -0.001 (closure alone, density reference untouched) | 95.86735829328802 K -> **1.03e-6 K** on both; reported as *open, waiting for #494* per the amended rule; it already meets the < 1 K bar for closing the pair | pair_main, pair_454 |
+| R2.6 g = -0.001 (closure alone, density reference untouched) | 95.86735829328802 K -> **1.03e-6 K** on both; reported as *open, waiting for #494* per the amended rule; it already meets the < 1 K bar for closing the pair. **Closed 2026-12-28 with the explicit-only #494 fix of chengcli/snapy#498 (section 8.6):** closure + key 1.03e-6 K, the key alone 3.508 K | pair_main, pair_454; pair498 |
 | R2.2 joint refinement, 384/768/1536 cells | key off 3.508 / 5.161 / 6.436 K (does not converge); key on 6.41e-9 / 6.41e-9 / 6.42e-9 K, below the rule's 1e-3 K floor; these three values are the initial-density offset of my set-up (section 8.5), not scheme error, which is why they do not fall with resolution; **PASS** | refine, runs/refine (off arm) |
 | R2.4 bitwise parity, key on vs off | torch.equal True after 20 steps: uniform composition g = 0 (plain path), g = -0.001 explicit (gravity-balanced path), g = -0.001 column solve, dry two-species deck; the jump case differs (sanity); **PASS** | parity |
 | R2.5 CPU/CUDA, g = 0, 80 steps, b495250d + fix | max |T_cpu - T_cuda| = 1.48e-12 K (off: 1.14e-12 K); **PASS** | cuda, test_454_cuda |
@@ -126,3 +126,17 @@ Xinyue's results below were measured at `69df42f8`, explicit scheme only, and ca
 
 ### 8.5 The explicit g = 0 value is an initial-density offset, not a residual of the scheme
 PART2 and STAGE4 give 5.4e-12 K for the explicit 0.65/0.05 moving contact at g = 0 with the closure, where my logs give 6.41e-9 K (and 7.2e-9 / 6.4e-9 K in xmoving.log). Verified on the bede14e9 package: my scripts build the initial density from my own gas constant, and the EOS reads that state as 348 K − 6.4138703e-9 K before any step; initialising the density from the EOS's own temperature (which neither Jiheng's script behind the 5.4e-12 K nor Xinyue's scripts do: they use the same rounded gas constant as mine and carry the same offset; Jiheng's script also reads the temperature back with that constant, so the offset does not show in the 5.4e-12 K) gives 5.7e-14 K at the start. So the g = 0 values of 6.4e-9 K in this note are that initial offset carried through the run; the 7.2e-9 K values in xmoving.log (-40 m/s, 50 s) are that offset plus 8.3e-10 K from an end-wall disturbance that has reached the edge of the measuring window by 50 s, where it is at most 2.6e-9 K (Jiheng's check: https://github.com/jihenghu/snapy/blob/44c9c719003ca15831eece2c59dc5d7b9aae8719/notes/454-part3-check/README.md), and the closure's own residual at g = 0 is Jiheng's 5.4e-12 K. The values at g = −0.001 (1.0e-6 K) and g = −10 (0.0116 K) are not affected at the printed digits. The "round-off" wording for step 1 in section 1 should be read with this in mind. The same offset is why the temperature gain computed from the table in section 8.2 rises from 72x to 166x: with it removed the gain in the order test is a steady 72x (Xinyue, 1798242386).
+
+### 8.6 The explicit pair with #498 (the explicit-only #494 fix), run 2026-12-28
+Terms posted before the run (1798408911): the pair closes if the closure with the fix keeps the g = -0.001 peak below 1 K and the fix does not raise the closure's own result. Tree: chengcli/snapy#498 head `763dbd4a31bf43c97c81ede05a7542038aecc956` (main 5c9370f0 + the opt-in key `dynamics/reconstruct/vertical/density-over-reference-pressure`) plus the six closure code commits of this branch (69df42f8, 884ddf39, 798bb390, 4950fe1c, 3e291941, bede14e9) cherry-picked on top; the only conflicts were the two option registrations added side by side (both kept) and this note. CPU, FP64, one thread; the deck and case of `runs/explicit.py` (384 x 500 m, one column, 0.65/0.05 at -40 m/s, 80 x 0.3125 s), peak |T - 348 K| in the 32 layers around the contact. Log: `aam/r454/study/pair498/pair.log` (outside this repo).
+
+| closure | #498 key | g = -0.001 | g = 0 |
+|---|---|---:|---:|
+| off | off | 95.86735829328802 K | 3.50838603471135 K |
+| on | off | 1.0309528875040996e-06 K | 6.41443875792902e-09 K |
+| off | on | 3.50836521354114 K | 3.50838603471135 K |
+| on | on | 1.0309432809663122e-06 K | 6.41443875792902e-09 K |
+
+- The key-off rows reproduce the pair_main values of section 3 to every digit, so the tree is the recorded case.
+- The key alone removes the gravity amplification (95.87 K -> 3.508 K, the g = 0 value): it fixes the density reference and leaves the composition-interpolation error that the closure fixes. Without gravity the key does nothing, as #498 states.
+- The closure with the key: 1.03e-6 K at g = -0.001, 9.6e-12 K below the closure alone, round-off; at g = 0 bitwise the closure's value. **The pair is closed.** The two fixes act on different terms and compose.
