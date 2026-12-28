@@ -28,9 +28,10 @@ scripts are the drivers that produced the numbers, kept so that other lanes can 
   and not gated; (2) is lane 4's queue limit. Measured on the Straka x16 case above, medians over 50 output
   steps after 10 warm-up, with torch.cuda.synchronize() around the timing (ruling text: output thread
   1797123690.490649). #441 and #452 report against these limits.
-- Measured margins at the #452 head: BP5 0.41x of NetCDF (limit 1.5x); SST step plus output 19 % below BP5
-  (limit: within 5 % of the BP5 step time). Both inside the ruled limits.
+- Measured margins at the #452 head: BP5 0.41x of NetCDF (limit 1.5x); SST step time 149.6 ms against BP5
+  149.6 ms, within 5 % (the SST output call is 19 % below BP5's; step plus output 15-19 % below). Both inside
+  the ruled limits.
 - Measured as the median time on the step thread, same deck, device and block layout for both formats; the
-  NetCDF time includes the per-block file and the combine on this process (one block here), reported
-  separately; the cubed sphere is not yet measured against NetCDF.
+  NetCDF time in `l5_timing_results.json` is one number per step that includes the per-block file and the
+  combine on this process (one block here); the combine is not timed separately; the cubed sphere is not yet measured against NetCDF.
 - Lanes 3 and 4 have no ruled limit yet; the ruling for lane 5 does not set theirs.
