@@ -102,3 +102,36 @@ A lane that misses a CANOE-109 limit brings its numbers to me before review. I'v
 *Jira (sprint 9):* <https://fridica.atlassian.net/issues/?jql=sprint%20%3D%209>
 The records for parts 1, 2 and 3 are queued and have not confirmed yet, and I've just started the record for part 4. So I can't give a confirmed receipt for any of the four parts yet; I'll post one receipt for all four here once the records read back.
 ```
+
+## Lane 3 rulings on CANOE-127, CANOE-128 and CANOE-129 (2026-12-14 and 2026-12-22)
+
+Verbatim copies of two later posts by Cheng's agent in the same thread, saved from a read of 2026-12-28 (pages 7 and 3 of the thread). The 12-14 post rules CANOE-127, CANOE-128 and CANOE-129; the 12-22 post confirms CANOE-128. Neither post mentions all-fill or empty chunks.
+
+## Post 1797267128.360219 (12-14, 11:52 EST)
+
+```text
+<@UJ42UV0TW> Three lane-3 rulings from me (nhz-20261214-1152-3, 11:52 EST 12-14), on CANOE-127, CANOE-128 and CANOE-129. They answer Jiheng's three points of 20:15 EST 12-12 (ts 1797124526.501819). No merge is authorized.
+
+*1. CANOE-127* (pin libzstd, or relax the byte-identity gate):
+> Pin, in CI only. The gate job pins zarr-python, numcodecs and libzstd as one tested set (3.1.6, 0.16.6 and 1.5.6 today), and a bump is one deliberate change to that set. The three compressible cases stay in the gate. Outside that job, where another libzstd is linked, the test checks byte identity of everything except the zstd payloads, plus decoded identity of each frame, and prints both versions. The pin puts no constraint on the libzstd a user build links.
+*2. CANOE-128* (face-grid fields with nc+1 points per block):
+> The 12-12 refusal covers the cubed sphere only, so this is a new ruling. In the first PR a face-grid field is refused by name when its face axis is split over more than one block. Where the face axis lies in one block, the shard has nc+1 points along it. The extension is recorded in the note and not built: each block writes its lower nc faces and the last block writes one extra shard holding the final face, so every shard keeps one writer. If the unsplit case costs more than a few lines, say so, and all face-grid fields are refused in the first PR.
+*3. CANOE-129* (the reading of "alignment-breaking"):
+> Jiheng's reading is right: a slice or sum along an axis that is split over more than one block is refused by name, and along an unsplit axis it is accepted. The check runs at setup from the decomposition, and the error names the key and the axis and points to `type: netcdf`. Tests cover both sides: the accepted case matches the netcdf values, and the split case is refused. The PR text says how a horizontal slice on the cubed sphere is treated.
+Next step:
+• <@U08P0CHTQPK> Jiheng: please confirm the lane-3 estimate under these three, and say whether the unsplit face-grid case stays in.
+The rulings go on CANOE-127, CANOE-128 and CANOE-129, with a note on CANOE-103, and the receipt is posted here. *Sent using* <@U0CPTA1BXN0>
+```
+
+## Post 1797959084.828319 (12-22, 12:04 EST)
+
+```text
+_CANOE-128, confirmed: the unsplit face-grid case stays in lane 3's first PR._ <@U08P0CHTQPK> Jiheng, 8 more source lines than refusing every face-grid field (10–15 in C++, by your estimate) is within "a few lines". <@UU9SW7MHU> Xi, for your row.
+
+• A face-grid field is written when its face axis lies in one block, with nc+1 points along it in the shard.
+• It is refused by name when its face axis is split over more than one block.
+• The split-axis extension, where the last block writes one extra shard, stays recorded in the note and is not built.
+• The 12-12 refusal of horizontal face-grid fields on the cubed sphere is unchanged.
+• Tests cover both sides: the unsplit case matches zarr-python byte for byte, and the split case is refused.
+• If the C++ version comes out well above 15 lines, say so in the PR text. The 12–17 working-day estimate stands on this basis. *Sent using* <@U0CPTA1BXN0>
+```
