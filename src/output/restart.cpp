@@ -100,14 +100,23 @@ void RestartOutput::write_output_file(MeshBlockImpl* pmb, Variables const& vars,
   // make_outputs advances an output's schedule only after writing it. Save the
   // advanced schedule for this restart and the outputs after it that fire in
   // the same pass, so a resume does not write their t0 files again.
+  //
+  // One dt is not always enough. When an output's dt is below the model step,
+  // its schedule fires on every pass and next_time falls behind the model
+  // time; make_outputs catches up by one dt per write. A saved next_time at or
+  // below the dump time would make the resumed run write the dump-time record
+  // again under the next file number (#430). Save the first schedule point
+  // strictly above the dump time instead.
   bool firing = false;
   for (auto out : pmb->output_types) {
     if (out.get() == this) firing = !final_write;
     bool advance = firing && current_time >= out->next_time;
     out->save_carry(pmb, vars, advance, out_vars);
     output_file_numbers.push_back(out->file_number + (advance ? 1 : 0));
-    output_next_times.push_back(out->next_time +
-                                (advance ? out->options->dt() : 0.0));
+    double dt = out->options->dt();
+    double next_time = out->next_time + (advance ? dt : 0.0);
+    while (dt > 0.0 && next_time <= current_time) next_time += dt;
+    output_next_times.push_back(next_time);
     output_keys.push_back(out->schedule_key());
   }
   // Old readers use the first N entries. Precise keys follow them in the same

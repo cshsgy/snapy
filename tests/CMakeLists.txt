@@ -1211,6 +1211,20 @@ if (NOT APPLE)
       SKIP_RETURN_CODE 125
       LABELS "restart;examples"
     )
+
+    add_test(
+      NAME test_restart_output_dt_below_step
+      COMMAND ${Python3_EXECUTABLE}
+              ${CMAKE_CURRENT_SOURCE_DIR}/test_restart_output_dt_below_step.py
+              --build-dir ${CMAKE_BINARY_DIR}
+              --build-type release
+    )
+    set_tests_properties(test_restart_output_dt_below_step PROPERTIES
+      WORKING_DIRECTORY ${CMAKE_BINARY_DIR}/tests
+      TIMEOUT 600
+      SKIP_RETURN_CODE 125
+      LABELS "restart;examples"
+    )
 endif()
 
 setup_parallel_test(test_mesh_multi_block 2)
