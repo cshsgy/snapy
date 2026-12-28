@@ -20,10 +20,15 @@ scripts are the drivers that produced the numbers, kept so that other lanes can 
   output every cycle, default statistics. Per-cycle wall time (step + output), medians over 150 cycles:
   66.3 ms (event path) against 66.2 ms (synchronize); no NetCDF arm, so this case gives no ratio.
 
-## Proposed limits (for Cheng's decision)
+## Limits (ruled) and margins
 
-- BP5 file write, synchronous: at most 1.0x the float32 NetCDF write of the same fields.
-- SST with its queue on: at most 0.5x on the step thread.
+- CANOE-109 (Q3) was ruled by Cheng on 2026-12-13 for lane 5 (output thread, 1797123689.976519 and the
+  following parts): (1) a synchronous BP5 write may cost at most 1.5x the float32 NetCDF write of the same
+  fields; (3) SST without a reader stays within +5 % of BP5 in step plus output; measured on the Straka x16
+  case above, medians of 50 output steps after 10 warm-up. #441 and #452 report against these limits.
+- Measured margins at the #452 head: BP5 0.41x of NetCDF (limit 1.5x); SST step plus output 19 % below BP5
+  (limit +5 %). Both inside the ruled limits.
 - Measured as the median time on the step thread, same deck, device and block layout for both formats; the
-  NetCDF time includes the per-block file and the combine on this process, reported separately; the cubed
-  sphere is not yet measured against NetCDF.
+  NetCDF time includes the per-block file and the combine on this process (one block here), reported
+  separately; the cubed sphere is not yet measured against NetCDF.
+- Lanes 3 and 4 have no ruled limit yet; the ruling for lane 5 does not set theirs.
