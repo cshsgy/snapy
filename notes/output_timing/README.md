@@ -114,5 +114,6 @@ script, chain log and run logs: `logs/l5_timing2_sync_chain.sh`, `logs/l5_timing
 - `netcdf+bp5+sst` (SST as a third stream, no reader, for information only): step 149.5 ms; netcdf 338.5 ms
   (min 244.6, max 390.7); bp5 112.3 ms (min 64.3, max 132.2) = 0.33x; sst 91.0 ms (min 15.4, max 106.0) = 0.27x.
 - The BP5 write median is the same as the event-ordered package's (113.3 ms in both two-stream runs), so the copy
-  ordering does not show in this measurement; the 12-21 single-run difference (113.4 against 119.6 ms) was run-to-run
-  spread. Lane 5's same-run number for the merged code is 0.36x (two streams) and 0.33x (three streams), inside 1.5x.
+  ordering does not show in this measurement; the 12-21 single-run difference (113.4 against 119.6 ms) is most
+  plausibly run-to-run spread, a hypothesis this run does not test (the two 12-21 runs were separate processes seven
+  minutes apart). Lane 5's same-run number for the merged code is 0.36x (two streams) and 0.33x (three streams), inside 1.5x.
