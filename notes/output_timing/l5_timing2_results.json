@@ -27,11 +27,13 @@
    "output_max_s": 0.12482938589528203,
    "ratio_to_netcdf_median": 0.34993095858702683
   },
-  "build_commit": "94cd758ea33e740609cdf04866fc2acc961c25b9",
-  "build_note": "#452 PR head, merged as 2354a51fbd6ba2c04baa9327370286418ef2e23d; src/output/adios2.cpp identical",
-  "copy_variant": "device-synchronize",
+  "build_commit": "no exact commit: uncommitted tree on d089d4bf3e83ec129d8600e50e33f3f78205972b, the sink code of 7dd7ff41 (event-ordered device copy); NOT 94cd758e",
+  "build_note": "corrected 2026-12-29: the first record named 94cd758e / the merged variant; libsnap_release.so imports cudaStreamWaitEvent and not torch::cuda::synchronize",
+  "copy_variant": "event-ordered (the discarded variant; the merged one is device-synchronize, package pkg_sst_sync)",
   "buffered_writes": true,
-  "gpu": "NVIDIA L40S"
+  "gpu": "NVIDIA L40S",
+  "package_dist": "snapy-3.2.5.dev2+gd089d4bf.d20261221 (aam/output/pkg_sst, built 2026-12-21 19:33 UTC)",
+  "libsnap_release_sha256": "d5f246d09c4ee4b90da221d5d32ceebd26e0ef3682b96bef220e796319317f50"
  },
  {
   "run": "netcdf+bp5+sst",
@@ -68,10 +70,12 @@
    "output_max_s": 0.0945908548310399,
    "ratio_to_netcdf_median": 0.222498060210924
   },
-  "build_commit": "94cd758ea33e740609cdf04866fc2acc961c25b9",
-  "build_note": "#452 PR head, merged as 2354a51fbd6ba2c04baa9327370286418ef2e23d; src/output/adios2.cpp identical",
-  "copy_variant": "device-synchronize",
+  "build_commit": "no exact commit: uncommitted tree on d089d4bf3e83ec129d8600e50e33f3f78205972b, the sink code of 7dd7ff41 (event-ordered device copy); NOT 94cd758e",
+  "build_note": "corrected 2026-12-29: the first record named 94cd758e / the merged variant; libsnap_release.so imports cudaStreamWaitEvent and not torch::cuda::synchronize",
+  "copy_variant": "event-ordered (the discarded variant; the merged one is device-synchronize, package pkg_sst_sync)",
   "buffered_writes": true,
-  "gpu": "NVIDIA L40S"
+  "gpu": "NVIDIA L40S",
+  "package_dist": "snapy-3.2.5.dev2+gd089d4bf.d20261221 (aam/output/pkg_sst, built 2026-12-21 19:33 UTC)",
+  "libsnap_release_sha256": "d5f246d09c4ee4b90da221d5d32ceebd26e0ef3682b96bef220e796319317f50"
  }
 ]

@@ -55,17 +55,34 @@ the writes go through the binding's `OutputType.write_output_file` (`block.cpp_m
 schedule advanced by hand exactly as `MeshBlockImpl::make_outputs` does (`next_time += dt`, `file_number += 1`), each
 write bracketed by `torch.cuda.synchronize()`; 10 warm-up steps, then medians over 50.
 
-Build and variant: the packaged SST-PR head `94cd758ea33e740609cdf04866fc2acc961c25b9` ("Keep the merged sink's
-device synchronize; the StatsLevel 0 case guards it"), the device-synchronize copy variant that merged as #452
-(`2354a51fbd6ba2c04baa9327370286418ef2e23d`); `src/output/adios2.cpp` is byte-identical at 94cd758e, 2354a51f and
-main 7ddb9ebd, so this is the merged variant and not the discarded event-ordered one. The chain log records
-`pkg=94cd758e gpu=NVIDIA L40S`; the chain script, its log and both run logs are in `logs/` (`l5_timing2_chain.sh`,
-`l5_timing2_chain.log`, `l5_timing2_netcdf_bp5.log`, `l5_timing2_netcdf_bp5_sst.log`). Buffered writes, as the sinks ship: the BP5 Put is deferred (the tensor is kept
+Build and variant (corrected 2026-12-29 22:30 UTC; the first statement here named the merged variant and was wrong):
+the run loaded the package `aam/output/pkg_sst`, dist-info `snapy-3.2.5.dev2+gd089d4bf.d20261221`, built 2026-12-21
+19:33 UTC from an uncommitted tree on top of #441's merge d089d4bf. Its `libsnap_release.so` (sha256 d5f246d0...,
+7091360 bytes) imports `cudaStreamWaitEvent` and `cudaEventCreateWithFlags` and not `torch::cuda::synchronize`, so it is
+the event-ordered device-copy variant: the code committed as 7dd7ff41 ("Order the ADIOS2 device copy after torch's
+stream with an event") and replaced by the synchronize form in 94cd758e (the #452 head, merged as 2354a51f). The same
+package produced the 2026-12-21 event-ordered run in `l5_timing_results.json`. The chain log's `pkg=94cd758e` was `git
+rev-parse` of the source checkout, not of the package, and is misleading. The merged synchronize variant is the package
+`pkg_sst_sync` (dist-info `snapy-3.2.5.dev5+g763207ac.d20261221`, built 19:53 UTC; `libsnap_release.so` sha256
+8d730459... imports `torch::cuda::synchronize`), which produced `l5_timing_results_sync.json`. The two packages share
+the Python extension and `libsnap_cuda_release.so` byte for byte, and `src/output/adios2.cpp` differs between 7dd7ff41
+and 94cd758e only in the device-copy ordering (33 lines), so the deferred Put and `end_step` path, and the buffering
+statement below, are the same in both. The 0.35x below is therefore the event-ordered variant's same-run ratio; the
+merged variant's same-run ratio is measured separately with `pkg_sst_sync` (see "Case 1b, merged variant" below).
+The chain script, its log and both run logs are in `logs/` (`l5_timing2_chain.sh`, `l5_timing2_chain.log`,
+`l5_timing2_netcdf_bp5.log`, `l5_timing2_netcdf_bp5_sst.log`). Buffered writes, as the sinks ship: the BP5 Put is deferred (the tensor is kept
 until EndStep), and with one local block the stream's `arrive` calls `end_step` inside the same `write_output_file`
 call, so the ADIOS2 buffer is handed to the OS inside the timed region; the NetCDF sink writes through HDF5
 (`NC_NETCDF4`, no `NC_SHARE`, no `nc_sync`) and closes the file inside the call. Neither sink forces an fsync; the OS
 page cache absorbs both, and the driver changes no engine or library buffering parameter. The results file records
-`build_commit`, `copy_variant`, `buffered_writes` and `gpu` per run.
+`package_dist`, `libsnap_release_sha256`, `build_commit`, `copy_variant`, `buffered_writes` and `gpu` per run.
+
+Where the files went: `MeshBlockOptionsImpl::from_yaml` takes `basename` from the deck file's stem and does not read
+`output_dir` (default `.`), so a run from a temporary deck writes `tmp<random>.out0.<step>.nc` and `tmp<random>.out1.bp`
+into the process cwd, and the chain's `--out` directory stayed empty (`FILES_*=0 4.0K` in the chain log). The 12-29
+streams landed in the `dev/snapy-sst` checkout the chain started in, were checked there (61 files per NetCDF stream, 61
+steps per BP5 stream, 4.8 GiB per BP5 stream) and deleted the same day. The rerun chain below starts in a scratch
+directory instead.
 
 Each stream holds 61 steps: the untimed write at t0, then 10 warm-up and 50 timed steps
 (checked on a 4-write run: NetCDF frames at t = 0, 0.1, 0.2, 0.3 and `bpls` on the BP5 stream `time 4*scalar = 0 0.1
