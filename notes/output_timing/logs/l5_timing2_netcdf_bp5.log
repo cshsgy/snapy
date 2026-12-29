@@ -1,0 +1,6 @@
+[HydroOptions] forcing:
+  const-gravity:
+    grav1: -9.8
+C109 {"run": "netcdf+bp5", "arms": ["netcdf", "bp5"], "nx1": 1024, "nx2": 4096, "dt": 0.00625, "stages": 3, "warm": 10, "timed": 50, "step_median_s": 0.14958780747838318, "step_min_s": 0.1493765045888722, "payload_bytes": 83886080, "device": "cuda", "gpu_mem_max_alloc_bytes": 3189959680, "netcdf": {"output_median_s": 0.32373774074949324, "output_min_s": 0.2223028871230781, "output_max_s": 0.37403662921860814}, "bp5": {"output_median_s": 0.11328585795126855, "output_min_s": 0.10916503705084324, "output_max_s": 0.12482938589528203, "ratio_to_netcdf_median": 0.34993095858702683}}
+netcdf+bp5: step median 149.59 ms; netcdf write median 323.74 ms (min 222.30, max 374.04); bp5 write median 113.29 ms (min 109.17, max 124.83) = 0.35x netcdf; payload 83.9 MB per stream
+TIMING_DONE

@@ -59,7 +59,8 @@ Build and variant: the packaged SST-PR head `94cd758ea33e740609cdf04866fc2acc961
 device synchronize; the StatsLevel 0 case guards it"), the device-synchronize copy variant that merged as #452
 (`2354a51fbd6ba2c04baa9327370286418ef2e23d`); `src/output/adios2.cpp` is byte-identical at 94cd758e, 2354a51f and
 main 7ddb9ebd, so this is the merged variant and not the discarded event-ordered one. The chain log records
-`pkg=94cd758e gpu=NVIDIA L40S`. Buffered writes, as the sinks ship: the BP5 Put is deferred (the tensor is kept
+`pkg=94cd758e gpu=NVIDIA L40S`; the chain script, its log and both run logs are in `logs/` (`l5_timing2_chain.sh`,
+`l5_timing2_chain.log`, `l5_timing2_netcdf_bp5.log`, `l5_timing2_netcdf_bp5_sst.log`). Buffered writes, as the sinks ship: the BP5 Put is deferred (the tensor is kept
 until EndStep), and with one local block the stream's `arrive` calls `end_step` inside the same `write_output_file`
 call, so the ADIOS2 buffer is handed to the OS inside the timed region; the NetCDF sink writes through HDF5
 (`NC_NETCDF4`, no `NC_SHARE`, no `nc_sync`) and closes the file inside the call. Neither sink forces an fsync; the OS
