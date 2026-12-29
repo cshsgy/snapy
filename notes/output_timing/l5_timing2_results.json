@@ -26,7 +26,12 @@
    "output_min_s": 0.10916503705084324,
    "output_max_s": 0.12482938589528203,
    "ratio_to_netcdf_median": 0.34993095858702683
-  }
+  },
+  "build_commit": "94cd758ea33e740609cdf04866fc2acc961c25b9",
+  "build_note": "#452 PR head, merged as 2354a51fbd6ba2c04baa9327370286418ef2e23d; src/output/adios2.cpp identical",
+  "copy_variant": "device-synchronize",
+  "buffered_writes": true,
+  "gpu": "NVIDIA L40S"
  },
  {
   "run": "netcdf+bp5+sst",
@@ -62,6 +67,11 @@
    "output_min_s": 0.02036160696297884,
    "output_max_s": 0.0945908548310399,
    "ratio_to_netcdf_median": 0.222498060210924
-  }
+  },
+  "build_commit": "94cd758ea33e740609cdf04866fc2acc961c25b9",
+  "build_note": "#452 PR head, merged as 2354a51fbd6ba2c04baa9327370286418ef2e23d; src/output/adios2.cpp identical",
+  "copy_variant": "device-synchronize",
+  "buffered_writes": true,
+  "gpu": "NVIDIA L40S"
  }
 ]

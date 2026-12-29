@@ -22,6 +22,8 @@ ap.add_argument("--nx1", type=int, default=1024); ap.add_argument("--nx2", type=
 ap.add_argument("--warm", type=int, default=10); ap.add_argument("--timed", type=int, default=50)
 ap.add_argument("--out", required=True); ap.add_argument("--json", required=True)
 ap.add_argument("--device", default="cuda")
+ap.add_argument("--build-commit", default="", help="full sha of the snapy build that produced the package")
+ap.add_argument("--variant", default="", help="copy variant of the ADIOS2 sink in that build, e.g. device-synchronize")
 a = ap.parse_args()
 arms = [s.strip() for s in a.arms.split(",") if s.strip()]
 assert arms and all(s in ARMS for s in arms) and len(set(arms)) == len(arms), arms
@@ -88,7 +90,12 @@ for n in range(a.warm + a.timed):
 rec = {"run": "+".join(arms), "arms": arms, "nx1": a.nx1, "nx2": a.nx2, "dt": dt, "stages": nst,
        "warm": a.warm, "timed": a.timed, "step_median_s": statistics.median(step_t), "step_min_s": min(step_t),
        "payload_bytes": payload, "device": dev.type,
-       "gpu_mem_max_alloc_bytes": int(torch.cuda.max_memory_allocated(dev)) if dev.type == "cuda" else 0}
+       "gpu_mem_max_alloc_bytes": int(torch.cuda.max_memory_allocated(dev)) if dev.type == "cuda" else 0,
+       "build_commit": a.build_commit, "copy_variant": a.variant,
+       # the sinks' own buffering (BP5 deferred Put flushed at EndStep, NetCDF through HDF5, no fsync); the driver
+       # changes no buffering parameter
+       "buffered_writes": True,
+       "gpu": torch.cuda.get_device_name(dev) if dev.type == "cuda" else ""}
 for arm in arms:
     v = out_t[arm]
     rec[arm] = {"output_median_s": statistics.median(v), "output_min_s": min(v), "output_max_s": max(v)}

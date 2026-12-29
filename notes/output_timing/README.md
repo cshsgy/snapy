@@ -29,18 +29,22 @@ scripts are the drivers that produced the numbers, kept so that other lanes can 
 ## Limits (ruled) and margins
 
 - CANOE-109 (Q3) was ruled by Cheng on 2026-12-13 for lane 5 (output thread, 1797123689.976519 and the
-  following parts): (1) a synchronous BP5 write may cost at most 1.5x the float32 NetCDF write of the same
-  fields; (3) SST with no reader attached stays within 5 % of the BP5 step time, its queue memory stated in the PR
-  and not gated; (2) is lane 4's queue limit. Measured on the Straka x16 case above, medians over 50 output
-  steps after 10 warm-up, with torch.cuda.synchronize() around the timing (ruling text: output thread
-  1797123690.490649). #441 and #452 report against these limits.
+  following parts; full text reposted 2026-12-29, output thread 1798581358.736779): (1) a synchronous write of a
+  new format may cost the step loop at most 1.5x the float32 NetCDF write of the same fields in the same run;
+  (3) SST with no reader attached stays within 5 % of the BP5 step time, its queue memory (QueueLimit x step
+  payload) stated in the PR and not gated; (2) is lane 4's queue limit (queue at depth 2: at most half of that
+  NetCDF write on the step thread, no blocked push at the deck's cadence). Measured on the Straka x16 case above,
+  medians over 50 output steps after 10 warm-up, with buffered writes and torch.cuda.synchronize() around the
+  timing (ruling text: output thread 1797123690.490649). #441 and #452 report against these limits.
 - Measured margins at the #452 head: BP5 0.41x of NetCDF (limit 1.5x); SST step time 149.6 ms against BP5
   149.6 ms, within 5 % (the SST output call is 19 % below BP5's; step plus output 15-19 % below). Both inside
   the ruled limits.
 - Measured as the median time on the step thread, same deck, device and block layout for both formats; the
   NetCDF time in `l5_timing_results.json` is one number per step that includes the per-block file and the
   combine on this process (one block here); the combine is not timed separately; the cubed sphere is not yet measured against NetCDF.
-- Lanes 3 and 4 have no ruled limit yet; the ruling for lane 5 does not set theirs.
+- CANOE-109 sets the same measurement and limits for lanes 3, 4 and 5: (1) for every new format's synchronous
+  write, (2) for lane 4's queue, (3) for SST; each lane reports its numbers in its PR body. Lane 6 reports the same
+  measurement and gets its limit when its first numbers exist (Cheng, output thread 1798581358.736779).
 
 ## Case 1b: `l5_timing2.py`, results `l5_timing2_results.json` (measured 2026-12-29, same-run form)
 
@@ -49,8 +53,20 @@ timed one output block per run; this case writes the streams in ONE run of the s
 block, CUDA L40S, eager), every stream due at every step, and times each stream's write separately on the step thread:
 the writes go through the binding's `OutputType.write_output_file` (`block.cpp_module.get_outputs()`), with the
 schedule advanced by hand exactly as `MeshBlockImpl::make_outputs` does (`next_time += dt`, `file_number += 1`), each
-write bracketed by `torch.cuda.synchronize()`; 10 warm-up steps, then medians over 50. Build: the packaged SST-PR head
-`94cd758e` used for case 1. Each stream holds 61 steps: the untimed write at t0, then 10 warm-up and 50 timed steps
+write bracketed by `torch.cuda.synchronize()`; 10 warm-up steps, then medians over 50.
+
+Build and variant: the packaged SST-PR head `94cd758ea33e740609cdf04866fc2acc961c25b9` ("Keep the merged sink's
+device synchronize; the StatsLevel 0 case guards it"), the device-synchronize copy variant that merged as #452
+(`2354a51fbd6ba2c04baa9327370286418ef2e23d`); `src/output/adios2.cpp` is byte-identical at 94cd758e, 2354a51f and
+main 7ddb9ebd, so this is the merged variant and not the discarded event-ordered one. The chain log records
+`pkg=94cd758e gpu=NVIDIA L40S`. Buffered writes, as the sinks ship: the BP5 Put is deferred (the tensor is kept
+until EndStep), and with one local block the stream's `arrive` calls `end_step` inside the same `write_output_file`
+call, so the ADIOS2 buffer is handed to the OS inside the timed region; the NetCDF sink writes through HDF5
+(`NC_NETCDF4`, no `NC_SHARE`, no `nc_sync`) and closes the file inside the call. Neither sink forces an fsync; the OS
+page cache absorbs both, and the driver changes no engine or library buffering parameter. The results file records
+`build_commit`, `copy_variant`, `buffered_writes` and `gpu` per run.
+
+Each stream holds 61 steps: the untimed write at t0, then 10 warm-up and 50 timed steps
 (checked on a 4-write run: NetCDF frames at t = 0, 0.1, 0.2, 0.3 and `bpls` on the BP5 stream `time 4*scalar = 0 0.1
 0.2 0.3`; the 4.8 GiB per BP5 stream of the x16 run is 61 x 83.9 MB). The step itself does not change.
 
