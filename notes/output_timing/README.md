@@ -13,6 +13,12 @@ scripts are the drivers that produced the numbers, kept so that other lanes can 
 - 10 warm-up outputs, then 50 timed; each output call and each model step is bracketed by
   `torch.cuda.synchronize()`; medians over the 50. Payload 80 MiB per step (five float32 fields).
 - Medians: step 149.5 ms; output netcdf 274.6 ms, bp5 113.4 ms, sst 71.6 ms (0.41x and 0.26x of netcdf).
+- Two sink variants were timed on 2026-12-21 at the #452 head, both on the L40S with the same deck and protocol:
+  `l5_timing_results.json` is the event-ordered copy variant (19:47 UTC; step medians netcdf 149.47, bp5 149.60,
+  sst 149.61 ms), and `l5_timing_results_sync.json` is the device-synchronize variant that merged (19:54 UTC;
+  bp5 step 149.61 ms, output 119.6 ms = 0.44x; sst step 149.66 ms, output 68.1 ms = 0.25x). The #452 PR table and
+  the lane 5 note ("SST step time 149.7 ms against BP5 149.6 ms") quote the synchronize run, rounded; the
+  margins below quote the event-ordered run. Both are inside the limits.
 
 ## Case 2: `mesh6/`, results `mesh6/mesh_timing.json` (measured 2026-12-21)
 
