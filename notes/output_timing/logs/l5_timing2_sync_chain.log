@@ -1,0 +1,10 @@
+TIM2S_START 2026-12-29T22:26:51Z pkg_dir=/home/sam/.local/share/slack-agents/ziwei/workspace/aam/output/pkg_sst_sync dist=snapy-3.2.5.dev5+g763207ac.d20261221.dist-info libsnap_release_sha256=8d730459959fefd3 torch_cuda_synchronize_import=1 gpu=NVIDIA L40S
+RUN_netcdf_bp5_EXIT=0 2026-12-29T22:27:30Z
+C109 {"run": "netcdf+bp5", "arms": ["netcdf", "bp5"], "nx1": 1024, "nx2": 4096, "dt": 0.00625, "stages": 3, "warm": 10, "timed": 50, "step_median_s": 0.1495877110864967, "step_min_s": 0.1494070547632873, "payload_bytes": 83886080, "device": "cuda", "gpu_mem_max_alloc_bytes": 3189959680, "build_commit": "package pkg_sst_sync snapy-3.2.5.dev5+g763207ac.d20261221.dist-info (tree that became 94cd758e)
+netcdf+bp5: step median 149.59 ms; netcdf write median 317.16 ms (min 217.50, max 410.37); bp5 write median 113.29 ms (min 111.24, max 134.52) = 0.36x netcdf; payload 83.9 MB per stream
+FILES_netcdf_bp5_cwd=63 9.6G
+RUN_netcdf_bp5_sst_EXIT=0 2026-12-29T22:28:17Z
+C109 {"run": "netcdf+bp5+sst", "arms": ["netcdf", "bp5", "sst"], "nx1": 1024, "nx2": 4096, "dt": 0.00625, "stages": 3, "warm": 10, "timed": 50, "step_median_s": 0.14953661896288395, "step_min_s": 0.149364756885916, "payload_bytes": 83886080, "device": "cuda", "gpu_mem_max_alloc_bytes": 3189959680, "build_commit": "package pkg_sst_sync snapy-3.2.5.dev5+g763207ac.d20261221.dist-info (tree that becam
+netcdf+bp5+sst: step median 149.54 ms; netcdf write median 338.50 ms (min 244.61, max 390.72); bp5 write median 112.32 ms (min 64.30, max 132.17) = 0.33x netcdf; sst write median 91.02 ms (min 15.42, max 106.00) = 0.27x netcdf; payload 83.9 MB per stream
+FILES_netcdf_bp5_sst_cwd=64 9.6G
+TIM2S_DONE 2026-12-29T22:28:19Z

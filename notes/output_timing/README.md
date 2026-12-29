@@ -99,3 +99,20 @@ Each stream holds 61 steps: the untimed write at t0, then 10 warm-up and 50 time
   is a hypothesis, not a measured cause. Both ratios are inside the 1.5x limit (113.3 / 274.6 = 0.41x even against
   the NetCDF-only write). CANOE-109 (3) (SST step time within 5 % of the BP5
   step time) remains the two-run comparison of case 1; a third stream in one run cannot measure it.
+
+## Case 1b, merged variant: `l5_timing2_sync_results.json` (measured 2026-12-29 22:27 UTC, same-run form)
+
+The same driver and deck, run with the merged device-synchronize package `pkg_sst_sync` (dist-info
+`snapy-3.2.5.dev5+g763207ac.d20261221`, `libsnap_release.so` sha256 8d730459..., which imports `torch::cuda::synchronize`;
+the chain log records these three facts from the package itself, not from a checkout). Process cwd is a scratch directory,
+so the deck-stem output files landed there (63 and 64 entries, 9.6 GB per run) and were removed by the chain. Chain
+script, chain log and run logs: `logs/l5_timing2_sync_chain.sh`, `logs/l5_timing2_sync_chain.log`,
+`logs/l5_timing2_sync_netcdf_bp5.log`, `logs/l5_timing2_sync_netcdf_bp5_sst.log`. GPU0 L40S, otherwise idle.
+
+- `netcdf+bp5`: step 149.6 ms; netcdf write 317.2 ms (min 217.5, max 410.4);
+  bp5 write 113.3 ms (min 111.2, max 134.5) = 0.36x netcdf (limit 1.5x).
+- `netcdf+bp5+sst` (SST as a third stream, no reader, for information only): step 149.5 ms; netcdf 338.5 ms
+  (min 244.6, max 390.7); bp5 112.3 ms (min 64.3, max 132.2) = 0.33x; sst 91.0 ms (min 15.4, max 106.0) = 0.27x.
+- The BP5 write median is the same as the event-ordered package's (113.3 ms in both two-stream runs), so the copy
+  ordering does not show in this measurement; the 12-21 single-run difference (113.4 against 119.6 ms) was run-to-run
+  spread. Lane 5's same-run number for the merged code is 0.36x (two streams) and 0.33x (three streams), inside 1.5x.
