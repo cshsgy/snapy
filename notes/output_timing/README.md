@@ -35,3 +35,23 @@ scripts are the drivers that produced the numbers, kept so that other lanes can 
   NetCDF time in `l5_timing_results.json` is one number per step that includes the per-block file and the
   combine on this process (one block here); the combine is not timed separately; the cubed sphere is not yet measured against NetCDF.
 - Lanes 3 and 4 have no ruled limit yet; the ruling for lane 5 does not set theirs.
+
+## Case 1b: `l5_timing2.py`, results `l5_timing2_results.json` (measured 2026-12-29, same-run form)
+
+CANOE-109 (1) compares a new format's write with "the float32 NetCDF write of the same fields in the same run". Case 1
+timed one output block per run; this case writes the streams in ONE run of the same deck (Straka x16, 1024 x 4096, one
+block, CUDA L40S, eager), every stream due at every step, and times each stream's write separately on the step thread:
+the writes go through the binding's `OutputType.write_output_file` (`block.cpp_module.get_outputs()`), with the
+schedule advanced by hand exactly as `MeshBlockImpl::make_outputs` does (`next_time += dt`, `file_number += 1`), each
+write bracketed by `torch.cuda.synchronize()`; 10 warm-up steps, then medians over 50. Build: the packaged SST-PR head
+`94cd758e` used for case 1. The two streams share one NVMe filesystem; the step itself does not change.
+
+- `netcdf+bp5`: step 149.6 ms; netcdf write 323.7 ms (min 222.3, max 374.0);
+  bp5 write 113.3 ms (min 109.2, max 124.8) = 0.35x netcdf (limit 1.5x).
+- `netcdf+bp5+sst` (SST as a third stream, no reader, for information only): step 149.5 ms; netcdf 316.4 ms
+  (min 218.1, max 377.6); bp5 112.2 ms (min 109.3, max 140.8) = 0.35x;
+  sst 70.4 ms (min 20.4, max 94.6) = 0.22x.
+- Against case 1: BP5 is unchanged (113 ms in both forms); the NetCDF write is slower in the same run (323.7 ms
+  against 274.6 ms alone) with a wide spread, which is the shared filesystem, so the same-run ratio (0.35x) is
+  below the three-run ratio (0.41x). Both are inside the 1.5x limit. CANOE-109 (3) (SST step time within 5 % of the BP5
+  step time) remains the two-run comparison of case 1; a third stream in one run cannot measure it.
