@@ -44,7 +44,9 @@ block, CUDA L40S, eager), every stream due at every step, and times each stream'
 the writes go through the binding's `OutputType.write_output_file` (`block.cpp_module.get_outputs()`), with the
 schedule advanced by hand exactly as `MeshBlockImpl::make_outputs` does (`next_time += dt`, `file_number += 1`), each
 write bracketed by `torch.cuda.synchronize()`; 10 warm-up steps, then medians over 50. Build: the packaged SST-PR head
-`94cd758e` used for case 1. The two streams share one NVMe filesystem; the step itself does not change.
+`94cd758e` used for case 1. Each stream holds 61 steps: the untimed write at t0, then 10 warm-up and 50 timed steps
+(checked on a 4-write run: NetCDF frames at t = 0, 0.1, 0.2, 0.3 and `bpls` on the BP5 stream `time 4*scalar = 0 0.1
+0.2 0.3`; the 4.8 GiB per BP5 stream of the x16 run is 61 x 83.9 MB). The step itself does not change.
 
 - `netcdf+bp5`: step 149.6 ms; netcdf write 323.7 ms (min 222.3, max 374.0);
   bp5 write 113.3 ms (min 109.2, max 124.8) = 0.35x netcdf (limit 1.5x).
@@ -52,6 +54,8 @@ write bracketed by `torch.cuda.synchronize()`; 10 warm-up steps, then medians ov
   (min 218.1, max 377.6); bp5 112.2 ms (min 109.3, max 140.8) = 0.35x;
   sst 70.4 ms (min 20.4, max 94.6) = 0.22x.
 - Against case 1: BP5 is unchanged (113 ms in both forms); the NetCDF write is slower in the same run (323.7 ms
-  against 274.6 ms alone) with a wide spread, which is the shared filesystem, so the same-run ratio (0.35x) is
-  below the three-run ratio (0.41x). Both are inside the 1.5x limit. CANOE-109 (3) (SST step time within 5 % of the BP5
+  against 274.6 ms alone) with a wide spread, so the same-run ratio (0.35x) is below the three-run ratio (0.41x).
+  A plausible cause is that the two streams share one NVMe filesystem, but nothing in this run isolates that, so it
+  is a hypothesis, not a measured cause. Both ratios are inside the 1.5x limit (113.3 / 274.6 = 0.41x even against
+  the NetCDF-only write). CANOE-109 (3) (SST step time within 5 % of the BP5
   step time) remains the two-run comparison of case 1; a third stream in one run cannot measure it.
