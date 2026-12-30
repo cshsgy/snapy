@@ -763,7 +763,7 @@ All counts are Sihe’s estimates. The CANOE-94 source metric counts net lines u
 ### Questions
 
 1. **Q7 — BP5 ownership: ruled** (part 4 ruling 1). Serial per-rank BP5 with `index.json` is the READY form; single-file MPI BP5 is a follow-up issue, not a CI job now.
-2. **Q3 — Write cost: ruled** ([CANOE-109][q3], 2026-12-13): BP5 at most 1.5× the float32 NetCDF write, SST with no reader attached within 5 % of the BP5 step time; see the write-cost gate above. The ruling also sets lanes 3 and 4; lane 6's limit follows its first numbers.
+2. **Q3 — Write cost: ruled** ([CANOE-109][q3], 2026-12-13): BP5 at most 1.5× the float32 NetCDF write, SST with no reader attached within 5 % of the BP5 step time; see the write-cost gate above. The ruling also sets lanes 3 and 4; lane 6 has a provisional target (Cheng, 12-17), and its final limit is set when its first numbers exist.
 3. **SST reader.** The ruling asks for a Python example and CI reader. The example is Python, `examples/adios2_sst_reader.py` (#441). The CI test merged in #452 uses a C++ reader, `tests/test_adios2_sst.cpp`.
 4. **Q2 — Cubed-sphere layout: ruled.** Lane 3’s face-axis layout verbatim ([CANOE-108][q2]), merged in #441; see “PR 1 — BP5 file output” above.
 5. **Ghost zones: ruled.** `include_ghost_zones` is refused by name for `adios2` (Cheng, 2026-12-13, part 4 ruling 1); merged in #441.
