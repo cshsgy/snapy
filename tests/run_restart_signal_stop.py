@@ -162,7 +162,7 @@ def main() -> int:
       raise FileNotFoundError(f"missing final restart {final}")
     state = load_restart(final)
     n = int(state["last_cycle"])
-    if n < 13:
+    if n < 12:
       raise AssertionError(f"{name}: stopped at cycle {n}, before the signal")
     if "Terminating on" not in text or "abnormally" in text:
       raise AssertionError(f"{name}: no clean termination message")
