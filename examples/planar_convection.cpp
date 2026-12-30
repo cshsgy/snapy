@@ -142,7 +142,7 @@ int main(int argc, char **argv) {
     auto start = std::chrono::steady_clock::now();
     double time = 0.;
     int cycle = 0, retries = 0;
-    while (time * chi < end) {
+    while (time * chi < end && !mesh->stop_requested()) {
       double dt = std::min(mesh->max_time_step(vars), (end - time * chi) / chi);
       TORCH_CHECK(std::isfinite(dt) && dt > 0., "invalid timestep");
       mesh->set_cycle(++cycle);

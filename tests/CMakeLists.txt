@@ -1179,7 +1179,8 @@ if (NOT APPLE)
       dt_change
       output_schedule
       key_collision
-      inplace_reorder)
+      inplace_reorder
+      signal_stop)
     foreach(restart_test IN LISTS restart_tests)
       add_test(
         NAME test_restart_${restart_test}

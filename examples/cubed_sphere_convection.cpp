@@ -122,7 +122,7 @@ int main(int argc, char **argv) {
               << " thin_shell_Ra=" << Q * Q * Q / a2 << std::endl;
     double time = 0.;
     int cycle = 0;
-    while (time * chi < end) {
+    while (time * chi < end && !mesh->stop_requested()) {
       double dt = std::min(mesh->max_time_step(vars), (end - time * chi) / chi);
       mesh->set_cycle(++cycle);
       for (;;) {

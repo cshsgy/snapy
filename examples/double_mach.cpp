@@ -170,6 +170,7 @@ int run(int argc, char** argv) {
       // The prescribed dt and endpoint diagnostics use conserved variables.
       TORCH_CHECK(block->check_redo(vars, /*refresh_primitives=*/false) == 0,
                   "production step rejected at ", i);
+      TORCH_CHECK(!block->stop_requested(), "stopped by a signal at step ", i);
       return;
     }
     shock.apply(u, i * dt);

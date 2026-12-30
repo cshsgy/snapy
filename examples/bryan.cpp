@@ -443,7 +443,7 @@ int main(int argc, char** argv) {
   int cycle = mesh->blocks.front()->cycle;
   auto const tlim = mesh->blocks.front()->pintg->options->tlim();
   bool const exact_stop = config["problem"]["exact-stop"].as<bool>(false);
-  while (!mesh->blocks.front()->pintg->stop(cycle, current_time)) {
+  while (!mesh->stop(cycle, current_time)) {
     auto dt = mesh->max_time_step(vars);
     if (exact_stop && tlim > current_time)
       dt = std::min(dt, tlim - current_time);

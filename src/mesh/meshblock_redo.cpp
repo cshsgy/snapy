@@ -329,8 +329,16 @@ int MeshBlockImpl::accept_unchecked(Variables &vars, bool refresh_primitives) {
 }
 
 int MeshBlockImpl::check_redo(Variables &vars, bool refresh_primitives) {
+  // a bare block (no Mesh) reads the stop signal here; the step just
+  // computed is still accepted or retried as usual (#510)
+  if (SignalHandler::GetInstance()->CheckSignalFlags(this))
+    stop_requested_ = true;
   if (!options->redo()) return accept_unchecked(vars, refresh_primitives);
   return apply_redo(vars, decide_retry({this}, {&vars}));
+}
+
+bool MeshBlockImpl::stop(int cycle, double time) {
+  return stop_requested_ || pintg->stop(cycle, time);
 }
 
 }  // namespace snap

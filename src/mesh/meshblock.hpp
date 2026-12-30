@@ -373,9 +373,18 @@ class MeshBlockImpl : public torch::nn::Cloneable<MeshBlockImpl> {
   //! run ended abnormally
   static int finish_run(std::vector<MeshBlockImpl*> const& blocks, double time);
 
-  //! > 0: redo the step; 0: accepted; < 0: terminate
+  //! > 0: redo the step; 0: accepted; < 0: terminate (the retry budget).
+  //! A pending stop signal is remembered for stop() and does not interrupt
+  //! the accepted step (#510); a bare block checks the signal here, so the
+  //! single-block drivers stop on it too.
   int check_redo(Variables& vars);
   int check_redo(Variables& vars, bool refresh_primitives);
+  //! true once a stop signal has been seen by check_redo
+  bool stop_requested() const { return stop_requested_; }
+  //! the driver's loop condition: the integrator's limits or a stop signal
+  //! seen by check_redo, checked after the accepted step has advanced the
+  //! cycle and the time (#510)
+  bool stop(int cycle, double time);
   //! Fixed-step callers that only consume conserved state can skip the
   //! final U->W when retry checks are off and there are no outputs.
   int accept_unchecked(Variables& vars, bool refresh_primitives);
@@ -406,6 +415,7 @@ class MeshBlockImpl : public torch::nn::Cloneable<MeshBlockImpl> {
   double _init_from_restart(Variables& vars, std::string fname);
 
  private:
+  bool stop_requested_ = false;
   //! R2-5: true when the two species rows are a vapour and its own
   //! condensate (the thermo holds the dry gas, one vapour and one cloud, and
   //! a nucleation reaction turns that vapour into that cloud); any other

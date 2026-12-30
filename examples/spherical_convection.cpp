@@ -249,7 +249,7 @@ int main(int argc, char **argv) {
     auto start = std::chrono::steady_clock::now();
     double time = 0., physical_end = end / chi;
     int cycle = 0, retries = 0;
-    while (time < physical_end) {
+    while (time < physical_end && !mesh->stop_requested()) {
       double dt = step_scale * mesh->max_time_step(vars);
       // Optional benchmark-only relaxation of the conservative diffusion
       // guard. Keep the original acoustic bound, and validate by reducing the

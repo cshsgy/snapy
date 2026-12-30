@@ -507,9 +507,13 @@ int MeshImpl::check_redo(MeshVariables& vars, bool refresh_primitives) {
   TORCH_CHECK(vars.size() == blocks.size(),
               "Mesh::check_redo expects one Variables map per local MeshBlock");
 
+  // A stop signal does not interrupt the step that has just been computed:
+  // the step is accepted (or retried) as usual and the signal is remembered
+  // for stop(). Returning -1 here left the driver with the next step's state
+  // under the previous step's cycle and time in the final restart (#510).
   auto sig = snap::SignalHandler::GetInstance();
   if (!blocks.empty() && sig->CheckSignalFlags(blocks.front().get())) {
-    return -1;
+    stop_requested_ = true;
   }
 
   if (!options->block()->redo()) {
@@ -539,6 +543,11 @@ int MeshImpl::check_redo(MeshVariables& vars, bool refresh_primitives) {
     }
   }
   return out;
+}
+
+bool MeshImpl::stop(int cycle, double time) {
+  if (stop_requested_) return true;
+  return !blocks.empty() && blocks.front()->pintg->stop(cycle, time);
 }
 
 void MeshImpl::set_cycle(int cycle) {

@@ -106,7 +106,7 @@ int main(int argc, char** argv) {
   mesh->make_outputs(vars, current_time);
 
   int cycle = mesh->blocks.front()->cycle;
-  while (!mesh->blocks.front()->pintg->stop(cycle, current_time)) {
+  while (!mesh->stop(cycle, current_time)) {
     auto dt = mesh->max_time_step(vars);
     mesh->print_cycle_info(vars, current_time, dt);
 

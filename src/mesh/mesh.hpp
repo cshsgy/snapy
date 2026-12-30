@@ -82,8 +82,21 @@ class MeshImpl : public torch::nn::Cloneable<MeshImpl> {
                     bool final_write = false);
   void print_cycle_info(MeshVariables const& vars, double time,
                         double dt) const;
+  //! > 0: redo the step; 0: accepted; < 0: terminate (the retry budget).
+  //! A pending stop signal (SIGTERM, SIGINT, SIGALRM) no longer ends the
+  //! step here: the completed step is accepted as usual and the signal is
+  //! remembered for stop(), so the driver advances the cycle and the time
+  //! and writes the outputs due before it leaves the loop (#510).
   int check_redo(MeshVariables& vars);
   int check_redo(MeshVariables& vars, bool refresh_primitives);
+  //! true once a stop signal has been seen by check_redo (every process
+  //! agrees: the flags are reduced across the process group)
+  bool stop_requested() const { return stop_requested_; }
+  //! the driver's loop condition: the integrator's cycle and time limits, or
+  //! a stop signal seen by check_redo; checked after the accepted step has
+  //! advanced the cycle and the time, so the final restart's label matches
+  //! its state (#510)
+  bool stop(int cycle, double time);
   void set_cycle(int cycle);
   int finalize(MeshVariables const& vars, double time);
 
@@ -103,6 +116,7 @@ class MeshImpl : public torch::nn::Cloneable<MeshImpl> {
 
   std::shared_ptr<BlockWorkerPool> workers_;
   std::shared_ptr<StageExecutor> executor_;
+  bool stop_requested_ = false;
 };
 
 TORCH_MODULE(Mesh);

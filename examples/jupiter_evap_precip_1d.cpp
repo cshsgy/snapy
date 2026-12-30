@@ -226,7 +226,7 @@ int main(int argc, char** argv) {
   // the chemistry step runs inside the block's step (V3 S-K4)
   block->set_chemistry(*kintera::KineticsOptionsImpl::from_yaml(infile));
 
-  while (!block->pintg->stop(block->cycle, current_time)) {
+  while (!block->stop(block->cycle, current_time)) {
     auto dt = block->max_time_step(vars);
     block->print_cycle_info(vars, current_time, dt);
 
