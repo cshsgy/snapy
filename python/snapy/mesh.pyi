@@ -175,8 +175,9 @@ class MeshBlock:
     def stop(self, cycle: int, time: float) -> bool:
         """The driver's loop condition: the integrator's cycle and time limits,
         or a stop signal seen by check_redo (#510)."""
-    @property
-    def stop_requested(self) -> bool: ...
+    def stop_requested(self) -> bool:
+        """Whether check_redo saw a stop signal (#510); a method, since
+        torch.nn.cpp.ModuleWrapper copies attributes once at wrap time."""
         ...
     def execution_report(self) -> dict[str, int]:
         """Stage executor counters: captures, replays, eager, graphs."""
@@ -274,8 +275,9 @@ class Mesh:
     def stop(self, cycle: int, time: float) -> bool:
         """The driver's loop condition: the integrator's cycle and time limits,
         or a stop signal seen by check_redo (#510)."""
-    @property
-    def stop_requested(self) -> bool: ...
+    def stop_requested(self) -> bool:
+        """Whether check_redo saw a stop signal (#510); a method, since
+        torch.nn.cpp.ModuleWrapper copies attributes once at wrap time."""
         ...
     def set_cycle(self, cycle: int) -> None: ...
     def execution_report(self) -> dict[str, int]:
