@@ -91,6 +91,12 @@ def main():
             time += dt
             steps += 1
             block.inc_cycle()
+            if block.stop_requested():  # a stop signal seen by check_redo: the step is kept (#510)
+                break
+        if block.stop_requested():
+            block.make_outputs(fields, time)
+            print(f"stopped by a signal at t={time:g} s after {steps} steps", flush=True)
+            break
         block.make_outputs(fields, time)
         state = fields["hydro_w"]
         np.savez_compressed(

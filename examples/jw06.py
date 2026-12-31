@@ -156,6 +156,8 @@ def run(args):
 
     for _ in range(args.warmup):
         advance(dt)
+        if mesh.stop_requested():
+            raise RuntimeError(f"stopped by a signal during warmup at cycle {cycle}")
     if args.device == "cuda":
         torch.cuda.synchronize()
         torch.cuda.reset_peak_memory_stats()
@@ -169,6 +171,9 @@ def run(args):
         advance(step)
         elapsed += step
         count += 1
+        if mesh.stop_requested():  # a stop signal seen by check_redo: the step is kept (#510)
+            print(f"stopped by a signal after cycle {cycle}", flush=True)
+            break
     if args.device == "cuda":
         torch.cuda.synchronize()
     seconds = time.perf_counter() - start
@@ -194,6 +199,7 @@ def run(args):
                 resolution=args.resolution,
                 levels=args.levels,
                 steps=count,
+                stopped_by_signal=mesh.stop_requested(),
                 dt=dt,
                 model_seconds=elapsed,
                 wall_seconds=seconds,

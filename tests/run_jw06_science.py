@@ -61,6 +61,8 @@ def run_variant(args, n, mode, directory):
                 dt *= 0.5
             cycle += 1
             t += dt
+            if mesh.stop_requested():  # a stop signal seen by check_redo: the step is kept (#510)
+                raise RuntimeError(f"stopped by a signal: {mode} C{n} after cycle {cycle} at t={t}")
         p, weights, mass, vmax = snapshot(mesh, states)
         if not records:
             mass0, p0 = mass, p
