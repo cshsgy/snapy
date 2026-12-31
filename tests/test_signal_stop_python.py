@@ -64,13 +64,14 @@ def make_block(nlim):
     finally:
         os.unlink(path)
     state, _ = block.initialize(initial_state(block, cfg))
-    return block, state
+    return block, state, cfg
 
 
 def run(block, state, signal_at=None):
     """The driver loop; signal_at: the cycle whose step gets SIGTERM before check_redo.
 
-    Returns (cycle, time, record) with record = the check_redo results and stop flags seen."""
+    Returns (cycle, time, record) with record = per step (cycle, check_redo, stop_requested(),
+    stop(cycle, time) at the driver's point after the step)."""
     record = []
     cycle, time = block.cycle(), 0.0
     while not block.stop(cycle, time):
@@ -80,12 +81,12 @@ def run(block, state, signal_at=None):
         if cycle + 1 == signal_at:
             os.kill(os.getpid(), signal.SIGTERM)
         err = block.check_redo(state)
-        record.append((cycle + 1, err, block.stop_requested()))
         if err != 0:
             raise AssertionError("step %d not accepted: check_redo %d" % (cycle + 1, err))
         block.inc_cycle()
         cycle += 1
         time += dt
+        record.append((cycle, err, block.stop_requested(), block.stop(cycle, time)))
     return cycle, time, record
 
 
@@ -132,30 +133,43 @@ def main():
     torch.set_num_threads(1)
     failures = []
 
-    block, ref = make_block(STOP_AT)
+    # before any step: neither the limits nor a signal stop the loop
+    block, ref, _ = make_block(STOP_AT)
+    print("start    stop(0, 0.0) %s, stop_requested %s" % (block.stop(0, 0.0), block.stop_requested()))
+    if block.stop(0, 0.0) or block.stop_requested():
+        failures.append("stop() or stop_requested() True before any step")
     cycle, time, record = run(block, ref)
     print("reference nlim %d: cycle %d, time %.6g, stop_requested %s"
           % (STOP_AT, cycle, time, block.stop_requested()))
-    if cycle != STOP_AT or block.stop_requested() or any(s for _, _, s in record):
+    if cycle != STOP_AT or block.stop_requested() or any(s for _, _, s, _ in record):
         failures.append("reference run: cycle %d, stop_requested %s" % (cycle, block.stop_requested()))
 
-    block, state = make_block(-1)
+    # the signal run: limits well beyond the signal step, so only the signal can end the loop
+    block, state, cfg = make_block(-1)
+    nlim, tlim = cfg["integration"]["nlim"], float(cfg["integration"]["tlim"])
+    print("signal   limits nlim %d, tlim %g (reference time %.6g)" % (nlim, tlim, time))
+    if nlim >= 0 or tlim < 100.0 * time:
+        failures.append("signal run limits nlim %d, tlim %g too close to the signal step" % (nlim, tlim))
     if block.stop(0, 0.0) or block.stop_requested():
-        failures.append("stop() True before any step")
+        failures.append("signal run: stop() True before any step")
     cycle_s, time_s, record = run(block, state, signal_at=STOP_AT)
     print("signal   SIGTERM in step %d: cycle %d, time %.6g, stop_requested %s"
           % (STOP_AT, cycle_s, time_s, block.stop_requested()))
-    for c, err, requested in record:
-        print("         step %d: check_redo %d, stop_requested %s" % (c, err, requested))
+    for c, err, requested, stop in record:
+        print("         step %d: check_redo %d, stop_requested %s, stop(cycle, time) %s"
+              % (c, err, requested, stop))
     if cycle_s != STOP_AT:
         failures.append("the loop ended at cycle %d, expected %d (the step the signal landed in)"
                         % (cycle_s, STOP_AT))
     if not block.stop_requested() or not block.stop(cycle_s, time_s):
         failures.append("stop_requested %s, stop() %s after the signal"
                         % (block.stop_requested(), block.stop(cycle_s, time_s)))
-    if [s for _, _, s in record] != [False] * (STOP_AT - 1) + [True]:
+    if [s for _, _, s, _ in record] != [False] * (STOP_AT - 1) + [True]:
         failures.append("stop_requested per step %s: must turn True in step %d only"
-                        % ([s for _, _, s in record], STOP_AT))
+                        % ([s for _, _, s, _ in record], STOP_AT))
+    if [s for _, _, _, s in record] != [False] * (STOP_AT - 1) + [True]:
+        failures.append("stop(cycle, time) per step %s: must be False through step %d and True"
+                        " after step %d" % ([s for _, _, _, s in record], STOP_AT - 1, STOP_AT))
     if time_s != time:
         failures.append("time %.17g differs from the reference %.17g" % (time_s, time))
     for key in ("hydro_u", "hydro_w"):
