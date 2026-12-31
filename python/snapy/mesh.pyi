@@ -166,10 +166,17 @@ class MeshBlock:
     def check_redo(self, vars: Variables, refresh_primitives: bool = True) -> int:
         """Refresh hydro_w on acceptance (0); restore the saved state on retry (1).
 
-        Returns -1 when stopping. With redo disabled and no configured outputs,
-        refresh_primitives=False leaves hydro_w at the last RK stage input.
-        Never changes the cycle; callers increment it only after acceptance.
+        Returns -1 only when the retry budget is exhausted. A pending stop
+        signal is remembered for stop() instead (#510). With redo disabled and
+        no configured outputs, refresh_primitives=False leaves hydro_w at the
+        last RK stage input. Never changes the cycle; callers increment it only
+        after acceptance.
         """
+    def stop(self, cycle: int, time: float) -> bool:
+        """The driver's loop condition: the integrator's cycle and time limits,
+        or a stop signal seen by check_redo (#510)."""
+    @property
+    def stop_requested(self) -> bool: ...
         ...
     def execution_report(self) -> dict[str, int]:
         """Stage executor counters: captures, replays, eager, graphs."""
@@ -258,10 +265,17 @@ class Mesh:
     def check_redo(self, vars: MeshVariables, refresh_primitives: bool = True) -> int:
         """Refresh hydro_w on acceptance (0); restore the saved state on retry (1).
 
-        Returns -1 when stopping. With redo disabled and no configured outputs,
-        refresh_primitives=False leaves hydro_w at the last RK stage input.
-        Never changes the cycle; callers increment it only after acceptance.
+        Returns -1 only when the retry budget is exhausted. A pending stop
+        signal is remembered for stop() instead (#510). With redo disabled and
+        no configured outputs, refresh_primitives=False leaves hydro_w at the
+        last RK stage input. Never changes the cycle; callers increment it only
+        after acceptance.
         """
+    def stop(self, cycle: int, time: float) -> bool:
+        """The driver's loop condition: the integrator's cycle and time limits,
+        or a stop signal seen by check_redo (#510)."""
+    @property
+    def stop_requested(self) -> bool: ...
         ...
     def set_cycle(self, cycle: int) -> None: ...
     def execution_report(self) -> dict[str, int]:
